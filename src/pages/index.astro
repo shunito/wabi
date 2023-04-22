@@ -324,6 +324,10 @@ import Layout from "../layouts/Layout.astro";
               <input type="checkbox" id="checkbox-2" name="checkbox-2" />
               Checkbox
             </label>
+			<label for="checkbox-3">
+  			  <input type="checkbox" id="checkbox-3" disabled checked>
+			  Checkbox
+			</label>			
           </fieldset>
 
           <!-- Radio buttons -->
@@ -341,6 +345,10 @@ import Layout from "../layouts/Layout.astro";
             </label>
             <label for="radio-2">
               <input type="radio" id="radio-2" name="radio" value="radio-2" />
+              Radio button
+            </label>
+            <label for="radio-3">
+              <input type="radio" id="radio-3" name="radio" value="radio-3" disabled>
               Radio button
             </label>
           </fieldset>
@@ -367,6 +375,17 @@ import Layout from "../layouts/Layout.astro";
               />
               Switch
             </label>
+            <label for="switch-3">
+                <input
+                  type="checkbox"
+                  id="switch-3"
+                  name="switch-3"
+                  class="switch"
+                  disabled
+                />
+                Switch
+            </label>
+  
           </fieldset>
         </div>
       </form>

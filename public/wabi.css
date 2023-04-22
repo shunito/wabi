@@ -2824,7 +2824,7 @@
     border-width: 0.35em;
     background-image: none;
   }
-  [type=checkbox][class=switch] {
+  .switch[type=checkbox] {
     --background-color: var(--switch-background-color);
     --border-color: var(--switch-background-color);
     --color: var(--switch-color);
@@ -2835,15 +2835,15 @@
     background-color: var(--background-color);
     line-height: 1.25em;
   }
-  [type=checkbox][class=switch]:focus {
+  .switch[type=checkbox]:focus {
     --background-color: var(--switch-background-color);
     --border-color: var(--switch-background-color);
   }
-  [type=checkbox][class=switch]:checked {
+  .switch[type=checkbox]:checked {
     --background-color: var(--switch-checked-background-color);
     --border-color: var(--switch-checked-background-color);
   }
-  [type=checkbox][class=switch]:before {
+  .switch[type=checkbox]:before {
     display: block;
     width: calc(1.25em - (var(--border-width) * 2));
     height: 100%;
@@ -2851,10 +2851,10 @@
     background-color: var(--color);
     content: "";
   }
-  [type=checkbox][class=switch]:checked {
+  .switch[type=checkbox]:checked {
     background-image: none;
   }
-  [type=checkbox][class=switch]:checked::before {
+  .switch[type=checkbox]:checked::before {
     margin-left: calc(1.125em - var(--border-width));
     margin-inline-start: calc(1.125em - var(--border-width));
   }

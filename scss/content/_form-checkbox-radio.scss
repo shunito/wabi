@@ -71,7 +71,7 @@
   }
 
   // Switchs
-  [type="checkbox"][class="switch"] {
+  .switch[type="checkbox"] {
     --background-color: var(--switch-background-color);
     --border-color: var(--switch-background-color);
     --color: var(--switch-color);

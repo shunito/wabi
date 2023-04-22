@@ -8,7 +8,7 @@
 // ––––––––––––––––––––
 
 @layer contents.typography {
-  body {
+  html {
     font-size: var(--font-size);
   }
   // Add the correct font weight in Chrome, Edge, and Safari
@@ -50,7 +50,7 @@
     color: var(--color);
     font-style: normal;
     font-weight: var(--font-weight);
-    font-size: var(--font-size);
+    font-size: 1rem;
   }
 
   // Links
@@ -110,27 +110,28 @@
     margin-bottom: calc(1rem / 2);
     color: var(--color);
     font-weight: var(--font-bold-weight);
-    font-size: var(--font-size);
+    font-size: 1rem;
     font-family: var(--font-family);
   }
 
   h1 {
-    font-size: calc( var(--font-size) * 1.8);
+    font-size: 1.8rem;
   }
   h2 {
-    font-size: calc( var(--font-size) * 1.4);
+    font-size: 1.4rem;
   }
   h3 {
-    font-size: calc( var(--font-size) * 1.25);
+    font-size: 1.25rem;
   }
   h4 {
-    font-size: var(--font-size);
+    font-size: 1rem;
   }
   h5 {
-    font-size: var(--font-size);
+    font-size: 1rem;
     font-weight: var(--font-weight);
   }
   h6 {
+    font-size: .9rem;
     font-weight: var(--font-weight);
     color: var(--muted-color);
   }
@@ -164,7 +165,7 @@
 
   // Small
   small {
-    font-size: var(--font-size);
+    font-size: .8rem;
   }
 
   // Lists
@@ -197,6 +198,7 @@
     padding: 0.125rem 0.25rem;
     background-color: var(--mark-background-color);
     color: var(--mark-color);
+    border-radius: 0.2rem;
     vertical-align: baseline;
   }
 

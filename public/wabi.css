@@ -2151,7 +2151,7 @@
  * Typography
  */
 @layer contents.typography {
-  body {
+  html {
     font-size: var(--font-size);
   }
   b,
@@ -2186,7 +2186,7 @@
     color: var(--color);
     font-style: normal;
     font-weight: var(--font-weight);
-    font-size: var(--font-size);
+    font-size: 1rem;
   }
   a,
   [role=link] {
@@ -2239,26 +2239,27 @@
     margin-bottom: 0.5rem;
     color: var(--color);
     font-weight: var(--font-bold-weight);
-    font-size: var(--font-size);
+    font-size: 1rem;
     font-family: var(--font-family);
   }
   h1 {
-    font-size: calc(var(--font-size) * 1.8);
+    font-size: 1.8rem;
   }
   h2 {
-    font-size: calc(var(--font-size) * 1.4);
+    font-size: 1.4rem;
   }
   h3 {
-    font-size: calc(var(--font-size) * 1.25);
+    font-size: 1.25rem;
   }
   h4 {
-    font-size: var(--font-size);
+    font-size: 1rem;
   }
   h5 {
-    font-size: var(--font-size);
+    font-size: 1rem;
     font-weight: var(--font-weight);
   }
   h6 {
+    font-size: 0.9rem;
     font-weight: var(--font-weight);
     color: var(--muted-color);
   }
@@ -2283,7 +2284,7 @@
     margin-bottom: var(--typography-spacing-vertical);
   }
   small {
-    font-size: var(--font-size);
+    font-size: 0.8rem;
   }
   :where(dl, ol, ul) {
     padding-right: 0;
@@ -2305,6 +2306,7 @@
     padding: 0.125rem 0.25rem;
     background-color: var(--mark-background-color);
     color: var(--mark-color);
+    border-radius: 0.2rem;
     vertical-align: baseline;
   }
   blockquote {
@@ -3248,10 +3250,11 @@
     font-weight: var(--font-bold-weight);
   }
   .subtext {
+    font-size: 0.9rem;
     color: var(--muted-color);
   }
   .muted {
-    font-size: 0.9rem;
+    font-size: 0.8rem;
     color: var(--muted-color);
   }
 }

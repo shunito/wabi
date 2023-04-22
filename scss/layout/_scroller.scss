@@ -4,11 +4,14 @@
 
 // Wrapper to make any content responsive across all viewports
 @layer layout.scroller {
-  figure.scroller {
+  figure {
     display: block;
     margin: 0;
     padding: 0;
-    overflow-x: auto;
+
+    &.scroller{
+      overflow-x: auto;
+    }
 
     figcaption {
       padding: calc(var(--spacing) * 0.5) 0;

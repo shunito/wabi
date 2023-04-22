@@ -109,7 +109,7 @@
     margin-top: 0;
     margin-bottom: calc(1rem / 2);
     color: var(--color);
-    font-weight: var(--font-weight);
+    font-weight: var(--font-bold-weight);
     font-size: var(--font-size);
     font-family: var(--font-family);
   }
@@ -150,9 +150,8 @@
 
     > *:last-child {
       --color: var(--muted-color);
-      --font-weight: unset;
-      font-size: 1rem;
-      font-family: unset;
+      font-weight: var(--font-weight);
+      font-size: var(--font-size);
     }
   }
 

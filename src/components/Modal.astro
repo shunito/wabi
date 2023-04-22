@@ -1,0 +1,25 @@
+    <!-- Modal example -->
+    <dialog id="modal-example" aria-labelledby="modal-title" class="dialog">
+        <article>
+          <button class="close" aria-label="Close"
+          data-target="modal-example"
+          onclick="toggleModal(event)">
+          </button>
+          <h3 id="modal-title">Confirm your action!</h3>
+          <p>
+            Cras sit amet maximus risus. Pellentesque sodales odio sit amet augue finibus
+            pellentesque. Nullam finibus risus non semper euismod.
+          </p>
+          <footer class="grid">
+              <button
+              class="secondary"
+              data-target="modal-example"
+              onclick="toggleModal(event)"
+              >Cancel</button
+            ><button data-target="modal-example" onclick="toggleModal(event)"
+              >Confirm</button
+            >
+          </footer>
+        </article>
+      </dialog>
+      <!-- ./ Modal example -->

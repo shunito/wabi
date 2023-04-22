@@ -15,8 +15,11 @@
 // Layout
 @use "layout";
 
-// A11y
+// Accessibility
 @use "a11y";
+
+// Internationalization
+@use "i18n";
 
 // Content
 @use "content";

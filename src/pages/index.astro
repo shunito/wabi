@@ -190,14 +190,14 @@ import Layout from '../layouts/Layout.astro';
 		<section id="buttons">
 		  <h2>Buttons</h2>
 		  <div class="grid">
-			<button>Primary</button>
-			<button class="secondary">Secondary</button>
-			<button class="contrast">Contrast</button>
+			<button class="g-col-4">Primary</button>
+			<button class="g-col-4 secondary">Secondary</button>
+			<button class="g-col-4 contrast">Contrast</button>
 		  </div>
 		  <div class="grid">
-			<button class="outline">Primary outline</button>
-			<button class="outline secondary">Secondary outline</button>
-			<button class="outline contrast">Contrast outline</button>
+			<button class="g-col-4 outline">Primary outline</button>
+			<button class="g-col-4 outline secondary">Secondary outline</button>
+			<button class="g-col-4 outline contrast">Contrast outline</button>
 		  </div>
 		</section>
 		<!-- ./ Buttons -->
@@ -237,11 +237,11 @@ import Layout from '../layouts/Layout.astro';
   
 			<!-- States -->
 			<div class="grid">
-			  <label for="valid">
+			  <label for="valid" class="g-col-4">
 				Valid
 				<input type="text" id="valid" name="valid" placeholder="Valid" aria-invalid="false" />
 			  </label>
-			  <label for="invalid">
+			  <label for="invalid" class="g-col-4">
 				Invalid
 				<input
 				  type="text"
@@ -251,33 +251,42 @@ import Layout from '../layouts/Layout.astro';
 				  aria-invalid="true"
 				/>
 			  </label>
-			  <label for="disabled">
+			  <label for="disabled" class="g-col-4">
 				Disabled
 				<input type="text" id="disabled" name="disabled" placeholder="Disabled" disabled />
 			  </label>
 			</div>
   
-			<div class="grid">
+			<div class="row">
+				<div class="col">
 			  <!-- Date-->
 			  <label for="date"
 				>Date
 				<input type="date" id="date" name="date" />
 			  </label>
-  
-			  <!-- Time-->
-			  <label for="time"
-				>Time
-				<input type="time" id="time" name="time" />
-			  </label>
-  
+
+				</div>
+				<div class="col">
+								  <!-- Time-->
+								  <label for="time"
+								  >Time
+								  <input type="time" id="time" name="time" />
+								</label>
+				  
+				</div>
+				<div class="col">
 			  <!-- Color-->
 			  <label for="color"
 				>Color
 				<input type="color" id="color" name="color" value="#0eaaaa" />
-			  </label>
+			  </label>					
+				</div>
+  
+  
+
 			</div>
   
-			<div class="grid">
+			<div>
 			  <!-- Checkboxes -->
 			  <fieldset>
 				<legend><strong>Checkboxes</strong></legend>

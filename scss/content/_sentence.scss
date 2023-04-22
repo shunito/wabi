@@ -2,16 +2,18 @@
  * Sentence
  */
 
-.leads {
-  font-size: 1.2rem;
-  font-weight: var(--font-bold-weight);
-}
+@layer contents.sentences {
+  .leads {
+    font-size: 1.2rem;
+    font-weight: var(--font-bold-weight);
+  }
 
-.subtext {
+  .subtext {
     color: var(--muted-color);
-}
+  }
 
-.muted {
-  font-size: .9rem;
-  color: var(--muted-color);
+  .muted {
+    font-size: 0.9rem;
+    color: var(--muted-color);
+  }
 }

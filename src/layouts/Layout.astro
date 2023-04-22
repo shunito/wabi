@@ -1,33 +1,54 @@
 ---
 export interface Props {
-	title: string;
-	pageLang?: string;
+  title: string;
+  pageLang?: string;
 }
-const { title, pageLang ="en" } = Astro.props;
+const { title, pageLang = "en" } = Astro.props;
 
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import Modal from '../components/Modal.astro';
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Modal from "../components/Modal.astro";
 ---
 
 <!DOCTYPE html>
 <html lang={pageLang}>
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="generator" content={Astro.generator} />
-		<title>{title}</title>
-		<link rel="stylesheet" type="text/css" href="/wabi.css"/>
-	</head>
-	<body>
-		<Header />
-		<slot />
-		<Footer />
-	</body>
-	<Modal />
-	<script src="/js/minimal-theme-switcher.js" defer is:inline></script>
-    <script src="/js/modal.js" defer is:inline></script>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <link rel="stylesheet" type="text/css" href="/wabi.css" />
+  </head>
+  <body>
+    <Header />
+    <slot />
+    <Footer />
+  </body>
+  <Modal />
+  <script src="/js/minimal-theme-switcher.js" defer is:inline></script>
+  <script src="/js/modal.js" defer is:inline></script>
 </html>
-<style>
-</style>
+<style></style>
+
+<script>
+  import axe from "axe-core";
+  import {axeConsoleLogs, axeViolations} from "../scripts/axe-console-logs.js";
+
+  axe
+    .run()
+    .then((results) => {
+      axeConsoleLogs(results);
+
+      if (results.violations.length) {
+        axeViolations(results.violations);
+        throw new Error("Accessibility issues found");
+      }
+      else{
+        console.log("No accessibility issues found");
+      }
+    })
+    .catch((err) => {
+      console.error("Error:", err.message);
+    });
+</script>

@@ -62,11 +62,30 @@ import Layout from '../layouts/Layout.astro';
 		  <h3>Lists</h3>
 		  <ul>
 			<li>Aliquam lobortis lacus eu libero ornare facilisis.</li>
-			<li>Nam et magna at libero scelerisque egestas.</li>
+			<li>Nam et magna at libero scelerisque egestas.
+				<ul>
+					<li>Aliquam lobortis lacus eu libero ornare facilisis.</li>
+					<li>Nam et magna at libero scelerisque egestas.</li>
+				  </ul>		
+			</li>
 			<li>Suspendisse id nisl ut leo finibus vehicula quis eu ex.</li>
 			<li>Proin ultricies turpis et volutpat vehicula.</li>
 		  </ul>
-  
+
+		  <ol>
+			<li>Aliquam lobortis lacus eu libero ornare facilisis.</li>
+			<li>Nam et magna at libero scelerisque egestas.
+				<ol>
+					<li>Aliquam lobortis lacus eu libero ornare facilisis.</li>
+					<li>Nam et magna at libero scelerisque egestas.</li>
+				</ol>		
+			</li>
+			<li>Suspendisse id nisl ut leo finibus vehicula quis eu ex.</li>
+			<li>Proin ultricies turpis et volutpat vehicula.</li>
+		</ol>
+		  
+
+
 		  <!-- Inline text elements-->
 		  <h3>Inline text elements</h3>
 		  <div class="grid">
@@ -128,7 +147,29 @@ import Layout from '../layouts/Layout.astro';
 			velit.
 		  </p>
   
+		  <!-- Sentence -->
+		  <h3>Sentence</h3>
+
+		  <p class="leads">
+			Leads:
+			Sed ultricies dolor non ante vulputate hendrerit. Vivamus sit amet suscipit sapien. Nulla
+			iaculis eros a elit pharetra egestas.
+		  </p>
+		  <p class="subtext">
+			Sub text:
+			Sed ultricies dolor non ante vulputate hendrerit. Vivamus sit amet suscipit sapien. Nulla
+			iaculis eros a elit pharetra egestas.
+		  </p>
+		  <p class="muted">
+			Muted:
+			Sed ultricies dolor non ante vulputate hendrerit. Vivamus sit amet suscipit sapien. Nulla
+			iaculis eros a elit pharetra egestas.
+		  </p>
+		  <!-- ./ Sentence -->
+
 		  <!-- Medias-->
+		  <h3>Medias</h3>
+
 		  <figure>
 			<img
 			  src="img/aleksandar-jason-a562ZEFKW8I-unsplash-2000x1000.jpg"
@@ -284,8 +325,8 @@ import Layout from '../layouts/Layout.astro';
 		<!-- Tables -->
 		<section id="tables">
 		  <h2 id="table-title">Tables</h2>
-		  <figure>
-			<table aria-labelledby="table-title">
+		  <figure class="scroller">
+			<table aria-labelledby="table-title" tabindex="0">
 			  <thead>
 				<tr>
 				  <th scope="col">#</th>

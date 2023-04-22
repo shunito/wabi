@@ -115,22 +115,24 @@
   }
 
   h1 {
-    font-size: xx-large;
+    font-size: calc( var(--font-size) * 1.8);
   }
   h2 {
-    font-size: x-large;
+    font-size: calc( var(--font-size) * 1.4);
   }
   h3 {
-    font-size: large;
+    font-size: calc( var(--font-size) * 1.25);
   }
   h4 {
-    font-size: medium;
+    font-size: var(--font-size);
   }
   h5 {
-    font-size: small;
+    font-size: var(--font-size);
+    font-weight: var(--font-weight);
   }
   h6 {
-    font-size: x-small;
+    font-weight: var(--font-weight);
+    color: var(--muted-color);
   }
 
   // Margin-top for headings after a typography block
@@ -168,8 +170,8 @@
   // Lists
   :where(dl, ol, ul) {
     padding-right: 0;
-    padding-left: calc(var(--spacing) * 2);
-    padding-inline-start: calc(var(--spacing) * 2);
+    padding-left: calc(var(--spacing) * 4);
+    padding-inline-start: calc(var(--spacing) * 4);
     padding-inline-end: 0;
 
     li {

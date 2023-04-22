@@ -4,7 +4,7 @@
 
 // Wrapper to make any content responsive across all viewports
 @layer layout.scroller {
-  figure {
+  figure.scroller {
     display: block;
     margin: 0;
     padding: 0;

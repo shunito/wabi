@@ -441,8 +441,51 @@ import Layout from '../layouts/Layout.astro';
 		  <button aria-busy="true">Please wait…</button>
 		</section>
 		<!-- ./ Loading -->
+
+		<!-- Grid Layout -->
+		<section id="grid">
+		  <h2>Grid Layout</h2>
+		  <div class="container">
+			<div class="row layout-sample">
+			  <div class="col-sm-8">col-sm-8</div>
+			  <div class="col-sm-4">col-sm-4</div>
+			</div>
+			<div class="row layout-sample">
+			  <div class="col-sm">col-sm</div>
+			  <div class="col-sm">col-sm</div>
+			  <div class="col-sm">col-sm</div>
+			</div>
+		  </div>
+
+		  <div class="grid layout-sample">
+			<div class="g-col-6">.g-col-6</div>
+			<div class="g-col-6">.g-col-6</div>
+		  
+			<div class="g-col-6">.g-col-6</div>
+			<div class="g-col-6">.g-col-6</div>
+		  </div>
+		  <div class="grid layout-sample">
+			<div class="g-col-6">.g-col-6</div>
+			<div>1</div>
+			<div>1</div>
+			<div>1</div>
+			<div>1</div>
+			<div>1</div>
+			<div>1</div>
+		  </div>
+		</section>
+		<!-- ./ Grid Layout -->
+
 	  </main>
 </Layout>
 
 <style>
+	#grid .row,
+	.layout-sample{
+		margin-bottom: 1rem;
+	}
+	#grid .layout-sample > div {
+		border: 1px solid var(--border-color);
+		text-align: center;
+	}
 </style>

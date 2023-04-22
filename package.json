@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "astro": "^2.3.0",
+    "bootstrap": "^5.2.3",
     "sanitize.css": "^13.0.0",
     "sass": "^1.62.0"
   },

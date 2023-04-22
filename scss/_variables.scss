@@ -58,6 +58,11 @@ $viewports: (
   --viewport-lg: $viewports.lg;
   --viewport-xl: $viewports.xl;
 
+  // Bootstrap Grid
+  --bs-rows: 1;
+  --bs-gap: var(--spacing);
+  --bs-columns: 12;
+
   @if map-get($breakpoints, "sm") {
     @media (min-width: map-get($breakpoints, "sm")) {
       --font-size: 17px;

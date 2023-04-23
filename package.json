@@ -10,7 +10,8 @@
     "astro": "astro",
     "lint:dist": "markuplint \"./dist/**/*.html\"",
     "lint:astro": "markuplint \"./src/**/*.astro\"",
-    "dev-compile": "sass scss/wabi.scss public/wabi.css --style expanded | postcss --use autoprefixer -b 'last 10 versions' public/wabi.css -o public/wabi.css",
+    "dev-compile": "npm-run-all dev-compile:css dev-compile:minify",
+    "dev-compile:css": "sass scss/wabi.scss public/wabi.css --style expanded | postcss --use autoprefixer -b 'last 10 versions' public/wabi.css -o public/wabi.css",
     "dev-compile:minify": "sass scss/wabi.scss public/wabi.min.css --style compressed | postcss --use autoprefixer -b 'last 10 versions' public/wabi.min.css -o public/wabi.min.css",
     "dev-compile:watch": "sass scss/wabi.scss public/wabi.css --style expanded --watch",
     "postcss:wabi": "postcss --use autoprefixer -b 'last 10 versions' public/wabi.css -o public/wabi.css"

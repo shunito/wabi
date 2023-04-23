@@ -175,14 +175,16 @@
   color-scheme: dark;
 }
 
-@media only screen and (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
+@layer foundation.variables {
+  @media only screen and (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      @include dark;
+    }
+  }
+
+  // Dark theme (Forced)
+  // Enabled if forced with data-theme="dark"
+  [data-theme="dark"] {
     @include dark;
   }
-}
-
-// Dark theme (Forced)
-// Enabled if forced with data-theme="dark"
-[data-theme="dark"] {
-  @include dark;
 }

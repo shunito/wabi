@@ -21,13 +21,15 @@ import Modal from "../components/Modal.astro";
     <link rel="stylesheet" type="text/css" href="/wabi.css" />
   </head>
   <body>
-    <Header />
-    <slot />
-    <Footer />
+    <div class="page">
+      <Header />
+      <slot />
+      <Footer />  
+    </div>
+    <Modal />
+    <script src="/js/minimal-theme-switcher.js" defer is:inline></script>
+    <script src="/js/modal.js" defer is:inline></script>
   </body>
-  <Modal />
-  <script src="/js/minimal-theme-switcher.js" defer is:inline></script>
-  <script src="/js/modal.js" defer is:inline></script>
 </html>
 <style></style>
 

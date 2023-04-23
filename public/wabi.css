@@ -766,31 +766,35 @@
  * Container
  */
 @layer layout.container {
+  .page {
+    width: 100%;
+    overflow-x: hidden;
+  }
   @media (min-width: 576px) {
-    body > :where(header, main, footer),
+    .page > :where(header, main, footer),
     section {
       --block-spacing-vertical: calc(var(--spacing) * 1.5);
     }
   }
   @media (min-width: 768px) {
-    body > :where(header, main, footer),
+    .page > :where(header, main, footer),
     section {
       --block-spacing-vertical: calc(var(--spacing) * 1.8);
     }
   }
   @media (min-width: 992px) {
-    body > :where(header, main, footer),
+    .page > :where(header, main, footer),
     section {
       --block-spacing-vertical: calc(var(--spacing) * 2);
     }
   }
   @media (min-width: 1200px) {
-    body > :where(header, main, footer),
+    .page > :where(header, main, footer),
     section {
       --block-spacing-vertical: calc(var(--spacing) * 2.4);
     }
   }
-  body > :where(.container, .container-fluid) {
+  .page > :where(.container, .container-fluid) {
     width: 100%;
     max-width: 100%;
     margin-right: auto;
@@ -799,26 +803,31 @@
     padding-left: var(--spacing);
   }
   @media (min-width: 576px) {
-    body > .container {
+    .page > .container {
       max-width: 510px;
       padding-right: 0;
       padding-left: 0;
     }
   }
   @media (min-width: 768px) {
-    body > .container {
+    .page > .container {
       max-width: 700px;
     }
   }
   @media (min-width: 992px) {
-    body > .container {
+    .page > .container {
       max-width: 920px;
     }
   }
   @media (min-width: 1200px) {
-    body > .container {
+    .page > .container {
       max-width: 1130px;
     }
+  }
+  .container-full {
+    margin-right: calc(50% - 50vw);
+    margin-left: calc(50% - 50vw);
+    padding: 0;
   }
 }
 /**

@@ -1,25 +1,35 @@
-    <!-- Modal example -->
-    <dialog id="modal-example" aria-labelledby="modal-title" class="dialog">
-        <article class="modal">
-          <button class="close" aria-label="Close"
-          data-target="modal-example"
-          onclick="toggleModal(event)">
-          </button>
-          <h3 id="modal-title">Confirm your action!</h3>
-          <p>
-            Cras sit amet maximus risus. Pellentesque sodales odio sit amet augue finibus
-            pellentesque. Nullam finibus risus non semper euismod.
-          </p>
-          <footer class="grid">
-              <button
-              class="secondary"
-              data-target="modal-example"
-              onclick="toggleModal(event)"
-              >Cancel</button
-            ><button data-target="modal-example" onclick="toggleModal(event)"
-              >Confirm</button
-            >
-          </footer>
-        </article>
-      </dialog>
-      <!-- ./ Modal example -->
+---
+import { randomUUID } from "node:crypto";
+import Headings from "./Headings.astro";
+
+const { id = "modal" } = Astro.props;
+const titleId = `${id}-title`;
+---
+
+<!-- Modal example -->
+<dialog id={id} aria-labelledby={titleId} class="dialog">
+  <article class="modal">
+    <button
+      class="close"
+      aria-label="Close"
+      data-target={id}
+      data-toggle="modal"
+    >
+    </button>
+
+    <Headings lebel="h3">
+      <span id={titleId}>Confirm your action!</span>
+    </Headings>
+
+    <p>
+      Cras sit amet maximus risus. Pellentesque sodales odio sit amet augue
+      finibus pellentesque. Nullam finibus risus non semper euismod.
+    </p>
+    <footer class="grid">
+      <button class="secondary" data-target={id} data-toggle="modal"
+        >Cancel</button
+      ><button data-target={id} data-toggle="modal">Confirm</button>
+    </footer>
+  </article>
+</dialog>
+<!-- ./ Modal example -->

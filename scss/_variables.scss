@@ -47,17 +47,17 @@ $viewports: (
     --modal-overlay-backdrop-filter: blur(0.25rem);
   
     // Break Point
-    --breakpoint-xs: $breakpoints.xs;
-    --breakpoint-sm: $breakpoints.sm;
-    --breakpoint-md: $breakpoints.md;
-    --breakpoint-lg: $breakpoints.lg;
-    --breakpoint-xl: $breakpoints.xl;
+    --breakpoint-xs: #{map-get($breakpoints, "xs")};
+    --breakpoint-sm: #{map-get($breakpoints, "sm")};
+    --breakpoint-md: #{map-get($breakpoints, "md")};
+    --breakpoint-lg: #{map-get($breakpoints, "lg")};
+    --breakpoint-xl: #{map-get($breakpoints, "xl")};
   
     // Viewports
-    --viewport-sm: $viewports.sm;
-    --viewport-md: $viewports.md;
-    --viewport-lg: $viewports.lg;
-    --viewport-xl: $viewports.xl;
+    --viewport-sm: #{map-get($viewports, "sm")};
+    --viewport-md: #{map-get($viewports, "md")};
+    --viewport-lg: #{map-get($viewports, "lg")};
+    --viewport-xl: #{map-get($viewports, "xl")};
   
     // Bootstrap Grid
     --bs-rows: 1;

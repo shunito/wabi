@@ -52,6 +52,10 @@
         }
       }
 
+      &:hover {
+        color: var(--accordion-active-summary-color);
+      }
+
       // Type button
       &[role="button"] {
         width: 100%;
@@ -77,6 +81,7 @@
     &[open] {
       > summary {
         margin-bottom: calc(var(--spacing));
+        color: var(--accordion-open-summary-color);
 
         &:not([role]) {
           &:not(:focus) {

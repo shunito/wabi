@@ -20,8 +20,8 @@
 
     // Primary colors
     --primary: #{$primary-700};
-    --primary-hover: #{$primary-800};
-    --primary-focus: #{rgba($primary-700, 0.125)};
+    --primary-hover: #{$primary-900};
+    --primary-focus: #{rgba($primary-700, 0.2)};
     --primary-inverse: #{$white};
 
     // Secondary colors
@@ -101,8 +101,9 @@
 
     // Accordion (<details>)
     --accordion-border-color: var(--muted-border-color);
+    --accordion-active-summary-color: var(--primary);
     --accordion-close-summary-color: var(--color);
-    --accordion-open-summary-color: var(--muted-color);
+    --accordion-open-summary-color: var(--primary);
 
     // Card (<article>)
     $box-shadow-elevation: 1rem;

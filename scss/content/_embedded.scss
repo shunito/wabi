@@ -40,7 +40,7 @@
 
   // Change the fill color to match the text color in all browsers (opinionated)
   :where(svg:not([fill])) {
-    fill: currentColor;
+    fill: currentcolor;
   }
 
   // Hide the overflow in IE

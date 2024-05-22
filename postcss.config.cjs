@@ -1,6 +1,9 @@
-module.exports = {
-    plugins: [
-      require('postcss-preset-env'),
-      require('autoprefixer'),
-    ],
-  };
+  module.exports = {
+    plugins: {
+      'postcss-preset-env': {},
+      autoprefixer: {},
+      'css-declaration-sorter': {
+        order: 'smacss'
+      },
+    },
+  }

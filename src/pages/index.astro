@@ -33,7 +33,7 @@ import Layout from "../layouts/Layout.astro";
           <label for="terms">
             <input type="checkbox" class="switch" id="terms" name="terms" />
             I agree to the
-            <a href="#" onclick="event.preventDefault()">Privacy Policy</a>
+            <a href="#">Privacy Policy</a>
           </label>
         </fieldset>
       </form>
@@ -90,16 +90,14 @@ import Layout from "../layouts/Layout.astro";
       <h3>Inline text elements</h3>
       <div class="grid">
         <p class="g-col-4">
-          <a href="#" onclick="event.preventDefault()">Primary link</a>
+            <a href="#">Primary link</a>
         </p>
         <p class="g-col-4">
-          <a href="#" class="secondary" onclick="event.preventDefault()"
-            >Secondary link</a
+          <a href="#" class="secondary">Secondary link</a
           >
         </p>
         <p class="g-col-4">
-          <a href="#" class="contrast" onclick="event.preventDefault()"
-            >Contrast link</a
+            <a href="#" class="contrast">Contrast link</a
           >
         </p>
       </div>
@@ -452,7 +450,7 @@ import Layout from "../layouts/Layout.astro";
       <button
         class="contrast"
         data-target="modal-example"
-        onclick="toggleModal(event)"
+        onclick="toggleModal(Event);"
       >
         Launch demo modal
       </button>

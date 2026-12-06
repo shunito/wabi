@@ -74,20 +74,12 @@
       --text-decoration: underline;
     }
 
-    &:focus {
-      --background-color: var(--primary-focus);
-    }
-
     // Secondary
     &.secondary {
       --color: var(--secondary);
 
       &:is([aria-current], :hover, :active, :focus) {
         --color: var(--secondary-hover);
-      }
-
-      &:focus {
-        --background-color: var(--secondary-focus);
       }
     }
 
@@ -97,10 +89,6 @@
 
       &:is([aria-current], :hover, :active, :focus) {
         --color: var(--contrast-hover);
-      }
-
-      &:focus {
-        --background-color: var(--contrast-focus);
       }
     }
 

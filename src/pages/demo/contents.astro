@@ -236,9 +236,9 @@ import Layout from "../../layouts/Layout.astro";
 
     <!-- Tables & Code -->
     <section id="layer-contents-tables" class="stack gap-2">
-      <h2>テーブル（.striped）とコード</h2>
+      <h2>テーブル（.striped.hoverable）とコード</h2>
       <figure class="scroller">
-        <table class="striped">
+        <table class="striped hoverable">
           <thead>
             <tr>
               <th scope="col">レイヤー</th>
@@ -257,7 +257,18 @@ import Layout from "../../layouts/Layout.astro";
               <td>カード・モーダル・APG ウィジェット</td>
               <td class="text-end tabular-nums">6</td>
             </tr>
+            <tr>
+              <th scope="row">utilities</th>
+              <td>余白・タイポグラフィ・フォーカス制御</td>
+              <td class="text-end tabular-nums">7</td>
+            </tr>
           </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row" colspan="2">レイヤー総数</th>
+              <td class="text-end tabular-nums">7</td>
+            </tr>
+          </tfoot>
         </table>
       </figure>
       <pre><code>/* CSS Cascade Layers 優先順位 */

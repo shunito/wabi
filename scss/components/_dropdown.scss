@@ -118,14 +118,9 @@
         border: var(--border-width) solid var(--form-element-border-color);
         border-radius: var(--border-radius);
 
-        &:active,
-        &:focus {
+        &:active {
           background-color: var(--form-element-active-background-color);
           border-color: var(--form-element-active-border-color);
-        }
-
-        &:focus {
-          box-shadow: 0 0 0 var(--outline-width) var(--form-element-focus-color);
         }
       }
     }
@@ -290,7 +285,7 @@
         background-color: var(--dropdown-hover-background-color);
       }
 
-      &:focus {
+      &:focus:not(:focus-visible) {
         box-shadow: none;
       }
 

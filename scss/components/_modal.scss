@@ -74,7 +74,7 @@
         opacity: 0.7;
 
         &:active,
-        &:focus {
+        &:focus:not(:focus-visible) {
           background-color: transparent;
           border: 0;
           box-shadow: none;
@@ -127,7 +127,7 @@
         margin: calc(var(--block-spacing-vertical) * 1.25)
           calc(var(--block-spacing-horizontal) * -1)
           calc(var(--block-spacing-vertical) * -1);
-        background-color: var(--card-sectionning-background-color);
+        background-color: var(--card-background-color);
         border-top: var(--border-width) solid var(--card-border-color);
         border-radius: 0 0 calc(var(--border-radius) * 2) calc(var(--border-radius) * 2);
 
@@ -144,8 +144,14 @@
       display: none;
     }
 
-    &[role="alertdialog"] article.modal {
-      border-top: 3px solid var(--danger);
+    &[role="alertdialog"] article.modal > header {
+      color: var(--danger-text);
+      background-color: var(--danger-subtle);
+      border-bottom-color: var(--danger-border);
+
+      > :is(h1, h2, h3, h4, h5, h6, p) {
+        color: var(--danger-text);
+      }
     }
   }
 

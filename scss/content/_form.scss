@@ -67,7 +67,6 @@
   // 2. Correct the outline style in Safari
   [type="search"] { // 1
     appearance: textfield;
-    outline-offset: -2px; // 2
   }
 
   // Remove the inner padding in Chrome and Safari on macOS
@@ -179,7 +178,7 @@
     }
   }
 
-  // Active & Focus
+  // Active
   input:not(
       [type="submit"],
       [type="button"],
@@ -188,24 +187,8 @@
       [readonly]
     ),
   :where(select, textarea) {
-    &:is(:active, :focus) {
+    &:active {
       --border-color: var(--form-element-active-border-color);
-    }
-  }
-
-  // Focus
-  input:not(
-      [type="submit"],
-      [type="button"],
-      [type="reset"],
-      [type="range"],
-      [type="file"],
-      [readonly]
-    ),
-  select,
-  textarea {
-    &:focus {
-      --box-shadow: 0 0 0 var(--outline-width) var(--form-element-focus-color);
     }
   }
 
@@ -262,23 +245,16 @@
     &[aria-invalid="false"] {
       --border-color: var(--form-element-valid-border-color);
 
-      &:is(:active, :focus) {
+      &:active {
         --border-color: var(--form-element-valid-active-border-color);
-        --box-shadow: 0 0 0 var(--outline-width)
-          var(--form-element-valid-focus-color);
       }
     }
 
     &[aria-invalid="true"] {
       --border-color: var(--form-element-invalid-border-color);
 
-      &:is(:active, :focus) {
-          --border-color: var(--form-element-invalid-active-border-color);
-          --box-shadow: 0
-            0
-            0
-            var(--outline-width)
-            var(--form-element-invalid-focus-color);
+      &:active {
+        --border-color: var(--form-element-invalid-active-border-color);
       }
     }
   }
@@ -625,7 +601,7 @@
     transition: transform var(--transition);
 
     &:active,
-    &:focus {
+    &:focus:not(:focus-visible) {
       color: var(--sumi-text);
       background-color: transparent;
       border: 0;

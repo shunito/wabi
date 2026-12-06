@@ -134,3 +134,33 @@ Wabi CSS v0.2.0 は外部ライブラリ（Bootstrap 等）に依存しない、
 </div>
   `}
 />
+
+## 5. 上下位置揃え（`--grid-align` / `.items-*` / `.self-*`）
+
+行内の縦方向（交差軸）を揃えたい場合は、グリッド側の CSS 変数 **`--grid-align`**（既定 `stretch`）またはユーティリティクラス **`.items-start` / `.items-center` / `.items-end`** を使います。特定のセルだけ上下位置を変えたい場合は **`.self-start` / `.self-center` / `.self-end` / `.self-stretch`** を併用します。
+
+<WabiPreview
+  title="上下位置揃え（--grid-align と .self-* セル単位指定）"
+  extraCss={`
+    .align-box {
+      padding: 0.75rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      background: var(--surface-subtle);
+      text-align: center;
+    }
+  `}
+  html={`
+<div class="grid mb-3" style="--grid-align: center; min-block-size: 7rem; padding: 0.5rem; border: 1px dashed var(--border-strong); border-radius: var(--border-radius);">
+  <div class="align-box span-2 span-md-4 span-lg-8">高さのある左セル<br /><small class="text-muted">--grid-align: center</small></div>
+  <div class="align-box span-2 span-md-4 span-lg-8">中央揃え</div>
+</div>
+
+<div class="auto-grid" style="--grid-min: 8rem; min-block-size: 7rem; padding: 0.5rem; border: 1px dashed var(--border-strong); border-radius: var(--border-radius);">
+  <div class="align-box self-start">.self-start</div>
+  <div class="align-box self-center">.self-center</div>
+  <div class="align-box self-end">.self-end</div>
+  <div class="align-box self-stretch">.self-stretch</div>
+</div>
+  `}
+/>

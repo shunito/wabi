@@ -9,7 +9,7 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
 
 ## 1. 標準提供スタイル（`scss/_a11y.scss`）
 
-- **高コントラスト二重フォーカスリング（`:focus-visible`）**: DADS / WCAG 2.2 Focus Appearance 準拠。外枠 `--focus-ring-outer`（ライト: 黒系 / ダーク: 白）と内側の明るいリング `--focus-ring-inner`（黄色系 OKLCH）を組み合わせ、どんな背景色の上でもキーボードフォーカスを視認しやすくします。
+- **統一二重フォーカスリング（`:focus-visible` / `@layer utilities.focus`）**: 外側のフォーカスリング（`--focus-ring-outer`: ライト黒系 / ダーク白）と内側の淡色入りボーダー（`--focus-ring-inner`: ライト淡藍 / ダーク深藍）の 2 本構成に統一し、フォーカス時は要素自身の最内ボーダー（`border-color: transparent`）を背景色に合わせて非表示にします。
 - **`.visually-hidden` / `.sr-only`**: スクリーンリーダーには読み上げさせつつ視覚的に隠すユーティリティクラスです。
 - **`.skip-link`**: 通常時は画面から隠し、キーボードでフォーカスしたときのみ左上に高コントラストで現れる「メインコンテンツへスキップ」用リンクスタイルです。
 - **`[aria-controls]`**: 操作対象を持つ要素に `cursor: pointer` を設定します。

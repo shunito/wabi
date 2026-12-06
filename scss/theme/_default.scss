@@ -96,7 +96,7 @@
 
     // Focus ring (DADS high-contrast double ring)
     --focus-ring-outer: light-dark(#{$grey-950}, #{$white});
-    --focus-ring-inner: oklch(84% 0.17 85deg);
+    --focus-ring-inner: light-dark(#{$primary-100}, #{$primary-800});
 
     // Highlighted text (<mark>) & <ins>/<del>
     --mark-background-color: light-dark(#{$amber-100}, #{$amber-300});
@@ -145,7 +145,9 @@
 
     // Table
     --table-border-color: var(--muted-border-color);
+    --table-header-background-color: var(--surface-subtle);
     --table-row-stripped-background-color: light-dark(#{$grey-50}, rgb(255 255 255 / 4%));
+    --table-row-hover-background-color: color-mix(in oklch, var(--primary) 6%, transparent);
 
     // Code
     --code-background-color: light-dark(#{$grey-50}, #{$grey-900});

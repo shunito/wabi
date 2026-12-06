@@ -100,42 +100,43 @@
     overflow: hidden;
     vertical-align: baseline;
     appearance: none;
-    background-color: var(--progress-background-color);
+    background: var(--progress-background-color);
     border: 0;
     border-radius: 9999px;
 
     &::-webkit-meter-bar {
+      block-size: 100%;
       background: var(--progress-background-color);
       border: 0;
       border-radius: 9999px;
     }
 
     &::-webkit-meter-optimum-value {
-      background-color: var(--success);
+      background: var(--success);
       border-radius: 9999px;
     }
 
     &::-webkit-meter-suboptimum-value {
-      background-color: var(--warning);
+      background: var(--warning);
       border-radius: 9999px;
     }
 
     &::-webkit-meter-even-less-good-value {
-      background-color: var(--danger);
+      background: var(--danger);
       border-radius: 9999px;
     }
 
     &::-moz-meter-bar {
-      background-color: var(--success);
+      background: var(--success);
       border-radius: 9999px;
     }
 
     &:-moz-meter-sub-optimum::-moz-meter-bar {
-      background-color: var(--warning);
+      background: var(--warning);
     }
 
     &:-moz-meter-sub-sub-optimum::-moz-meter-bar {
-      background-color: var(--danger);
+      background: var(--danger);
     }
   }
 

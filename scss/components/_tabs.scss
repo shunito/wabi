@@ -45,8 +45,14 @@
         border-bottom-color: var(--primary);
       }
 
-      &:focus {
+      &:focus:not(:focus-visible) {
         box-shadow: none;
+      }
+
+      &:focus-visible {
+        outline: 3px solid var(--focus-ring-outer);
+        outline-offset: -3px;
+        box-shadow: inset 0 0 0 5px var(--focus-ring-inner);
       }
 
       &[aria-disabled="true"],

@@ -123,6 +123,16 @@
       display: block;
     }
 
+    nav {
+      ol,
+      ul {
+        &:first-of-type,
+        &:last-of-type {
+          margin-inline: calc(var(--aside-nav-outset, 0.75rem) * -1);
+        }
+      }
+    }
+
     li {
       padding: 0.15rem 0;
 

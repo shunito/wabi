@@ -61,6 +61,22 @@
     align-items: stretch;
   }
 
+  .self-start {
+    align-self: start;
+  }
+
+  .self-center {
+    align-self: center;
+  }
+
+  .self-end {
+    align-self: end;
+  }
+
+  .self-stretch {
+    align-self: stretch;
+  }
+
   // Width & readable measure
   .w-full {
     inline-size: 100%;

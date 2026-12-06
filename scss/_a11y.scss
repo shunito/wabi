@@ -93,11 +93,25 @@
   [dir="rtl"] {
     direction: rtl;
   }
+}
 
-  // High-contrast double focus ring (DADS / WCAG 2.2 Focus Appearance)
-  :focus-visible {
+@layer utilities.focus {
+  // Unified double focus ring (outer ring + subtle tinted inner border)
+  :focus-visible:not(.skip-link, [role="treeitem"], [role="tab"]) {
     outline: 3px solid var(--focus-ring-outer);
     outline-offset: 2px;
     box-shadow: 0 0 0 2px var(--focus-ring-inner);
+  }
+
+  // Hide the innermost border into the element's background on focus
+  :is(
+    input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]),
+    select,
+    textarea,
+    button:not([role="switch"]),
+    [role="button"],
+    details.dropdown summary:not([role])
+  ):focus-visible {
+    border-color: transparent;
   }
 }

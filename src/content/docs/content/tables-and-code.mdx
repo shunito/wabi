@@ -1,20 +1,72 @@
 ---
 title: テーブルとコード
-description: table、ストライプ表示の table[role="grid"]、横スクロール可能な figure.scroller、および pre / code / kbd の使い方を説明します。
+description: 基本テーブル・ストライプ・格子枠線・行ホバー・コンパクト密度・固定ヘッダー/列・レスポンシブカード化と、pre / code / kbd の使い方を説明します。
 ---
 
 import WabiPreview from '../../../components/docs/WabiPreview.astro';
 
 ## テーブル（`table` / `figure.scroller`）
 
-`table` に `role="grid"` を指定すると奇数行に `--table-row-stripped-background-color` が適用され、ストライプ表示になります。列数の多い表は `<figure class="scroller">` で囲むことでモバイルでも横スクロールできます。
+Wabi CSS のテーブルはセマンティック HTML（`<table>` / `<thead>` / `<tbody>` / `<tfoot>` / `<caption>`）をベースに、用途に応じてクラスを組み合わせて表示パターンを切り替えられます。数値列にはユーティリティの `.text-end` や `.tabular-nums` を併用すると桁揃えが安定します。
+
+### 1. 基本テーブル（水平線・キャプション・合計行）
+
+クラスを付けない素の `<table>` は、読みやすい水平線のみのミニマルな構造です。`<caption>` で表題を、`<tfoot>` で合計・集計行を明示できます。
 
 <WabiPreview
-  title="ストライプテーブル（role='grid' + figure.scroller）"
+  title="基本テーブル（table + caption + tfoot）"
+  html={`
+<table>
+  <caption>四半期別利用状況（2026 年度）</caption>
+  <thead>
+    <tr>
+      <th scope="col">部門</th>
+      <th scope="col">対象サービス</th>
+      <th scope="col" class="text-end">利用者数</th>
+      <th scope="col" class="text-end">前月比</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">窓口申請</th>
+      <td>住民証明書オンライン請求</td>
+      <td class="text-end tabular-nums">12,480</td>
+      <td class="text-end tabular-nums">+4.2%</td>
+    </tr>
+    <tr>
+      <th scope="row">税務手続き</th>
+      <td>電子申告ポータル</td>
+      <td class="text-end tabular-nums">8,920</td>
+      <td class="text-end tabular-nums">+1.8%</td>
+    </tr>
+    <tr>
+      <th scope="row">子育て支援</th>
+      <td>保育施設入所手続き</td>
+      <td class="text-end tabular-nums">5,340</td>
+      <td class="text-end tabular-nums">+6.5%</td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr>
+      <th scope="row" colspan="2">合計</th>
+      <td class="text-end tabular-nums">26,740</td>
+      <td class="text-end tabular-nums">+3.9%</td>
+    </tr>
+  </tfoot>
+</table>
+  `}
+/>
+
+### 2. ストライプ・行ホバー（`.striped` / `.hoverable`）
+
+`table.striped` を指定すると奇数行に `--table-row-stripped-background-color` が適用され、横方向の視線追従がしやすくなります。`.hoverable` を併用するとポインターを合わせた行がハイライトされます。（後方互換として `role="grid"` でもストライプになりますが、一般的なデータ表示表には `.striped` の使用を推奨します）
+
+<WabiPreview
+  title="ストライプ＋行ホバー（.striped.hoverable）"
   showViewportToggle={true}
   html={`
 <figure class="scroller">
-  <table role="grid" tabindex="0">
+  <table class="striped hoverable">
     <thead>
       <tr>
         <th scope="col">#</th>
@@ -27,19 +79,25 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
       <tr>
         <th scope="row">1</th>
         <td>Foundation</td>
-        <td><code>@layer foundation</code></td>
+        <td>@layer foundation</td>
         <td>変数・テーマ・sanitize.css リセット</td>
       </tr>
       <tr>
         <th scope="row">2</th>
         <td>Layout</td>
-        <td><code>@layer layout</code></td>
+        <td>@layer layout</td>
         <td>コンテナ・セクション・グリッド</td>
       </tr>
       <tr>
         <th scope="row">3</th>
+        <td>Contents</td>
+        <td>@layer contents</td>
+        <td>標準 HTML 要素（見出し・ボタン・フォーム・表）</td>
+      </tr>
+      <tr>
+        <th scope="row">4</th>
         <td>Component</td>
-        <td><code>@layer component</code></td>
+        <td>@layer component</td>
         <td>カード・モーダル・ナビゲーション等</td>
       </tr>
     </tbody>
@@ -47,6 +105,276 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
 </figure>
   `}
 />
+
+### 3. 枠線付き格子テーブル（`.bordered`）
+
+`table.bordered` は全セルを四方の枠線で区切り、`<thead>` に控えめな背景色を付けます。料金プランの比較表や仕様マトリクスなど、縦横の交点を厳密に見比べたい場面に適しています。
+
+<WabiPreview
+  title="枠線付き格子テーブル（.bordered）"
+  showViewportToggle={true}
+  html={`
+<figure class="scroller">
+  <table class="bordered">
+    <thead>
+      <tr>
+        <th scope="col">機能 / プラン</th>
+        <th scope="col">Standard</th>
+        <th scope="col">Business</th>
+        <th scope="col">Enterprise</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">デザインシステム導入</th>
+        <td>含まれる</td>
+        <td>含まれる</td>
+        <td>含まれる</td>
+      </tr>
+      <tr>
+        <th scope="row">カスタムテーマトークン</th>
+        <td>基本色のみ</td>
+        <td>全トークン</td>
+        <td>全トークン + 監査</td>
+      </tr>
+      <tr>
+        <th scope="row">アクセシビリティ保証</th>
+        <td>WCAG AA</td>
+        <td>WCAG AA</td>
+        <td>WCAG AAA 対応相談</td>
+      </tr>
+      <tr>
+        <th scope="row">専任サポート</th>
+        <td>—</td>
+        <td>メール対応</td>
+        <td>24時間 SLA 付き</td>
+      </tr>
+    </tbody>
+  </table>
+</figure>
+  `}
+/>
+
+### 4. コンパクト密度・状態ハイライト・チップ併用（`.compact` + `aria-selected` / `.is-*`）
+
+行数の多い一覧・管理画面向けには `.compact` でセル余白と文字サイズを引き締められます。行単位で `aria-selected="true"` や状態クラス（`.is-info` / `.is-success` / `.is-warning` / `.is-danger`）、セル内で `.chip` を組み合わせることでステータスや選択状態を明確に表現できます。
+
+<WabiPreview
+  title="コンパクト密度・状態ハイライト・チップ併用（.compact.hoverable）"
+  showViewportToggle={true}
+  html={`
+<figure class="scroller">
+  <table class="compact hoverable">
+    <thead>
+      <tr>
+        <th scope="col">ジョブ ID</th>
+        <th scope="col">処理名</th>
+        <th scope="col">ステータス</th>
+        <th scope="col" class="text-end">所要時間</th>
+        <th scope="col">担当</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr aria-selected="true">
+        <th scope="row">JOB-1041</th>
+        <td>トークンビルド（選択中）</td>
+        <td><span class="chip primary">実行中</span></td>
+        <td class="text-end tabular-nums">12s</td>
+        <td>CI Runner</td>
+      </tr>
+      <tr class="is-success">
+        <th scope="row">JOB-1040</th>
+        <td>アクセシビリティ自動検査</td>
+        <td><span class="chip success">完了</span></td>
+        <td class="text-end tabular-nums">38s</td>
+        <td>A11y Bot</td>
+      </tr>
+      <tr>
+        <th scope="row">JOB-1039</th>
+        <td>静的サイト出力</td>
+        <td><span class="chip sumi">待機済</span></td>
+        <td class="text-end tabular-nums">19s</td>
+        <td>Astro Build</td>
+      </tr>
+      <tr class="is-warning">
+        <th scope="row">JOB-1038</th>
+        <td>画像サイズ最適化</td>
+        <td><span class="chip warning">要確認</span></td>
+        <td class="text-end tabular-nums">1m 04s</td>
+        <td>Media Sync</td>
+      </tr>
+      <tr class="is-danger">
+        <th scope="row">JOB-1037</th>
+        <td>外部 API 接続チェック</td>
+        <td><span class="chip danger">エラー</span></td>
+        <td class="text-end tabular-nums">45s</td>
+        <td>Health Check</td>
+      </tr>
+    </tbody>
+  </table>
+</figure>
+  `}
+/>
+
+### 5. 固定ヘッダー＆先頭列固定（`.sticky-header` / `.sticky-col`）
+
+高さ制限付き（`max-block-size`）の `<figure class="scroller" tabindex="0" role="region">` と組み合わせると、`table.sticky-header` は縦スクロール時にヘッダーを、`table.sticky-col` は横スクロール時に先頭列を固定します。キーボードでもスクロールできるよう、スクロール領域には `tabindex="0"` と `role="region"`（＋ラベル参照）を付与します。
+
+<WabiPreview
+  title="固定ヘッダー＆先頭列固定（.sticky-header.sticky-col）"
+  showViewportToggle={true}
+  html={`
+<figure class="scroller" tabindex="0" role="region" aria-labelledby="sticky-table-caption" style="max-block-size: 15rem;">
+  <table class="bordered striped hoverable sticky-header sticky-col" style="min-inline-size: 52rem;">
+    <caption id="sticky-table-caption">都道府県別・月次システム稼働集計（縦横にスクロールできます）</caption>
+    <thead>
+      <tr>
+        <th scope="col">都道府県</th>
+        <th scope="col" class="text-end">1月</th>
+        <th scope="col" class="text-end">2月</th>
+        <th scope="col" class="text-end">3月</th>
+        <th scope="col" class="text-end">4月</th>
+        <th scope="col" class="text-end">5月</th>
+        <th scope="col" class="text-end">稼働率</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">北海道</th>
+        <td class="text-end tabular-nums">1,240</td>
+        <td class="text-end tabular-nums">1,180</td>
+        <td class="text-end tabular-nums">1,310</td>
+        <td class="text-end tabular-nums">1,295</td>
+        <td class="text-end tabular-nums">1,340</td>
+        <td class="text-end tabular-nums">99.98%</td>
+      </tr>
+      <tr>
+        <th scope="row">宮城県</th>
+        <td class="text-end tabular-nums">940</td>
+        <td class="text-end tabular-nums">965</td>
+        <td class="text-end tabular-nums">1,020</td>
+        <td class="text-end tabular-nums">990</td>
+        <td class="text-end tabular-nums">1,045</td>
+        <td class="text-end tabular-nums">99.95%</td>
+      </tr>
+      <tr>
+        <th scope="row">東京都</th>
+        <td class="text-end tabular-nums">8,420</td>
+        <td class="text-end tabular-nums">8,510</td>
+        <td class="text-end tabular-nums">8,890</td>
+        <td class="text-end tabular-nums">9,120</td>
+        <td class="text-end tabular-nums">9,340</td>
+        <td class="text-end tabular-nums">99.99%</td>
+      </tr>
+      <tr>
+        <th scope="row">神奈川県</th>
+        <td class="text-end tabular-nums">4,150</td>
+        <td class="text-end tabular-nums">4,210</td>
+        <td class="text-end tabular-nums">4,390</td>
+        <td class="text-end tabular-nums">4,460</td>
+        <td class="text-end tabular-nums">4,520</td>
+        <td class="text-end tabular-nums">99.97%</td>
+      </tr>
+      <tr>
+        <th scope="row">愛知県</th>
+        <td class="text-end tabular-nums">3,280</td>
+        <td class="text-end tabular-nums">3,310</td>
+        <td class="text-end tabular-nums">3,470</td>
+        <td class="text-end tabular-nums">3,510</td>
+        <td class="text-end tabular-nums">3,590</td>
+        <td class="text-end tabular-nums">99.98%</td>
+      </tr>
+      <tr>
+        <th scope="row">大阪府</th>
+        <td class="text-end tabular-nums">4,860</td>
+        <td class="text-end tabular-nums">4,920</td>
+        <td class="text-end tabular-nums">5,080</td>
+        <td class="text-end tabular-nums">5,150</td>
+        <td class="text-end tabular-nums">5,230</td>
+        <td class="text-end tabular-nums">99.99%</td>
+      </tr>
+      <tr>
+        <th scope="row">広島県</th>
+        <td class="text-end tabular-nums">1,120</td>
+        <td class="text-end tabular-nums">1,150</td>
+        <td class="text-end tabular-nums">1,195</td>
+        <td class="text-end tabular-nums">1,210</td>
+        <td class="text-end tabular-nums">1,260</td>
+        <td class="text-end tabular-nums">99.96%</td>
+      </tr>
+      <tr>
+        <th scope="row">福岡県</th>
+        <td class="text-end tabular-nums">2,410</td>
+        <td class="text-end tabular-nums">2,480</td>
+        <td class="text-end tabular-nums">2,560</td>
+        <td class="text-end tabular-nums">2,610</td>
+        <td class="text-end tabular-nums">2,690</td>
+        <td class="text-end tabular-nums">99.97%</td>
+      </tr>
+    </tbody>
+  </table>
+</figure>
+  `}
+/>
+
+### 6. レスポンシブ・カード化（`.cq` + `table.responsive-stack`）
+
+コンテナクエリ領域（`.cq`）の内部に `table.responsive-stack` を配置し、各 `<td>` に `data-label` 属性を付けておくと、コンテナ幅が `36rem` 未満になったとき自動的に 1 行 1 カードへ変形します。横スクロールを避けたい一覧画面に有効です（プレビュー右上の `375px` ボタンで確認できます）。
+
+<WabiPreview
+  title="レスポンシブ・カード化（.cq + table.responsive-stack）"
+  showViewportToggle={true}
+  html={`
+<div class="cq">
+  <table class="responsive-stack hoverable">
+    <thead>
+      <tr>
+        <th scope="col">申請者</th>
+        <th scope="col">手続き種別</th>
+        <th scope="col">状態</th>
+        <th scope="col" class="text-end">申請日</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">佐藤 花子</th>
+        <td data-label="手続き種別">転入届オンライン申請</td>
+        <td data-label="状態"><span class="chip success">受付完了</span></td>
+        <td data-label="申請日" class="text-end tabular-nums">2026-12-05</td>
+      </tr>
+      <tr>
+        <th scope="row">鈴木 一郎</th>
+        <td data-label="手続き種別">マイナンバーカード更新</td>
+        <td data-label="状態"><span class="chip primary">審査中</span></td>
+        <td data-label="申請日" class="text-end tabular-nums">2026-12-06</td>
+      </tr>
+      <tr>
+        <th scope="row">高橋 美咲</th>
+        <td data-label="手続き種別">証明書コンビニ交付利用登録</td>
+        <td data-label="状態"><span class="chip warning">確認待ち</span></td>
+        <td data-label="申請日" class="text-end tabular-nums">2026-12-07</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+  `}
+/>
+
+### クラス・カスタムプロパティ一覧
+
+| クラス / 属性 | 対象 | 役割 |
+| --- | --- | --- |
+| `.striped` / `[role="grid"]` | `<table>` | 奇数行にストライプ背景を適用 |
+| `.bordered` | `<table>` | 全セルに四方枠線・ヘッダー背景を適用 |
+| `.hoverable` | `<table>` | 行ホバー時にハイライト背景を適用 |
+| `.compact` | `<table>` | セル余白とフォントサイズを縮小した高密度表示 |
+| `.sticky-header` | `<table>` | 縦スクロール時に `thead th` を上端固定 |
+| `.sticky-col` | `<table>` | 横スクロール時に先頭列（`:first-child`）を左端固定 |
+| `.responsive-stack` | `<table>`（親に `.cq`） | `inline-size < 36rem` で `td[data-label]` 付きカードへ変形 |
+| `aria-selected="true"` / `.is-*` | `<tbody> <tr>` | 選択行・情報(`.is-info`)・成功(`.is-success`)・警告(`.is-warning`)・危険(`.is-danger`) ハイライト |
+| `figure.scroller` | `<figure>` | 縦横スクロールラッパー（`overflow: auto; scrollbar-gutter: stable;`） |
+
+主な CSS カスタムプロパティ: `--table-border-color`、`--table-header-background-color`、`--table-row-stripped-background-color`、`--table-row-hover-background-color`、`--table-cell-padding-y`、`--table-cell-padding-x`。
 
 ## コードブロックとキーボード入力（`pre` / `code` / `kbd`）
 

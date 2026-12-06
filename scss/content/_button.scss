@@ -40,6 +40,23 @@
     text-decoration: none;
   }
 
+  a[role="button"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  :is(.grid, .auto-grid, .auto-grid-fill, .cluster)
+    > :is(
+      button,
+      input[type="submit"],
+      input[type="button"],
+      input[type="reset"],
+      [role="button"]
+    ) {
+    margin-bottom: 0;
+  }
+
   button,
   input[type="submit"],
   input[type="button"],
@@ -69,11 +86,6 @@
       --box-shadow: var(--button-hover-box-shadow, 0 0 0 rgb(0 0 0 / 0%));
       --color: var(--primary-inverse);
     }
-
-    &:focus {
-      --box-shadow: var(--button-hover-box-shadow, 0 0 0 rgb(0 0 0 / 0%)),
-        0 0 0 var(--outline-width) var(--primary);
-    }
   }
 
   // .secondary, .contrast & .outline
@@ -96,11 +108,6 @@
         --border-color: var(--secondary);
         --color: var(--secondary-inverse);
       }
-
-      &:focus {
-        --box-shadow: var(--button-hover-box-shadow, 0 0 0 rgb(0 0 0 / 0%)),
-          0 0 0 var(--outline-width) var(--secondary);
-      }
     }
 
     // Contrast
@@ -118,11 +125,6 @@
         --background-color: var(--contrast-hover);
         --border-color: var(--contrast);
         --color: var(--contrast-inverse);
-      }
-
-      &:focus {
-        --box-shadow: var(--button-hover-box-shadow, 0 0 0 rgb(0 0 0 / 0%)),
-          0 0 0 var(--outline-width) var(--contrast);
       }
     }
 
@@ -345,12 +347,6 @@
       --background-color: var(--danger-hover);
       --border-color: var(--danger-hover);
       --color: var(--danger-inverse);
-    }
-
-    &:focus {
-      --box-shadow:
-        var(--button-hover-box-shadow, 0 0 0 rgb(0 0 0 / 0%)),
-        0 0 0 var(--outline-width) color-mix(in oklch, var(--danger) 30%, transparent);
     }
 
     &.outline {

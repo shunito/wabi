@@ -17,35 +17,253 @@
     border-collapse: collapse; // 1
   }
 
-  // Pico
-  // ––––––––––––––––––––
+  // Base table
+  table {
+    caption {
+      padding-block: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: var(--font-bold-weight);
+      color: var(--muted-color);
+      text-align: start;
+      caption-side: top;
+    }
 
-  // Cells
-  th,
-  td {
-    padding: 0.55rem 0.875rem;
-    font-size: var(--font-size);
-    font-weight: var(--font-weight);
-    color: var(--color);
-    text-align: left;
-    text-align: start;
-    border-bottom: var(--border-width) solid var(--table-border-color);
-  }
-
-  // Footer
-  tfoot {
     th,
     td {
-      border-top: var(--border-width) solid var(--table-border-color);
+      padding: var(--table-cell-padding-y, 0.625rem) var(--table-cell-padding-x, 0.875rem);
+      font-size: var(--font-size);
+      font-weight: var(--font-weight);
+      vertical-align: middle;
+      color: var(--color);
+      text-align: start;
+      border-bottom: var(--border-width) solid var(--table-border-color);
+    }
+
+    thead th {
+      font-weight: var(--font-bold-weight);
+      color: var(--header-color);
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    tbody th {
+      font-weight: 600;
+      color: var(--header-color);
+    }
+
+    tfoot th,
+    tfoot td {
+      font-weight: var(--font-bold-weight);
+      border-top: 2px solid var(--border-color);
       border-bottom: 0;
     }
-  }
 
-  // Striped
-  table {
-    &[role="grid"] {
-      tbody tr:nth-child(odd) {
-        background-color: var(--table-row-stripped-background-color);
+    // Striped (.striped / [role="grid"])
+    &:where(.striped, [role="grid"]) tbody tr:where(:nth-child(odd)) {
+      background-color: var(--table-row-stripped-background-color);
+    }
+
+    // Hoverable rows
+    &:where(.hoverable) tbody tr {
+      transition: background-color var(--transition);
+
+      &:hover {
+        background-color: var(--table-row-hover-background-color);
+      }
+    }
+
+    // Selected & semantic row highlights (higher priority than striped/hover)
+    tbody tr[aria-selected="true"] {
+      background-color: var(--primary-subtle);
+    }
+
+    tbody tr.is-info {
+      background-color: var(--info-subtle);
+    }
+
+    tbody tr.is-success {
+      background-color: var(--success-subtle);
+    }
+
+    tbody tr.is-warning {
+      background-color: var(--warning-subtle);
+    }
+
+    tbody tr.is-danger {
+      background-color: var(--danger-subtle);
+    }
+
+    // Compact density
+    &.compact {
+      --table-cell-padding-y: 0.35rem;
+      --table-cell-padding-x: 0.625rem;
+
+      th,
+      td {
+        font-size: 0.875rem;
+      }
+    }
+
+    // Bordered grid table
+    &.bordered {
+      th,
+      td {
+        border: var(--border-width) solid var(--border-color);
+      }
+
+      thead th {
+        background-color: var(--table-header-background-color);
+      }
+
+      tfoot th,
+      tfoot td {
+        border-top-width: 2px;
+      }
+    }
+
+    // Sticky header / sticky first column
+    &.sticky-header,
+    &.sticky-col {
+      border-spacing: 0;
+      border-collapse: separate;
+    }
+
+    &.sticky-header thead th {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background-color: var(--table-header-background-color);
+    }
+
+    &.sticky-col {
+      thead th:first-child {
+        position: sticky;
+        inset-inline-start: 0;
+        z-index: 3;
+        background-color: var(--table-header-background-color);
+        border-inline-end: var(--border-width) solid var(--border-color);
+      }
+
+      tbody > tr > :first-child,
+      tfoot > tr > :first-child {
+        position: sticky;
+        inset-inline-start: 0;
+        z-index: 1;
+        background-color: var(--background-color);
+        border-inline-end: var(--border-width) solid var(--border-color);
+      }
+
+      &:where(.striped, [role="grid"]) tbody tr:where(:nth-child(odd)) > :first-child {
+        background-color: var(--surface-subtle);
+      }
+
+      &:where(.hoverable) tbody tr:hover > :first-child {
+        background-color: color-mix(in srgb, var(--primary) 6%, var(--background-color));
+      }
+
+      tbody tr[aria-selected="true"] > :first-child {
+        background-color: color-mix(in srgb, var(--primary) 11%, var(--background-color));
+      }
+
+      tbody tr.is-info > :first-child {
+        background-color: color-mix(in srgb, var(--info) 11%, var(--background-color));
+      }
+
+      tbody tr.is-success > :first-child {
+        background-color: color-mix(in srgb, var(--success) 11%, var(--background-color));
+      }
+
+      tbody tr.is-warning > :first-child {
+        background-color: color-mix(in srgb, var(--warning) 13%, var(--background-color));
+      }
+
+      tbody tr.is-danger > :first-child {
+        background-color: color-mix(in srgb, var(--danger) 10%, var(--background-color));
+      }
+    }
+
+    // Avoid double borders when combining .bordered with sticky separate-border mode
+    &.bordered.sticky-header,
+    &.bordered.sticky-col {
+      th,
+      td {
+        border: 0;
+        border-inline-end: var(--border-width) solid var(--border-color);
+        border-bottom: var(--border-width) solid var(--border-color);
+      }
+
+      tr > :first-child {
+        border-inline-start: var(--border-width) solid var(--border-color);
+      }
+
+      thead tr:first-child th {
+        border-top: var(--border-width) solid var(--border-color);
+      }
+    }
+
+    // Responsive card stacking inside a .cq container
+    @container (inline-size < 36rem) {
+      &.responsive-stack {
+        display: block;
+
+        tbody,
+        tfoot,
+        tr,
+        th,
+        td {
+          display: block;
+        }
+
+        thead {
+          display: none;
+        }
+
+        tbody tr {
+          margin-block-end: 0.875rem;
+          overflow: hidden;
+          background-color: var(--surface-elevated);
+          border: var(--border-width) solid var(--border-color);
+          border-radius: var(--border-radius);
+        }
+
+        tbody th {
+          background-color: var(--table-header-background-color);
+          border-bottom: var(--border-width) solid var(--border-color);
+        }
+
+        tbody td {
+          display: flex;
+          gap: 1rem;
+          align-items: baseline;
+          justify-content: space-between;
+          text-align: end;
+
+          &[data-label]::before {
+            flex-shrink: 0;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--muted-color);
+            text-align: start;
+            content: attr(data-label);
+          }
+        }
+
+        tbody tr > :last-child {
+          border-bottom: 0;
+        }
+
+        tfoot tr {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          background-color: var(--surface-subtle);
+          border: var(--border-width) solid var(--border-color);
+          border-radius: var(--border-radius);
+        }
+
+        tfoot th,
+        tfoot td {
+          border: 0;
+        }
       }
     }
   }

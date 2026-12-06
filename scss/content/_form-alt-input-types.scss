@@ -74,6 +74,16 @@
       background-image: none;
       border-radius: var(--border-radius);
     }
+
+    &::-webkit-calendar-picker-indicator:focus:not(:focus-visible) {
+      outline: none;
+    }
+
+    &::-webkit-calendar-picker-indicator:focus-visible {
+      outline: 2px solid var(--focus-ring-outer);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 2px var(--focus-ring-inner);
+    }
   }
 
   [dir="rtl"]

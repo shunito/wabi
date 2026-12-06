@@ -1,26 +1,63 @@
 ---
 title: フォーム要素
-description: テキスト入力、検索、セレクト、ファイル、レンジ、日付・時刻・カラー、チェックボックス、ラジオ、スイッチ（.switch）、および検証状態を解説します。
+description: "基本入力、field-sizing: content による自動伸縮 textarea、:user-invalid、必須/任意バッジ、エラーサマリー、ファイルドロップゾーンを解説します。"
 ---
 
 import WabiPreview from '../../../components/docs/WabiPreview.astro';
 
-フォーム関連スタイルは 3 つの SCSS ファイル（`_form.scss`, `_form-checkbox-radio.scss`, `_form-alt-input-types.scss`）で構成されています。
+フォーム関連スタイルは `_form.scss`, `_form-checkbox-radio.scss`, `_form-alt-input-types.scss` で構成されています。
 
-## テキスト入力・セレクト・各種 Input
+## 1. DADS フォーム補助（必須／任意・サポート・エラーサマリー・自動伸縮 Textarea）
 
-`input`・`select`・`textarea` は親幅 100% で統一された高さとパディングを持ち、直後の `<small>` は自動的にミュート色のヘルプテキストになります。
+- **`.form-field` + `.label-row` + `.badge-required` / `.badge-optional`**: 項目名と必須/任意ラベルを整列させます。
+- **`.support-text` / `.error-text` / `.error-summary`**: 入力の補足説明やフォーム冒頭のエラー一覧（`role="alert"`）を明確に提示します。
+- **自動伸縮 `textarea`（`field-sizing: content`）**: JavaScript なしで入力行数に応じて高さが自動調整されます（Baseline 2026-06）。
+- **`:user-invalid` / `:user-valid`**: ユーザーが操作した後にのみ検証状態の枠線色を適用します。
 
 <WabiPreview
-  title="基本フォームと特殊 Input"
+  title="DADS フォーム構造・自動伸縮 Textarea・:user-invalid"
+  html={`
+<form>
+  <div class="error-summary" role="alert">
+    <p><strong>入力内容に確認が必要な項目があります</strong></p>
+    <ul>
+      <li>メールアドレスを正しい形式で入力してください。</li>
+    </ul>
+  </div>
+
+  <div class="form-field">
+    <label for="dads-email" class="label-row">
+      <span>メールアドレス</span>
+      <span class="badge-required">必須</span>
+    </label>
+    <p class="support-text" id="dads-email-help">連絡可能なメールアドレスを入力してください（入力後フォーカスを外すと :user-invalid を確認できます）。</p>
+    <input type="email" id="dads-email" aria-describedby="dads-email-help" placeholder="you@example.com" required />
+  </div>
+
+  <div class="form-field">
+    <label for="dads-memo" class="label-row">
+      <span>お問い合わせ内容（field-sizing: content）</span>
+      <span class="badge-optional">任意</span>
+    </label>
+    <textarea id="dads-memo" placeholder="複数行入力すると高さが自動で広がります…"></textarea>
+  </div>
+
+  <div class="file-dropzone">
+    <p class="support-text">ここにファイルをドロップするか、下のボタンから選択してください。</p>
+    <input type="file" aria-label="添付ファイル" />
+  </div>
+</form>
+  `}
+/>
+
+## 2. 各種 Input・Select・Range・検証状態（`aria-invalid`）
+
+<WabiPreview
+  title="基本 Input と明示的 Valid / Invalid / Disabled"
   html={`
 <form>
   <label for="f-search">検索 (type="search")</label>
   <input type="search" id="f-search" placeholder="キーワードを入力..." />
-
-  <label for="f-text">テキスト入力</label>
-  <input type="text" id="f-text" placeholder="お名前" />
-  <small>入力欄直後の small 要素は補足説明として自動配置されます。</small>
 
   <label for="f-select">セレクト</label>
   <select id="f-select" required>
@@ -36,38 +73,26 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
   </div>
 
   <label for="f-range">レンジスライダー<input type="range" id="f-range" min="0" max="100" value="60" /></label>
-  <label for="f-file">ファイル選択<input type="file" id="f-file" /></label>
+
+  <div class="auto-grid" style="--grid-min: 10rem;">
+    <label for="v-ok">
+      Valid
+      <input type="text" id="v-ok" value="ok@example.com" aria-invalid="false" />
+    </label>
+    <label for="v-ng">
+      Invalid
+      <input type="text" id="v-ng" value="invalid" aria-invalid="true" />
+    </label>
+    <label for="v-dis">
+      Disabled
+      <input type="text" id="v-dis" placeholder="入力不可" disabled />
+    </label>
+  </div>
 </form>
   `}
 />
 
-## バリデーション状態と無効状態
-
-`aria-invalid="false"` で Valid（緑枠＋チェックアイコン）、`aria-invalid="true"` で Invalid（赤枠＋警告アイコン）が適用されます。
-
-<WabiPreview
-  title="Valid / Invalid / Disabled 状態"
-  html={`
-<div class="auto-grid" style="--grid-min: 10rem;">
-  <label for="v-ok">
-    Valid
-    <input type="text" id="v-ok" value="ok@example.com" aria-invalid="false" />
-  </label>
-  <label for="v-ng">
-    Invalid
-    <input type="text" id="v-ng" value="invalid" aria-invalid="true" />
-  </label>
-  <label for="v-dis">
-    Disabled
-    <input type="text" id="v-dis" placeholder="入力不可" disabled />
-  </label>
-</div>
-  `}
-/>
-
-## チェックボックス・ラジオ・スイッチ（`.switch`）
-
-`input[type="checkbox"]` に `.switch` クラスを付けるとトグルスイッチとして描画されます。
+## 3. チェックボックス・ラジオ・スイッチ（`.switch`）
 
 <WabiPreview
   title="チェックボックス・ラジオ・スイッチ"

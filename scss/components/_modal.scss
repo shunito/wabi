@@ -1,57 +1,52 @@
 /**
  * Modal (<dialog>)
+ * Supports native showModal(), Invoker Commands (commandfor), closedby="any", and @starting-style
  */
 @use "sass:map";
 @use "../variables" as *;
 
 @layer component.dialog {
-  :root {
-    --scrollbar-width: 0px;
-  }
-
   dialog {
-    position: fixed;
     inset: 0;
-    z-index: 999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: inherit;
-    min-width: 100%;
-    height: inherit;
-    min-height: 100%;
-    padding: var(--spacing);
+    max-inline-size: calc(100vi - var(--spacing) * 2);
+    max-block-size: calc(100vb - var(--spacing) * 2);
+    padding: 0;
+    margin: auto;
+    overflow: visible;
     color: var(--color);
-    background-color: var(--modal-overlay-background-color);
+    background-color: transparent;
     border: 0;
-    backdrop-filter: var(--modal-overlay-backdrop-filter);
+
+    &::backdrop {
+      background-color: var(--modal-overlay-background-color);
+      backdrop-filter: var(--modal-overlay-backdrop-filter);
+    }
 
     // Content
     article.modal {
-      max-height: calc(100vh - var(--spacing) * 2);
+      max-block-size: calc(100dvb - var(--spacing) * 2);
       padding: var(--block-spacing-vertical) var(--block-spacing-horizontal);
       overflow: auto;
       background: var(--card-background-color);
       border-radius: var(--border-radius);
       box-shadow: var(--card-box-shadow);
- 
+
       @if map.get($breakpoints, "sm") {
         @media (min-width: map.get($breakpoints, "sm")) {
-          max-width: map.get($viewports, "sm");
+          inline-size: min(map.get($viewports, "sm"), calc(100vi - var(--spacing) * 2));
         }
       }
 
       @if map.get($breakpoints, "md") {
         @media (min-width: map.get($breakpoints, "md")) {
-          max-width: map.get($viewports, "md");
+          inline-size: min(map.get($viewports, "md"), calc(100vi - var(--spacing) * 2));
         }
       }
 
       > header,
       > footer {
         padding: calc(var(--block-spacing-vertical) * 0.5) var(--block-spacing-horizontal);
-        margin-right: calc(var(--block-spacing-horizontal) * -1);
-        margin-left: calc(var(--block-spacing-horizontal) * -1);
+        margin-inline: calc(var(--block-spacing-horizontal) * -1);
         background-color: var(--card-sectionning-background-color);
       }
 
@@ -59,7 +54,7 @@
         .close {
           float: right;
           margin: 0;
-          margin-left: var(--spacing);
+          margin-inline-start: var(--spacing);
         }
       }
 
@@ -72,11 +67,11 @@
         border-bottom-right-radius: var(--border-radius);
         border-bottom-left-radius: var(--border-radius);
 
-        button{
-          margin: .5rem auto;
+        button {
+          margin: 0.5rem auto;
 
           &:not(:first-of-type) {
-            margin-left: calc(var(--spacing) * 0.5);
+            margin-inline-start: calc(var(--spacing) * 0.5);
           }
         }
       }
@@ -95,13 +90,16 @@
         display: block;
         width: 1rem;
         height: 1rem;
+        padding: 0;
         margin-bottom: 0;
         margin-left: auto;
+        background-color: transparent;
         background-image: var(--icon-close);
         background-repeat: no-repeat;
         background-position: center;
         background-size: auto 1rem;
-        opacity: 0.5;
+        border: 0;
+        opacity: 0.65;
 
         &:is([aria-current], :hover, :active, :focus) {
           opacity: 1;
@@ -109,22 +107,53 @@
       }
     }
 
-    // Closed state
     &:not([open]),
     &[open="false"] {
       display: none;
     }
   }
 
-  // Utilities
-  .modal-is-open {
-    padding-right: var(--scrollbar-width, 0);
-    overflow: hidden;
-    pointer-events: none;
-    touch-action: none;
+  @media (prefers-reduced-motion: no-preference) {
+    dialog:not(.drawer) {
+      opacity: 0;
+      transform: scale(0.96) translateY(0.5rem);
+      transition:
+        opacity 0.22s ease,
+        transform 0.22s ease,
+        display 0.22s allow-discrete,
+        overlay 0.22s allow-discrete;
 
-    dialog {
-      pointer-events: auto;
+      &::backdrop {
+        opacity: 0;
+        transition:
+          opacity 0.22s ease,
+          display 0.22s allow-discrete,
+          overlay 0.22s allow-discrete;
+      }
+
+      &[open] {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+
+        &::backdrop {
+          opacity: 1;
+        }
+
+        @starting-style {
+          opacity: 0;
+          transform: scale(0.96) translateY(0.5rem);
+
+          &::backdrop {
+            opacity: 0;
+          }
+        }
+      }
     }
+  }
+
+  // Prevent background page scroll while a modal dialog is open
+  html:has(dialog:modal) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
   }
 }

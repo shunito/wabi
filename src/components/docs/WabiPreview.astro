@@ -10,7 +10,6 @@ export interface Props {
   lang?: 'ja' | 'en';
   showLangToggle?: boolean;
   showViewportToggle?: boolean;
-  includeModalScript?: boolean;
   extraCss?: string;
   codeOpen?: boolean;
   noPadding?: boolean;
@@ -24,7 +23,6 @@ const {
   lang = 'ja',
   showLangToggle = false,
   showViewportToggle = false,
-  includeModalScript = false,
   extraCss = '',
   codeOpen = true,
   noPadding = false,
@@ -59,7 +57,6 @@ const iframeSrcDoc = `<!DOCTYPE html>
   </head>
   <body>
     ${trimmedHtml}
-    ${includeModalScript ? `<script src="/js/modal.js" defer>${closeScript}` : ''}
     <script>
       (function () {
         const previewId = ${JSON.stringify(previewId)};

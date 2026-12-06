@@ -1,13 +1,35 @@
 ---
-title: ドロップダウン (details.dropdown)
-description: details.dropdown によるクリック開閉メニュー、nav 内ドロップダウン、および li.list によるホバー／フォーカス展開を解説します。
+title: ドロップダウン (details / popover)
+description: details.dropdown による従来型メニュー、nav 内ドロップダウン、および Popover API + Anchor Positioning（[popover].popover-menu）を解説します。
 ---
 
 import WabiPreview from '../../../components/docs/WabiPreview.astro';
 
-`scss/components/_dropdown.scss` は `<details class="dropdown">` と、`<nav>` 内の `<li class="list">` によるドロップダウンメニューを提供します。
+`scss/components/_dropdown.scss` は、`<details class="dropdown">` に加えて、Top Layer と CSS Anchor Positioning を活用した **`[popover].popover-menu`** を提供します。
 
-## 1. フォーム・単独利用（`<details class="dropdown">`）
+## 1. モダン Popover メニュー（`[popover].popover-menu`）
+
+`popovertarget`（または `commandfor` + `command="toggle-popover"`）で開くメニューは、親要素の `overflow` で切り取られず、画面端では `position-try-fallbacks: flip-block, flip-inline` によって自動的に見切れを回避します。
+
+<WabiPreview
+  title="Popover + Anchor Positioning メニュー（.popover-menu）"
+  height="240px"
+  html={`
+<button type="button" class="btn-inline" popovertarget="demo-popover-menu">
+  メニューを開く ▾
+</button>
+
+<div id="demo-popover-menu" popover class="popover-menu">
+  <ul>
+    <li><a href="#edit">編集する</a></li>
+    <li><a href="#duplicate">複製する</a></li>
+    <li><button type="button" class="danger">削除する</button></li>
+  </ul>
+</div>
+  `}
+/>
+
+## 2. フォーム・単独利用（`<details class="dropdown">`）
 
 `summary` の直後に `<ul>` を配置すると、クリックで開閉するドロップダウンリストになります。
 
@@ -26,9 +48,7 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
   `}
 />
 
-## 2. ナビゲーション内のドロップダウン（`nav` + `details.dropdown` / `li.list`）
-
-`<nav>` の中では `details.dropdown` に加えて `<li class="list">`（ホバー／フォーカス展開）も利用できます。
+## 3. ナビゲーション内のドロップダウン（`nav` + `details.dropdown` / `li.list`）
 
 <WabiPreview
   title="nav 内のドロップダウン"
@@ -60,13 +80,3 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
 </nav>
   `}
 />
-
-## 主要 CSS 変数
-
-| CSS 変数 | 説明 |
-| :--- | :--- |
-| `--dropdown-background-color` | メニューパネルの背景色 |
-| `--dropdown-border-color` | メニューパネルの枠線色 |
-| `--dropdown-box-shadow` | メニューパネルの影 |
-| `--dropdown-color` | メニュー項目テキスト色 |
-| `--dropdown-hover-background-color` | メニュー項目ホバー時の背景色 |

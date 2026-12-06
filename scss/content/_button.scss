@@ -193,4 +193,133 @@
     pointer-events: none;
     opacity: 0.5;
   }
+
+  // Size variants
+  .btn-xs {
+    padding: calc(var(--form-element-spacing-vertical) * 0.4)
+      calc(var(--form-element-spacing-horizontal) * 0.75);
+    font-size: 0.75rem;
+  }
+
+  .btn-sm {
+    padding: calc(var(--form-element-spacing-vertical) * 0.65)
+      var(--form-element-spacing-horizontal);
+    font-size: 0.875rem;
+  }
+
+  .btn-lg {
+    padding: calc(var(--form-element-spacing-vertical) * 1.4)
+      calc(var(--form-element-spacing-horizontal) * 1.8);
+    font-size: 1.125rem;
+  }
+
+  // Inline / icon-ready button
+  .btn-inline {
+    display: inline-flex;
+    gap: 0.45em;
+    align-items: center;
+    justify-content: center;
+    inline-size: auto;
+  }
+
+  // Ghost / text button
+  :is(button, input[type="submit"], input[type="button"], [role="button"]).ghost {
+    --background-color: transparent;
+    --border-color: transparent;
+    --color: var(--primary);
+
+    &:is([aria-current], :hover, :active, :focus) {
+      --background-color: var(--primary-focus);
+      --border-color: transparent;
+      --color: var(--primary-hover);
+    }
+
+    &.secondary {
+      --color: var(--secondary);
+
+      &:is([aria-current], :hover, :active, :focus) {
+        --background-color: var(--secondary-focus);
+        --color: var(--secondary-hover);
+      }
+    }
+
+    &.contrast {
+      --color: var(--contrast);
+
+      &:is([aria-current], :hover, :active, :focus) {
+        --background-color: var(--contrast-focus);
+        --color: var(--contrast-hover);
+      }
+    }
+  }
+
+  // Danger button
+  :is(button, input[type="submit"], input[type="button"], [role="button"]).danger {
+    --background-color: var(--danger);
+    --border-color: var(--danger);
+    --color: var(--danger-inverse);
+
+    &:is([aria-current], :hover, :active, :focus) {
+      --background-color: var(--danger-hover);
+      --border-color: var(--danger-hover);
+      --color: var(--danger-inverse);
+    }
+
+    &:focus {
+      --box-shadow:
+        var(--button-hover-box-shadow, 0 0 0 rgb(0 0 0 / 0%)),
+        0 0 0 var(--outline-width) color-mix(in oklch, var(--danger) 30%, transparent);
+    }
+
+    &.outline {
+      --background-color: transparent;
+      --color: var(--danger);
+
+      &:is([aria-current], :hover, :active, :focus) {
+        --background-color: var(--danger-subtle);
+        --color: var(--danger-hover);
+      }
+    }
+
+    &.ghost {
+      --background-color: transparent;
+      --border-color: transparent;
+      --color: var(--danger);
+
+      &:is([aria-current], :hover, :active, :focus) {
+        --background-color: var(--danger-subtle);
+        --border-color: transparent;
+        --color: var(--danger-hover);
+      }
+    }
+  }
+
+  // Icon, hamburger (with label), and scroll-top buttons (DADS)
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    padding: 0;
+  }
+
+  .hamburger-btn {
+    display: inline-flex;
+    gap: 0.45rem;
+    align-items: center;
+    justify-content: center;
+    inline-size: auto;
+    padding: 0.45rem 0.75rem;
+  }
+
+  .scroll-top-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 3rem;
+    block-size: 3rem;
+    padding: 0;
+    border-radius: 50%;
+  }
 }

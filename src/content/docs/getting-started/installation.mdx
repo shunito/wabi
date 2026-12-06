@@ -100,11 +100,10 @@ Wabi CSS は **ビルド済み CSS の読み込み**、**npm パッケージと�
 
 ## 3. オプションの補助 JavaScript
 
-Wabi CSS のほとんどの要素は CSS のみで動作しますが、以下の 2 つは必要に応じて `public/js/` からコピーまたは参考にできます。
+Wabi CSS のモーダル・ドロワー・ツールチップ・アコーディオンは HTML と CSS のみ（`commandfor` / `popover` / `<details>`）で完結するため、標準では JavaScript ファイルを必要としません。
 
-- **モーダル制御（`public/js/modal.js`）**: `data-toggle="modal"` と `data-target="<dialog-id>"` による `<dialog>` の開閉、Esc キー・背景クリック閉じ、スクロールバー幅補正（`--scrollbar-width`）を担当します。
-- **テーマスイッチャー（`public/js/minimal-theme-switcher.js`）**: `data-theme-switcher="auto|light|dark"` リンクで `<html data-theme="...">` と `localStorage` を切り替えます。
+サイト上に「Auto / Light / Dark」の手動切替ボタンを置く場合のみ、最小限のスクリプト [public/js/minimal-theme-switcher.js](https://github.com/shunito/wabi/blob/main/public/js/minimal-theme-switcher.js)（`data-theme-switcher="auto|light|dark"` で `<html data-theme>` と `localStorage` を制御）を参考にできます。
 
 <Aside type="note">
-  ブラウザの `color-scheme` 設定だけに従う場合は、`minimal-theme-switcher.js` を読み込まなくても `prefers-color-scheme: dark` で自動的にダークテーマが適用されます。
+  ブラウザの `color-scheme` 設定だけに自動追従させる場合は、`minimal-theme-switcher.js` を読み込まなくても `prefers-color-scheme: dark` と `light-dark()` で自動的にダークテーマが適用されます。
 </Aside>

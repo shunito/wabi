@@ -1,6 +1,6 @@
 ---
 title: ボタン
-description: button、input[type="submit"|"button"|"reset"]、[role="button"] のカラーバリエーションとアウトライン・無効状態を解説します。
+description: 基本ボタン（Primary / Secondary / Contrast / Outline）、サイズ展開、Ghost / Danger、および DADS 向けアイコン・ハンバーガー・スクロールトップボタンを解説します。
 ---
 
 import WabiPreview from '../../../components/docs/WabiPreview.astro';
@@ -9,10 +9,10 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
 
 ## カラーバリエーションと `.outline`
 
-`<button>` は既定で `display: block; width: 100%;` のブロック要素として振る舞うため、横並びにする場合は `.auto-grid` や `.cluster` 内で使用します。`<a role="button">` は `display: inline-block` です。
+`<button>` は既定で `display: block; width: 100%;` のブロック要素として振る舞うため、横並びにする場合は `.auto-grid` や `.cluster` 内で使用します。`.btn-inline` を付けると自動幅のインラインフレックス配置になります。
 
 <WabiPreview
-  title="ボタンのバリエーション"
+  title="基本カラー・Outline・無効状態"
   html={`
 <div class="auto-grid" style="--grid-min: 10rem; margin-bottom: 0.75rem;">
   <button>Primary</button>
@@ -32,11 +32,42 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
   `}
 />
 
-## 仕様と注意点
+## サイズ・Ghost・Danger・特殊ボタン（DADS 準拠）
 
-- **リンクボタンの無効化**: `a[role="button"]:not([href])` は自動的に `opacity: 0.5; pointer-events: none;` になります。
-- **`<input type="reset">`**: 自動的に `.secondary` と同じ配色になります。
-- **ドロップシャドウのカスタマイズ**: `--button-box-shadow` と `--button-hover-box-shadow` を上書きすることでボタンに影を付けられます（無効にする場合は `none` ではなく `0 0 0 rgba(0, 0, 0, 0)` を維持してください）。
+- **サイズ**: `.btn-xs` / `.btn-sm` / 通常 / `.btn-lg`
+- **バリアント**: `.ghost`（背景透明テキストボタン）・`.danger`（破壊的アクション、`.outline.danger` / `.ghost.danger` も可）
+- **DADS 向け UI ボタン**: `.icon-btn`（正方形アイコンボタン）、`.hamburger-btn`（アイコン＋テキスト併記ボタン）、`.scroll-top-btn`（円形トップ戻りボタン）
+
+<WabiPreview
+  title="サイズ・Ghost・Danger・特殊ボタン"
+  html={`
+<div class="stack">
+  <div class="cluster">
+    <button class="btn-inline btn-xs">XS</button>
+    <button class="btn-inline btn-sm">SM</button>
+    <button class="btn-inline">MD (Default)</button>
+    <button class="btn-inline btn-lg">LG</button>
+  </div>
+
+  <div class="cluster">
+    <button class="btn-inline ghost">Ghost Primary</button>
+    <button class="btn-inline ghost secondary">Ghost Secondary</button>
+    <button class="btn-inline danger">Danger</button>
+    <button class="btn-inline danger outline">Danger Outline</button>
+    <button class="btn-inline danger ghost">Danger Ghost</button>
+  </div>
+
+  <div class="cluster">
+    <button type="button" class="hamburger-btn outline secondary" aria-label="メニューを開く">
+      <span aria-hidden="true">☰</span>
+      <span>メニュー</span>
+    </button>
+    <button type="button" class="icon-btn outline secondary" aria-label="設定">⚙</button>
+    <button type="button" class="scroll-top-btn secondary outline" aria-label="ページトップへ戻る">↑</button>
+  </div>
+</div>
+  `}
+/>
 
 ## 主要 CSS 変数
 
@@ -45,5 +76,5 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
 | `--primary` / `--primary-hover` / `--primary-inverse` | 通常ボタンの背景・ホバー・文字色 |
 | `--secondary` / `--secondary-hover` / `--secondary-inverse` | `.secondary` / `input[type="reset"]` |
 | `--contrast` / `--contrast-hover` / `--contrast-inverse` | `.contrast` |
+| `--danger` / `--danger-hover` / `--danger-inverse` | `.danger` ボタン |
 | `--button-box-shadow` / `--button-hover-box-shadow` | ボタン影のトークン |
-| `--outline-width` | フォーカスリングの幅 |

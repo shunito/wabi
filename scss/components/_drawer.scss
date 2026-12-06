@@ -1,0 +1,137 @@
+/**
+ * Drawer (dialog.drawer)
+ * Slide-in panel using native <dialog>, Invoker Commands (commandfor), and @starting-style
+ */
+
+@layer component.drawer {
+  dialog.drawer {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    inline-size: min(22rem, 88vi);
+    max-inline-size: 100vi;
+    block-size: 100dvb;
+    max-block-size: 100dvb;
+    padding: 0;
+    margin: 0;
+    margin-inline-start: auto;
+    overflow: hidden;
+    color: var(--color);
+    background-color: var(--card-background-color);
+    border: 0;
+    border-inline-start: var(--border-width) solid var(--border-color);
+    border-radius: 0;
+    box-shadow: var(--card-box-shadow);
+
+    &.drawer-start {
+      margin-inline: 0 auto;
+      border-inline-start: 0;
+      border-inline-end: var(--border-width) solid var(--border-color);
+    }
+
+    &::backdrop {
+      background-color: var(--modal-overlay-background-color);
+      backdrop-filter: var(--modal-overlay-backdrop-filter);
+    }
+
+    &:not([open]) {
+      display: none;
+    }
+  }
+
+  .drawer-header {
+    display: flex;
+    gap: var(--spacing);
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--block-spacing-vertical) var(--block-spacing-horizontal);
+    background-color: var(--card-sectionning-background-color);
+    border-bottom: var(--border-width) solid var(--card-border-color);
+
+    > h2,
+    > h3 {
+      margin: 0;
+    }
+
+    .close {
+      inline-size: 1.5rem;
+      block-size: 1.5rem;
+      padding: 0;
+      margin: 0;
+      background-color: transparent;
+      background-image: var(--icon-close);
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 1rem;
+      border: 0;
+    }
+  }
+
+  .drawer-body {
+    flex: 1 1 auto;
+    padding: var(--block-spacing-vertical) var(--block-spacing-horizontal);
+    overflow-y: auto;
+  }
+
+  .drawer-footer {
+    display: flex;
+    gap: var(--spacing);
+    justify-content: flex-end;
+    padding: var(--block-spacing-vertical) var(--block-spacing-horizontal);
+    background-color: var(--card-sectionning-background-color);
+    border-top: var(--border-width) solid var(--card-border-color);
+
+    > button,
+    > [role="button"] {
+      inline-size: auto;
+      margin: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    dialog.drawer {
+      opacity: 0;
+      transform: translateX(100%);
+      transition:
+        opacity 0.25s ease,
+        transform 0.25s ease,
+        display 0.25s allow-discrete,
+        overlay 0.25s allow-discrete;
+
+      &.drawer-start {
+        transform: translateX(-100%);
+      }
+
+      &::backdrop {
+        opacity: 0;
+        transition:
+          opacity 0.25s ease,
+          display 0.25s allow-discrete,
+          overlay 0.25s allow-discrete;
+      }
+
+      &[open] {
+        opacity: 1;
+        transform: translateX(0);
+
+        &::backdrop {
+          opacity: 1;
+        }
+
+        @starting-style {
+          opacity: 0;
+          transform: translateX(100%);
+
+          &.drawer-start {
+            transform: translateX(-100%);
+          }
+
+          &::backdrop {
+            opacity: 0;
+          }
+        }
+      }
+    }
+  }
+}

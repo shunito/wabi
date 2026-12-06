@@ -1,0 +1,43 @@
+/**
+ * Icon Utility (.icon / .icon-sm / .icon-lg / .with-icon)
+ * Designed for Wabi's official icon set: Iconoir (24x24, 1.5px stroke)
+ */
+
+@layer utilities.icon {
+  .icon {
+    display: inline-block;
+    flex-shrink: 0;
+    inline-size: var(--icon-size);
+    block-size: var(--icon-size);
+    vertical-align: -0.18em;
+    color: currentcolor;
+
+    > svg {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+    }
+  }
+
+  .icon-sm {
+    --icon-size: var(--icon-size-sm);
+  }
+
+  .icon-lg {
+    --icon-size: var(--icon-size-lg);
+  }
+
+  .with-icon {
+    display: inline-flex;
+    gap: var(--icon-gap);
+    align-items: center;
+
+    .icon {
+      vertical-align: 0;
+    }
+  }
+
+  :is(button, [role="button"]).with-icon {
+    justify-content: center;
+  }
+}

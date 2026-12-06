@@ -1,91 +1,47 @@
 /*!
- * Minimal theme switcher
+ * Minimal theme switcher for Wabi CSS
  */
+(() => {
+  const STORAGE_KEY = 'wabiPreferredColorScheme';
+  const menu = document.querySelector('#theme-switcher');
+  const buttons = document.querySelectorAll('[data-theme-switcher]');
 
-const themeSwitcher = {
-  // Config
-  _scheme: "auto",
-  menuTarget: "#theme-switcher",
-  buttonsTarget: "a[data-theme-switcher]",
-  buttonAttribute: "data-theme-switcher",
-  rootAttribute: "data-theme",
-  localStorageKey: "picoPreferredColorScheme",
-
-  // Init
-  init() {
-    this.scheme = this.schemeFromLocalStorage;
-    this.initSwitchers();
-  },
-
-  // Get color scheme from local storage
-  get schemeFromLocalStorage() {
-    if (typeof window.localStorage !== "undefined") {
-      if (window.localStorage.getItem(this.localStorageKey) !== null) {
-        return window.localStorage.getItem(this.localStorageKey);
+  const applyTheme = (scheme) => {
+    if (scheme === 'light' || scheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', scheme);
+      try {
+        window.localStorage.setItem(STORAGE_KEY, scheme);
+      } catch {
+        // Ignore storage errors
       }
+      return;
     }
-    return this._scheme;
-  },
 
-  // Preferred color scheme
-  get preferredColorScheme() {
-    return window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light";
-  },
+    document.documentElement.removeAttribute('data-theme');
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Ignore storage errors
+    }
+  };
 
-  // Init switchers
-  initSwitchers() {
-    const buttons = document.querySelectorAll(this.buttonsTarget);
-    buttons.forEach((button) => {
-      button.addEventListener(
-        "click",
-        (event) => {
-          event.preventDefault();
-          // Set scheme
-          this.scheme = button.getAttribute(this.buttonAttribute);
-          const target = document.querySelector(this.menuTarget);
-          // Close dropdown
-          target.removeAttribute("open");
-          target.querySelector("summary").focus();
-        },
-        false
-      );
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    if (saved === 'light' || saved === 'dark') {
+      document.documentElement.setAttribute('data-theme', saved);
+    }
+  } catch {
+    // Ignore storage errors
+  }
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', (event) => {
+      event.preventDefault();
+      applyTheme(button.getAttribute('data-theme-switcher') || 'auto');
+      if (menu) {
+        menu.removeAttribute('open');
+        menu.querySelector('summary')?.focus();
+      }
     });
-  },
-
-  // Set scheme
-  set scheme(scheme) {
-    if (scheme == "auto") {
-      this.preferredColorScheme == "dark"
-        ? (this._scheme = "dark")
-        : (this._scheme = "light");
-    } else if (scheme == "dark" || scheme == "light") {
-      this._scheme = scheme;
-    }
-    this.applyScheme();
-    this.schemeToLocalStorage();
-  },
-
-  // Get scheme
-  get scheme() {
-    return this._scheme;
-  },
-
-  // Apply scheme
-  applyScheme() {
-    document
-      .querySelector("html")
-      .setAttribute(this.rootAttribute, this.scheme);
-  },
-
-  // Store scheme to local storage
-  schemeToLocalStorage() {
-    if (typeof window.localStorage !== "undefined") {
-      window.localStorage.setItem(this.localStorageKey, this.scheme);
-    }
-  },
-};
-
-// Init
-themeSwitcher.init();
+  });
+})();

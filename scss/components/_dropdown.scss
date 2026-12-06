@@ -202,4 +202,84 @@
     margin-top: calc(var(--spacing) * 0.25);
     margin-bottom: var(--spacing);
   }
+
+  // Modern Popover Menu ([popover].popover-menu)
+  [popover].popover-menu {
+    min-inline-size: 12rem;
+    padding: calc(var(--form-element-spacing-vertical) * 0.5) 0;
+    margin: 0;
+    color: var(--dropdown-color);
+    background-color: var(--dropdown-background-color);
+    border: var(--border-width) solid var(--dropdown-border-color);
+    border-radius: var(--border-radius);
+    box-shadow: var(--dropdown-box-shadow);
+
+    ul,
+    menu {
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    li {
+      margin: 0;
+    }
+
+    a,
+    button {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      inline-size: 100%;
+      padding: calc(var(--form-element-spacing-vertical) * 0.65) var(--form-element-spacing-horizontal);
+      margin: 0;
+      font-weight: var(--font-weight);
+      color: var(--dropdown-color);
+      text-align: start;
+      text-decoration: none;
+      background-color: transparent;
+      border: 0;
+      border-radius: 0;
+
+      &:hover,
+      &:focus-visible {
+        background-color: var(--dropdown-hover-background-color);
+      }
+    }
+  }
+
+  @supports (anchor-name: --wabi-anchor) {
+    [popover].popover-menu {
+      position: fixed;
+      inset: auto;
+      margin: 0;
+      margin-block-start: 0.25rem;
+      position-area: block-end span-inline-end;
+      position-try-fallbacks: flip-block, flip-inline;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [popover].popover-menu {
+      opacity: 0;
+      transform: translateY(-0.25rem);
+      transition:
+        opacity 0.16s ease,
+        transform 0.16s ease,
+        display 0.16s allow-discrete,
+        overlay 0.16s allow-discrete;
+
+      &:popover-open {
+        opacity: 1;
+        transform: translateY(0);
+
+        @starting-style {
+          opacity: 0;
+          transform: translateY(-0.25rem);
+        }
+      }
+    }
+  }
 }

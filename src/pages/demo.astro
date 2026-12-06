@@ -116,7 +116,11 @@ import Layout from "../layouts/Layout.astro";
       </div>
       <div class="auto-grid" style="--grid-min: 10rem;">
         <p>
-          <abbr title="Abbreviation" data-tooltip="Abbreviation">Abbr.</abbr>
+          <abbr title="Abbreviation">Abbr.</abbr>
+          <button type="button" class="btn-inline btn-xs ghost" popovertarget="demo-abbr-tip" aria-describedby="demo-abbr-tip">?</button>
+          <span id="demo-abbr-tip" popover="hint" role="tooltip">
+            <span class="tooltip-body">Popover + Anchor Positioning ツールチップ</span>
+          </span>
         </p>
         <p><kbd>Kbd</kbd></p>
         <p><mark>Highlighted</mark></p>
@@ -446,9 +450,10 @@ import Layout from "../layouts/Layout.astro";
     <section id="modal">
       <h2>Modal</h2>
       <button
-        class="contrast"
-        data-target="modal-example"
-        data-toggle="modal"
+        type="button"
+        class="contrast btn-inline"
+        commandfor="modal-example"
+        command="show-modal"
       >
         Launch demo modal
       </button>
@@ -597,6 +602,56 @@ import Layout from "../layouts/Layout.astro";
       <button aria-busy="true">Please wait…</button>
     </section>
     <!-- ./ Loading -->
+
+    <!-- DADS Components Showcase -->
+    <section id="dads-components" class="stack">
+      <h2>DADS Components</h2>
+
+      <div class="banner banner-info" role="status">
+        <p class="banner-title">ノティフィケーションバナー</p>
+        <p class="banner-body">Wabi CSS v0.3.0 に DADS 準拠の各種コンポーネントが追加されました。</p>
+      </div>
+
+      <div class="cluster">
+        <span class="chip">Default</span>
+        <span class="chip primary">Primary</span>
+        <span class="chip success">完了</span>
+        <span class="chip warning">確認中</span>
+        <span class="chip danger">エラー</span>
+        <span class="chip-tag">タグ項目 <button type="button" class="chip-remove" aria-label="タグ項目を削除">×</button></span>
+      </div>
+
+      <ol class="stepper" aria-label="ステップ例">
+        <li class="is-complete">入力</li>
+        <li aria-current="step">確認</li>
+        <li>完了</li>
+      </ol>
+
+      <nav class="pagination" aria-label="ページネーション例">
+        <ul>
+          <li><a href="#p1">1</a></li>
+          <li><a href="#p2" aria-current="page">2</a></li>
+          <li><a href="#p3">3</a></li>
+        </ul>
+      </nav>
+
+      <div class="cluster">
+        <button type="button" class="btn-inline" commandfor="demo-drawer" command="show-modal">
+          ドロワーを開く
+        </button>
+      </div>
+
+      <dialog id="demo-drawer" class="drawer" closedby="any" aria-labelledby="demo-drawer-title">
+        <div class="drawer-header">
+          <h3 id="demo-drawer-title">デモドロワー</h3>
+          <button type="button" class="close" aria-label="閉じる" commandfor="demo-drawer" command="close"></button>
+        </div>
+        <div class="drawer-body">
+          <p>Invoker Commands（commandfor）と @starting-style で動作するドロワーです。</p>
+        </div>
+      </dialog>
+    </section>
+    <!-- ./ DADS Components Showcase -->
 
     <!-- Grid Layout -->
     <section id="grid" class="stack">

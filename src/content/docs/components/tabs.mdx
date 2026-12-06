@@ -1,0 +1,64 @@
+---
+title: タブ (tabs)
+description: WAI-ARIA Tabs パターンに対応した .tabs / .tabs-pills のスタイル仕様とマークアップを解説します。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+`scss/components/_tabs.scss` は `[role="tablist"]`・`[role="tab"]`・`[role="tabpanel"]` に対して、アンダーライン型（既定）とピル型（`.tabs-pills`）のタブスタイルを提供します。横幅が狭い画面では `[role="tablist"]` が自然に横スクロールします。
+
+<WabiPreview
+  title="タブ（アンダーライン型 ＆ .tabs-pills）"
+  html={`
+<div class="tabs" data-tabs-demo>
+  <div role="tablist" aria-label="概要タブ">
+    <button type="button" role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1">概要</button>
+    <button type="button" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2">トークン</button>
+    <button type="button" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3">アクセシビリティ</button>
+  </div>
+  <div role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+    <p>アンダーライン型の標準タブパネルです。<code>aria-selected="true"</code> と <code>hidden</code> 属性で切り替えます。</p>
+  </div>
+  <div role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+    <p>カラー・タイポグラフィ・スペーシングはすべて CSS カスタムプロパティで制御されます。</p>
+  </div>
+  <div role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+    <p>キーボードの左右矢印キー移動や <code>aria-controls</code> / <code>aria-labelledby</code> の紐付けを行ってください。</p>
+  </div>
+</div>
+
+<div class="tabs tabs-pills" data-tabs-demo>
+  <div role="tablist" aria-label="表示切替">
+    <button type="button" role="tab" id="ptab-1" aria-selected="true" aria-controls="ppanel-1">すべて</button>
+    <button type="button" role="tab" id="ptab-2" aria-selected="false" aria-controls="ppanel-2">未読のみ</button>
+  </div>
+  <div role="tabpanel" id="ppanel-1" aria-labelledby="ptab-1">
+    <p>ピル型（<code>.tabs.tabs-pills</code>）のタブパネルです。</p>
+  </div>
+  <div role="tabpanel" id="ppanel-2" aria-labelledby="ptab-2" hidden>
+    <p>未読アイテムのフィルタ表示例です。</p>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('[data-tabs-demo]').forEach((root) => {
+    const tabs = root.querySelectorAll('[role="tab"]');
+    const panels = root.querySelectorAll('[role="tabpanel"]');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+        panels.forEach((p) => {
+          p.hidden = p.id !== tab.getAttribute('aria-controls');
+        });
+      });
+    });
+  });
+</script>
+  `}
+/>
+
+## アクセシビリティの要点
+
+- `[role="tablist"]` には `aria-label`（または `aria-labelledby`）を付けます。
+- 各 `[role="tab"]` に `aria-controls` と `aria-selected` を設定し、対応する `[role="tabpanel"]` には `aria-labelledby` と非表示時の `hidden` 属性を設定します。
+- 実サイトでキーボード操作（左右矢印キー・Home/End キー）を実装する場合は [WAI-ARIA APG Tabs Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) に準拠してください。

@@ -55,4 +55,11 @@
   [dir="rtl"] {
     direction: rtl;
   }
+
+  // High-contrast double focus ring (DADS / WCAG 2.2 Focus Appearance)
+  :focus-visible {
+    outline: 3px solid var(--focus-ring-outer);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--focus-ring-inner);
+  }
 }

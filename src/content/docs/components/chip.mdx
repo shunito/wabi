@@ -1,0 +1,60 @@
+---
+title: チップラベル・チップタグ
+description: DADS 準拠の状態表示用チップラベル（.chip）と、絞り込み条件などに使う削除可能なチップタグ（.chip-tag）を解説します。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+`scss/components/_chip.scss` は、ステータスやカテゴリを示す **`.chip`（チップラベル）** と、ユーザーが選択・削除できる **`.chip-tag`（チップタグ）** を提供します。
+
+<WabiPreview
+  title="チップラベル（.chip）とチップタグ（.chip-tag）"
+  html={`
+<div class="stack">
+  <div class="cluster">
+    <span class="chip">Default</span>
+    <span class="chip primary">Primary</span>
+    <span class="chip info">審査中</span>
+    <span class="chip success">公開中</span>
+    <span class="chip warning">要確認</span>
+    <span class="chip danger">却下</span>
+  </div>
+
+  <div class="cluster">
+    <span class="chip outline primary">Outline Primary</span>
+    <span class="chip outline info">Outline Info</span>
+    <span class="chip outline success">Outline Success</span>
+    <span class="chip outline danger">Outline Danger</span>
+  </div>
+
+  <div class="cluster">
+    <span class="chip chip-dot">待機中</span>
+    <span class="chip chip-dot primary">稼働中</span>
+    <span class="chip chip-dot info">処理中</span>
+    <span class="chip chip-dot success">正常</span>
+    <span class="chip chip-dot warning">注意</span>
+    <span class="chip chip-dot danger">停止</span>
+  </div>
+
+  <div class="cluster">
+    <span class="chip-tag">
+      東京都
+      <button type="button" class="chip-remove" aria-label="東京都を削除">×</button>
+    </span>
+    <span class="chip-tag info">
+      CSS Grid
+      <button type="button" class="chip-remove" aria-label="CSS Grid を削除">×</button>
+    </span>
+    <span class="chip-tag primary">
+      選択中
+      <button type="button" class="chip-remove" aria-label="選択中を削除">×</button>
+    </span>
+  </div>
+</div>
+  `}
+/>
+
+## アクセシビリティのポイント
+
+- 削除ボタン（`.chip-remove`）は視覚的には `×` アイコンのみであるため、必ず `aria-label="〇〇を削除"` のように対象名を含めたアクセシブルネームを付与してください。
+- 状態を表す `.chip` は情報伝達手段として色だけに頼らず、文字ラベルで状態を明示してください。

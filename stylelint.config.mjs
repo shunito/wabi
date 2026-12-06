@@ -7,7 +7,14 @@ export default {
     'scss/at-rule-no-unknown': [
       true,
       {
-        ignoreAtRules: ['apply', 'layer', 'container', 'responsive', 'screen'],
+        ignoreAtRules: [
+          'apply',
+          'layer',
+          'container',
+          'responsive',
+          'screen',
+          'starting-style',
+        ],
       },
     ],
   },

@@ -9,6 +9,12 @@ export default defineConfig({
       title: 'Wabi CSS',
       description:
         'CSS Cascade Layers（@layer）ベースのセマンティック＆軽量 CSS フレームワーク',
+      favicon: '/favicon.svg',
+      logo: {
+        light: './src/assets/wabi-logo-light.svg',
+        dark: './src/assets/wabi-logo-dark.svg',
+        replacesTitle: false,
+      },
       defaultLocale: 'root',
       locales: {
         root: {
@@ -34,6 +40,7 @@ export default defineConfig({
               label: 'タイポグラフィとスペーシング',
               slug: 'tokens/typography-and-spacing',
             },
+            { label: 'アイコン (Iconoir)', slug: 'tokens/icons' },
             { label: 'カスタマイズ実践', slug: 'tokens/customization' },
           ],
         },
@@ -58,10 +65,16 @@ export default defineConfig({
           label: 'コンポーネント',
           items: [
             { label: 'カード (article.card)', slug: 'components/card' },
-            { label: 'アコーディオン (details.accordion)', slug: 'components/accordion' },
-            { label: 'ドロップダウン (details.dropdown)', slug: 'components/dropdown' },
+            { label: 'アコーディオン・ディスクロージャー', slug: 'components/accordion' },
+            { label: 'バナー (Notification / Emergency)', slug: 'components/banner' },
+            { label: 'チップラベル・チップタグ', slug: 'components/chip' },
+            { label: 'ドロップダウン (details / popover)', slug: 'components/dropdown' },
             { label: 'モーダル (dialog)', slug: 'components/modal' },
+            { label: 'ドロワー (dialog.drawer)', slug: 'components/drawer' },
             { label: 'ナビゲーション (nav)', slug: 'components/navigation' },
+            { label: 'ページネーション・ステッパー', slug: 'components/pagination-and-stepper' },
+            { label: 'タブ (tabs)', slug: 'components/tabs' },
+            { label: 'リスト・ディバイダー・注釈', slug: 'components/lists-and-dividers' },
             { label: 'プログレスバー (progress)', slug: 'components/progress' },
           ],
         },

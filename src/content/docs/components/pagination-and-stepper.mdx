@@ -1,0 +1,53 @@
+---
+title: ページネーション・ステッパー
+description: DADS 準拠のページナビゲーション（nav.pagination）とステップナビゲーション（ol.stepper / .stepper-vertical）を解説します。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+## 1. ページネーション（`nav.pagination`）
+
+各ページボタンに最小 `2.5rem × 2.5rem` のタップ領域を確保し、`[aria-current="page"]` と `[aria-disabled="true"]` で現在ページおよび前後の無効状態を明示します。
+
+<WabiPreview
+  title="ページネーション（nav.pagination）"
+  html={`
+<nav class="pagination" aria-label="ページナビゲーション">
+  <ul>
+    <li><a href="#prev" aria-disabled="true" aria-label="前のページ">‹ 前へ</a></li>
+    <li><a href="#p1">1</a></li>
+    <li><span class="ellipsis" aria-hidden="true">…</span></li>
+    <li><a href="#p4">4</a></li>
+    <li><a href="#p5" aria-current="page">5</a></li>
+    <li><a href="#p6">6</a></li>
+    <li><span class="ellipsis" aria-hidden="true">…</span></li>
+    <li><a href="#p12">12</a></li>
+    <li><a href="#next" aria-label="次のページ">次へ ›</a></li>
+  </ul>
+</nav>
+  `}
+/>
+
+## 2. ステップナビゲーション（`ol.stepper` / `.stepper-vertical`）
+
+`<ol class="stepper">` の直下 `<li>` に対して、`li.is-complete`（完了）・`li[aria-current="step"]`（現在）・通常 `<li>`（未着手）の 3 状態を自動レンダリングします。`.stepper-vertical` を追加すると縦型表示になります。
+
+<WabiPreview
+  title="水平ステッパーと垂直ステッパー"
+  html={`
+<ol class="stepper" aria-label="申請手続きの進捗">
+  <li class="is-complete">基本情報の入力</li>
+  <li class="is-complete">書類のアップロード</li>
+  <li aria-current="step">入力内容の確認</li>
+  <li>申請完了</li>
+</ol>
+
+<hr />
+
+<ol class="stepper stepper-vertical" aria-label="申請手続きの進捗（縦）">
+  <li class="is-complete">基本情報の入力</li>
+  <li aria-current="step">入力内容の確認</li>
+  <li>申請完了</li>
+</ol>
+  `}
+/>

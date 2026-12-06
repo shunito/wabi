@@ -1,0 +1,101 @@
+/**
+ * Step Navigation / Stepper (ol.stepper)
+ */
+
+@layer component.stepper {
+  ol.stepper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing);
+    padding: 0;
+    margin-block: var(--typography-spacing-vertical);
+    list-style: none;
+    counter-reset: wabi-step;
+
+    > li {
+      position: relative;
+      display: flex;
+      flex: 1 1 8rem;
+      flex-direction: column;
+      gap: 0.35rem;
+      align-items: center;
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--muted-color);
+      text-align: center;
+      counter-increment: wabi-step;
+
+      &::before {
+        z-index: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        inline-size: 2rem;
+        block-size: 2rem;
+        font-weight: var(--font-bold-weight);
+        line-height: 1;
+        color: var(--muted-color);
+        content: counter(wabi-step);
+        background-color: var(--background-color);
+        border: 2px solid var(--border-color);
+        border-radius: 50%;
+      }
+
+      &:not(:last-child)::after {
+        position: absolute;
+        inset-block-start: 1rem;
+        inset-inline-start: calc(50% + 1.25rem);
+        inline-size: calc(100% - 2.5rem + var(--spacing));
+        block-size: 2px;
+        content: "";
+        background-color: var(--border-color);
+      }
+
+      &.is-complete {
+        color: var(--color);
+
+        &::before {
+          color: var(--primary-inverse);
+          content: "✓";
+          background-color: var(--success);
+          border-color: var(--success);
+        }
+
+        &::after {
+          background-color: var(--success);
+        }
+      }
+
+      &[aria-current="step"] {
+        font-weight: var(--font-bold-weight);
+        color: var(--primary);
+
+        &::before {
+          color: var(--primary-inverse);
+          background-color: var(--primary);
+          border-color: var(--primary);
+        }
+      }
+    }
+
+    &.stepper-vertical {
+      flex-direction: column;
+      gap: 1.25rem;
+
+      > li {
+        flex: none;
+        flex-direction: row;
+        gap: 0.75rem;
+        align-items: center;
+        text-align: start;
+
+        &:not(:last-child)::after {
+          inset-block-start: 2.25rem;
+          inset-inline-start: calc(1rem - 1px);
+          inline-size: 2px;
+          block-size: calc(100% - 0.75rem);
+        }
+      }
+    }
+  }
+}

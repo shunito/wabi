@@ -9,6 +9,7 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
 
 `@layer a11y` では以下のアクセシビリティ補助スタイルを標準提供しています。
 
+- **高コントラスト二重フォーカスリング（`:focus-visible`）**: DADS / WCAG 2.2 Focus Appearance 準拠。外枠 `--focus-ring-outer`（ライト: 黒系 / ダーク: 白）と内側の明るいリング `--focus-ring-inner`（黄色系 OKLCH）を組み合わせ、どんな背景色の上でもキーボードフォーカスを視認しやすくします。
 - **`.visually-hidden`**: スクリーンリーダーには読み上げさせつつ視覚的に隠すユーティリティクラス。
 - **`[aria-controls]`**: 操作対象を持つ要素に `cursor: pointer` を設定。
 - **`[aria-disabled="true"]` / `[disabled]`**: `cursor: not-allowed` を設定。

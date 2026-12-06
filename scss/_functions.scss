@@ -2,11 +2,12 @@
 @use "sass:math";
 @use "sass:string";
 
-// Output color in RGB format
+// Output color in sRGB format for SVG data URIs
 @function to-rgb($color) {
-  $r: math.round(color.channel($color, "red", $space: rgb));
-  $g: math.round(color.channel($color, "green", $space: rgb));
-  $b: math.round(color.channel($color, "blue", $space: rgb));
+  $rgb: color.to-gamut($color, $space: rgb, $method: local-minde);
+  $r: math.clamp(0, math.round(color.channel($rgb, "red", $space: rgb)), 255);
+  $g: math.clamp(0, math.round(color.channel($rgb, "green", $space: rgb)), 255);
+  $b: math.clamp(0, math.round(color.channel($rgb, "blue", $space: rgb)), 255);
 
   @return string.unquote("rgb(#{$r}, #{$g}, #{$b})");
 }

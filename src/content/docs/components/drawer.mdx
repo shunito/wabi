@@ -1,0 +1,63 @@
+---
+title: ドロワー (dialog.drawer)
+description: ネイティブ dialog、Invoker Commands（commandfor）、closedby="any"、@starting-style を用いた JS ゼロのスライドドロワーを解説します。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+`scss/components/_drawer.scss` は `<dialog class="drawer">` を画面右端（または `.drawer-start` で左端）からスライド表示するパネルとしてスタイリングします。
+
+**Invoker Commands API（`commandfor` / `command`）** と `closedby="any"` により、カスタム JavaScript を書かずに開閉・フォーカストラップ・Esc キー閉じ・外側クリック閉じ・`@starting-style` スライドアニメーションがすべて動作します。
+
+<WabiPreview
+  title="右端・左端スライドドロワー（クリックで開閉可能）"
+  height="360px"
+  html={`
+<div class="cluster">
+  <button type="button" class="btn-inline" commandfor="drawer-right" command="show-modal">
+    右ドロワーを開く
+  </button>
+  <button type="button" class="btn-inline secondary outline" commandfor="drawer-left" command="show-modal">
+    左ドロワーを開く（.drawer-start）
+  </button>
+</div>
+
+<dialog id="drawer-right" class="drawer" closedby="any" aria-labelledby="drawer-right-title">
+  <div class="drawer-header">
+    <h3 id="drawer-right-title">詳細設定</h3>
+    <button type="button" class="close" aria-label="閉じる" commandfor="drawer-right" command="close"></button>
+  </div>
+  <div class="drawer-body stack">
+    <p>画面右端からスライドインするドロワーです。背景クリックまたは Esc キーで閉じられます。</p>
+    <label for="drawer-name">表示名<input type="text" id="drawer-name" placeholder="Wabi User" /></label>
+  </div>
+  <div class="drawer-footer">
+    <button type="button" class="secondary" commandfor="drawer-right" command="close">キャンセル</button>
+    <button type="button" commandfor="drawer-right" command="close">適用</button>
+  </div>
+</dialog>
+
+<dialog id="drawer-left" class="drawer drawer-start" closedby="any" aria-labelledby="drawer-left-title">
+  <div class="drawer-header">
+    <h3 id="drawer-left-title">メニュー</h3>
+    <button type="button" class="close" aria-label="閉じる" commandfor="drawer-left" command="close"></button>
+  </div>
+  <div class="drawer-body">
+    <aside>
+      <nav aria-label="モバイルメニュー">
+        <ul>
+          <li><a href="#home">ホーム</a></li>
+          <li><a href="#docs">ドキュメント</a></li>
+          <li><a href="#settings">設定</a></li>
+        </ul>
+      </nav>
+    </aside>
+  </div>
+</dialog>
+  `}
+/>
+
+## ブラウザ互換性と補足
+
+- `commandfor` / `command` は Baseline 2025-12（Chrome 135+ / Edge 135+ / Firefox 144+ / Safari 26.2+）でネイティブ対応しています。より古いブラウザをサポートする場合は [invokers-polyfill](https://github.com/keithamus/invokers-polyfill) を条件付きロードしてください。
+- `closedby="any"` 非対応ブラウザ向けに外側クリック閉じを保証したい場合は、任意のフォールバックイベント（`dialog.addEventListener('click', ...)`）を追加できます。

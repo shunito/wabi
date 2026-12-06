@@ -1,7 +1,14 @@
 // Components
-@use "accordion"; // details, summary
-@use "card"; // article
+@use "accordion"; // details.accordion, details.disclosure
+@use "banner"; // .banner
+@use "card"; // article.card
+@use "chip"; // .chip, .chip-tag
 @use "modal"; // dialog
+@use "drawer"; // dialog.drawer
 @use "nav"; // nav
+@use "pagination"; // nav.pagination
+@use "stepper"; // ol.stepper
+@use "tabs"; // .tabs
+@use "list"; // dl.description-list, ul.resource-list, .divider-*, aside.callout
 @use "progress"; // progress
-@use "dropdown"; // dropdown
+@use "dropdown"; // details.dropdown, [popover].popover-menu

@@ -1,100 +1,59 @@
 ---
 title: カラーパレット
-description: Wabi CSS のベースパレット（Grey / Primary / Amber / Green / Red）と、ライト・ダーク両テーマのセマンティックトークン一覧です。
+description: OKLCH ベースパレット、light-dark() による自動ライト/ダーク切替、および DADS 準拠のセマンティックカラー（Info / Success / Warning / Danger / Emergency）一覧です。
 ---
 
 import ColorSwatch from '../../../components/docs/ColorSwatch.astro';
 
-Wabi CSS のカラーシステムは **2 層構造** です。
+Wabi CSS v0.3.0 ではカラーシステムを **OKLCH（知覚均等色空間）** と CSS 標準の **`light-dark()`** + **`color-mix(in oklch, ...)`** に刷新しました。同一明度（`L`）ステップで視覚的な明るさとコントラストが揃うため、ライト／ダーク両テーマで一貫した視認性を維持できます。
 
-1. **ベースパレット（`scss/theme/_colors.scss`）**: HSL ベースの `$grey-*`・`$primary-*` とセマンティック補助色（Amber / Green / Red）。
-2. **テーマトークン（`scss/theme/_default.scss` / `_dark.scss`）**: `[data-theme="light"]` / `:root:not([data-theme="dark"])` および `@media (prefers-color-scheme: dark)` / `[data-theme="dark"]` で切り替わる CSS カスタムプロパティ。
+## ベースパレット（`scss/theme/_colors.scss`）
 
-## ベースパレット
-
-### Grey（`$grey-hue: 205deg`）
-
-<ColorSwatch
-  columns={5}
-  items={[
-    { name: 'grey-50', value: 'hsl(205deg 20% 94%)', token: '$grey-50' },
-    { name: 'grey-100', value: 'hsl(205deg 18% 86%)', token: '$grey-100' },
-    { name: 'grey-200', value: 'hsl(205deg 16% 77%)', token: '$grey-200' },
-    { name: 'grey-300', value: 'hsl(205deg 14% 68%)', token: '$grey-300' },
-    { name: 'grey-400', value: 'hsl(205deg 12% 59%)', token: '$grey-400' },
-    { name: 'grey-500', value: 'hsl(205deg 10% 50%)', token: '$grey-500' },
-    { name: 'grey-600', value: 'hsl(205deg 15% 41%)', token: '$grey-600' },
-    { name: 'grey-700', value: 'hsl(205deg 20% 32%)', token: '$grey-700' },
-    { name: 'grey-800', value: 'hsl(205deg 25% 23%)', token: '$grey-800' },
-    { name: 'grey-900', value: 'hsl(205deg 30% 15%)', token: '$grey-900' },
-  ]}
-/>
-
-### Primary（`$primary-hue: 195deg`）
-
-<ColorSwatch
-  columns={5}
-  items={[
-    { name: 'primary-50', value: 'hsl(195deg 90% 94%)', token: '$primary-50' },
-    { name: 'primary-100', value: 'hsl(195deg 88% 86%)', token: '$primary-100' },
-    { name: 'primary-200', value: 'hsl(195deg 86% 77%)', token: '$primary-200' },
-    { name: 'primary-300', value: 'hsl(195deg 84% 68%)', token: '$primary-300' },
-    { name: 'primary-400', value: 'hsl(195deg 82% 59%)', token: '$primary-400' },
-    { name: 'primary-500', value: 'hsl(195deg 80% 50%)', token: '$primary-500' },
-    { name: 'primary-600', value: 'hsl(195deg 85% 41%)', token: '$primary-600' },
-    { name: 'primary-700', value: 'hsl(195deg 90% 32%)', token: '$primary-700' },
-    { name: 'primary-800', value: 'hsl(195deg 95% 23%)', token: '$primary-800' },
-    { name: 'primary-900', value: 'hsl(195deg 100% 15%)', token: '$primary-900' },
-  ]}
-/>
-
-### フィードバックカラー（Amber / Green / Red）
-
-<ColorSwatch
-  columns={3}
-  items={[
-    { name: 'amber-100', value: '#ffecb3', token: '$amber-100', note: '<mark> 背景ベース' },
-    { name: 'amber-300', value: '#ffd54f', token: '$amber-300', note: 'Dark <mark> ベース' },
-    { name: 'amber-900', value: '#ff6f00', token: '$amber-900', note: '<mark> 文字色ベース' },
-    { name: 'green-400', value: '#66bb6a', token: '$green-400', note: 'Dark <ins>' },
-    { name: 'green-700', value: '#388e3c', token: '$green-700', note: 'Light Valid ボーダー' },
-    { name: 'green-800', value: '#2e7d32', token: '$green-800', note: 'Light <ins>' },
-    { name: 'red-400', value: '#ef5350', token: '$red-400', note: 'Dark <del>' },
-    { name: 'red-800', value: '#c62828', token: '$red-800', note: 'Light Invalid ボーダー' },
-    { name: 'red-900', value: '#b71c1c', token: '$red-900', note: 'Light <del> / Dark Invalid' },
-  ]}
-/>
-
-## セマンティックトークン（ライト / ダーク）
-
-### ライトテーマ既定値
+### Neutral / Grey（`$grey-hue: 240deg`）
 
 <ColorSwatch
   columns={4}
   items={[
-    { name: 'Background', value: '#ffffff', token: '--background-color' },
-    { name: 'Text Color', value: 'hsl(205deg 30% 15%)', token: '--color' },
-    { name: 'Muted Color', value: 'hsl(205deg 20% 32%)', token: '--muted-color' },
-    { name: 'Border Color', value: 'hsl(205deg 14% 68%)', token: '--border-color' },
-    { name: 'Primary', value: 'hsl(195deg 90% 32%)', token: '--primary' },
-    { name: 'Primary Hover', value: 'hsl(195deg 100% 15%)', token: '--primary-hover' },
-    { name: 'Secondary', value: 'hsl(205deg 15% 41%)', token: '--secondary' },
-    { name: 'Contrast', value: 'hsl(205deg 30% 15%)', token: '--contrast' },
+    { name: 'grey-50', value: 'oklch(97% 0.006 240deg)', token: '$grey-50' },
+    { name: 'grey-100', value: 'oklch(93% 0.008 240deg)', token: '$grey-100' },
+    { name: 'grey-200', value: 'oklch(86% 0.01 240deg)', token: '$grey-200' },
+    { name: 'grey-300', value: 'oklch(76% 0.012 240deg)', token: '$grey-300' },
+    { name: 'grey-400', value: 'oklch(64% 0.014 240deg)', token: '$grey-400' },
+    { name: 'grey-600', value: 'oklch(44% 0.016 240deg)', token: '$grey-600' },
+    { name: 'grey-800', value: 'oklch(26% 0.014 240deg)', token: '$grey-800' },
+    { name: 'grey-950', value: 'oklch(14% 0.01 240deg)', token: '$grey-950' },
   ]}
 />
 
-### ダークテーマ既定値
+### Primary（`$primary-hue: 215deg`）
 
 <ColorSwatch
   columns={4}
   items={[
-    { name: 'Background', value: '#11191f', token: '--background-color', note: 'black 37.5% + grey-900' },
-    { name: 'Text Color', value: 'hsl(205deg 20% 94%)', token: '--color' },
-    { name: 'Muted Color', value: 'hsl(205deg 18% 86%)', token: '--muted-color' },
-    { name: 'Muted Border', value: '#4d5d69', token: '--muted-border-color' },
-    { name: 'Primary', value: 'hsl(195deg 86% 77%)', token: '--primary' },
-    { name: 'Primary Hover', value: 'hsl(195deg 84% 68%)', token: '--primary-hover' },
-    { name: 'Secondary', value: 'hsl(205deg 18% 86%)', token: '--secondary' },
-    { name: 'Contrast', value: 'hsl(205deg 20% 94%)', token: '--contrast' },
+    { name: 'primary-50', value: 'oklch(96% 0.025 215deg)', token: '$primary-50' },
+    { name: 'primary-200', value: 'oklch(83% 0.085 215deg)', token: '$primary-200', note: 'Dark Primary' },
+    { name: 'primary-300', value: 'oklch(74% 0.115 215deg)', token: '$primary-300', note: 'Dark Hover' },
+    { name: 'primary-500', value: 'oklch(55% 0.14 215deg)', token: '$primary-500' },
+    { name: 'primary-700', value: 'oklch(41% 0.12 215deg)', token: '$primary-700', note: 'Light Primary' },
+    { name: 'primary-800', value: 'oklch(33% 0.095 215deg)', token: '$primary-800' },
+    { name: 'primary-900', value: 'oklch(25% 0.07 215deg)', token: '$primary-900', note: 'Light Hover' },
+    { name: 'primary-950', value: 'oklch(18% 0.05 215deg)', token: '$primary-950', note: 'Dark Inverse' },
   ]}
 />
+
+### フィードバック・セマンティックカラー（Info / Success / Warning / Danger / Emergency）
+
+<ColorSwatch
+  columns={5}
+  items={[
+    { name: 'Info', value: 'oklch(43% 0.14 245deg)', token: '--info' },
+    { name: 'Success', value: 'oklch(43% 0.12 150deg)', token: '--success' },
+    { name: 'Warning', value: 'oklch(54% 0.13 80deg)', token: '--warning' },
+    { name: 'Danger', value: 'oklch(45% 0.175 25deg)', token: '--danger' },
+    { name: 'Focus Inner', value: 'oklch(84% 0.17 85deg)', token: '--focus-ring-inner', note: '高コントラスト枠' },
+  ]}
+/>
+
+## `light-dark()` による自動テーマ切替
+
+`:root` に `color-scheme: light dark;` を設定し、各トークンを `light-dark(<light値>, <dark値>)` で定義しています。`<html data-theme="light">` または `<html data-theme="dark">` を付与すると、メディアクエリを複製せずにサブツリー単位でも色スキームを即座に切り替えられます。

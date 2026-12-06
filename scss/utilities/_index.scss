@@ -1,2 +1,3 @@
+@use "icon"; // .icon / .with-icon
 @use "loading"; // aria-busy=true
-@use "tooltip"; // data-tooltip
+@use "tooltip"; // [popover][role="tooltip"]

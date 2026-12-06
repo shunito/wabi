@@ -1,0 +1,63 @@
+---
+title: バナー (Notification / Emergency)
+description: DADS 準拠のノティフィケーションバナー（Info / Success / Warning / Error）および緊急時バナー（.banner-emergency）を解説します。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+`scss/components/_banner.scss` は、ニュートラルな背景と外枠のすぐ内側に同系統の淡い 1px ラインを重ねた内凹みボーダー、および視認性の高い Iconoir Solid（fill）セマンティックアイコンを組み合わせた、静謐でモダンな **ノティフィケーションバナー** と **緊急時バナー** を提供します。
+
+## バリエーション一覧
+
+- `.banner` / `.banner-info`: 情報通知（ニュートラルサーフェス＋Info アイコン）
+- `.banner-success`: 完了・成功通知（ニュートラルサーフェス＋Success アイコン）
+- `.banner-warning`: 注意喚起（ニュートラルサーフェス＋Warning アイコン）
+- `.banner-error`: エラー・障害通知（繊細な赤枠＋Danger アイコン）
+- `.banner-emergency`: 緊急時バナー（極薄ティント背景＋明確な 1.5px 赤枠）
+
+<WabiPreview
+  title="ノティフィケーションバナーと緊急時バナー"
+  html={`
+<div class="banner banner-info" role="status">
+  <p class="banner-title">お知らせ（Info）</p>
+  <p class="banner-body">システムメンテナンスを 2026年12月10日 02:00〜04:00 に実施します。</p>
+</div>
+
+<div class="banner banner-success" role="status">
+  <p class="banner-title">保存しました（Success）</p>
+  <p class="banner-body">プロフィールの変更内容を正常に更新しました。</p>
+</div>
+
+<div class="banner banner-warning" role="status">
+  <p class="banner-title">確認が必要です（Warning）</p>
+  <p class="banner-body">有効期限が 7 日後に切れます。更新手続きを行ってください。</p>
+</div>
+
+<div class="banner banner-error" role="alert">
+  <p class="banner-title">送信に失敗しました（Error）</p>
+  <p class="banner-body">入力内容またはネットワーク接続を確認して再度お試しください。</p>
+  <div class="banner-actions">
+    <button class="danger btn-sm">再試行する</button>
+  </div>
+</div>
+
+<div class="banner banner-emergency" role="alert">
+  <p class="banner-title">【緊急】重要なお知らせ（Emergency）</p>
+  <p class="banner-body">現在アクセス集中により一部機能が利用しづらくなっています。</p>
+</div>
+  `}
+/>
+
+## アクセシビリティのポイント
+
+- 緊急メッセージやエラー通知には `role="alert"`、情報・完了・警告メッセージには `role="status"` を付与して支援技術へ適切に伝達してください。
+- 色だけで意味を区別せず、`.banner-title` に「【完了】」「【エラー】」などの明確な見出しテキストを含めるのが推奨されます。
+
+## 主要 CSS 変数
+
+- `--banner-inner-line`（内側 1px ラインの色・透過度）
+- `--info-subtle` / `--info-border` / `--info-text`
+- `--success-subtle` / `--success-border` / `--success-text`
+- `--warning-subtle` / `--warning-border` / `--warning-text`
+- `--danger-subtle` / `--danger-border` / `--danger-text`
+- `--emergency-bg` / `--emergency-border` / `--emergency-text`

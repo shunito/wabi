@@ -1,12 +1,12 @@
 # Wabi CSS
 
-CSS Cascade Layers（`@layer`）とゼロ依存のモダン CSS レイアウト（`4 → 8 → 16` 分割 CSS Grid / Subgrid / Container Queries）を基盤にした、セマンティック・軽量・カスタマイズ可能な CSS フレームワークです。
+CSS Cascade Layers（`@layer`）、OKLCH + `light-dark()` カラー、ゼロ依存の 16 分割モダン CSS レイアウト、および DADS 準拠コンポーネント＆最新ブラウザ API を基盤にしたセマンティック・軽量 CSS フレームワークです（**v0.3.0**）。
 
 - **ゼロ依存＆軽量**: 外部 CSS フレームワーク（Bootstrap 等）に依存せず、CSS 標準機能のみで構築されています。
+- **OKLCH & `light-dark()`**: 知覚的に均一な OKLCH パレットと `light-dark()` / `color-mix(in oklch, ...)` により、`prefers-color-scheme` と `data-theme="light" | "dark"` に自動対応します。
 - **@layer 7 層構造**: `foundation`, `layout`, `a11y`, `i18n`, `contents`, `component`, `utilities` の明確な優先順位により、別サイトのスタイルと競合せず安全に上書きできます。
 - **モダン 16 分割レイアウトシステム**: 段階スケール（`4 → 8 → 16`）の `.grid`、Intrinsic な `.auto-grid`、`.subgrid-rows`/`.subgrid-cols`、Named-line フルブリード `.content-grid`、`.stack`/`.cluster`/`.switcher`/`.cq` プリミティブを同梱しています。
-- **セマンティック HTML ファースト**: `h1`〜`h6`、フォーム、ボタン、テーブル、`details`、`dialog`、`nav` など標準 HTML 要素に既定スタイルを提供します。
-- **ライト / ダークテーマ**: `prefers-color-scheme` と `data-theme="light" | "dark"` の双方に対応しています。
+- **最新ブラウザ API ＆ DADS 準拠 UI**: Popover + Anchor Positioning ツールチップ、`commandfor` モーダル／ドロワー、`@starting-style` アニメーション、`::details-content` アコーディオン／ディスクロージャー、`field-sizing: content`、バナー・チップ・ページネーション・ステッパー・タブ・リソースリストを備えています。
 - **デザインシステムドキュメント**: Astro + Starlight によるインタラクティブなライブプレビュー付きドキュメントを同梱しています。
 
 ## 別サイトへの導入
@@ -59,7 +59,7 @@ SCSS ソースを取り込んで変数をカスタマイズする場合：
 wabi/
 ├── scss/                 # Wabi CSS フレームワーク本体（SCSS ソース）
 ├── dist/                 # 配布用ビルド済み CSS（wabi.css / wabi.min.css）
-├── public/               # 静的アセット・補助 JS（modal.js 等）
+├── public/               # 静的アセット・任意テーマ切替 JS（minimal-theme-switcher.js）
 ├── src/
 │   ├── content/docs/     # Astro Starlight デザインシステムドキュメント（MDX）
 │   ├── components/docs/  # WabiPreview / ColorSwatch 等ドキュメント用コンポーネント

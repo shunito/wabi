@@ -3,6 +3,8 @@ module.exports = {
     'postcss-preset-env': {
       features: {
         'cascade-layers': false,
+        'light-dark-function': false,
+        'oklab-function': false,
       },
     },
     autoprefixer: {},

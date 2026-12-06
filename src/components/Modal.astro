@@ -1,18 +1,19 @@
 ---
 import Headings from './Headings.astro';
 
-const { id = "modal" } = Astro.props;
+const { id = 'modal' } = Astro.props;
 const titleId = `${id}-title`;
 ---
 
 <!-- Modal example -->
-<dialog id={id} aria-labelledby={titleId} class="dialog">
+<dialog id={id} aria-labelledby={titleId} class="dialog" closedby="any">
   <article class="modal">
     <button
+      type="button"
       class="close"
       aria-label="Close"
-      data-target={id}
-      data-toggle="modal"
+      commandfor={id}
+      command="close"
     >
     </button>
 
@@ -25,9 +26,10 @@ const titleId = `${id}-title`;
       finibus pellentesque. Nullam finibus risus non semper euismod.
     </p>
     <footer class="auto-grid" style="--grid-min: 8rem;">
-      <button class="secondary" data-target={id} data-toggle="modal"
-        >Cancel</button
-      ><button data-target={id} data-toggle="modal">Confirm</button>
+      <button type="button" class="secondary" commandfor={id} command="close">
+        Cancel
+      </button>
+      <button type="button" commandfor={id} command="close">Confirm</button>
     </footer>
   </article>
 </dialog>

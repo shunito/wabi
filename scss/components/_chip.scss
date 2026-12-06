@@ -1,0 +1,113 @@
+/**
+ * Chip Label & Chip Tag (.chip / .chip-tag / .chip-dot)
+ */
+
+@layer component.chip {
+  .chip,
+  .chip-tag {
+    --chip-bg: var(--surface-subtle);
+    --chip-border: var(--border-color);
+    --chip-color: var(--color);
+    --chip-dot-color: var(--muted-color);
+
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+    padding: 0.15rem 0.55rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--chip-color);
+    white-space: nowrap;
+    background-color: var(--chip-bg);
+    border: var(--border-width) solid var(--chip-border);
+    border-radius: 9999px;
+
+    &.primary {
+      --chip-bg: var(--primary);
+      --chip-border: var(--primary);
+      --chip-color: var(--primary-inverse);
+      --chip-dot-color: var(--primary);
+    }
+
+    &.info {
+      --chip-bg: var(--info-subtle);
+      --chip-border: var(--info-border);
+      --chip-color: var(--info-text);
+      --chip-dot-color: var(--info);
+    }
+
+    &.success {
+      --chip-bg: var(--success-subtle);
+      --chip-border: var(--success-border);
+      --chip-color: var(--success-text);
+      --chip-dot-color: var(--success);
+    }
+
+    &.warning {
+      --chip-bg: var(--warning-subtle);
+      --chip-border: var(--warning-border);
+      --chip-color: var(--warning-text);
+      --chip-dot-color: var(--warning);
+    }
+
+    &.danger {
+      --chip-bg: var(--danger-subtle);
+      --chip-border: var(--danger-border);
+      --chip-color: var(--danger-text);
+      --chip-dot-color: var(--danger);
+    }
+
+    &.outline {
+      --chip-bg: transparent;
+
+      &.primary {
+        --chip-color: var(--primary);
+      }
+    }
+
+    &.chip-dot {
+      --chip-bg: var(--surface-elevated);
+      --chip-border: var(--border-color);
+      --chip-color: var(--color);
+
+      &::before {
+        display: inline-block;
+        flex-shrink: 0;
+        inline-size: 0.4375rem;
+        block-size: 0.4375rem;
+        content: "";
+        background-color: var(--chip-dot-color);
+        border-radius: 50%;
+      }
+    }
+  }
+
+  .chip-tag {
+    font-weight: var(--font-weight);
+    border-radius: var(--border-radius);
+  }
+
+  .chip-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    padding: 0;
+    margin: 0;
+    margin-inline-end: -0.2rem;
+    font-size: 0.85rem;
+    line-height: 1;
+    color: inherit;
+    cursor: pointer;
+    background-color: transparent;
+    border: 0;
+    border-radius: 9999px;
+
+    &:hover,
+    &:focus-visible {
+      background-color: color-mix(in oklch, currentcolor 15%, transparent);
+    }
+  }
+}

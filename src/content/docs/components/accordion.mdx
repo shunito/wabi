@@ -1,31 +1,36 @@
 ---
-title: アコーディオン (details.accordion)
-description: ネイティブ HTML の details / summary 要素を使ったアコーディオンと、button 風スタイルの使い方を解説します。
+title: アコーディオン・ディスクロージャー
+description: details.accordion（排他 name 属性・::details-content アニメーション対応）と、DADS の軽量な本文内開閉 details.disclosure を解説します。
 ---
 
 import WabiPreview from '../../../components/docs/WabiPreview.astro';
 
-`scss/components/_accordion.scss` は `<details class="accordion">` に対してブラウザ標準のマーカーを置き換え、開閉に応じて回転するシェブロンアイコン（`--icon-chevron`）を付与します。JavaScript は不要です。
+`scss/components/_accordion.scss` は、区切り線付きの **アコーディオン（`details.accordion`）** と、枠線なしで本文に馴染む **ディスクロージャー（`details.disclosure`）** を提供します。
+
+- **純 CSS アニメーション**: `::details-content`（Baseline 2025-09）と `interpolate-size: allow-keywords`（対応ブラウザでの段階的強化）により、JavaScript なしで滑らかに開閉します。
+- **排他アコーディオン**: 複数の `<details>` に同じ `name="..."` 属性を付けると、常に 1 つだけが開く排他動作になります（Baseline 2024-09）。
 
 <WabiPreview
-  title="アコーディオンのバリエーション"
+  title="排他アコーディオン（name 属性）・button 風・ディスクロージャー"
   html={`
-<details class="accordion">
-  <summary>通常のアコーディオン（初期閉）</summary>
-  <p>ネイティブの <code>&lt;details&gt;</code> 要素なのでキーボード操作やスクリーンリーダーにも標準対応しています。</p>
+<details class="accordion" name="faq-group" open>
+  <summary>排他アコーディオン 1（name="faq-group"）</summary>
+  <p>同じ <code>name</code> 属性を持つ他の項目を開くと、この項目は自動的に閉じます。</p>
 </details>
 
-<details class="accordion" open>
-  <summary>初期状態で開いたアコーディオン（open 属性）</summary>
-  <ul>
-    <li>リスト項目 1</li>
-    <li>リスト項目 2</li>
-  </ul>
+<details class="accordion" name="faq-group">
+  <summary>排他アコーディオン 2（name="faq-group"）</summary>
+  <p>ネイティブ HTML の機能だけで排他制御と開閉アニメーションが動作します。</p>
 </details>
 
 <details class="accordion">
   <summary role="button">ボタンスタイル（role="button"）</summary>
   <p><code>&lt;summary role="button"&gt;</code> を指定すると全幅ボタン風の見た目になります。</p>
+</details>
+
+<details class="disclosure">
+  <summary>補足情報を詳しく見る（details.disclosure）</summary>
+  <p>DADS のディスクロージャーに準拠した、枠線のない軽量な本文内開閉UIです。</p>
 </details>
   `}
 />

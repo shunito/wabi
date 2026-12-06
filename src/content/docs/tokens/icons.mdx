@@ -1,0 +1,159 @@
+---
+title: アイコン (Iconoir)
+description: Wabi CSS の公式アイコンセットである Iconoir（1.5px ストローク / MIT）の採用方針、.icon / .with-icon ユーティリティの使い方、導入方法、アクセシビリティ指針を解説します。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+Wabi CSS は、公式アイコンセットとして **Iconoir**（24×24 グリッド・`1.5px` 統一ストローク・MIT ライセンス・1,600+ 種）を採用しています。
+
+## なぜ Iconoir なのか
+
+- **「侘び」の美意識に合う 1.5px の静謐な線**: 一般的な 2px ラインよりも細く穏やかな 1.5px ストロークと適度な余白（間）を持ち、日本語フォントの横に並べても視線を奪わず調和します。
+- **フレームワーク全体のデザイン統一**: チェックボックス・セレクト矢印・閉じるボタン・検索・日時入力・通知バナーといった Wabi 内蔵アイコン（`--icon-*` / `--banner-icon`）もすべて Iconoir の設計言語・パスで統一しています。
+- **ランタイム依存ゼロ**: Wabi CSS 自体は外部アイコンフォントや JS パッケージへ依存しません。必要な SVG だけをインラインで貼り付けるだけでもそのまま美しく機能します。
+
+---
+
+## `.icon` と `.with-icon` のプレビュー
+
+`scss/utilities/_icon.scss` は文字サイズ（`em`）に追従する `.icon` 系クラスを提供しています。`<svg class="icon">` の直接指定と、`<span class="icon"><svg>...</svg></span>` ラッパーのどちらでも使えます。
+
+<WabiPreview
+  title="ボタン・メタ情報・サイズバリエーション (.icon / .with-icon)"
+  html={`
+<div class="cluster" style="margin-bottom: 1.25rem;">
+  <button type="button" class="btn-inline btn-sm with-icon">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-5.918-3.805a2 2 0 0 0-2.164 0z" />
+    </svg>
+    <span>保存する</span>
+  </button>
+
+  <button type="button" class="btn-inline btn-sm outline with-icon">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 15a3 3 0 1 0 0-6a3 3 0 0 0 0 6" />
+      <path d="m19.622 10.395l-1.097-2.65L20 6l-2-2l-1.735 1.483l-2.707-1.113L12.935 2h-1.954l-.632 2.401l-2.645 1.115L6 4L4 6l1.453 1.789l-1.08 2.657L2 11v2l2.401.656L5.516 16.3L4 18l2 2l1.791-1.46l2.606 1.072L11 22h2l.604-2.387l2.651-1.098C16.697 18.832 18 20 18 20l2-2l-1.484-1.75l1.098-2.652l2.386-.62V11z" />
+    </svg>
+    <span>設定</span>
+  </button>
+
+  <button type="button" class="btn-inline btn-sm ghost with-icon">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m17 17l4 4M3 11a8 8 0 1 0 16 0a8 8 0 0 0-16 0" />
+    </svg>
+    <span>検索</span>
+  </button>
+
+  <button type="button" class="icon-btn ghost" aria-label="通知一覧を開く">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M18 8.4c0-1.697-.632-3.325-1.757-4.525S13.59 2 12 2s-3.117.674-4.243 1.875C6.632 5.075 6 6.703 6 8.4C6 15.867 3 18 3 18h18s-3-2.133-3-9.6M13.73 21a2 2 0 0 1-3.46 0" />
+    </svg>
+  </button>
+</div>
+
+<div class="cluster" style="margin-bottom: 1.25rem; font-size: 0.875rem; color: var(--muted-color);">
+  <span class="with-icon">
+    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M15 4V2m0 2v2m0-2h-4.5M3 10v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-9zm0 0V6a2 2 0 0 1 2-2h2m0-2v4m14 4V6a2 2 0 0 0-2-2h-.5" />
+    </svg>
+    <span>2026年12月6日</span>
+  </span>
+  <span class="with-icon">
+    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 6v6h6" />
+      <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2S2 6.477 2 12s4.477 10 10 10" />
+    </svg>
+    <span>読了 3分</span>
+  </span>
+  <span class="chip-tag with-icon">
+    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M7 21s.5-4.5 4-8.5" />
+      <path d="m19.13 4.242l.594 6.175c.374 3.886-2.54 7.346-6.425 7.72c-3.813.367-7.267-2.42-7.634-6.233a6.936 6.936 0 0 1 6.239-7.569l6.571-.632a.6.6 0 0 1 .655.54" />
+    </svg>
+    <span>和・自然</span>
+  </span>
+</div>
+
+<div class="cluster" style="align-items: baseline;">
+  <span class="with-icon"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 8l9.732-4.866a.6.6 0 0 1 .536 0L22 8m-2 3v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /></svg><code>.icon-sm</code></span>
+  <span class="with-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 8l9.732-4.866a.6.6 0 0 1 .536 0L22 8m-2 3v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /></svg><code>.icon</code>（既定）</span>
+  <span class="with-icon"><svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 8l9.732-4.866a.6.6 0 0 1 .536 0L22 8m-2 3v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /></svg><code>.icon-lg</code></span>
+</div>
+  `}
+/>
+
+---
+
+## アイコンの導入方法
+
+### 1. インライン SVG（最もおすすめ・追加依存なし）
+
+[Iconoir 公式サイト](https://iconoir.com/) から必要な SVG をコピーし、`class="icon"` と `aria-hidden="true"` を添えて配置します。CSS の `currentColor` で文字色・テーマカラーへ自動追従します。
+
+```html
+<button type="button" class="btn-inline with-icon">
+  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-5.918-3.805a2 2 0 0 0-2.164 0z" />
+  </svg>
+  <span>保存する</span>
+</button>
+```
+
+### 2. npm パッケージ（React / Vue / Web アプリ向け）
+
+フレームワーク側でコンポーネントとして利用する場合は公式パッケージを導入します。
+
+```sh
+# 純粋な SVG / CSS
+npm install iconoir
+
+# React / Vue 等
+npm install iconoir-react
+# または iconoir-vue
+```
+
+### 3. CSS CDN（手軽に全アイコンを使う場合）
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/iconoir-icons/iconoir@main/css/iconoir.css" />
+```
+
+---
+
+## サイズ・スペーシングトークン
+
+`scss/_variables.scss` で `:root` に定義されているトークンを上書きしてサイズ感を一括調整できます。
+
+| CSS 変数 | 既定値 | 役割 |
+| :--- | :--- | :--- |
+| `--icon-size` | `1.125em` | `.icon` の基本幅・高さ |
+| `--icon-size-sm` | `0.9375em` | `.icon-sm` のサイズ（チップ・メタ情報向け） |
+| `--icon-size-lg` | `1.5em` | `.icon-lg` のサイズ（見出し・強調向け） |
+| `--icon-gap` | `0.45em` | `.with-icon` 内のアイコンとテキスト間隔 |
+
+---
+
+## Wabi 内蔵アイコンの統一状況
+
+以下の組み込み UI アイコンはすべて Iconoir の造形・パスに統一されています。
+
+| トークン名 | 対応 Iconoir アイコン | 主な使用箇所 |
+| :--- | :--- | :--- |
+| `--icon-checkbox` / `--icon-valid` | `check` | チェックボックス、妥当性検証済み入力 |
+| `--icon-minus` | `minus` | チェックボックス `:indeterminate` |
+| `--icon-chevron`（他 button 系） | `nav-arrow-down` | `select`、アコーディオン、ドロップダウン |
+| `--icon-close` | `xmark` | モーダル・ドロワーの閉じるボタン |
+| `--icon-date` | `calendar` | `input[type="date"]` |
+| `--icon-time` | `clock` | `input[type="time"]` |
+| `--icon-search` | `search` | `input[type="search"]` |
+| `--icon-invalid` | `warning-circle` | 入力エラー時の検証アイコン |
+| `--banner-icon` | `info-circle-solid` / `check-circle-solid` / `warning-triangle-solid` / `warning-circle-solid` | `.banner` 各バリエーション（fill 系） |
+
+---
+
+## アクセシビリティのポイント
+
+- **テキスト横のアイコン（装飾）**: ボタンやリンク内にテキストがある場合は、`<svg>` に `aria-hidden="true"` を付けてスクリーンリーダーの重複読み上げを防ぎます。
+- **アイコンのみのボタン（操作）**: `<button class="icon-btn">` のようにラベルテキストがない場合は、ボタン自身に `aria-label="閉じる"` のような操作名を指定してください。
+- **タップ領域**: `.icon-btn`（`2.5rem × 2.5rem` = 40px）など、アイコン自体が小さくても十分なヒット領域を確保します。

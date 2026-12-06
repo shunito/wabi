@@ -61,31 +61,70 @@
     [popover][role="tooltip"] .tooltip-body::before,
     [popover].tooltip .tooltip-body::before {
       position: absolute;
-      inset-block-end: -0.45rem;
+      inset-block-end: -0.25rem;
       inset-inline-start: 50%;
-      font-size: 0.65rem;
-      line-height: 1;
-      color: var(--tooltip-background-color);
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
       pointer-events: none;
-      content: "▼" / "";
-      transform: translateX(-50%);
+      content: "";
+      background-color: var(--tooltip-background-color);
+      transform: translateX(-50%) rotate(45deg);
     }
 
     [popover].tooltip-bottom .tooltip-body::before {
-      inset-block: -0.45rem auto;
-      content: "▲" / "";
+      inset-block: -0.25rem auto;
     }
 
     @container anchored(fallback: flip-block) {
       [popover]:not(.tooltip-bottom) .tooltip-body::before {
-        inset-block: -0.45rem auto;
-        content: "▲" / "";
+        inset-block: -0.25rem auto;
       }
 
       [popover].tooltip-bottom .tooltip-body::before {
-        inset-block: auto -0.45rem;
-        content: "▼" / "";
+        inset-block: auto -0.25rem;
       }
+    }
+  }
+
+  // Fallback CSS-only hover/focus tooltip wrapper (.tooltip-wrap)
+  .tooltip-wrap {
+    position: relative;
+    display: inline-flex;
+
+    > [role="tooltip"]:not([popover]) {
+      position: absolute;
+      inset-block-end: calc(100% + 0.5rem);
+      inset-inline-start: 50%;
+      z-index: 99;
+      visibility: hidden;
+      inline-size: max-content;
+      max-inline-size: min(22rem, calc(100vi - 2rem));
+      padding: 0.45rem 0.875rem;
+      font-size: 0.875rem;
+      font-weight: var(--font-weight);
+      line-height: 1.4;
+      color: var(--tooltip-color);
+      pointer-events: none;
+      background-color: var(--tooltip-background-color);
+      border-radius: var(--border-radius);
+      box-shadow: var(--card-box-shadow);
+      opacity: 0;
+      transform: translateX(-50%) translateY(0.25rem);
+      transition:
+        opacity 0.16s ease,
+        transform 0.16s ease,
+        visibility 0.16s allow-discrete;
+    }
+
+    > [role="tooltip"]:not([popover])[hidden] {
+      display: none;
+    }
+
+    &:is(:hover, :focus-within) > [role="tooltip"]:not([popover], [hidden]) {
+      visibility: visible;
+      pointer-events: auto;
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
   }
 

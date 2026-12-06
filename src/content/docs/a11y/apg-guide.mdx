@@ -1,0 +1,33 @@
+---
+title: WAI-ARIA APG 対応と参考ヘルパー
+description: "Wabi CSS 本体ゼロ JS の原則と、ARIA 属性セレクタ対応＋軽量参考ヘルパー public/js/wabi-apg.js による WAI-ARIA APG 実装ガイドです。"
+---
+
+Wabi CSS は **本体（`dist/wabi.css`）をゼロ依存の純 CSS として維持** しつつ、各コンポーネントで [WAI-ARIA Authoring Practices Guide (APG)](https://www.w3.org/WAI/ARIA/apg/) のロール・状態属性（`aria-expanded`, `aria-selected`, `aria-pressed`, `aria-checked`, `aria-disabled`, `role="menu"`, `role="listbox"`, `role="toolbar"`, `role="tree"` 等）を直接スタイリングしています。
+
+## 参考用軽量ヘルパー（`public/js/wabi-apg.js`）
+
+ドキュメント内のライブプレビューや [レイヤー別デモ（/demo/）](/demo/) でキーボード操作やフォーカス復帰まで体験できるよう、ゼロ依存 Vanilla JS の参考ヘルパー **`/js/wabi-apg.js`**（無圧縮 `26K`）を同梱しています。React / Vue / Svelte 等に組み込む際の仕様リファレンスとしても利用できます。
+
+```html
+<!-- 参考ヘルパーをそのまま試す場合 -->
+<script src="/js/wabi-apg.js" defer></script>
+<script>
+  // 動的に DOM を追加した場合は再初期化できます
+  window.WabiAPG?.init(document.getElementById('dynamic-container'));
+</script>
+```
+
+## 対応している主要 APG パターン一覧
+
+| パターン | 主な ARIA / HTML | キーボード・a11y 要点 | 詳細ページ |
+| :--- | :--- | :--- | :--- |
+| **Tooltip** | `[popover="manual"][role="tooltip"]` + `aria-describedby` | ホバー / フォーカス表示・Hoverable・`Esc` 閉じ | [ローディングとツールチップ](/utilities/loading-and-tooltip/) |
+| **Tabs** | `[role="tablist"]`, `[role="tab"]`, `[role="tabpanel"]` | Roving Tabindex・矢印キー（水平/垂直）・`Home`/`End`・手動切替 | [タブ (tabs)](/components/tabs/) |
+| **Menu Button** | `aria-haspopup="menu"`, `aria-expanded`, `role="menu"`, `role="menuitem"` | `↑`/`↓` 循環・`Home`/`End`・先頭文字検索・`Esc` でトリガー復帰 | [ドロップダウン](/components/dropdown/) |
+| **Dialog / Alert Dialog** | `<dialog closedby="any" \| "none">`, `role="alertdialog"` | `<h3>` → `.close` フォーカス順・破壊的操作時の安全側初期フォーカス | [モーダル (dialog)](/components/modal/) |
+| **Toggle Button / Switch** | `[aria-pressed]`, `input[role="switch"]`, `button[role="switch"][aria-checked]` | 状態切替・`aria-disabled="true"` 時のフォーカス保持 | [ボタン](/content/buttons/) / [フォーム要素](/content/forms/) |
+| **Tri-state Checkbox** | `[data-apg-mixed-group]`, `aria-checked="mixed"` | 親子の選択状態に応じて `:indeterminate` と `mixed` を双方向同期 | [フォーム要素](/content/forms/) |
+| **Combobox** | `role="combobox"`, `aria-autocomplete="list"`, `aria-activedescendant` | 入力フィルタリング・`↑`/`↓` 候補移動・`Enter` 確定・`Esc` 閉じ | [フォーム要素](/content/forms/) |
+| **Listbox / Toolbar / Tree** | `role="listbox"`, `role="toolbar"`, `role="tree"` | 単一/複数選択・Roving Tabindex・階層展開折りたたみ | [APG ウィジェット](/components/apg-widgets/) |
+| **Meter / Carousel** | `<meter>`, `[role="meter"]`, `aria-roledescription="carousel" / "slide"` | 適正値可視化・スライド番号の明示 | [プログレス・メーター](/components/progress/) / [カルーセル](/components/carousel/) |

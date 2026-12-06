@@ -1,0 +1,40 @@
+---
+title: アクセシビリティ基礎 (a11y)
+description: "@layer a11y が提供する高コントラスト二重フォーカスリング、.visually-hidden / .sr-only、.skip-link、prefers-reduced-motion、および axe-core 自動検証を解説します。"
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+`@layer a11y`（`scss/_a11y.scss`）では、キーボード操作や支援技術で確実に操作・認識できるよう、以下のアクセシビリティ補助スタイルを標準提供しています。
+
+## 1. 標準提供スタイル（`scss/_a11y.scss`）
+
+- **高コントラスト二重フォーカスリング（`:focus-visible`）**: DADS / WCAG 2.2 Focus Appearance 準拠。外枠 `--focus-ring-outer`（ライト: 黒系 / ダーク: 白）と内側の明るいリング `--focus-ring-inner`（黄色系 OKLCH）を組み合わせ、どんな背景色の上でもキーボードフォーカスを視認しやすくします。
+- **`.visually-hidden` / `.sr-only`**: スクリーンリーダーには読み上げさせつつ視覚的に隠すユーティリティクラスです。
+- **`.skip-link`**: 通常時は画面から隠し、キーボードでフォーカスしたときのみ左上に高コントラストで現れる「メインコンテンツへスキップ」用リンクスタイルです。
+- **`[aria-controls]`**: 操作対象を持つ要素に `cursor: pointer` を設定します。
+- **`[aria-disabled="true"]` / `[disabled]`**: `cursor: not-allowed` を設定します（`aria-disabled="true"` ではキーボードフォーカスは保持されます）。
+- **`[aria-hidden="false"][hidden]`**: 属性ベースで制御する視覚的隠し要素パターンに対応します。
+- **`touch-action: manipulation`**: タッチデバイスでのダブルタップ拡大による操作遅延を抑制します。
+- **`prefers-reduced-motion`**: `scss/foundation/reduce-motion.css` により、OS で視差効果・モーションを減らす設定が有効な場合はアニメーションとスムーススクロールを抑制します。
+
+<WabiPreview
+  title="スキップリンク（.skip-link）と二重フォーカスリング（プレビュー内をクリックして Tab キーで確認）"
+  height="140px"
+  html={`
+<a href="#main-content" class="skip-link">メインコンテンツへスキップ</a>
+<div id="main-content" class="stack gap-2">
+  <p class="text-sm text-muted mb-0">
+    通常時は視覚的に隠れています。プレビュー領域内をクリックしてから <kbd>Tab</kbd> キーを押すと、左上にスキップリンクと二重フォーカスリングが表示されます。
+  </p>
+  <div class="cluster">
+    <button type="button" class="btn-inline btn-sm">フォーカス確認 1</button>
+    <button type="button" class="btn-inline btn-sm outline">フォーカス確認 2</button>
+  </div>
+</div>
+  `}
+/>
+
+## 2. `axe-core` による自動検証（デモページ）
+
+本リポジトリのレイヤー別デモ（`src/layouts/Layout.astro` / [デモ一覧](/demo/)）では開発・プレビュー時に `axe-core` を自動実行し、ブラウザコンソールにアクセシビリティ違反の有無を出力する仕組みを備えています。

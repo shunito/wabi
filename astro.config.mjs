@@ -33,7 +33,7 @@ export default defineConfig({
           ],
         },
         {
-          label: 'デザイントークン',
+          label: 'デザイントークン (foundation)',
           items: [
             { label: 'カラーパレット', slug: 'tokens/colors' },
             {
@@ -45,7 +45,7 @@ export default defineConfig({
           ],
         },
         {
-          label: 'レイアウト',
+          label: 'レイアウト (layout)',
           items: [
             { label: 'コンテナとセクション', slug: 'layout/container-and-section' },
             { label: 'グリッドシステム (16分割 & Subgrid)', slug: 'layout/grid' },
@@ -53,7 +53,15 @@ export default defineConfig({
           ],
         },
         {
-          label: 'コンテンツ',
+          label: 'アクセシビリティ & 国際化 (a11y / i18n)',
+          items: [
+            { label: 'アクセシビリティ基礎 (a11y)', slug: 'a11y/accessibility' },
+            { label: 'WAI-ARIA APG 対応と参考ヘルパー', slug: 'a11y/apg-guide' },
+            { label: '国際化 (i18n) と RTL', slug: 'a11y/i18n-and-rtl' },
+          ],
+        },
+        {
+          label: 'コンテンツ (contents)',
           items: [
             { label: 'タイポグラフィと文章', slug: 'content/typography' },
             { label: 'ボタン', slug: 'content/buttons' },
@@ -62,7 +70,7 @@ export default defineConfig({
           ],
         },
         {
-          label: 'コンポーネント',
+          label: 'コンポーネント (component)',
           items: [
             { label: 'カード (article.card)', slug: 'components/card' },
             { label: 'アコーディオン・ディスクロージャー', slug: 'components/accordion' },
@@ -78,23 +86,31 @@ export default defineConfig({
             { label: 'タブ (tabs)', slug: 'components/tabs' },
             { label: 'カルーセル (.carousel)', slug: 'components/carousel' },
             { label: 'リスト・ディバイダー・注釈', slug: 'components/lists-and-dividers' },
-            { label: 'プログレスバー (progress)', slug: 'components/progress' },
-          ],
-        },
-        {
-          label: 'ユーティリティ & a11y',
-          items: [
-            { label: 'ユーティリティクラス', slug: 'utilities/utility-classes' },
-            { label: 'ローディングとツールチップ', slug: 'utilities/loading-and-tooltip' },
+            { label: 'プログレス・メーター', slug: 'components/progress' },
             {
-              label: 'アクセシビリティと国際化',
-              slug: 'utilities/accessibility-and-i18n',
+              label: 'APG ウィジェット (Listbox / Toolbar / Tree)',
+              slug: 'components/apg-widgets',
             },
           ],
         },
         {
-          label: 'フルデモ',
-          items: [{ label: 'フルデモページ (/demo)', link: '/demo' }],
+          label: 'ユーティリティ (utilities)',
+          items: [
+            { label: 'サーフェス・色・タイポグラフィ', slug: 'utilities/surface-and-typography' },
+            { label: 'スペーシング・表示・配置', slug: 'utilities/spacing-and-layout' },
+            { label: 'ローディングとツールチップ', slug: 'utilities/loading-and-tooltip' },
+          ],
+        },
+        {
+          label: 'デモ（レイヤー別）',
+          items: [
+            { label: 'レイヤー別デモ一覧 (/demo)', link: '/demo/' },
+            { label: '1-2. foundation / layout', link: '/demo/foundation-layout/' },
+            { label: '3-4. a11y / i18n', link: '/demo/a11y-i18n/' },
+            { label: '5. contents', link: '/demo/contents/' },
+            { label: '6. component', link: '/demo/components/' },
+            { label: '7. utilities', link: '/demo/utilities/' },
+          ],
         },
       ],
     }),

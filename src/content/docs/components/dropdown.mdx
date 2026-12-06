@@ -7,45 +7,52 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
 
 `scss/components/_dropdown.scss` は、`<details class="dropdown">` に加えて、Top Layer と CSS Anchor Positioning を活用した **`[popover].popover-menu`** を提供します。
 
-## 1. モダン Popover メニュー（`[popover].popover-menu`）
+## 1. APG Menu Button（`[popover].popover-menu`）
 
-`popovertarget`（または `commandfor` + `command="toggle-popover"`）で開くメニューは、親要素の `overflow` で切り取られず、画面端では `position-try-fallbacks: flip-block, flip-inline` によって自動的に見切れを回避します。
+アクションを実行するメニューは APG の **Menu Button** パターンに準拠し、トリガーに `aria-haspopup="menu"` / `aria-expanded` / `aria-controls`、ポップオーバーに `role="menu"` と `role="menuitem"`・`role="separator"` を設定します。プレビューおよび `/demo` のキーボード操作（矢印キー・Home/End・先頭文字検索・Esc 閉じ・フォーカス復帰）には参考用の軽量ヘルパー `public/js/wabi-apg.js`（`/js/wabi-apg.js`）を使用しています。
 
 <WabiPreview
-  title="Popover + Anchor Positioning メニュー（.popover-menu）"
-  height="240px"
+  title="APG Menu Button（クリック / ↑↓ / Home / End / Esc 対応）"
+  height="270px"
   html={`
-<button type="button" class="btn-inline with-icon" popovertarget="demo-popover-menu">
-  <span>メニューを開く</span>
+<button
+  type="button"
+  id="demo-menu-btn"
+  class="btn-inline with-icon"
+  aria-haspopup="menu"
+  aria-expanded="false"
+  aria-controls="demo-popover-menu"
+>
+  <span>アクション</span>
   <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="m6 9l6 6l6-6" />
   </svg>
 </button>
 
-<div id="demo-popover-menu" popover class="popover-menu">
-  <ul>
-    <li><a href="#edit">編集する</a></li>
-    <li><a href="#duplicate">複製する</a></li>
-    <li><button type="button" class="danger">削除する</button></li>
-  </ul>
-</div>
+<ul id="demo-popover-menu" role="menu" aria-labelledby="demo-menu-btn" popover="manual" class="popover-menu">
+  <li role="none"><button type="button" role="menuitem" tabindex="-1">編集する</button></li>
+  <li role="none"><button type="button" role="menuitem" tabindex="-1">複製する</button></li>
+  <li role="none"><button type="button" role="menuitem" tabindex="-1" aria-disabled="true">アーカイブ（無効）</button></li>
+  <li role="separator"></li>
+  <li role="none"><button type="button" role="menuitem" tabindex="-1" class="danger">削除する</button></li>
+</ul>
   `}
 />
 
-## 2. フォーム・単独利用（`<details class="dropdown">`）
+## 2. Disclosure 型リンク集（`<details class="dropdown">`）
 
-`summary` の直後に `<ul>` を配置すると、クリックで開閉するドロップダウンリストになります。
+ナビゲーション用のリンク一覧（`<ul><li><a>...</a></li></ul>`）を開閉する場合は、`role="menu"` や `aria-haspopup="listbox"` は付けず、HTML 標準の `<details>` による **Disclosure** として構成します。
 
 <WabiPreview
-  title="単独利用の details.dropdown"
+  title="Disclosure 型の details.dropdown"
   height="240px"
   html={`
 <details class="dropdown">
-  <summary aria-haspopup="listbox">アクションを選択</summary>
+  <summary>ページ内リンクを選択</summary>
   <ul>
-    <li><a href="#edit">編集する</a></li>
-    <li><a href="#duplicate">複製する</a></li>
-    <li><a href="#delete">削除する</a></li>
+    <li><a href="#edit">編集セクションへ</a></li>
+    <li><a href="#duplicate">複製ガイドへ</a></li>
+    <li><a href="#delete">削除手順へ</a></li>
   </ul>
 </details>
   `}
@@ -64,7 +71,7 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
   <ul>
     <li><a href="#about">About</a></li>
     <li class="list">
-      <a href="#menu" aria-haspopup="true">Menu</a>
+      <a href="#menu">Menu</a>
       <ul>
         <li><a href="#item1">Item 1</a></li>
         <li><a href="#item2">Item 2</a></li>
@@ -72,7 +79,7 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
     </li>
     <li>
       <details class="dropdown">
-        <summary aria-haspopup="listbox" role="link">Theme</summary>
+        <summary>Theme</summary>
         <ul>
           <li><a href="#light">Light</a></li>
           <li><a href="#dark">Dark</a></li>
@@ -83,3 +90,8 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
 </nav>
   `}
 />
+
+## APG における使い分けの原則
+
+- **Menu Button（`role="menu"`）**: 「編集」「複製」「削除」などのコマンドを実行する操作メニューに使い、`aria-haspopup="menu"` と矢印キー循環・`Esc` 閉じを組み込みます。
+- **Disclosure（`<details>`）**: ナビゲーション先のリンク集や設定一覧を表示・非表示にするだけであれば `aria-haspopup` や `role="menu"` を付けず、HTML ネイティブの開閉セマンティクスを保ちます。

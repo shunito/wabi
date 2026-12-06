@@ -5,60 +5,73 @@ description: WAI-ARIA Tabs パターンに対応した .tabs / .tabs-pills の�
 
 import WabiPreview from '../../../components/docs/WabiPreview.astro';
 
-`scss/components/_tabs.scss` は `[role="tablist"]`・`[role="tab"]`・`[role="tabpanel"]` に対して、アンダーライン型（既定）とピル型（`.tabs-pills`）のタブスタイルを提供します。横幅が狭い画面では `[role="tablist"]` が自然に横スクロールします。
+`scss/components/_tabs.scss` は `[role="tablist"]`・`[role="tab"]`・`[role="tabpanel"]` に対して、アンダーライン型（既定）・ピル型（`.tabs-pills`）・縦型（`aria-orientation="vertical"`）のタブスタイルを提供します。横幅が狭い画面では水平 `[role="tablist"]` が自然に横スクロールし、プレビューおよび `/demo` のキーボード操作には参考用の軽量ヘルパー `public/js/wabi-apg.js`（`/js/wabi-apg.js`）を組み込んでいます。
 
 <WabiPreview
-  title="タブ（アンダーライン型 ＆ .tabs-pills）"
+  title="APG 準拠タブ（自動・手動アクティベーション / 縦型 / 無効タブ対応）"
   html={`
-<div class="tabs" data-tabs-demo>
-  <div role="tablist" aria-label="概要タブ">
-    <button type="button" role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1">概要</button>
-    <button type="button" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2">トークン</button>
-    <button type="button" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3">アクセシビリティ</button>
+<div class="tabs" data-apg-tabs>
+  <div role="tablist" aria-label="概要タブ（自動切替）">
+    <button type="button" role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1" tabindex="0">概要</button>
+    <button type="button" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" tabindex="-1">トークン</button>
+    <button type="button" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" tabindex="-1">アクセシビリティ</button>
   </div>
-  <div role="tabpanel" id="panel-1" aria-labelledby="tab-1">
-    <p>アンダーライン型の標準タブパネルです。<code>aria-selected="true"</code> と <code>hidden</code> 属性で切り替えます。</p>
+  <div role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0">
+    <p>アンダーライン型の自動アクティベーション例です。左右矢印キー・Home・End でフォーカスと同時に選択が切り替わります。</p>
   </div>
-  <div role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+  <div role="tabpanel" id="panel-2" aria-labelledby="tab-2" tabindex="0" hidden>
     <p>カラー・タイポグラフィ・スペーシングはすべて CSS カスタムプロパティで制御されます。</p>
   </div>
-  <div role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
-    <p>キーボードの左右矢印キー移動や <code>aria-controls</code> / <code>aria-labelledby</code> の紐付けを行ってください。</p>
+  <div role="tabpanel" id="panel-3" aria-labelledby="tab-3" tabindex="0" hidden>
+    <p>選択されていないタブには <code>tabindex="-1"</code>（Roving Tabindex）を設定し、Tab キーは直接パネル本文（<code>tabindex="0"</code>）へ移ります。</p>
   </div>
 </div>
 
-<div class="tabs tabs-pills" data-tabs-demo>
-  <div role="tablist" aria-label="表示切替">
-    <button type="button" role="tab" id="ptab-1" aria-selected="true" aria-controls="ppanel-1">すべて</button>
-    <button type="button" role="tab" id="ptab-2" aria-selected="false" aria-controls="ppanel-2">未読のみ</button>
+<div class="tabs tabs-pills" data-apg-tabs data-activation="manual">
+  <div role="tablist" aria-label="表示切替（手動切替・無効タブあり）">
+    <button type="button" role="tab" id="ptab-1" aria-selected="true" aria-controls="ppanel-1" tabindex="0">すべて</button>
+    <button type="button" role="tab" id="ptab-2" aria-selected="false" aria-controls="ppanel-2" tabindex="-1">未読のみ</button>
+    <button type="button" role="tab" id="ptab-3" aria-selected="false" aria-controls="ppanel-3" tabindex="-1" aria-disabled="true">アーカイブ（無効）</button>
+    <button type="button" role="tab" id="ptab-4" aria-selected="false" aria-controls="ppanel-4" tabindex="-1">設定</button>
   </div>
-  <div role="tabpanel" id="ppanel-1" aria-labelledby="ptab-1">
-    <p>ピル型（<code>.tabs.tabs-pills</code>）のタブパネルです。</p>
+  <div role="tabpanel" id="ppanel-1" aria-labelledby="ptab-1" tabindex="0">
+    <p>ピル型の手動アクティベーション例です。矢印キーでフォーカス移動し、Enter / Space キーで切り替えます（無効タブはスキップします）。</p>
   </div>
-  <div role="tabpanel" id="ppanel-2" aria-labelledby="ptab-2" hidden>
+  <div role="tabpanel" id="ppanel-2" aria-labelledby="ptab-2" tabindex="0" hidden>
     <p>未読アイテムのフィルタ表示例です。</p>
   </div>
+  <div role="tabpanel" id="ppanel-3" aria-labelledby="ptab-3" tabindex="0" hidden>
+    <p>無効タブのパネルです。</p>
+  </div>
+  <div role="tabpanel" id="ppanel-4" aria-labelledby="ptab-4" tabindex="0" hidden>
+    <p>通知や表示条件の設定パネルです。</p>
+  </div>
 </div>
 
-<script>
-  document.querySelectorAll('[data-tabs-demo]').forEach((root) => {
-    const tabs = root.querySelectorAll('[role="tab"]');
-    const panels = root.querySelectorAll('[role="tabpanel"]');
-    tabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
-        panels.forEach((p) => {
-          p.hidden = p.id !== tab.getAttribute('aria-controls');
-        });
-      });
-    });
-  });
-</script>
+<div class="tabs" data-apg-tabs>
+  <div role="tablist" aria-label="縦型ナビゲーションタブ" aria-orientation="vertical">
+    <button type="button" role="tab" id="vtab-1" aria-selected="true" aria-controls="vpanel-1" tabindex="0">基本設定</button>
+    <button type="button" role="tab" id="vtab-2" aria-selected="false" aria-controls="vpanel-2" tabindex="-1">セキュリティ</button>
+    <button type="button" role="tab" id="vtab-3" aria-selected="false" aria-controls="vpanel-3" tabindex="-1">通知</button>
+  </div>
+  <div>
+    <div role="tabpanel" id="vpanel-1" aria-labelledby="vtab-1" tabindex="0">
+      <p><code>aria-orientation="vertical"</code> を指定した縦型タブです。上下矢印キー（↑/↓）で移動できます。</p>
+    </div>
+    <div role="tabpanel" id="vpanel-2" aria-labelledby="vtab-2" tabindex="0" hidden>
+      <p>パスキー・二要素認証などのセキュリティ設定パネルです。</p>
+    </div>
+    <div role="tabpanel" id="vpanel-3" aria-labelledby="vtab-3" tabindex="0" hidden>
+      <p>メールおよびプッシュ通知の設定パネルです。</p>
+    </div>
+  </div>
+</div>
   `}
 />
 
 ## アクセシビリティの要点
 
-- `[role="tablist"]` には `aria-label`（または `aria-labelledby`）を付けます。
+- `[role="tablist"]` には `aria-label`（または `aria-labelledby`）、縦並びにする場合は `aria-orientation="vertical"` を付けます。
+- **Roving Tabindex**: 選択中タブに `tabindex="0"`、非選択タブに `tabindex="-1"` を設定し、Tab キー 1 回で選択中タブから `[role="tabpanel"]`（`tabindex="0"`）へ移動できるようにします。
 - 各 `[role="tab"]` に `aria-controls` と `aria-selected` を設定し、対応する `[role="tabpanel"]` には `aria-labelledby` と非表示時の `hidden` 属性を設定します。
-- 実サイトでキーボード操作（左右矢印キー・Home/End キー）を実装する場合は [WAI-ARIA APG Tabs Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) に準拠してください。
+- キーボード操作（水平時は `←`/`→`、垂直時は `↑`/`↓`、`Home`/`End`、手動アクティベーション時は `Enter`/`Space`）は [WAI-ARIA APG Tabs Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) に準拠しています。

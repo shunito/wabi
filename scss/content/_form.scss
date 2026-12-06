@@ -114,8 +114,7 @@
   // ––––––––––––––––––––
 
   // Force consistent height for single-line form controls
-  input:not([type="checkbox"], [type="radio"], [type="range"]),
-  select {
+  :where(input:not([type="checkbox"], [type="radio"], [type="range"]), select) {
     height: calc((1rem * 1.4) + (var(--form-element-spacing-vertical) * 2) + (var(--border-width) * 2));
     line-height: 1.4;
   }
@@ -137,16 +136,12 @@
   }
 
   // Blocks, 100%
-  input:not([type="checkbox"], [type="radio"]),
-  select,
-  textarea {
+  :where(input:not([type="checkbox"], [type="radio"]), select, textarea) {
     width: 100%;
   }
 
   // Reset appearance (Not Checkboxes, Radios, Range and File)
-  input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]),
-  select,
-  textarea {
+  :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), select, textarea) {
     padding: var(--form-element-spacing-vertical)
       var(--form-element-spacing-horizontal);
     appearance: none;
@@ -307,9 +302,7 @@
   }
 
   // Margin bottom (Not Checkboxes and Radios)
-  input:not([type="checkbox"], [type="radio"]),
-  select,
-  textarea {
+  :where(input:not([type="checkbox"], [type="radio"]), select, textarea) {
     margin-bottom: var(--spacing);
   }
 
@@ -629,6 +622,7 @@
     border: 0;
     border-radius: var(--border-radius);
     box-shadow: none;
+    transition: transform var(--transition);
 
     &:active,
     &:focus {
@@ -642,6 +636,10 @@
     &:focus-visible {
       background-color: color-mix(in oklch, var(--color-sumi) 10%, transparent);
     }
+  }
+
+  .combobox:has([role="combobox"][aria-expanded="true"]) .combobox-toggle {
+    transform: rotate(180deg);
   }
 
   .combobox-listbox {
@@ -689,6 +687,12 @@
         background-color: var(--dropdown-hover-background-color);
       }
 
+      &[aria-disabled="true"] {
+        color: var(--muted-color);
+        cursor: not-allowed;
+        opacity: 0.45;
+      }
+
       &[aria-selected="true"] {
         font-weight: var(--font-bold-weight);
         color: var(--primary-text);
@@ -707,6 +711,12 @@
           mask-size: contain;
         }
       }
+    }
+
+    .combobox-empty {
+      padding: 0.5rem 0.875rem;
+      font-size: 0.875rem;
+      color: var(--muted-color);
     }
   }
 }

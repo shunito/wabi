@@ -218,12 +218,24 @@
     margin-bottom: var(--spacing);
   }
 
+  // APG Menu Button trigger icon rotation
+  [aria-haspopup="menu"] {
+    .icon {
+      transition: transform var(--transition);
+    }
+
+    &[aria-expanded="true"] .icon {
+      transform: rotate(180deg);
+    }
+  }
+
   // Modern Popover Menu ([popover].popover-menu)
   [popover].popover-menu {
     min-inline-size: 12rem;
     padding: 0.375rem;
     margin: 0;
     color: var(--dropdown-color);
+    list-style: none;
     background-color: var(--dropdown-background-color);
     border: var(--border-width) solid var(--dropdown-border-color);
     border-radius: var(--border-radius);
@@ -240,10 +252,21 @@
 
     li {
       margin: 0;
+      list-style: none;
+    }
+
+    [role="separator"] {
+      block-size: 0;
+      margin: 0.3rem 0.25rem;
+      border: 0;
+      border-top: var(--border-width) solid var(--border-subtle);
     }
 
     a,
-    button {
+    button,
+    [role="menuitem"],
+    [role="menuitemcheckbox"],
+    [role="menuitemradio"] {
       display: flex;
       gap: 0.5rem;
       align-items: center;
@@ -269,6 +292,18 @@
 
       &:focus {
         box-shadow: none;
+      }
+
+      &[aria-disabled="true"] {
+        color: var(--muted-color);
+        cursor: not-allowed;
+        opacity: 0.45;
+
+        &:hover,
+        &:focus-visible {
+          color: var(--muted-color);
+          background-color: transparent;
+        }
       }
 
       &.danger {

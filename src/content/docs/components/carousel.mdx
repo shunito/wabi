@@ -18,7 +18,7 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
   html={`
 <div class="carousel" role="region" aria-roledescription="carousel" aria-label="注目トピック">
   <ul class="carousel-track carousel-multi">
-    <li class="carousel-slide">
+    <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 / 3">
       <article class="card">
         <figure class="media" style="margin-bottom: 0.75rem;">
           <img src="/img/aleksandar-jason-a562ZEFKW8I-unsplash-2000x1000.jpg" class="aspect-16-9" alt="スライド1の画像" />
@@ -30,7 +30,7 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
         </div>
       </article>
     </li>
-    <li class="carousel-slide">
+    <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 / 3">
       <article class="card">
         <figure class="media" style="margin-bottom: 0.75rem;">
           <img src="/img/aleksandar-jason-a562ZEFKW8I-unsplash-2000x1000.jpg" class="aspect-16-9" alt="スライド2の画像" />
@@ -42,7 +42,7 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
         </div>
       </article>
     </li>
-    <li class="carousel-slide">
+    <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 / 3">
       <article class="card">
         <figure class="media" style="margin-bottom: 0.75rem;">
           <img src="/img/aleksandar-jason-a562ZEFKW8I-unsplash-2000x1000.jpg" class="aspect-16-9" alt="スライド3の画像" />
@@ -68,13 +68,13 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
   html={`
 <div class="carousel carousel-native" role="region" aria-roledescription="carousel" aria-label="ギャラリー">
   <ul class="carousel-track">
-    <li id="slide-1" class="carousel-slide">
+    <li id="slide-1" class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 / 2">
       <figure class="media">
         <img src="/img/aleksandar-jason-a562ZEFKW8I-unsplash-2000x1000.jpg" class="aspect-16-9" alt="風景写真 1" />
         <figcaption>スライド 1: 静かな景観のサンプル</figcaption>
       </figure>
     </li>
-    <li id="slide-2" class="carousel-slide">
+    <li id="slide-2" class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 / 2">
       <figure class="media">
         <img src="/img/aleksandar-jason-a562ZEFKW8I-unsplash-2000x1000.jpg" class="aspect-16-9" alt="風景写真 2" />
         <figcaption>スライド 2: CSS Scroll Snap による滑らかな切替</figcaption>

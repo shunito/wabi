@@ -22,6 +22,7 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
 <dialog id="modal-demo" closedby="any" aria-labelledby="modal-demo-title">
   <article class="modal">
     <header>
+      <h3 id="modal-demo-title">操作の確認</h3>
       <button
         type="button"
         class="close"
@@ -29,7 +30,6 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
         commandfor="modal-demo"
         command="close"
       ></button>
-      <h3 id="modal-demo-title">操作の確認</h3>
     </header>
     <p>変更内容を保存しますか？外側クリックまたは Esc キーでも閉じられます。</p>
     <footer>
@@ -41,8 +41,50 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
   `}
 />
 
-## 旧ブラウザ対応とフォールバック
+## Alert Dialog（`role="alertdialog"` + `closedby="none"`）
+
+データの削除など取り消せない破壊的操作の確認には APG の **Alert Dialog** パターンを使います。外側クリックによる誤閉じを防ぐため `closedby="none"` とし、`aria-describedby` で説明文を関連付け、安全側の「キャンセル」ボタンに `autofocus` を配置します。
+
+<WabiPreview
+  title="Alert Dialog（role='alertdialog' + closedby='none'）"
+  height="320px"
+  html={`
+<button type="button" class="danger btn-inline" commandfor="alertdialog-demo" command="show-modal">
+  プロジェクトを削除…
+</button>
+
+<dialog
+  id="alertdialog-demo"
+  role="alertdialog"
+  closedby="none"
+  aria-labelledby="alertdialog-title"
+  aria-describedby="alertdialog-desc"
+>
+  <article class="modal">
+    <header>
+      <h3 id="alertdialog-title">プロジェクトの削除</h3>
+    </header>
+    <p id="alertdialog-desc">
+      この操作は元に戻せません。関連する設定と履歴データがすべて完全に削除されます。本当に削除しますか？
+    </p>
+    <footer>
+      <button type="button" class="secondary" autofocus commandfor="alertdialog-demo" command="close">
+        キャンセル
+      </button>
+      <button type="button" class="danger" commandfor="alertdialog-demo" command="close">
+        削除する
+      </button>
+    </footer>
+  </article>
+</dialog>
+  `}
+/>
+
+## 旧ブラウザ対応とアクセシビリティ要件
 
 - **Invoker Commands 未対応の旧ブラウザ**: `if (!('commandForElement' in HTMLButtonElement.prototype)) import('invokers-polyfill');` のように機能検出でポリフィルを条件ロードしてください。
 - **`<form>` 内にボタンを置く場合**: `commandfor` を持つボタンには必ず `type="button"` を明記してください。
-- **アクセシビリティ**: `<dialog>` に `aria-labelledby` を設定し、閉じるボタン `.close` には必ず `aria-label` を付与します。
+- **DOM 順序とフォーカス**: `<header>` 内では見出し（`<h3>` 等）を先、閉じるボタン（`.close`）を後に記述し、視覚順序とキーボード移動順を一致させてください。
+- **Dialog と Alert Dialog の使い分け**:
+  - 通常ダイアログ: `aria-labelledby` を設定し、`closedby="any"` で外側クリック / `Esc` 終了を許可します。
+  - Alert Dialog: `role="alertdialog"` と説明文用の `aria-describedby` を設定し、`closedby="none"` で誤閉じを防いだうえで安全側の操作（例：「キャンセル」）に初期フォーカスを置きます。

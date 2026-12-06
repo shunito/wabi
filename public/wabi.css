@@ -2131,6 +2131,151 @@
     opacity: 0.5;
     pointer-events: none;
   }
+  :where(button,
+  [type=submit],
+  [type=button],
+  [type=reset],
+  [role=button])[aria-disabled=true] {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  button[aria-pressed=true]:not(.does-not-exist), [role=button][aria-pressed=true] {
+    --background-color: var(--primary-hover);
+    --border-color: var(--primary-hover);
+    --box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.24);
+  }
+  button.secondary[aria-pressed=true]:not(.does-not-exist), .secondary[role=button][aria-pressed=true] {
+    --background-color: var(--secondary-hover);
+    --border-color: var(--secondary-hover);
+  }
+  button.contrast[aria-pressed=true]:not(.does-not-exist), .contrast[role=button][aria-pressed=true] {
+    --background-color: var(--contrast-hover);
+    --border-color: var(--contrast-hover);
+  }
+  button.danger[aria-pressed=true]:not(.does-not-exist), .danger[role=button][aria-pressed=true] {
+    --background-color: var(--danger-hover);
+    --border-color: var(--danger-hover);
+  }
+  button.outline[aria-pressed=true]:not(.does-not-exist), button.ghost[aria-pressed=true]:not(.does-not-exist), .outline[role=button][aria-pressed=true], .ghost[role=button][aria-pressed=true] {
+    --background-color: var(--primary);
+    --border-color: var(--primary);
+    --color: var(--primary-inverse);
+  }
+  button.outline[aria-pressed=true]:not(.does-not-exist):active {
+    --background-color: var(--primary-hover);
+    --border-color: var(--primary-hover);
+    --color: var(--primary-inverse);
+  }
+  button.ghost[aria-pressed=true]:not(.does-not-exist):active {
+    --background-color: var(--primary-hover);
+    --border-color: var(--primary-hover);
+    --color: var(--primary-inverse);
+  }
+  .outline[role=button][aria-pressed=true]:active {
+    --background-color: var(--primary-hover);
+    --border-color: var(--primary-hover);
+    --color: var(--primary-inverse);
+  }
+  .ghost[role=button][aria-pressed=true]:active {
+    --background-color: var(--primary-hover);
+    --border-color: var(--primary-hover);
+    --color: var(--primary-inverse);
+  }
+  button.outline[aria-pressed=true]:not(.does-not-exist):hover, button.outline[aria-pressed=true]:not(.does-not-exist):focus, button.ghost[aria-pressed=true]:not(.does-not-exist):hover, button.ghost[aria-pressed=true]:not(.does-not-exist):focus, .outline[role=button][aria-pressed=true]:hover, .outline[role=button][aria-pressed=true]:focus, .ghost[role=button][aria-pressed=true]:hover, .ghost[role=button][aria-pressed=true]:focus {
+    --background-color: var(--primary-hover);
+    --border-color: var(--primary-hover);
+    --color: var(--primary-inverse);
+  }
+  button.outline.secondary[aria-pressed=true]:not(.does-not-exist), button.ghost.secondary[aria-pressed=true]:not(.does-not-exist), .outline.secondary[role=button][aria-pressed=true], .ghost.secondary[role=button][aria-pressed=true] {
+    --background-color: var(--secondary);
+    --border-color: var(--secondary);
+    --color: var(--secondary-inverse);
+  }
+  button.outline.secondary[aria-pressed=true]:not(.does-not-exist):active {
+    --background-color: var(--secondary-hover);
+    --border-color: var(--secondary-hover);
+    --color: var(--secondary-inverse);
+  }
+  button.ghost.secondary[aria-pressed=true]:not(.does-not-exist):active {
+    --background-color: var(--secondary-hover);
+    --border-color: var(--secondary-hover);
+    --color: var(--secondary-inverse);
+  }
+  .outline.secondary[role=button][aria-pressed=true]:active {
+    --background-color: var(--secondary-hover);
+    --border-color: var(--secondary-hover);
+    --color: var(--secondary-inverse);
+  }
+  .ghost.secondary[role=button][aria-pressed=true]:active {
+    --background-color: var(--secondary-hover);
+    --border-color: var(--secondary-hover);
+    --color: var(--secondary-inverse);
+  }
+  button.outline.secondary[aria-pressed=true]:not(.does-not-exist):hover, button.outline.secondary[aria-pressed=true]:not(.does-not-exist):focus, button.ghost.secondary[aria-pressed=true]:not(.does-not-exist):hover, button.ghost.secondary[aria-pressed=true]:not(.does-not-exist):focus, .outline.secondary[role=button][aria-pressed=true]:hover, .outline.secondary[role=button][aria-pressed=true]:focus, .ghost.secondary[role=button][aria-pressed=true]:hover, .ghost.secondary[role=button][aria-pressed=true]:focus {
+    --background-color: var(--secondary-hover);
+    --border-color: var(--secondary-hover);
+    --color: var(--secondary-inverse);
+  }
+  button.outline.contrast[aria-pressed=true]:not(.does-not-exist), button.ghost.contrast[aria-pressed=true]:not(.does-not-exist), .outline.contrast[role=button][aria-pressed=true], .ghost.contrast[role=button][aria-pressed=true] {
+    --background-color: var(--contrast);
+    --border-color: var(--contrast);
+    --color: var(--contrast-inverse);
+  }
+  button.outline.contrast[aria-pressed=true]:not(.does-not-exist):active {
+    --background-color: var(--contrast-hover);
+    --border-color: var(--contrast-hover);
+    --color: var(--contrast-inverse);
+  }
+  button.ghost.contrast[aria-pressed=true]:not(.does-not-exist):active {
+    --background-color: var(--contrast-hover);
+    --border-color: var(--contrast-hover);
+    --color: var(--contrast-inverse);
+  }
+  .outline.contrast[role=button][aria-pressed=true]:active {
+    --background-color: var(--contrast-hover);
+    --border-color: var(--contrast-hover);
+    --color: var(--contrast-inverse);
+  }
+  .ghost.contrast[role=button][aria-pressed=true]:active {
+    --background-color: var(--contrast-hover);
+    --border-color: var(--contrast-hover);
+    --color: var(--contrast-inverse);
+  }
+  button.outline.contrast[aria-pressed=true]:not(.does-not-exist):hover, button.outline.contrast[aria-pressed=true]:not(.does-not-exist):focus, button.ghost.contrast[aria-pressed=true]:not(.does-not-exist):hover, button.ghost.contrast[aria-pressed=true]:not(.does-not-exist):focus, .outline.contrast[role=button][aria-pressed=true]:hover, .outline.contrast[role=button][aria-pressed=true]:focus, .ghost.contrast[role=button][aria-pressed=true]:hover, .ghost.contrast[role=button][aria-pressed=true]:focus {
+    --background-color: var(--contrast-hover);
+    --border-color: var(--contrast-hover);
+    --color: var(--contrast-inverse);
+  }
+  button.outline.danger[aria-pressed=true]:not(.does-not-exist), button.ghost.danger[aria-pressed=true]:not(.does-not-exist), .outline.danger[role=button][aria-pressed=true], .ghost.danger[role=button][aria-pressed=true] {
+    --background-color: var(--danger);
+    --border-color: var(--danger);
+    --color: var(--danger-inverse);
+  }
+  button.outline.danger[aria-pressed=true]:not(.does-not-exist):active {
+    --background-color: var(--danger-hover);
+    --border-color: var(--danger-hover);
+    --color: var(--danger-inverse);
+  }
+  button.ghost.danger[aria-pressed=true]:not(.does-not-exist):active {
+    --background-color: var(--danger-hover);
+    --border-color: var(--danger-hover);
+    --color: var(--danger-inverse);
+  }
+  .outline.danger[role=button][aria-pressed=true]:active {
+    --background-color: var(--danger-hover);
+    --border-color: var(--danger-hover);
+    --color: var(--danger-inverse);
+  }
+  .ghost.danger[role=button][aria-pressed=true]:active {
+    --background-color: var(--danger-hover);
+    --border-color: var(--danger-hover);
+    --color: var(--danger-inverse);
+  }
+  button.outline.danger[aria-pressed=true]:not(.does-not-exist):hover, button.outline.danger[aria-pressed=true]:not(.does-not-exist):focus, button.ghost.danger[aria-pressed=true]:not(.does-not-exist):hover, button.ghost.danger[aria-pressed=true]:not(.does-not-exist):focus, .outline.danger[role=button][aria-pressed=true]:hover, .outline.danger[role=button][aria-pressed=true]:focus, .ghost.danger[role=button][aria-pressed=true]:hover, .ghost.danger[role=button][aria-pressed=true]:focus {
+    --background-color: var(--danger-hover);
+    --border-color: var(--danger-hover);
+    --color: var(--danger-inverse);
+  }
   .btn-xs {
     padding: calc(0.5rem * 0.45) calc(1rem * 0.75);
     padding: calc(var(--form-element-spacing-vertical) * 0.45) calc(var(--form-element-spacing-horizontal) * 0.75);
@@ -2420,8 +2565,7 @@
     padding: 0;
     border-width: 0;
   }
-  input:not([type=checkbox]):not([type=radio]):not([type=range]),
-  select {
+  :where(input:not([type=checkbox]):not([type=radio]):not([type=range]), select) {
     height: calc(1.4rem + 0.5rem * 2 + 1px * 2);
     height: calc(1.4rem + var(--form-element-spacing-vertical) * 2 + var(--border-width) * 2);
     line-height: 1.4;
@@ -2441,14 +2585,10 @@
     font-weight: 400;
     font-weight: var(--form-label-font-weight, var(--font-weight));
   }
-  input:not([type=checkbox]):not([type=radio]),
-  select,
-  textarea {
+  :where(input:not([type=checkbox]):not([type=radio]), select, textarea) {
     width: 100%;
   }
-  input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),
-  select,
-  textarea {
+  :where(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]), select, textarea) {
     padding: 0.5rem 1rem;
     padding: var(--form-element-spacing-vertical) var(--form-element-spacing-horizontal);
     -webkit-appearance: none;
@@ -2606,9 +2746,7 @@
     color: var(--form-element-placeholder-color);
     opacity: 1;
   }
-  input:not([type=checkbox]):not([type=radio]),
-  select,
-  textarea {
+  :where(input:not([type=checkbox]):not([type=radio]), select, textarea) {
     margin-bottom: 0.5rem;
     margin-bottom: var(--spacing);
   }
@@ -2911,6 +3049,8 @@
     box-shadow: none;
     color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
     color: var(--sumi-text);
+    transition: transform 0.2s ease-in-out;
+    transition: transform var(--transition);
   }
   .combobox-toggle:active, .combobox-toggle:focus {
     border: 0;
@@ -2928,6 +3068,9 @@
     background-color: color-mix(in oklch, var(--color-sumi) 10%, transparent);
   }
 }
+  .combobox:has([role=combobox][aria-expanded=true]) .combobox-toggle {
+    transform: rotate(180deg);
+  }
   .combobox-listbox {
     display: flex;
     z-index: 40;
@@ -2982,6 +3125,12 @@
     background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
     background-color: var(--dropdown-hover-background-color);
   }
+  .combobox-listbox [role=option][aria-disabled=true] {
+    color: light-dark(oklch(35% 0.016 240deg), oklch(86% 0.01 240deg));
+    color: var(--muted-color);
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
   .combobox-listbox [role=option][aria-selected=true] {
     background-color: color-mix(in oklch, light-dark(oklch(41% 0.12 215deg), oklch(83% 0.085 215deg)) 11%, transparent);
     background-color: var(--primary-subtle);
@@ -3006,6 +3155,12 @@
             mask-position: center;
     -webkit-mask-size: contain;
             mask-size: contain;
+  }
+  .combobox-listbox .combobox-empty {
+    padding: 0.5rem 0.875rem;
+    color: light-dark(oklch(35% 0.016 240deg), oklch(86% 0.01 240deg));
+    color: var(--muted-color);
+    font-size: 0.875rem;
   }
 }
 /**
@@ -3055,7 +3210,7 @@
     margin-bottom: 0;
     cursor: pointer;
   }
-  [type=checkbox]:indeterminate {
+  [type=checkbox]:indeterminate, [type=checkbox][aria-checked=mixed] {
     --background-color: var(--primary);
     --border-color: var(--primary);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(255, 255, 255)' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E");
@@ -3072,7 +3227,8 @@
     border-width: 0.35em;
     background-image: none;
   }
-  .switch[type=checkbox] {
+  .switch[type=checkbox],
+  [type=checkbox][role=switch] {
     --background-color: var(--switch-background-color);
     --border-color: var(--switch-background-color);
     --color: var(--switch-color);
@@ -3085,15 +3241,18 @@
     background-color: var(--background-color);
     line-height: 1.25em;
   }
-  .switch[type=checkbox]:focus {
+  .switch[type=checkbox]:focus,
+  [type=checkbox][role=switch]:focus {
     --background-color: var(--switch-background-color);
     --border-color: var(--switch-background-color);
   }
-  .switch[type=checkbox]:checked {
+  .switch[type=checkbox]:checked,
+  [type=checkbox][role=switch]:checked {
     --background-color: var(--switch-checked-background-color);
     --border-color: var(--switch-checked-background-color);
   }
-  .switch[type=checkbox]::before {
+  .switch[type=checkbox]::before,
+  [type=checkbox][role=switch]::before {
     display: block;
     width: calc(1.25em - 1px * 2);
     width: calc(1.25em - var(--border-width) * 2);
@@ -3103,14 +3262,85 @@
     background-color: var(--color);
     content: "";
   }
-  .switch[type=checkbox]:checked {
+  .switch[type=checkbox]:checked,
+  [type=checkbox][role=switch]:checked {
     background-image: none;
   }
-  .switch[type=checkbox]:checked::before {
+  .switch[type=checkbox]:checked::before,
+  [type=checkbox][role=switch]:checked::before {
     margin-left: calc(1.125em - 1px);
     margin-left: calc(1.125em - var(--border-width));
     margin-inline-start: calc(1.125em - 1px);
     margin-inline-start: calc(1.125em - var(--border-width));
+  }
+  button[role=switch] {
+    display: inline-flex;
+    position: relative;
+    align-items: center;
+    width: auto;
+    margin: 0;
+    padding-top: 0.25rem;
+    padding-right: 0;
+    padding-bottom: 0.25rem;
+    padding-left: 3rem;
+    gap: 0.6rem;
+    border: 0;
+    background-color: transparent;
+    box-shadow: none;
+    color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
+    color: var(--sumi-text);
+    font-weight: 400;
+    font-weight: var(--font-weight);
+    text-align: left;
+  }
+  button[role=switch]:active {
+    border: 0;
+    background-color: transparent;
+    box-shadow: none;
+    color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
+    color: var(--sumi-text);
+  }
+  button[role=switch]:hover, button[role=switch]:focus {
+    border: 0;
+    background-color: transparent;
+    box-shadow: none;
+    color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
+    color: var(--sumi-text);
+  }
+  button[role=switch]::before {
+    position: absolute;
+    left: 0;
+    width: 2.5rem;
+    height: 1.375rem;
+    border-radius: 9999px;
+    background-color: light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    background-color: var(--switch-background-color);
+    content: "";
+    transition: background-color 0.2s ease-in-out;
+    transition: background-color var(--transition);
+  }
+  button[role=switch]::after {
+    position: absolute;
+    left: 0.15rem;
+    width: 1.075rem;
+    height: 1.075rem;
+    border-radius: 50%;
+    background-color: light-dark(oklch(100% 0 none), oklch(18% 0.05 215deg));
+    background-color: var(--switch-color);
+    content: "";
+    transition: transform 0.2s ease-in-out;
+    transition: transform var(--transition);
+  }
+  button[role=switch][aria-checked=true]::before {
+    background-color: light-dark(oklch(41% 0.12 215deg), oklch(83% 0.085 215deg));
+    background-color: var(--switch-checked-background-color);
+  }
+  button[role=switch][aria-checked=true]::after {
+    transform: translateX(1.125rem);
+  }
+  button[role=switch][aria-disabled=true], button[role=switch]:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
   }
   [type=checkbox][aria-invalid=false],
   [type=checkbox]:checked[aria-invalid=false],
@@ -4511,6 +4741,10 @@ dialog article.modal .close:hover, dialog article.modal .close:focus-visible {
   dialog:not([open]), dialog[open=false] {
     display: none;
   }
+  dialog[role=alertdialog] article.modal {
+    border-top: 3px solid light-dark(oklch(45% 0.175 25deg), oklch(73% 0.145 25deg));
+    border-top: 3px solid var(--danger);
+  }
   @media (prefers-reduced-motion: no-preference) {
     dialog:not(.drawer) {
       transform: scale(0.96) translateY(0.5rem);
@@ -5409,8 +5643,7 @@ ol.stepper > li.is-complete::after {
     background-color: transparent;
     color: light-dark(oklch(35% 0.016 240deg), oklch(86% 0.01 240deg));
     color: var(--muted-color);
-    font-weight: 400;
-    font-weight: var(--font-weight);
+    font-weight: 500;
     line-height: 1.4;
     white-space: nowrap;
     cursor: pointer;
@@ -5426,11 +5659,49 @@ ol.stepper > li.is-complete::after {
     border-bottom-color: var(--primary);
     color: light-dark(oklch(41% 0.12 215deg), oklch(83% 0.085 215deg));
     color: var(--primary);
-    font-weight: 600;
-    font-weight: var(--font-bold-weight);
   }
   .tabs [role=tab]:focus {
     box-shadow: none;
+  }
+  .tabs [role=tab][aria-disabled=true], .tabs [role=tab]:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+  .tabs [role=tab][aria-disabled=true]:hover, .tabs [role=tab]:disabled:hover {
+    background-color: transparent;
+    color: light-dark(oklch(35% 0.016 240deg), oklch(86% 0.01 240deg));
+    color: var(--muted-color);
+  }
+  .tabs:has(> [role=tablist][aria-orientation=vertical]) {
+    display: grid;
+    grid-template-columns: minmax(10rem, auto) 1fr;
+    grid-gap: calc(0.5rem * 2.5);
+    grid-gap: var(--block-spacing-horizontal);
+    align-items: start;
+    gap: calc(0.5rem * 2.5);
+    gap: var(--block-spacing-horizontal);
+  }
+  @media (max-width: 575px) {
+    .tabs:has(> [role=tablist][aria-orientation=vertical]) {
+      grid-template-columns: 1fr;
+    }
+  }
+  .tabs [role=tablist][aria-orientation=vertical] {
+    flex-direction: column;
+    border-right: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border-right: var(--border-width) solid var(--border-color);
+    border-bottom: 0;
+  }
+  .tabs [role=tablist][aria-orientation=vertical] [role=tab] {
+    justify-content: flex-start;
+    border-right: 2px solid transparent;
+    border-bottom: 0;
+    border-radius: 0.25rem 0 0 0.25rem;
+    border-radius: var(--border-radius) 0 0 var(--border-radius);
+  }
+  .tabs [role=tablist][aria-orientation=vertical] [role=tab][aria-selected=true] {
+    border-right-color: light-dark(oklch(41% 0.12 215deg), oklch(83% 0.085 215deg));
+    border-right-color: var(--primary);
   }
   .tabs.tabs-pills [role=tablist] {
     padding-bottom: 0.5rem;
@@ -5456,6 +5727,8 @@ ol.stepper > li.is-complete::after {
     padding-top: var(--block-spacing-vertical);
     padding-bottom: 0.5rem;
     padding-bottom: var(--block-spacing-vertical);
+    border-radius: 0.25rem;
+    border-radius: var(--border-radius);
   }
   .tabs [role=tabpanel][hidden] {
     display: none;
@@ -5831,6 +6104,89 @@ ol.stepper > li.is-complete::after {
       background-position: -200% 0;
     }
   }
+  meter {
+    display: inline-block;
+    width: 100%;
+    height: 0.625rem;
+    margin-bottom: calc(0.5rem * 0.5);
+    margin-bottom: calc(var(--spacing) * 0.5);
+    overflow: hidden;
+    vertical-align: baseline;
+    -webkit-appearance: none;
+       -moz-appearance: none;
+            appearance: none;
+    border: 0;
+    border-radius: 9999px;
+    background-color: light-dark(oklch(93% 0.008 240deg), oklch(26% 0.014 240deg));
+    background-color: var(--progress-background-color);
+  }
+  meter::-webkit-meter-bar {
+    border: 0;
+    border-radius: 9999px;
+    background: light-dark(oklch(93% 0.008 240deg), oklch(26% 0.014 240deg));
+    background: var(--progress-background-color);
+  }
+  meter::-webkit-meter-optimum-value {
+    border-radius: 9999px;
+    background-color: light-dark(oklch(43% 0.12 150deg), oklch(76% 0.13 150deg));
+    background-color: var(--success);
+  }
+  meter::-webkit-meter-suboptimum-value {
+    border-radius: 9999px;
+    background-color: light-dark(oklch(54% 0.13 80deg), oklch(83% 0.145 80deg));
+    background-color: var(--warning);
+  }
+  meter::-webkit-meter-even-less-good-value {
+    border-radius: 9999px;
+    background-color: light-dark(oklch(45% 0.175 25deg), oklch(73% 0.145 25deg));
+    background-color: var(--danger);
+  }
+  meter::-moz-meter-bar {
+    border-radius: 9999px;
+    background-color: light-dark(oklch(43% 0.12 150deg), oklch(76% 0.13 150deg));
+    background-color: var(--success);
+  }
+  meter:-moz-meter-sub-optimum::-moz-meter-bar {
+    background-color: light-dark(oklch(54% 0.13 80deg), oklch(83% 0.145 80deg));
+    background-color: var(--warning);
+  }
+  meter:-moz-meter-sub-sub-optimum::-moz-meter-bar {
+    background-color: light-dark(oklch(45% 0.175 25deg), oklch(73% 0.145 25deg));
+    background-color: var(--danger);
+  }
+  [role=meter] {
+    position: relative;
+    width: 100%;
+    height: 0.625rem;
+    margin-bottom: calc(0.5rem * 0.5);
+    margin-bottom: calc(var(--spacing) * 0.5);
+    overflow: hidden;
+    border-radius: 9999px;
+    background-color: light-dark(oklch(93% 0.008 240deg), oklch(26% 0.014 240deg));
+    background-color: var(--progress-background-color);
+  }
+  [role=meter] .meter-bar {
+    display: block;
+    width: 0%;
+    width: var(--meter-value, 0%);
+    height: 100%;
+    border-radius: 9999px;
+    background-color: light-dark(oklch(41% 0.12 215deg), oklch(83% 0.085 215deg));
+    background-color: var(--primary);
+    transition: width 0.25s ease;
+  }
+  [role=meter].meter-success .meter-bar, [role=meter].koke .meter-bar {
+    background-color: light-dark(oklch(43% 0.12 150deg), oklch(76% 0.13 150deg));
+    background-color: var(--success);
+  }
+  [role=meter].meter-warning .meter-bar, [role=meter].kuchiba .meter-bar {
+    background-color: light-dark(oklch(54% 0.13 80deg), oklch(83% 0.145 80deg));
+    background-color: var(--warning);
+  }
+  [role=meter].meter-danger .meter-bar, [role=meter].akane .meter-bar {
+    background-color: light-dark(oklch(45% 0.175 25deg), oklch(73% 0.145 25deg));
+    background-color: var(--danger);
+  }
 }
 /**
  * Dropdown (details.dropdown, li.list, [popover].popover-menu)
@@ -6036,6 +6392,13 @@ ol.stepper > li.is-complete::after {
     margin-bottom: 0.5rem;
     margin-bottom: var(--spacing);
   }
+  [aria-haspopup=menu] .icon {
+    transition: transform 0.2s ease-in-out;
+    transition: transform var(--transition);
+  }
+  [aria-haspopup=menu][aria-expanded=true] .icon {
+    transform: rotate(180deg);
+  }
   [popover].popover-menu {
     min-width: 12rem;
     margin: 0;
@@ -6052,6 +6415,7 @@ ol.stepper > li.is-complete::after {
     box-shadow: var(--dropdown-box-shadow);
     color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
     color: var(--dropdown-color);
+    list-style: none;
   }
   [popover].popover-menu ul,
   [popover].popover-menu menu {
@@ -6063,9 +6427,20 @@ ol.stepper > li.is-complete::after {
   }
   [popover].popover-menu li {
     margin: 0;
+    list-style: none;
+  }
+  [popover].popover-menu [role=separator] {
+    height: 0;
+    margin: 0.3rem 0.25rem;
+    border: 0;
+    border-top: 1px solid light-dark(oklch(93% 0.008 240deg), oklch(26% 0.014 240deg));
+    border-top: var(--border-width) solid var(--border-subtle);
   }
   [popover].popover-menu a,
-  [popover].popover-menu button {
+  [popover].popover-menu button,
+  [popover].popover-menu [role=menuitem],
+  [popover].popover-menu [role=menuitemcheckbox],
+  [popover].popover-menu [role=menuitemradio] {
     display: flex;
     align-items: center;
     width: 100%;
@@ -6090,24 +6465,65 @@ ol.stepper > li.is-complete::after {
   }
   [popover].popover-menu a:hover, [popover].popover-menu a:focus-visible,
   [popover].popover-menu button:hover,
-  [popover].popover-menu button:focus-visible {
+  [popover].popover-menu button:focus-visible,
+  [popover].popover-menu [role=menuitem]:hover,
+  [popover].popover-menu [role=menuitem]:focus-visible,
+  [popover].popover-menu [role=menuitemcheckbox]:hover,
+  [popover].popover-menu [role=menuitemcheckbox]:focus-visible,
+  [popover].popover-menu [role=menuitemradio]:hover,
+  [popover].popover-menu [role=menuitemradio]:focus-visible {
     background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
     background-color: var(--dropdown-hover-background-color);
     color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
     color: var(--sumi-text);
   }
   [popover].popover-menu a:focus,
-  [popover].popover-menu button:focus {
+  [popover].popover-menu button:focus,
+  [popover].popover-menu [role=menuitem]:focus,
+  [popover].popover-menu [role=menuitemcheckbox]:focus,
+  [popover].popover-menu [role=menuitemradio]:focus {
     box-shadow: none;
   }
+  [popover].popover-menu a[aria-disabled=true],
+  [popover].popover-menu button[aria-disabled=true],
+  [popover].popover-menu [role=menuitem][aria-disabled=true],
+  [popover].popover-menu [role=menuitemcheckbox][aria-disabled=true],
+  [popover].popover-menu [role=menuitemradio][aria-disabled=true] {
+    color: light-dark(oklch(35% 0.016 240deg), oklch(86% 0.01 240deg));
+    color: var(--muted-color);
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+  [popover].popover-menu a[aria-disabled=true]:hover, [popover].popover-menu a[aria-disabled=true]:focus-visible,
+  [popover].popover-menu button[aria-disabled=true]:hover,
+  [popover].popover-menu button[aria-disabled=true]:focus-visible,
+  [popover].popover-menu [role=menuitem][aria-disabled=true]:hover,
+  [popover].popover-menu [role=menuitem][aria-disabled=true]:focus-visible,
+  [popover].popover-menu [role=menuitemcheckbox][aria-disabled=true]:hover,
+  [popover].popover-menu [role=menuitemcheckbox][aria-disabled=true]:focus-visible,
+  [popover].popover-menu [role=menuitemradio][aria-disabled=true]:hover,
+  [popover].popover-menu [role=menuitemradio][aria-disabled=true]:focus-visible {
+    background-color: transparent;
+    color: light-dark(oklch(35% 0.016 240deg), oklch(86% 0.01 240deg));
+    color: var(--muted-color);
+  }
   [popover].popover-menu a.danger,
-  [popover].popover-menu button.danger {
+  [popover].popover-menu button.danger,
+  [popover].popover-menu [role=menuitem].danger,
+  [popover].popover-menu [role=menuitemcheckbox].danger,
+  [popover].popover-menu [role=menuitemradio].danger {
     color: light-dark(oklch(45% 0.175 25deg), oklch(73% 0.145 25deg));
     color: var(--danger);
   }
   [popover].popover-menu a.danger:hover, [popover].popover-menu a.danger:focus-visible,
   [popover].popover-menu button.danger:hover,
-  [popover].popover-menu button.danger:focus-visible {
+  [popover].popover-menu button.danger:focus-visible,
+  [popover].popover-menu [role=menuitem].danger:hover,
+  [popover].popover-menu [role=menuitem].danger:focus-visible,
+  [popover].popover-menu [role=menuitemcheckbox].danger:hover,
+  [popover].popover-menu [role=menuitemcheckbox].danger:focus-visible,
+  [popover].popover-menu [role=menuitemradio].danger:hover,
+  [popover].popover-menu [role=menuitemradio].danger:focus-visible {
     background-color: color-mix(in oklch, light-dark(oklch(45% 0.175 25deg), oklch(73% 0.145 25deg)) 10%, transparent);
     background-color: var(--danger-subtle);
     color: light-dark(oklch(38% 0.145 25deg), oklch(82% 0.105 25deg));
@@ -6143,6 +6559,227 @@ ol.stepper > li.is-complete::after {
         opacity: 0;
       }
     }
+  }
+}
+/**
+ * APG Listbox ([role="listbox"])
+ */
+@layer component.listbox {
+  [role=listbox]:not(.combobox-listbox) {
+    display: flex;
+    flex-direction: column;
+    max-height: 16rem;
+    margin: 0 0 1.5rem;
+    margin: 0 0 var(--typography-spacing-vertical);
+    padding: 0.375rem;
+    overflow-y: auto;
+    gap: 0.125rem;
+    border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border: var(--border-width) solid var(--border-color);
+    border-radius: 0.25rem;
+    border-radius: var(--border-radius);
+    background-color: light-dark(oklch(100% 0 none), oklch(19% 0.012 240deg));
+    background-color: var(--surface-elevated);
+    list-style: none;
+  }
+  [role=listbox]:not(.combobox-listbox) [role=group] {
+    display: flex;
+    flex-direction: column;
+    margin: 0.25rem 0 0;
+    padding: 0;
+    gap: 0.125rem;
+    list-style: none;
+  }
+  [role=listbox]:not(.combobox-listbox) [role=group]:first-child {
+    margin-top: 0;
+  }
+  [role=listbox]:not(.combobox-listbox) .listbox-group-label {
+    padding: 0.35rem 0.875rem 0.2rem;
+    color: light-dark(oklch(35% 0.016 240deg), oklch(86% 0.01 240deg));
+    color: var(--muted-color);
+    font-weight: 600;
+    font-weight: var(--font-bold-weight);
+    font-size: 0.75rem;
+  }
+  [role=listbox]:not(.combobox-listbox) [role=option] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0;
+    padding: 0.5rem 0.875rem;
+    gap: 0.5rem;
+    border-radius: calc(0.25rem * 0.75);
+    border-radius: calc(var(--border-radius) * 0.75);
+    color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
+    color: var(--sumi-text);
+    line-height: 1.4;
+    cursor: pointer;
+  }
+  [role=listbox]:not(.combobox-listbox) [role=option]:hover, [role=listbox]:not(.combobox-listbox) [role=option][data-active=true] {
+    background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
+    background-color: var(--surface-subtle);
+  }
+  [role=listbox]:not(.combobox-listbox) [role=option][aria-selected=true] {
+    background-color: color-mix(in oklch, light-dark(oklch(41% 0.12 215deg), oklch(83% 0.085 215deg)) 11%, transparent);
+    background-color: var(--primary-subtle);
+    color: light-dark(oklch(25% 0.07 215deg), oklch(91% 0.045 215deg));
+    color: var(--primary-text);
+    font-weight: 600;
+    font-weight: var(--font-bold-weight);
+  }
+  [role=listbox]:not(.combobox-listbox) [role=option][aria-selected=true]::after {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+    background-color: light-dark(oklch(41% 0.12 215deg), oklch(83% 0.085 215deg));
+    background-color: var(--primary);
+    content: "";
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 13l4 4L19 7'/%3E%3C/svg%3E");
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 13l4 4L19 7'/%3E%3C/svg%3E");
+    -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+            mask-position: center;
+    -webkit-mask-size: contain;
+            mask-size: contain;
+  }
+  [role=listbox]:not(.combobox-listbox) [role=option][aria-disabled=true] {
+    color: light-dark(oklch(35% 0.016 240deg), oklch(86% 0.01 240deg));
+    color: var(--muted-color);
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+  [role=listbox]:not(.combobox-listbox) [role=option][aria-disabled=true]:hover, [role=listbox]:not(.combobox-listbox) [role=option][aria-disabled=true][data-active=true] {
+    background-color: transparent;
+  }
+}
+/**
+ * APG Toolbar ([role="toolbar"])
+ */
+@layer component.toolbar {
+  [role=toolbar] {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    margin-bottom: var(--typography-spacing-vertical);
+    padding: 0.375rem;
+    gap: 0.25rem;
+    border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border: var(--border-width) solid var(--border-color);
+    border-radius: 0.25rem;
+    border-radius: var(--border-radius);
+    background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
+    background-color: var(--surface-subtle);
+  }
+  [role=toolbar] button,
+  [role=toolbar] [role=button] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    margin: 0;
+    padding: 0.4rem 0.7rem;
+    gap: 0.35rem;
+    font-size: 0.875rem;
+  }
+  [role=toolbar] [role=separator] {
+    width: 1px;
+    width: var(--border-width);
+    height: 1.5rem;
+    margin-right: 0.25rem;
+    margin-left: 0.25rem;
+    background-color: light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    background-color: var(--border-color);
+  }
+}
+/**
+ * APG Tree View ([role="tree"] / [role="treeitem"] / [role="group"])
+ */
+@layer component.tree {
+  [role=tree] {
+    margin: 0 0 1.5rem;
+    margin: 0 0 var(--typography-spacing-vertical);
+    padding: 0.375rem;
+    border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border: var(--border-width) solid var(--border-color);
+    border-radius: 0.25rem;
+    border-radius: var(--border-radius);
+    background-color: light-dark(oklch(100% 0 none), oklch(19% 0.012 240deg));
+    background-color: var(--surface-elevated);
+    list-style: none;
+  }
+  [role=tree] [role=group] {
+    margin-top: 0.125rem;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0.65rem;
+    padding-left: 1.25rem;
+    border-left: 1px solid light-dark(oklch(93% 0.008 240deg), oklch(26% 0.014 240deg));
+    border-left: var(--border-width) solid var(--border-subtle);
+    list-style: none;
+  }
+  [role=tree] [role=group][hidden] {
+    display: none;
+  }
+  [role=tree] [role=treeitem] {
+    margin: 0;
+    list-style: none;
+  }
+  [role=tree] [role=treeitem]:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+  [role=tree] [role=treeitem] > .tree-label {
+    display: flex;
+    align-items: center;
+    padding: 0.4rem 0.65rem;
+    gap: 0.4rem;
+    border-radius: calc(0.25rem * 0.75);
+    border-radius: calc(var(--border-radius) * 0.75);
+    color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
+    color: var(--sumi-text);
+    line-height: 1.4;
+    cursor: pointer;
+  }
+  [role=tree] [role=treeitem] > .tree-label:hover {
+    background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
+    background-color: var(--surface-subtle);
+  }
+  [role=tree] [role=treeitem]:focus-visible > .tree-label {
+    outline: 3px solid light-dark(oklch(14% 0.01 240deg), oklch(100% 0 none));
+    outline: 3px solid var(--focus-ring-outer);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px oklch(84% 0.17 85deg);
+    box-shadow: 0 0 0 2px var(--focus-ring-inner);
+  }
+  [role=tree] [role=treeitem][aria-selected=true] > .tree-label {
+    background-color: color-mix(in oklch, light-dark(oklch(41% 0.12 215deg), oklch(83% 0.085 215deg)) 11%, transparent);
+    background-color: var(--primary-subtle);
+    color: light-dark(oklch(25% 0.07 215deg), oklch(91% 0.045 215deg));
+    color: var(--primary-text);
+    font-weight: 600;
+    font-weight: var(--font-bold-weight);
+  }
+  [role=tree] [role=treeitem][aria-expanded] > .tree-label::before {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(51, 60, 66)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9l6 6l6-6'/%3E%3C/svg%3E");
+    background-image: var(--icon-chevron);
+    background-position: center;
+    background-size: 1rem auto;
+    background-repeat: no-repeat;
+    content: "";
+    transition: transform 0.18s ease;
+  }
+  [role=tree] [role=treeitem][aria-expanded=false] > .tree-label::before {
+    transform: rotate(-90deg);
+  }
+  [dir=rtl] [role=tree] [role=treeitem][aria-expanded=false] > .tree-label::before {
+    transform: rotate(90deg);
   }
 }
 /**
@@ -6301,37 +6938,79 @@ ol.stepper > li.is-complete::after {
     [popover][role=tooltip] .tooltip-body::before,
     [popover].tooltip .tooltip-body::before {
       position: absolute;
-      bottom: -0.45rem;
+      bottom: -0.25rem;
       left: 50%;
-      transform: translateX(-50%);
-      content: "▼";
-      content: "▼"/"";
-      color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
-      color: var(--tooltip-background-color);
-      font-size: 0.65rem;
-      line-height: 1;
+      width: 0.5rem;
+      height: 0.5rem;
+      transform: translateX(-50%) rotate(45deg);
+      background-color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
+      background-color: var(--tooltip-background-color);
+      content: "";
       pointer-events: none;
     }
     [popover].tooltip-bottom .tooltip-body::before {
-      top: -0.45rem;
+      top: -0.25rem;
       bottom: auto;
-      content: "▲";
-      content: "▲"/"";
     }
     @container anchored(fallback: flip-block) {
       [popover]:not(.tooltip-bottom) .tooltip-body::before {
-        top: -0.45rem;
+        top: -0.25rem;
         bottom: auto;
-        content: "▲";
-        content: "▲"/"";
       }
       [popover].tooltip-bottom .tooltip-body::before {
         top: auto;
-        bottom: -0.45rem;
-        content: "▼";
-        content: "▼"/"";
+        bottom: -0.25rem;
       }
     }
+  }
+  .tooltip-wrap {
+    display: inline-flex;
+    position: relative;
+  }
+  .tooltip-wrap > [role=tooltip]:not([popover]) {
+    visibility: hidden;
+    z-index: 99;
+    position: absolute;
+    bottom: calc(100% + 0.5rem);
+    left: 50%;
+    width: -moz-max-content;
+    width: max-content;
+    max-width: min(22rem, 100vw - 2rem);
+    max-width: min(22rem, 100vi - 2rem);
+    padding: 0.45rem 0.875rem;
+    transform: translateX(-50%) translateY(0.25rem);
+    border-radius: 0.25rem;
+    border-radius: var(--border-radius);
+    background-color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
+    background-color: var(--tooltip-background-color);
+    box-shadow: 0 1px 2px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.28)),
+      0 8px 24px light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.36)),
+      0 0 0 1px light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.06));
+    box-shadow: var(--card-box-shadow);
+    color: light-dark(oklch(100% 0 none), oklch(14% 0.01 240deg));
+    color: var(--tooltip-color);
+    font-weight: 400;
+    font-weight: var(--font-weight);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s allow-discrete;
+  }
+  .tooltip-wrap > [role=tooltip]:not([popover])[hidden] {
+    display: none;
+  }
+  .tooltip-wrap:focus-within > [role=tooltip]:not([popover]):not([hidden]) {
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .tooltip-wrap:hover > [role=tooltip]:not([popover]):not([hidden]) {
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+    pointer-events: auto;
   }
   @media (prefers-reduced-motion: no-preference) {
     [popover][role=tooltip],

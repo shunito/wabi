@@ -1,0 +1,71 @@
+---
+import Layout from "../../layouts/Layout.astro";
+---
+
+<Layout title="3-4. a11y / i18n デモ — Wabi CSS" pageLang="ja">
+  <main id="demo-main" class="container stack gap-4">
+    <!-- Layer 3: a11y -->
+    <section id="layer-a11y" class="stack gap-2">
+      <h2>Layer 3: a11y（アクセシビリティ補助）</h2>
+
+      <article class="card stack gap-2">
+        <h3>高コントラスト二重フォーカスリング（:focus-visible）</h3>
+        <p class="text-sm text-muted">
+          キーボードの <kbd>Tab</kbd> キーで移動すると、ページ最上部の <code>.skip-link</code> や各コントロールに二重フォーカスリングが表示されます。
+        </p>
+        <div class="cluster">
+          <button type="button" class="btn-inline">Primary Focus</button>
+          <button type="button" class="btn-inline secondary outline">Secondary Outline</button>
+          <button type="button" class="btn-inline" aria-disabled="true">aria-disabled（フォーカス可）</button>
+          <a href="#layer-i18n">リンクフォーカス</a>
+        </div>
+        <p class="text-sm">
+          スクリーンリーダー向け隠しテキスト例（<code>.sr-only</code> / <code>.visually-hidden</code>）:
+          <button type="button" class="icon-btn outline secondary">
+            <span class="sr-only">設定を開く</span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 15a3 3 0 1 0 0-6a3 3 0 0 0 0 6" />
+              <path d="m19.622 10.395l-1.097-2.65L20 6l-2-2l-1.735 1.483l-2.707-1.113L12.935 2h-1.954l-.632 2.401l-2.645 1.115L6 4L4 6l1.453 1.789l-1.08 2.657L2 11v2l2.401.656L5.516 16.3L4 18l2 2l1.791-1.46l2.606 1.072L11 22h2l.604-2.387l2.651-1.098C16.697 18.832 18 20 18 20l2-2l-1.484-1.75l1.098-2.652l2.386-.62V11z" />
+            </svg>
+          </button>
+        </p>
+      </article>
+    </section>
+
+    <!-- Layer 4: i18n -->
+    <section id="layer-i18n" class="stack gap-3">
+      <h2>Layer 4: i18n（日英タイポグラフィ・RTL サポート）</h2>
+
+      <div class="switcher">
+        <article class="card" lang="ja">
+          <h3>日本語 (<code>lang="ja"</code>)</h3>
+          <p>
+            日本語コンテンツでは可読性を確保するために <code>--line-height: 1.8</code> と和文対応フォントスタックが自動適用されます。
+          </p>
+        </article>
+
+        <article class="card" lang="en">
+          <h3>English (<code>lang="en"</code>)</h3>
+          <p>
+            English content switches automatically to <code>--line-height: 1.6</code> and clean Latin typography without overriding base styles.
+          </p>
+        </article>
+      </div>
+
+      <article class="card stack gap-2" dir="rtl" lang="ar">
+        <h3>RTL レイアウト確認（<code>dir="rtl"</code>）</h3>
+        <nav aria-label="パンくず（RTL）">
+          <ul>
+            <li><a href="#rtl-home">الرئيسية</a></li>
+            <li><a href="#rtl-docs">المكونات</a></li>
+            <li><a href="#rtl-cur" aria-current="page">التفاصيل</a></li>
+          </ul>
+        </nav>
+        <details class="accordion">
+          <summary>عنوان الأكورديون (RTL)</summary>
+          <p>تتكيف الأسهم والمسافات تلقائياً مع اتجاه الكتابة من اليمين إلى اليسار.</p>
+        </details>
+      </article>
+    </section>
+  </main>
+</Layout>

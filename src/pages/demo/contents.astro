@@ -1,0 +1,267 @@
+---
+import Layout from "../../layouts/Layout.astro";
+---
+
+<Layout title="5. contents デモ — Wabi CSS" pageLang="ja">
+  <main id="demo-main" class="container stack gap-4">
+    <!-- Typography -->
+    <section id="layer-contents-typography" class="stack gap-2">
+      <h2>Layer 5: contents — タイポグラフィ・引用・リスト・メディア</h2>
+      <p class="max-w-prose">
+        セマンティック HTML 要素に対して、クラスを付けずとも読みやすい見出し階層・本文行間・引用・リスト・インライン装飾を適用します。
+      </p>
+
+      <blockquote>
+        デザインシステムの役割は、視覚的な統一感と同時にアクセシビリティの基盤を静かに支えることです。
+        <footer><cite>Wabi CSS 設計メモ</cite></footer>
+      </blockquote>
+
+      <div class="switcher">
+        <div>
+          <h3>箇条書き・番号付きリスト</h3>
+          <ul>
+            <li>ゼロ依存 OKLCH カラーパレット</li>
+            <li>
+              DADS 準拠フォーム＆コンポーネント
+              <ul>
+                <li>必須／任意バッジ・サポートテキスト</li>
+                <li>年・月・日 分割日付入力</li>
+              </ul>
+            </li>
+          </ul>
+          <ol>
+            <li>基礎レイヤー（foundation / layout）</li>
+            <li>要素レイヤー（contents）</li>
+          </ol>
+        </div>
+
+        <div>
+          <h3>インライン装飾・リンク</h3>
+          <p class="cluster gap-2">
+            <a href="#top">Primary Link</a>
+            <a href="#top" class="secondary">Secondary</a>
+            <a href="#top" class="contrast">Contrast</a>
+            <a href="https://design.digital.go.jp/dads/" class="link-external" target="_blank" rel="noopener noreferrer">外部リンク</a>
+            <a href="/wabi.min.css" class="link-download" download>ダウンロード</a>
+          </p>
+          <p class="cluster gap-2">
+            <strong>Bold</strong>
+            <em>Italic</em>
+            <del>Deleted</del>
+            <ins>Inserted</ins>
+            <kbd>Cmd+K</kbd>
+            <mark>Highlight</mark>
+          </p>
+        </div>
+      </div>
+
+      <figure class="media" style="max-inline-size: 28rem;">
+        <img
+          src="/img/aleksandar-jason-a562ZEFKW8I-unsplash-2000x1000.jpg"
+          class="aspect-16-9"
+          alt="山の風景（16:9 メディア例）"
+        />
+        <figcaption>figure.media + .aspect-16-9 によるキャプション付きメディア</figcaption>
+      </figure>
+    </section>
+
+    <!-- Buttons -->
+    <section id="layer-contents-buttons" class="stack gap-2">
+      <h2>ボタン（基本・サイズ・Ghost・Danger・APG Toggle）</h2>
+
+      <div class="auto-grid gap-2" style="--grid-min: 9rem;">
+        <button type="button">Primary</button>
+        <button type="button" class="secondary">Secondary</button>
+        <button type="button" class="contrast">Contrast</button>
+        <button type="button" class="outline">Outline</button>
+        <button type="button" class="danger">Danger</button>
+      </div>
+
+      <div class="cluster">
+        <button type="button" class="btn-inline btn-xs">XS</button>
+        <button type="button" class="btn-inline btn-sm">SM</button>
+        <button type="button" class="btn-inline">MD</button>
+        <button type="button" class="btn-inline btn-lg">LG</button>
+        <button type="button" class="btn-inline ghost">Ghost</button>
+        <button type="button" class="btn-inline outline" aria-pressed="false" data-apg-toggle>
+          お気に入り (Toggle)
+        </button>
+        <button type="button" class="btn-inline" aria-disabled="true">
+          aria-disabled（フォーカス可）
+        </button>
+        <button type="button" class="btn-inline" disabled>Disabled</button>
+      </div>
+    </section>
+
+    <!-- Forms -->
+    <section id="layer-contents-forms" class="stack gap-3">
+      <h2>フォーム要素・DADS パターン・APG 操作部品</h2>
+
+      <div class="error-summary" role="alert">
+        <p><strong>入力内容に確認が必要な項目があります</strong></p>
+        <ul>
+          <li>メールアドレスを正しい形式で入力してください。</li>
+        </ul>
+      </div>
+
+      <form class="stack gap-2">
+        <div class="auto-grid gap-2" style="--grid-min: 14rem;">
+          <div class="form-field">
+            <label for="c-name" class="label-row">
+              <span>お名前</span>
+              <span class="badge-required">必須</span>
+            </label>
+            <input type="text" id="c-name" placeholder="山田 太郎" required />
+          </div>
+
+          <div class="form-field">
+            <label for="c-email" class="label-row">
+              <span>メールアドレス</span>
+              <span class="badge-optional">任意</span>
+            </label>
+            <input type="email" id="c-email" placeholder="you@example.com" />
+            <p class="support-text">連絡可能なメールアドレスを入力してください。</p>
+          </div>
+        </div>
+
+        <div class="auto-grid gap-2" style="--grid-min: 12rem;">
+          <label for="c-select">
+            セレクト
+            <select id="c-select">
+              <option value="1">選択肢 A</option>
+              <option value="2">選択肢 B</option>
+            </select>
+          </label>
+          <label for="c-valid">
+            Valid 状態
+            <input type="text" id="c-valid" value="ok@example.com" aria-invalid="false" />
+          </label>
+          <label for="c-invalid">
+            Invalid 状態
+            <input type="text" id="c-invalid" value="invalid" aria-invalid="true" />
+          </label>
+        </div>
+
+        <div class="auto-grid gap-2" style="--grid-min: 12rem;">
+          <label for="c-date">日付<input type="date" id="c-date" /></label>
+          <label for="c-time">時刻<input type="time" id="c-time" /></label>
+          <label for="c-range">レンジ<input type="range" id="c-range" min="0" max="100" value="45" /></label>
+        </div>
+
+        <label for="c-memo">
+          お問い合わせ内容（field-sizing: content 自動伸縮）
+          <textarea id="c-memo" placeholder="複数行入力すると高さが自動で広がります..."></textarea>
+        </label>
+      </form>
+
+      <div class="auto-grid gap-3" style="--grid-min: 14rem;">
+        <div>
+          <h3>検索ボックス（.search-box）</h3>
+          <form class="search-box" role="search">
+            <select aria-label="検索カテゴリ">
+              <option value="all">すべて</option>
+              <option value="docs">文書</option>
+            </select>
+            <input type="search" aria-label="検索キーワード" placeholder="キーワード..." />
+            <button type="submit">検索</button>
+          </form>
+        </div>
+
+        <div>
+          <h3>APG コンボボックス（.combobox）</h3>
+          <div class="form-field">
+            <label for="c-combo-input">都市を選択・検索</label>
+            <div class="combobox">
+              <div class="combobox-control">
+                <input
+                  type="text"
+                  id="c-combo-input"
+                  role="combobox"
+                  aria-autocomplete="list"
+                  aria-expanded="false"
+                  aria-controls="c-combo-list"
+                  placeholder="入力または ▼ で選択..."
+                />
+                <button type="button" class="combobox-toggle" aria-label="候補リストを開く" aria-controls="c-combo-list"></button>
+              </div>
+              <ul id="c-combo-list" role="listbox" aria-label="都市候補" class="combobox-listbox" hidden>
+                <li id="c-combo-opt-1" role="option" aria-selected="false">東京都</li>
+                <li id="c-combo-opt-2" role="option" aria-selected="false">大阪府</li>
+                <li id="c-combo-opt-3" role="option" aria-selected="false">京都府</li>
+                <li id="c-combo-opt-4" role="option" aria-selected="false">福岡県</li>
+                <li class="combobox-empty" hidden>該当する候補がありません</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <fieldset class="date-input-group">
+        <legend class="label-row">生年月日（分割日付入力 .date-input-group）</legend>
+        <div class="date-input-part date-year">
+          <label for="c-dob-y">年</label>
+          <input type="text" id="c-dob-y" inputmode="numeric" maxlength="4" placeholder="1995" />
+        </div>
+        <div class="date-input-part date-month">
+          <label for="c-dob-m">月</label>
+          <input type="text" id="c-dob-m" inputmode="numeric" maxlength="2" placeholder="04" />
+        </div>
+        <div class="date-input-part date-day">
+          <label for="c-dob-d">日</label>
+          <input type="text" id="c-dob-d" inputmode="numeric" maxlength="2" placeholder="12" />
+        </div>
+      </fieldset>
+
+      <div class="auto-grid gap-3" style="--grid-min: 14rem;">
+        <fieldset data-apg-mixed-group>
+          <legend><strong>3 状態チェックボックス (mixed)</strong></legend>
+          <label><input type="checkbox" data-apg-mixed-parent aria-checked="mixed" /> すべて選択</label>
+          <div style="padding-inline-start: 1.5rem;">
+            <label><input type="checkbox" checked /> 項目 A</label>
+            <label><input type="checkbox" /> 項目 B</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><strong>ラジオ・スイッチ (role="switch")</strong></legend>
+          <label><input type="radio" name="c-radio" checked /> ラジオ 1</label>
+          <label><input type="radio" name="c-radio" /> ラジオ 2</label>
+          <label><input type="checkbox" class="switch" role="switch" checked /> checkbox 型スイッチ</label>
+          <div class="mt-1">
+            <button type="button" role="switch" aria-checked="true">button[role="switch"]</button>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+
+    <!-- Tables & Code -->
+    <section id="layer-contents-tables" class="stack gap-2">
+      <h2>テーブル（.striped）とコード</h2>
+      <figure class="scroller">
+        <table class="striped">
+          <thead>
+            <tr>
+              <th scope="col">レイヤー</th>
+              <th scope="col">対象</th>
+              <th scope="col" class="text-end">優先度</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">contents</th>
+              <td>標準 HTML・ボタン・フォーム・表</td>
+              <td class="text-end tabular-nums">5</td>
+            </tr>
+            <tr>
+              <th scope="row">component</th>
+              <td>カード・モーダル・APG ウィジェット</td>
+              <td class="text-end tabular-nums">6</td>
+            </tr>
+          </tbody>
+        </table>
+      </figure>
+      <pre><code>/* CSS Cascade Layers 優先順位 */
+@layer foundation, layout, a11y, i18n, contents, component, utilities;</code></pre>
+    </section>
+  </main>
+</Layout>

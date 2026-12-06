@@ -113,12 +113,27 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
   </fieldset>
 
   <fieldset>
-    <legend><strong>Switches (.switch)</strong></legend>
-    <label><input type="checkbox" class="switch" checked /> ON</label>
-    <label><input type="checkbox" class="switch" /> OFF</label>
-    <label><input type="checkbox" class="switch" disabled /> 無効</label>
+    <legend><strong>Switches (role="switch")</strong></legend>
+    <label><input type="checkbox" class="switch" role="switch" checked /> checkbox 型 ON</label>
+    <label><input type="checkbox" class="switch" role="switch" /> checkbox 型 OFF</label>
+    <div style="margin-top: 0.5rem;">
+      <button type="button" role="switch" aria-checked="true">button[role="switch"] 通知オン</button>
+    </div>
   </fieldset>
 </div>
+
+<fieldset data-apg-mixed-group style="margin-top: 1rem;">
+  <legend><strong>3 状態チェックボックス（APG Tri-state / mixed）</strong></legend>
+  <label style="font-weight: var(--font-bold-weight);">
+    <input type="checkbox" data-apg-mixed-parent aria-checked="mixed" />
+    すべての通知カテゴリ
+  </label>
+  <div style="padding-inline-start: 1.5rem; margin-top: 0.35rem;">
+    <label><input type="checkbox" checked /> システム障害情報</label>
+    <label><input type="checkbox" /> 新機能のお知らせ</label>
+    <label><input type="checkbox" /> アンケート案内</label>
+  </div>
+</fieldset>
   `}
 />
 
@@ -186,13 +201,13 @@ DADS では、生年月日や有効期限など利用者がすでに把握して
   `}
 />
 
-## 6. コンボボックス（`<datalist>` / `.combobox`）
+## 6. コンボボックス（`<datalist>` / APG `.combobox`）
 
-標準の `<input list="...">` に加えて、カスタム実装や今後の WAI-ARIA APG 対応 JS 向けに `.combobox` / `.combobox-listbox` の CSS 基盤を用意しています。
+標準の `<input list="...">` に加えて、文字入力による絞り込み・`ArrowDown` / `ArrowUp`・`Enter`・`Esc` キー操作まで WAI-ARIA APG 仕様で動作する `.combobox`（参考ヘルパー `/js/wabi-apg.js` 連携）を提供しています。
 
 <WabiPreview
-  title="コンボボックス（標準 datalist と .combobox リストボックス基盤）"
-  height="270px"
+  title="コンボボックス（標準 datalist と APG 動作 .combobox）"
+  height="290px"
   html={`
 <div class="auto-grid" style="--grid-min: 14rem;">
   <div class="form-field">
@@ -208,23 +223,28 @@ DADS では、生年月日や有効期限など利用者がすでに把握して
   </div>
 
   <div class="form-field">
-    <label for="pref-combo">カスタム .combobox 基盤（展開イメージ）</label>
+    <label for="pref-combo">APG コンボボックス（入力または ▼ で選択）</label>
     <div class="combobox">
       <div class="combobox-control">
         <input
           type="text"
           id="pref-combo"
           role="combobox"
-          aria-expanded="true"
+          aria-autocomplete="list"
+          aria-expanded="false"
           aria-controls="combo-list-demo"
-          value="東京"
+          placeholder="都道府県を入力または選択..."
         />
-        <button type="button" class="combobox-toggle" aria-label="候補リストを閉じる"></button>
+        <button type="button" class="combobox-toggle" aria-label="候補リストを開く" aria-controls="combo-list-demo"></button>
       </div>
-      <ul id="combo-list-demo" role="listbox" class="combobox-listbox">
-        <li role="option" aria-selected="true">東京都</li>
-        <li role="option" aria-selected="false">京都府</li>
-        <li role="option" aria-selected="false">東大阪市</li>
+      <ul id="combo-list-demo" role="listbox" aria-label="都道府県候補" class="combobox-listbox" hidden>
+        <li id="combo-opt-1" role="option" aria-selected="false">東京都</li>
+        <li id="combo-opt-2" role="option" aria-selected="false">神奈川県</li>
+        <li id="combo-opt-3" role="option" aria-selected="false">大阪府</li>
+        <li id="combo-opt-4" role="option" aria-selected="false">京都府</li>
+        <li id="combo-opt-5" role="option" aria-selected="false" aria-disabled="true">北海道（メンテナンス中）</li>
+        <li id="combo-opt-6" role="option" aria-selected="false">福岡県</li>
+        <li class="combobox-empty" hidden>該当する候補がありません</li>
       </ul>
     </div>
   </div>

@@ -1,0 +1,87 @@
+/**
+ * APG Listbox ([role="listbox"])
+ */
+
+@layer component.listbox {
+  [role="listbox"]:not(.combobox-listbox) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    max-block-size: 16rem;
+    padding: 0.375rem;
+    margin: 0 0 var(--typography-spacing-vertical);
+    overflow-y: auto;
+    list-style: none;
+    background-color: var(--surface-elevated);
+    border: var(--border-width) solid var(--border-color);
+    border-radius: var(--border-radius);
+
+    [role="group"] {
+      display: flex;
+      flex-direction: column;
+      gap: 0.125rem;
+      padding: 0;
+      margin: 0.25rem 0 0;
+      list-style: none;
+
+      &:first-child {
+        margin-top: 0;
+      }
+    }
+
+    .listbox-group-label {
+      padding: 0.35rem 0.875rem 0.2rem;
+      font-size: 0.75rem;
+      font-weight: var(--font-bold-weight);
+      color: var(--muted-color);
+    }
+
+    [role="option"] {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 0.875rem;
+      margin: 0;
+      line-height: 1.4;
+      color: var(--sumi-text);
+      cursor: pointer;
+      border-radius: calc(var(--border-radius) * 0.75);
+
+      &:hover,
+      &[data-active="true"] {
+        background-color: var(--surface-subtle);
+      }
+
+      &[aria-selected="true"] {
+        font-weight: var(--font-bold-weight);
+        color: var(--primary-text);
+        background-color: var(--primary-subtle);
+
+        &::after {
+          display: inline-block;
+          flex-shrink: 0;
+          inline-size: 1rem;
+          block-size: 1rem;
+          content: "";
+          background-color: var(--primary);
+          mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 13l4 4L19 7'/%3E%3C/svg%3E");
+          mask-repeat: no-repeat;
+          mask-position: center;
+          mask-size: contain;
+        }
+      }
+
+      &[aria-disabled="true"] {
+        color: var(--muted-color);
+        cursor: not-allowed;
+        opacity: 0.45;
+
+        &:hover,
+        &[data-active="true"] {
+          background-color: transparent;
+        }
+      }
+    }
+  }
+}

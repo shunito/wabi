@@ -1,0 +1,135 @@
+---
+import Layout from "../../layouts/Layout.astro";
+---
+
+<Layout title="1-2. foundation / layout デモ — Wabi CSS" pageLang="ja">
+  <main id="demo-main" class="container stack gap-4">
+    <!-- Layer 1: foundation -->
+    <section id="layer-foundation" class="stack gap-2">
+      <h2>Layer 1: foundation（サーフェス・ボーダー・和色トークン）</h2>
+      <p class="text-sm text-muted">
+        OKLCH 知覚均等スケールと <code>light-dark()</code> により、ライト／ダークの両テーマで自動適応します。
+      </p>
+
+      <div class="auto-grid gap-2" style="--grid-min: 11rem;">
+        <div class="p-2 rounded border" style="background-color: var(--background-color);">
+          <strong>--background-color</strong>
+          <p class="text-xs text-muted mb-0">Base Surface</p>
+        </div>
+        <div class="p-2 rounded border" style="background-color: var(--surface-subtle);">
+          <strong>--surface-subtle</strong>
+          <p class="text-xs text-muted mb-0">Subtle Surface</p>
+        </div>
+        <div class="p-2 rounded border" style="background-color: var(--surface-muted);">
+          <strong>--surface-muted</strong>
+          <p class="text-xs text-muted mb-0">Muted Surface</p>
+        </div>
+        <div class="p-2 rounded border shadow" style="background-color: var(--surface-elevated);">
+          <strong>--surface-elevated</strong>
+          <p class="text-xs text-muted mb-0">Elevated Card</p>
+        </div>
+      </div>
+
+      <div class="auto-grid gap-2" style="--grid-min: 12rem;">
+        <div class="p-2 rounded" style="background-color: var(--sumi-subtle); border: 1px solid var(--sumi-border); color: var(--sumi-text);">墨 (sumi)</div>
+        <div class="p-2 rounded" style="background-color: var(--ai-subtle); border: 1px solid var(--ai-border); color: var(--ai-text);">藍 (ai / primary)</div>
+        <div class="p-2 rounded" style="background-color: var(--ruri-subtle); border: 1px solid var(--ruri-border); color: var(--ruri-text);">瑠璃 (ruri / info)</div>
+        <div class="p-2 rounded" style="background-color: var(--koke-subtle); border: 1px solid var(--koke-border); color: var(--koke-text);">苔 (koke / success)</div>
+        <div class="p-2 rounded" style="background-color: var(--kuchiba-subtle); border: 1px solid var(--kuchiba-border); color: var(--kuchiba-text);">朽葉 (kuchiba / warning)</div>
+        <div class="p-2 rounded" style="background-color: var(--akane-subtle); border: 1px solid var(--akane-border); color: var(--akane-text);">茜 (akane / danger)</div>
+      </div>
+    </section>
+
+    <!-- Layer 2: layout -->
+    <section id="layer-layout" class="stack gap-3">
+      <h2>Layer 2: layout（16 分割グリッド・プリミティブ・コンテナ）</h2>
+
+      <h3>16 分割レスポンシブグリッド（4 → 8 → 16）</h3>
+      <div class="grid layout-sample">
+        <div class="span-4 span-md-4 span-lg-10">span-4 / md-4 / lg-10</div>
+        <div class="span-4 span-md-4 span-lg-6">span-4 / md-4 / lg-6</div>
+      </div>
+      <div class="grid layout-sample">
+        <div class="span-2 span-md-2 span-lg-4">4 col</div>
+        <div class="span-2 span-md-4 span-lg-8">8 col</div>
+        <div class="span-4 span-md-2 span-lg-4">4 col</div>
+      </div>
+      <div class="grid layout-sample">
+        <div class="span-4 span-md-6 span-lg-10 start-md-2 start-lg-4">
+          start-lg-4 + span-lg-10
+        </div>
+      </div>
+
+      <h3>オートグリッド（.auto-grid）</h3>
+      <div class="auto-grid layout-sample" style="--grid-min: 8rem;">
+        <div>auto-grid 1</div>
+        <div>auto-grid 2</div>
+        <div>auto-grid 3</div>
+      </div>
+
+      <h3>プリミティブ（.stack / .cluster / .switcher）</h3>
+      <div class="switcher">
+        <div class="bg-subtle border p-3 rounded stack gap-1">
+          <strong>.stack</strong>
+          <p class="text-sm text-muted mb-0">縦方向のリズムを均等に揃えます。</p>
+        </div>
+        <div class="bg-subtle border p-3 rounded stack gap-1">
+          <strong>.cluster</strong>
+          <div class="cluster">
+            <span class="chip">Tag A</span>
+            <span class="chip ai">Tag B</span>
+            <span class="chip koke">Tag C</span>
+          </div>
+        </div>
+      </div>
+
+      <h3>横スクロール（figure.scroller）</h3>
+      <figure class="scroller">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">項目</th>
+              <th scope="col">Col 1</th>
+              <th scope="col">Col 2</th>
+              <th scope="col">Col 3</th>
+              <th scope="col">Col 4</th>
+              <th scope="col">Col 5</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Row 1</th>
+              <td>Data A</td>
+              <td>Data B</td>
+              <td>Data C</td>
+              <td>Data D</td>
+              <td>Data E</td>
+            </tr>
+          </tbody>
+        </table>
+      </figure>
+    </section>
+  </main>
+
+  <div class="content-grid">
+    <section class="full" aria-label="フルブリード画像レイアウト">
+      <img
+        src="/img/aleksandar-jason-a562ZEFKW8I-unsplash-2000x1000.jpg"
+        height="1000"
+        width="2000"
+        alt="Minimal landscape"
+        decoding="async"
+      />
+    </section>
+  </div>
+</Layout>
+
+<style>
+  #layer-layout .layout-sample > div {
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 0.5rem;
+    text-align: center;
+    background-color: var(--surface-subtle);
+  }
+</style>

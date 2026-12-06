@@ -1,0 +1,56 @@
+---
+const normalize = (path: string) =>
+  path.length > 1 ? path.replace(/\/+$/, '') : path;
+
+const current = normalize(Astro.url.pathname);
+
+const demoLinks = [
+  { href: '/demo/', label: '一覧' },
+  { href: '/demo/foundation-layout/', label: '1-2. foundation / layout' },
+  { href: '/demo/a11y-i18n/', label: '3-4. a11y / i18n' },
+  { href: '/demo/contents/', label: '5. contents' },
+  { href: '/demo/components/', label: '6. component' },
+  { href: '/demo/utilities/', label: '7. utilities' },
+];
+---
+
+<nav class="container demo-layer-nav" aria-label="カスケードレイヤー別デモ">
+  <ul class="demo-layer-links">
+    {
+      demoLinks.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            aria-current={current === normalize(item.href) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <ul>
+    <li><a href="/">← ドキュメントへ</a></li>
+  </ul>
+</nav>
+
+<style>
+  .demo-layer-nav {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-block: 0.5rem;
+    margin-bottom: var(--spacing);
+    border-top: var(--border-width) solid var(--border-subtle);
+    border-bottom: var(--border-width) solid var(--border-color);
+  }
+
+  .demo-layer-links {
+    flex-wrap: wrap;
+  }
+
+  .demo-layer-nav a[aria-current="page"] {
+    font-weight: var(--font-bold-weight);
+    color: var(--primary);
+    background-color: var(--primary-subtle);
+  }
+</style>

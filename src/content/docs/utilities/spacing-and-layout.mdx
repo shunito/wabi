@@ -1,0 +1,59 @@
+---
+title: スペーシング・表示・配置
+description: "@layer utilities の _spacing.scss（論理プロパティ余白・ギャップ）と _layout.scss（Display / Flex・Grid 配置 / 幅）を解説します。"
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+コンポーネント間の余白調整や配置の微修正を行うための、軽量なスペーシング＆レイアウトユーティリティです。
+
+## 1. スペーシング（`_spacing.scss`）
+
+基準変数 `--spacing`（既定 `0.5rem`）に連動した **6 段階（`0 / 1 / 2 / 3 / 4 / 6` = `0 / 0.5rem / 1rem / 1.5rem / 2rem / 3rem`）** を論理プロパティ（`margin-block` / `margin-inline` / `padding-block` / `padding-inline`）で提供します。
+
+| 種類 | クラスパターン | スケール |
+| :--- | :--- | :--- |
+| **外余白 (Margin)** | `.m-{n}`, `.mt-{n}`, `.mb-{n}`, `.my-{n}`, `.mx-{n}` | `0, 1, 2, 3, 4, 6` |
+| **自動配置 Margin** | `.mx-auto`, `.ms-auto`, `.me-auto` | 中央寄せ・終端寄せ・始端寄せ |
+| **内余白 (Padding)** | `.p-{n}`, `.px-{n}`, `.py-{n}` | `0, 1, 2, 3, 4, 6` |
+| **ギャップ (Gap)** | `.gap-{n}` | `0, 1, 2, 3, 4, 6` |
+
+<WabiPreview
+  title="スペーシングと auto マージンの組み合わせ"
+  html={`
+<div class="border rounded p-3 bg-base">
+  <div class="d-flex items-center gap-2 p-2 bg-subtle rounded mb-2">
+    <span class="chip">p-2</span>
+    <span class="chip info">gap-2</span>
+    <span class="chip success ms-auto">ms-auto で終端寄せ</span>
+  </div>
+  <div class="tone-ai px-4 py-2 rounded">
+    <code>.px-4.py-2</code>（横 2rem・縦 1rem）
+  </div>
+</div>
+  `}
+/>
+
+## 2. 表示・配置・幅（`_layout.scss`）
+
+| グループ | クラス | 用途 |
+| :--- | :--- | :--- |
+| **Display** | `.d-none`, `.d-block`, `.d-inline-block`, `.d-flex`, `.d-inline-flex`, `.d-grid` | 表示形式の切り替え |
+| **Alignment** | `.justify-start`, `.justify-center`, `.justify-end`, `.justify-between`, `.items-start`, `.items-center`, `.items-end`, `.items-stretch` | Flex / Grid コンテナ内の主軸・交差軸揃え |
+| **幅・可読行長** | `.w-full`, `.w-auto`, `.max-w-prose` (`65ch`) | 全幅化・本文の読みやすい 1 行文字数制限 |
+
+<WabiPreview
+  title="表示・配置・可読幅ユーティリティ"
+  html={`
+<div class="border rounded p-3">
+  <div class="d-flex justify-between items-center gap-2 mb-2">
+    <strong>ヘッダー行（.d-flex .justify-between .items-center）</strong>
+    <button type="button" class="btn-sm">保存</button>
+  </div>
+  <p class="max-w-prose text-sm text-muted mb-2">
+    .max-w-prose は 1 行あたりの長さを 65ch 以内に抑え、長文の可読性を保ちます。フォーム要素やボタンを親幅いっぱいに広げたい場合は .w-full を指定します。
+  </p>
+  <button type="button" class="outline w-full">全幅アクション（.w-full）</button>
+</div>
+  `}
+/>

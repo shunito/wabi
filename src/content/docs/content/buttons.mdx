@@ -80,6 +80,22 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
   `}
 />
 
+## APG Toggle Button（`aria-pressed`）と `aria-disabled`
+
+オン／オフ状態を持つトグルボタンには `aria-pressed="false" | "true"` を指定します。また、無効化してもツールチップやキーボード説明のためにフォーカスを残したい場合は `disabled` の代わりに `aria-disabled="true"` を使用します（ページ遷移リンク `<a href="...">` には安易に `role="button"` を付けず、操作を実行する場合のみ `<button>` を使用してください）。
+
+<WabiPreview
+  title="APG Toggle Button (aria-pressed) と aria-disabled"
+  html={`
+<div class="cluster">
+  <button type="button" class="btn-inline outline" aria-pressed="false" data-apg-toggle>お気に入り</button>
+  <button type="button" class="btn-inline outline secondary" aria-pressed="true" data-apg-toggle>通知オン</button>
+  <button type="button" class="btn-inline ghost" aria-pressed="false" data-apg-toggle>太字 (Ghost)</button>
+  <button type="button" class="btn-inline" aria-disabled="true">aria-disabled（フォーカス可）</button>
+</div>
+  `}
+/>
+
 ## 主要 CSS 変数
 
 | CSS 変数 | 説明 |

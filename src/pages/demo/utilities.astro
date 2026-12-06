@@ -1,0 +1,77 @@
+---
+import Layout from "../../layouts/Layout.astro";
+---
+
+<Layout title="7. utilities デモ — Wabi CSS" pageLang="ja">
+  <main id="demo-main" class="container stack gap-4">
+    <!-- Surface & Tones -->
+    <section id="layer-util-surface" class="stack gap-2">
+      <h2>Layer 7: utilities — サーフェス・和色 6 色トーン・枠線</h2>
+      <div class="auto-grid gap-2" style="--grid-min: 11rem;">
+        <div class="bg-base border p-2 rounded">.bg-base .border</div>
+        <div class="bg-subtle border-subtle p-2 rounded">.bg-subtle .border-subtle</div>
+        <div class="bg-muted border-strong p-2 rounded">.bg-muted .border-strong</div>
+        <div class="bg-elevated p-2 rounded-lg shadow">.bg-elevated .rounded-lg .shadow</div>
+      </div>
+
+      <div class="auto-grid gap-2" style="--grid-min: 12rem;">
+        <div class="tone-sumi p-2 rounded">.tone-sumi（墨）</div>
+        <div class="tone-ai p-2 rounded">.tone-ai（藍）</div>
+        <div class="tone-ruri p-2 rounded">.tone-ruri（瑠璃）</div>
+        <div class="tone-koke p-2 rounded">.tone-koke（苔）</div>
+        <div class="tone-kuchiba p-2 rounded">.tone-kuchiba（朽葉）</div>
+        <div class="tone-akane p-2 rounded">.tone-akane（茜）</div>
+      </div>
+    </section>
+
+    <!-- Typography & Spacing & Layout -->
+    <section id="layer-util-typo" class="stack gap-2">
+      <h2>タイポグラフィ・スペーシング・表示／配置</h2>
+      <div class="bg-subtle border p-3 rounded stack gap-2">
+        <div class="d-flex justify-between items-center gap-2">
+          <span class="text-sm text-muted">注文番号 <code class="font-mono">#WB-2026</code></span>
+          <span class="text-lg font-bold tabular-nums text-ai">¥12,800</span>
+        </div>
+        <p class="truncate mb-0" style="max-inline-size: 24rem;">
+          .truncate は 1 行に収まらないテキストを末尾の三点リーダで省略します。
+        </p>
+        <p class="max-w-prose text-sm text-muted mb-0">
+          .max-w-prose は本文の 1 行文字数を 65ch に制限します。
+        </p>
+        <div class="d-flex items-center gap-2">
+          <span class="chip">gap-2</span>
+          <span class="chip info ms-auto">ms-auto</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Icons, Loading & Tooltip -->
+    <section id="layer-util-state" class="stack gap-2">
+      <h2>アイコン (.with-icon)・ローディング・APG ツールチップ</h2>
+      <div class="cluster">
+        <button type="button" class="btn-inline with-icon">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m17 17l4 4M3 11a8 8 0 1 0 16 0a8 8 0 0 0-16 0" />
+          </svg>
+          <span>検索アイコン</span>
+        </button>
+
+        <button type="button" class="btn-inline outline secondary" aria-busy="true">読み込み中…</button>
+
+        <button
+          type="button"
+          class="btn-inline outline"
+          data-tooltip-target="util-tip-1"
+          aria-describedby="util-tip-1"
+        >
+          ホバー / フォーカスでツールチップ
+        </button>
+        <div id="util-tip-1" popover="manual" role="tooltip">
+          <div class="tooltip-body">APG Tooltip（Hoverable・Esc キーで閉じる）</div>
+        </div>
+      </div>
+
+      <article class="card" aria-busy="true" aria-label="カード読み込み中デモ"></article>
+    </section>
+  </main>
+</Layout>

@@ -8,18 +8,19 @@ const titleId = `${id}-title`;
 <!-- Modal example -->
 <dialog id={id} aria-labelledby={titleId} class="dialog" closedby="any">
   <article class="modal">
-    <button
-      type="button"
-      class="close"
-      aria-label="Close"
-      commandfor={id}
-      command="close"
-    >
-    </button>
-
-    <Headings level="h3">
-      <span id={titleId}>Confirm your action!</span>
-    </Headings>
+    <header>
+      <Headings level="h3">
+        <span id={titleId}>Confirm your action!</span>
+      </Headings>
+      <button
+        type="button"
+        class="close"
+        aria-label="Close"
+        commandfor={id}
+        command="close"
+      >
+      </button>
+    </header>
 
     <p>
       Cras sit amet maximus risus. Pellentesque sodales odio sit amet augue

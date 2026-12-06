@@ -143,6 +143,10 @@
     &[open="false"] {
       display: none;
     }
+
+    &[role="alertdialog"] article.modal {
+      border-top: 3px solid var(--danger);
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {

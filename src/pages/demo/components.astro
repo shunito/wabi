@@ -1,0 +1,265 @@
+---
+import Layout from "../../layouts/Layout.astro";
+---
+
+<Layout title="6. component デモ — Wabi CSS" pageLang="ja" showModal={true}>
+  <main id="demo-main" class="container stack gap-4">
+    <!-- Cards -->
+    <section id="layer-component-cards" class="stack gap-2">
+      <h2>Layer 6: component — カード・Subgrid カード</h2>
+      <div class="grid subgrid-cards">
+        <article class="card span-4 span-md-4 span-lg-5 subgrid-rows">
+          <h3>記事カード 1</h3>
+          <p><code>subgrid-rows</code> により、見出し・本文・フッターの垂直ラインが隣接カード同士で自動揃いします。</p>
+          <footer><small class="text-muted">2026-12-06 更新</small></footer>
+        </article>
+        <article class="card span-4 span-md-4 span-lg-5 subgrid-rows">
+          <h3>記事カード 2</h3>
+          <p>短いテキストでもフッター位置が揃います。</p>
+          <footer><small class="text-muted">2026-12-06 更新</small></footer>
+        </article>
+        <article class="card span-4 span-md-8 span-lg-6 subgrid-rows">
+          <h3>記事カード 3</h3>
+          <p>ライト／ダーク両テーマで繊細なボーダーとシャドウを切り替えます。</p>
+          <footer><small class="text-muted">2026-12-06 更新</small></footer>
+        </article>
+      </div>
+    </section>
+
+    <!-- Banners & Chips -->
+    <section id="layer-component-feedback" class="stack gap-2">
+      <h2>バナー（Notification / Emergency）・チップ</h2>
+      <div class="banner banner-info" role="status">
+        <p class="banner-title">お知らせ（Info）</p>
+        <p class="banner-body">内凹み 1px ラインと Iconoir Solid アイコンによる静謐なデザインです。</p>
+      </div>
+      <div class="banner banner-success" role="status">
+        <p class="banner-title">保存しました（Success）</p>
+        <p class="banner-body">変更内容を正常に反映しました。</p>
+      </div>
+      <div class="banner banner-emergency" role="alert">
+        <p class="banner-title">【緊急】重要なお知らせ（Emergency）</p>
+        <p class="banner-body">緊急連絡用の強調バナーです。</p>
+      </div>
+
+      <div class="cluster">
+        <span class="chip sumi">墨 Default</span>
+        <span class="chip ai">藍 Primary</span>
+        <span class="chip ruri">瑠璃 Info</span>
+        <span class="chip koke">苔 Success</span>
+        <span class="chip kuchiba">朽葉 Warning</span>
+        <span class="chip akane">茜 Danger</span>
+        <span class="chip chip-dot koke">稼働中</span>
+        <button type="button" class="chip-tag" aria-pressed="true" data-apg-toggle>絞り込み中</button>
+        <span class="chip-tag ruri">
+          削除タグ
+          <button type="button" class="chip-remove" aria-label="削除タグを削除"></button>
+        </span>
+      </div>
+    </section>
+
+    <!-- Accordions & Lists -->
+    <section id="layer-component-accordion" class="stack gap-2">
+      <h2>アコーディオン・ディスクロージャー・リスト・注釈</h2>
+      <details class="accordion" name="demo-faq" open>
+        <summary>排他アコーディオン 1（行頭シェブロン）</summary>
+        <p>同じ <code>name</code> 属性の項目を開くと自動的に閉じます。</p>
+      </details>
+      <details class="accordion" name="demo-faq">
+        <summary>排他アコーディオン 2</summary>
+        <p><code>::details-content</code> による純 CSS アニメーション対応です。</p>
+      </details>
+      <details class="disclosure">
+        <summary>補足情報を詳しく見る（details.disclosure）</summary>
+        <p>枠線のない本文内開閉パターンです。</p>
+      </details>
+
+      <dl class="description-list bordered">
+        <dt>フレームワーク</dt>
+        <dd>Wabi CSS v0.3.0</dd>
+        <dt>ライセンス</dt>
+        <dd>MIT License</dd>
+      </dl>
+
+      <aside class="callout">
+        <p class="callout-title">注釈ブロック（aside.callout）</p>
+        <p>常時表示しておきたい重要補足に使用します。</p>
+      </aside>
+    </section>
+
+    <!-- Navigation, Pagination & Stepper -->
+    <section id="layer-component-nav" class="stack gap-2">
+      <h2>ナビゲーション・ページネーション・ステッパー</h2>
+      <nav aria-label="パンくずデモ">
+        <ul>
+          <li><a href="/demo/">デモ一覧</a></li>
+          <li><a href="/demo/components/" aria-current="page">component</a></li>
+        </ul>
+      </nav>
+
+      <ol class="stepper" aria-label="手続きステップ">
+        <li class="is-complete">入力</li>
+        <li aria-current="step">確認</li>
+        <li>完了</li>
+      </ol>
+
+      <nav class="pagination" aria-label="ページネーション">
+        <ul>
+          <li><a href="#p1">1</a></li>
+          <li><a href="#p2" aria-current="page">2</a></li>
+          <li><a href="#p3">3</a></li>
+        </ul>
+      </nav>
+    </section>
+
+    <!-- Overlays & Dropdowns -->
+    <section id="layer-component-overlays" class="stack gap-2">
+      <h2>モーダル・Alert Dialog・ドロワー・Menu Button</h2>
+      <div class="cluster">
+        <button type="button" class="contrast btn-inline" commandfor="modal-example" command="show-modal">
+          通常モーダルを開く
+        </button>
+        <button type="button" class="danger btn-inline" commandfor="comp-alertdialog" command="show-modal">
+          Alert Dialog を開く
+        </button>
+        <button type="button" class="outline btn-inline" commandfor="comp-drawer" command="show-modal">
+          ドロワーを開く
+        </button>
+        <button
+          type="button"
+          id="comp-menu-btn"
+          class="btn-inline with-icon"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="comp-menu"
+        >
+          <span>APG Menu</span>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9l6 6l6-6" />
+          </svg>
+        </button>
+      </div>
+
+      <ul id="comp-menu" role="menu" aria-labelledby="comp-menu-btn" popover="manual" class="popover-menu">
+        <li role="none"><button type="button" role="menuitem" tabindex="-1">編集する</button></li>
+        <li role="none"><button type="button" role="menuitem" tabindex="-1">複製する</button></li>
+        <li role="separator"></li>
+        <li role="none"><button type="button" role="menuitem" tabindex="-1" class="danger">削除する</button></li>
+      </ul>
+
+      <dialog id="comp-drawer" class="drawer" closedby="any" aria-labelledby="comp-drawer-title">
+        <div class="drawer-header">
+          <h3 id="comp-drawer-title">デモドロワー</h3>
+          <button type="button" class="close" aria-label="閉じる" commandfor="comp-drawer" command="close"></button>
+        </div>
+        <div class="drawer-body">
+          <p>Invoker Commands（<code>commandfor</code>）で開くドロワーパネルです。</p>
+        </div>
+      </dialog>
+
+      <dialog
+        id="comp-alertdialog"
+        role="alertdialog"
+        closedby="none"
+        aria-labelledby="comp-alertdialog-title"
+        aria-describedby="comp-alertdialog-desc"
+      >
+        <article class="modal">
+          <header>
+            <h3 id="comp-alertdialog-title">データの削除確認</h3>
+          </header>
+          <p id="comp-alertdialog-desc">
+            取り消せない操作の確認例です。外側クリックでは閉じず、安全側の「キャンセル」に初期フォーカスを置いています。
+          </p>
+          <footer>
+            <button type="button" class="secondary" autofocus commandfor="comp-alertdialog" command="close">キャンセル</button>
+            <button type="button" class="danger" commandfor="comp-alertdialog" command="close">削除する</button>
+          </footer>
+        </article>
+      </dialog>
+    </section>
+
+    <!-- APG Widgets -->
+    <section id="layer-component-apg" class="stack gap-3">
+      <h2>APG ウィジェット（Tabs・Listbox・Toolbar・Tree）</h2>
+
+      <div class="tabs" data-apg-tabs>
+        <div role="tablist" aria-label="APG サンプルタブ">
+          <button type="button" role="tab" id="comp-tab-1" aria-selected="true" aria-controls="comp-panel-1" tabindex="0">概要</button>
+          <button type="button" role="tab" id="comp-tab-2" aria-selected="false" aria-controls="comp-panel-2" tabindex="-1">キーボード</button>
+          <button type="button" role="tab" id="comp-tab-3" aria-selected="false" aria-controls="comp-panel-3" tabindex="-1">a11y</button>
+        </div>
+        <div role="tabpanel" id="comp-panel-1" aria-labelledby="comp-tab-1" tabindex="0">
+          <p>Roving Tabindex と左右矢印キー・Home/End で移動できる APG Tabs です。</p>
+        </div>
+        <div role="tabpanel" id="comp-panel-2" aria-labelledby="comp-tab-2" tabindex="0" hidden>
+          <p>Tab キー 1 回でパネル本文（<code>tabindex="0"</code>）へフォーカスが移ります。</p>
+        </div>
+        <div role="tabpanel" id="comp-panel-3" aria-labelledby="comp-tab-3" tabindex="0" hidden>
+          <p><code>aria-selected</code> と <code>hidden</code> 属性で状態を厳密に表現しています。</p>
+        </div>
+      </div>
+
+      <div class="auto-grid gap-3" style="--grid-min: 15rem;">
+        <div>
+          <p id="comp-lb-label" class="font-bold text-sm mb-1">APG Listbox</p>
+          <ul id="comp-lb" role="listbox" aria-labelledby="comp-lb-label" data-apg-listbox tabindex="0">
+            <li id="comp-lb-1" role="option" aria-selected="true">和色 OKLCH パレット</li>
+            <li id="comp-lb-2" role="option" aria-selected="false">16 分割グリッド</li>
+            <li id="comp-lb-3" role="option" aria-selected="false">Iconoir 1.5px</li>
+          </ul>
+        </div>
+
+        <div>
+          <p id="comp-tree-label" class="font-bold text-sm mb-1">APG Tree View</p>
+          <ul id="comp-tree" role="tree" aria-labelledby="comp-tree-label">
+            <li role="treeitem" aria-expanded="true" aria-selected="false" tabindex="0">
+              <span class="tree-label">wabi-css/</span>
+              <ul role="group">
+                <li role="treeitem" aria-selected="true" tabindex="-1"><span class="tree-label">scss/</span></li>
+                <li role="treeitem" aria-selected="false" tabindex="-1"><span class="tree-label">public/js/wabi-apg.js</span></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <div role="toolbar" aria-label="書式ツールバー">
+          <button type="button" class="outline" aria-pressed="true" data-apg-toggle>B</button>
+          <button type="button" class="outline" aria-pressed="false" data-apg-toggle>I</button>
+          <span role="separator" aria-orientation="vertical"></span>
+          <button type="button" class="ghost secondary">左揃え</button>
+          <button type="button" class="ghost secondary">中央</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Carousel, Progress & Meter -->
+    <section id="layer-component-progress" class="stack gap-2">
+      <h2>カルーセル・プログレスバー・メーター</h2>
+      <div class="carousel" role="region" aria-roledescription="carousel" aria-label="トピックカルーセル">
+        <ul class="carousel-track carousel-multi">
+          <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 / 2">
+            <article class="card">
+              <h3>Zero-JS カルーセル</h3>
+              <p class="text-sm text-muted mb-0">CSS Scroll Snap による軽量スライダーです。</p>
+            </article>
+          </li>
+          <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 / 2">
+            <article class="card">
+              <h3>ARIA ロール対応</h3>
+              <p class="text-sm text-muted mb-0">各スライドに番号ラベルを付与しています。</p>
+            </article>
+          </li>
+        </ul>
+      </div>
+
+      <label for="comp-prog-1" class="text-sm">プログレス (45%)</label>
+      <progress id="comp-prog-1" value="45" max="100" aria-label="進捗"></progress>
+
+      <label for="comp-meter-1" class="text-sm">メーター (72%)</label>
+      <meter id="comp-meter-1" min="0" max="100" low="60" high="85" optimum="20" value="72">72%</meter>
+    </section>
+  </main>
+</Layout>

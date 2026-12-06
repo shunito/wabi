@@ -29,36 +29,56 @@ Wabi CSS v0.3.0 では、疑似要素に依存していた旧方式のツール�
 
 - **Top Layer 描画**: 親の `overflow: hidden / clip` や `z-index` の影響を受けません。
 - **画面端での自動反転**: `position-try-fallbacks: flip-block, flip-inline` により、画面端に近づくと自動で反対側へ折り返し、`.tooltip-body` 内の矢印（`::before`）も `@container anchored()` で上下反転します。
-- **滑らかなアニメーション**: `@starting-style` と `transition-behavior: allow-discrete` で出現・退場がアニメーションします。
+- **WAI-ARIA APG / WCAG 1.4.13（Hover or Focus Content）準拠**: トリガーのホバー・フォーカスで開き、ツールチップ上にカーソルを乗せても消えない（Hoverable）うえ、`Escape` キーでフォーカスを移動させずに閉じられます（Dismissible）。プレビューおよび `/demo` のキーボード／ホバー制御には参考用の軽量ヘルパー `public/js/wabi-apg.js`（`/js/wabi-apg.js`）を使用しており、Popover 非利用環境向けに CSS のみの `.tooltip-wrap` パターンも備えています。
 
 <WabiPreview
-  title="Popover + Anchor Positioning ツールチップ（ボタンをクリックして表示）"
+  title="APG 準拠ツールチップ（ホバー / フォーカスで表示・Esc で閉じる）"
   height="220px"
   html={`
 <div class="cluster" style="justify-content: center; padding-block: 3rem;">
-  <button type="button" class="btn-inline outline" popovertarget="tip-top" aria-describedby="tip-top">
+  <button
+    type="button"
+    class="btn-inline outline"
+    aria-describedby="tip-top"
+    data-tooltip-target="tip-top"
+  >
     Top (Default)
   </button>
-  <div id="tip-top" popover="hint" role="tooltip">
-    <div class="tooltip-body">上に表示され、余白が足りないと自動で下へ反転します。</div>
+  <div id="tip-top" popover="manual" role="tooltip">
+    <div class="tooltip-body">ホバーやフォーカスで表示され、Esc キーで閉じます。</div>
   </div>
 
-  <button type="button" class="btn-inline outline" popovertarget="tip-bottom" aria-describedby="tip-bottom">
+  <button
+    type="button"
+    class="btn-inline outline"
+    aria-describedby="tip-bottom"
+    data-tooltip-target="tip-bottom"
+  >
     Bottom
   </button>
-  <div id="tip-bottom" popover="hint" role="tooltip" class="tooltip-bottom">
+  <div id="tip-bottom" popover="manual" role="tooltip" class="tooltip-bottom">
     <div class="tooltip-body">下に表示されるツールチップです。</div>
   </div>
 
-  <button type="button" class="btn-inline outline" popovertarget="tip-left" aria-describedby="tip-left">
+  <button
+    type="button"
+    class="btn-inline outline"
+    aria-describedby="tip-left"
+    data-tooltip-target="tip-left"
+  >
     Left
   </button>
-  <div id="tip-left" popover="hint" role="tooltip" class="tooltip-left">左側に表示</div>
+  <div id="tip-left" popover="manual" role="tooltip" class="tooltip-left">左側に表示</div>
 
-  <button type="button" class="btn-inline outline" popovertarget="tip-right" aria-describedby="tip-right">
+  <button
+    type="button"
+    class="btn-inline outline"
+    aria-describedby="tip-right"
+    data-tooltip-target="tip-right"
+  >
     Right
   </button>
-  <div id="tip-right" popover="hint" role="tooltip" class="tooltip-right">右側に表示</div>
+  <div id="tip-right" popover="manual" role="tooltip" class="tooltip-right">右側に表示</div>
 </div>
   `}
 />

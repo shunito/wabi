@@ -1,0 +1,88 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const layerCards = [
+  {
+    step: "Layer 1 & 2",
+    title: "foundation / layout",
+    desc: "OKLCH 和色・サーフェス・ボーダー変数階層と、16 分割グリッド（4→8→16）・Subgrid・レイアウトプリミティブ・ワイドブレイクアウトを確認します。",
+    href: "/demo/foundation-layout/",
+    tags: ["Tokens", "16-col Grid", "Primitives"],
+  },
+  {
+    step: "Layer 3 & 4",
+    title: "a11y / i18n",
+    desc: "高コントラスト二重フォーカスリング、.skip-link、.sr-only、lang=\"ja\" / \"en\" 切替、dir=\"rtl\" 右横書き表示を確認します。",
+    href: "/demo/a11y-i18n/",
+    tags: ["Focus Ring", "Skip Link", "JA/EN & RTL"],
+  },
+  {
+    step: "Layer 5",
+    title: "contents",
+    desc: "タイポグラフィ、各種ボタン・APG Toggle、標準フォーム要素、検索ボックス、分割日付入力、3状態チェックボックス、APG Combobox、テーブルを確認します。",
+    href: "/demo/contents/",
+    tags: ["Typography", "Buttons", "Forms & Combobox"],
+  },
+  {
+    step: "Layer 6",
+    title: "component",
+    desc: "カード、アコーディオン、バナー、チップ、モーダル＆Alert Dialog、ドロワー、Menu Button、ナビゲーション、Tabs / Listbox / Toolbar / Tree、カルーセル、Meter を確認します。",
+    href: "/demo/components/",
+    tags: ["DADS Patterns", "APG Widgets", "Overlays"],
+  },
+  {
+    step: "Layer 7",
+    title: "utilities",
+    desc: "背景・和色 6 色トーン、文字・数値省略、論理スペーシング、Flex/Grid 配置、Iconoir アイコン、ローディング、APG Tooltip を確認します。",
+    href: "/demo/utilities/",
+    tags: ["Surface & Tone", "Spacing", "Tooltip"],
+  },
+];
+---
+
+<Layout title="カスケードレイヤー別デモ一覧 — Wabi CSS" pageLang="ja">
+  <main id="demo-main" class="container stack gap-4">
+    <section class="stack gap-2">
+      <h2>カスケードレイヤー設計に基づく実画面デモ</h2>
+      <p class="max-w-prose">
+        Wabi CSS の 7 つのカスケードレイヤー（<code>foundation</code> → <code>layout</code> → <code>a11y</code> → <code>i18n</code> → <code>contents</code> → <code>component</code> → <code>utilities</code>）に沿ってデモを分割しています。
+      </p>
+      <pre><code>@layer foundation, layout, a11y, i18n, contents, component, utilities;</code></pre>
+    </section>
+
+    <section aria-label="レイヤー別デモ一覧">
+      <div class="auto-grid gap-3" style="--grid-min: 18rem;">
+        {
+          layerCards.map((card) => (
+            <article class="card subgrid-rows">
+              <div>
+                <span class="chip ai mb-2">{card.step}</span>
+                <h3>{card.title}</h3>
+                <p class="text-sm text-muted">{card.desc}</p>
+              </div>
+              <div class="cluster gap-1">
+                {card.tags.map((tag) => (
+                  <span class="chip">{tag}</span>
+                ))}
+              </div>
+              <footer>
+                <a href={card.href} role="button" class="outline w-full">
+                  {card.title} デモを開く
+                </a>
+              </footer>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section aria-label="デモ環境の仕組み">
+      <aside class="callout">
+        <p class="callout-title">このデモページの動作環境</p>
+        <p>
+          右上の <strong>Theme</strong> からライト／ダークテーマを切り替えられます。各ページでは開発・検証用に <code>axe-core</code> が自動実行され、APG パターンのキーボード操作には参考用の軽量ヘルパー <code>/js/wabi-apg.js</code> を読み込んでいます。
+        </p>
+      </aside>
+    </section>
+  </main>
+</Layout>

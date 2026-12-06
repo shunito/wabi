@@ -1,0 +1,44 @@
+---
+title: 国際化 (i18n) と RTL
+description: "@layer i18n（scss/_i18n.scss）による [lang=\"ja\"] / [lang=\"en\"] のフォント・行間自動最適化と [dir=\"rtl\"] サポートを解説します。"
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+## 1. 言語ごとのタイポグラフィ最適化（`scss/_i18n.scss`）
+
+`[lang="ja"]` と `[lang="en"]` に応じて、フォントファミリーと行間（`--line-height`）を自動で最適化します。
+
+| 属性 | `--line-height` | フォント優先順位 |
+| :--- | :---: | :--- |
+| `[lang="ja"]` | `1.8` | `system-ui`, `Noto Sans JP`, `Hiragino Kaku Gothic ProN`, `Meiryo`, ... |
+| `[lang="en"]` | `1.6` | `"Arial"`, `"Helvetica Neue"`, `"Helvetica"`, `system-ui`, ... |
+
+プレビュー右上の **JA / EN** ボタンで `html[lang]` を切り替えて行間とフォントの変化を確認できます。
+
+<WabiPreview
+  title="lang 属性によるフォントと行間の切り替え"
+  showLangToggle={true}
+  lang="ja"
+  html={`
+<article class="card">
+  <h3>タイポグラフィと行間の比較</h3>
+  <p>
+    日本語コンテンツ（lang="ja"）では可読性を高めるために <code>--line-height: 1.8</code> と日本語フォントスタックが適用されます。
+    一方、英語（lang="en"）では <code>--line-height: 1.6</code> の引き締まった行間に切り替わります。
+  </p>
+  <p>
+    Semantic HTML elements and CSS Cascade Layers make multi-language sites easy to maintain.
+  </p>
+</article>
+  `}
+/>
+
+## 2. RTL（右横書き）サポート
+
+`[dir="rtl"]` を指定すると、論理プロパティベースの各コンポーネントが自動で右横書きレイアウトへ適応します。
+
+- `nav[aria-label="breadcrumb"]` の区切り記号（`/` → `\`）
+- `details.accordion` / `details.disclosure` / `[role="treeitem"]` の行頭シェブロン向き（閉じ状態で左向き `rotate(90deg)`）
+- `input` の検索・カレンダー・バリデーションアイコンおよびテキスト配置位置
+- `progress:indeterminate` のアニメーション進行方向

@@ -45,7 +45,8 @@
 
   // Checkboxes
   [type="checkbox"] {
-    &:indeterminate {
+    &:indeterminate,
+    &[aria-checked="mixed"] {
       --background-color: var(--primary);
       --border-color: var(--primary);
 
@@ -71,7 +72,8 @@
   }
 
   // Switchs
-  .switch[type="checkbox"] {
+  .switch[type="checkbox"],
+  [type="checkbox"][role="switch"] {
     --background-color: var(--switch-background-color);
     --border-color: var(--switch-background-color);
     --color: var(--switch-color);
@@ -115,6 +117,67 @@
         margin-inline-start: calc(#{$switch-width * 0.5} - var(--border-width));
         margin-left: calc(#{$switch-width * 0.5} - var(--border-width));
       }
+    }
+  }
+
+  // APG button[role="switch"]
+  button[role="switch"] {
+    position: relative;
+    display: inline-flex;
+    gap: 0.6rem;
+    align-items: center;
+    inline-size: auto;
+    padding-block: 0.25rem;
+    padding-inline: 3rem 0;
+    margin: 0;
+    font-weight: var(--font-weight);
+    color: var(--sumi-text);
+    text-align: start;
+    background-color: transparent;
+    border: 0;
+    box-shadow: none;
+
+    &:is(:hover, :active, :focus) {
+      color: var(--sumi-text);
+      background-color: transparent;
+      border: 0;
+      box-shadow: none;
+    }
+
+    &::before {
+      position: absolute;
+      inset-inline-start: 0;
+      inline-size: 2.5rem;
+      block-size: 1.375rem;
+      content: "";
+      background-color: var(--switch-background-color);
+      border-radius: 9999px;
+      transition: background-color var(--transition);
+    }
+
+    &::after {
+      position: absolute;
+      inset-inline-start: 0.15rem;
+      inline-size: 1.075rem;
+      block-size: 1.075rem;
+      content: "";
+      background-color: var(--switch-color);
+      border-radius: 50%;
+      transition: transform var(--transition);
+    }
+
+    &[aria-checked="true"]::before {
+      background-color: var(--switch-checked-background-color);
+    }
+
+    &[aria-checked="true"]::after {
+      transform: translateX(1.125rem);
+    }
+
+    &[aria-disabled="true"],
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
     }
   }
 

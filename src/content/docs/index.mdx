@@ -19,12 +19,12 @@ import { Card, CardGrid } from '@astrojs/starlight/components';
 
 ## Wabi CSS の特徴
 
-<CardGrid stagger>
-  <Card title="@layer による安全なカスケード" icon="layers">
+<CardGrid>
+  <Card title="@layer による安全なカスケード" icon="list-format">
     `foundation` → `layout` → `a11y` → `i18n` → `contents` → `component` → `utilities` の 7 層構造。詳細度争いを避け、別サイトの CSS から安全に上書きできます。
   </Card>
   <Card title="セマンティック HTML ファースト" icon="document">
-    クラス地獄を避け、`h1`〜`h6`・`button`・`input`・`table`・`nav`・`details`・`dialog` など標準 HTML 要素に美しい既定スタイルを与えます。
+    クラス地獄を避け、`h1`〜`h6`、`button`、`input`、`table`、`nav`、`details`、`dialog` など標準 HTML 要素に美しい既定スタイルを与えます。
   </Card>
   <Card title="ライト / ダーク 自動対応" icon="moon">
     `prefers-color-scheme` と `data-theme="light" | "dark"` の両方をサポート。CSS カスタムプロパティの差し替えだけでブランドテーマを適用できます。

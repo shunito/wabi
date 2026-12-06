@@ -55,14 +55,17 @@
         color: var(--color);
 
         &::before {
-          color: var(--primary-inverse);
-          content: "✓";
-          background-color: var(--success);
-          border-color: var(--success);
+          content: "";
+          background-color: var(--success-subtle);
+          background-image: var(--icon-valid);
+          background-repeat: no-repeat;
+          background-position: center;
+          background-size: 1.05rem;
+          border-color: color-mix(in oklch, var(--success) 42%, transparent);
         }
 
         &::after {
-          background-color: var(--success);
+          background-color: color-mix(in oklch, var(--success) 45%, transparent);
         }
       }
 

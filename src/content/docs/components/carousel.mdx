@@ -1,0 +1,89 @@
+---
+title: カルーセル (.carousel)
+description: Zero-JS の CSS Scroll Snap ベースとモダン CSS カルーセル（::scroll-button / ::scroll-marker）対応の軽量カルーセル・スライダーを解説します。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+`scss/components/_carousel.scss` は、JavaScript を使わずに滑らかなスナップスクロールを実現する **`.carousel`** を提供します。
+
+- `.carousel-track`: 既定で 1 枚ずつ表示（`scroll-snap-type: x mandatory`）。
+- `.carousel-track.carousel-multi`: 複数枚のカードを横並びスナップ表示（`--carousel-item-width: min(100%, 18rem)`）。
+- `.carousel-native`: 対応ブラウザ（Chrome 135+ 等）向けに標準疑似要素 `::scroll-button()`・`::scroll-marker` をプログレッシブ適用します。
+
+## 1. シングル＆マルチカードカルーセル
+
+<WabiPreview
+  title="CSS Scroll Snap カルーセル（横スクロール／スナップ対応）"
+  html={`
+<div class="carousel" role="region" aria-roledescription="carousel" aria-label="注目トピック">
+  <ul class="carousel-track carousel-multi">
+    <li class="carousel-slide">
+      <article class="card">
+        <figure class="media" style="margin-bottom: 0.75rem;">
+          <img src="/img/aleksandar-jason-a562ZEFKW8I-unsplash-2000x1000.jpg" class="aspect-16-9" alt="スライド1の画像" />
+        </figure>
+        <span class="chip ai" style="margin-bottom: 0.5rem;">特集</span>
+        <h3 style="margin: 0 0 0.35rem; font-size: 1rem;">和色 OKLCH パレット</h3>
+        <p style="margin: 0; font-size: 0.875rem; color: var(--muted-color);">知覚均等な色空間でライト／ダーク両対応のコントラストを保ちます。</p>
+      </article>
+    </li>
+    <li class="carousel-slide">
+      <article class="card">
+        <figure class="media" style="margin-bottom: 0.75rem;">
+          <img src="/img/aleksandar-jason-a562ZEFKW8I-unsplash-2000x1000.jpg" class="aspect-16-9" alt="スライド2の画像" />
+        </figure>
+        <span class="chip koke" style="margin-bottom: 0.5rem;">ガイド</span>
+        <h3 style="margin: 0 0 0.35rem; font-size: 1rem;">Iconoir 1.5px 統一</h3>
+        <p style="margin: 0; font-size: 0.875rem; color: var(--muted-color);">日本語フォントと調和する繊細なラインを全 UI に適用しています。</p>
+      </article>
+    </li>
+    <li class="carousel-slide">
+      <article class="card">
+        <figure class="media" style="margin-bottom: 0.75rem;">
+          <img src="/img/aleksandar-jason-a562ZEFKW8I-unsplash-2000x1000.jpg" class="aspect-16-9" alt="スライド3の画像" />
+        </figure>
+        <span class="chip ruri" style="margin-bottom: 0.5rem;">技術</span>
+        <h3 style="margin: 0 0 0.35rem; font-size: 1rem;">ゼロ依存 16 分割グリッド</h3>
+        <p style="margin: 0; font-size: 0.875rem; color: var(--muted-color);">CSS Grid と Subgrid で柔軟かつ軽量なレイアウトを実現します。</p>
+      </article>
+    </li>
+  </ul>
+</div>
+  `}
+/>
+
+## 2. シングルイメージスライダー（ドット＋ボタン付き）
+
+どのブラウザでも動くよう、`.carousel-dot`（`<a href="#slide-1">` アンカーリンク）や `.carousel-native` を選択できます。
+
+<WabiPreview
+  title="アンカー連動イメージスライダー（Zero-JS）"
+  html={`
+<div class="carousel carousel-native" role="region" aria-roledescription="carousel" aria-label="ギャラリー">
+  <ul class="carousel-track">
+    <li id="slide-1" class="carousel-slide">
+      <figure class="media">
+        <img src="/img/aleksandar-jason-a562ZEFKW8I-unsplash-2000x1000.jpg" class="aspect-16-9" alt="風景写真 1" />
+        <figcaption>スライド 1: 静かな景観のサンプル</figcaption>
+      </figure>
+    </li>
+    <li id="slide-2" class="carousel-slide">
+      <figure class="media">
+        <img src="/img/aleksandar-jason-a562ZEFKW8I-unsplash-2000x1000.jpg" class="aspect-16-9" alt="風景写真 2" />
+        <figcaption>スライド 2: CSS Scroll Snap による滑らかな切替</figcaption>
+      </figure>
+    </li>
+  </ul>
+  <div class="carousel-controls" aria-label="スライド選択">
+    <a href="#slide-1" class="carousel-dot" aria-label="スライド 1 へ"></a>
+    <a href="#slide-2" class="carousel-dot" aria-label="スライド 2 へ"></a>
+  </div>
+</div>
+  `}
+/>
+
+## アクセシビリティのポイント
+
+- カルーセルコンテナには `role="region"`・`aria-roledescription="carousel"`・`aria-label` を付与してください。
+- 自動再生を実装する場合は、利用者が停止できる一時停止ボタンを設け、意図しない視線移動を防いでください。

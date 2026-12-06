@@ -6,9 +6,13 @@
 @use "modal"; // dialog
 @use "drawer"; // dialog.drawer
 @use "nav"; // nav
+@use "utility-links"; // .utility-links, .lang-selector
+@use "toc"; // nav.toc
+@use "landmark"; // .site-header, .site-footer
 @use "pagination"; // nav.pagination
 @use "stepper"; // ol.stepper
 @use "tabs"; // .tabs
 @use "list"; // dl.description-list, ul.resource-list, .divider-*, aside.callout
+@use "carousel"; // .carousel
 @use "progress"; // progress
 @use "dropdown"; // details.dropdown, [popover].popover-menu

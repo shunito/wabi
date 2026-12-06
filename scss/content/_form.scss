@@ -113,9 +113,11 @@
   // Pico
   // ––––––––––––––––––––
 
-  // Force height for alternatives input types
-  input:not([type="checkbox"], [type="radio"], [type="range"]) {
-    height: calc((1rem * var(--line-height)) + (var(--form-element-spacing-vertical) * 2) + (var(--border-width) * 2));
+  // Force consistent height for single-line form controls
+  input:not([type="checkbox"], [type="radio"], [type="range"]),
+  select {
+    height: calc((1rem * 1.4) + (var(--form-element-spacing-vertical) * 2) + (var(--border-width) * 2));
+    line-height: 1.4;
   }
 
   // Fieldset
@@ -487,6 +489,224 @@
     input[type="file"] {
       width: auto;
       margin-bottom: 0;
+    }
+  }
+
+  // Search Box (.search-box)
+  .search-box {
+    --search-border-radius: var(--border-radius);
+    --search-box-height: 2.75rem;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    margin-bottom: var(--typography-spacing-vertical);
+
+    select {
+      flex: 0 0 auto;
+      inline-size: auto;
+      min-inline-size: 8rem;
+      block-size: var(--search-box-height);
+      padding-block: 0;
+      margin-bottom: 0;
+      line-height: 1.4;
+    }
+
+    input {
+      flex: 1 1 12rem;
+      min-inline-size: 0;
+      block-size: var(--search-box-height);
+      padding-block: 0;
+      margin-bottom: 0;
+      line-height: 1.4;
+      border-radius: var(--border-radius);
+    }
+
+    button,
+    [role="button"] {
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: center;
+      inline-size: auto;
+      block-size: var(--search-box-height);
+      padding-block: 0;
+      margin-bottom: 0;
+      line-height: 1.4;
+    }
+  }
+
+  // Split Date Input Group (Year / Month / Day — DADS)
+  .date-input-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+    align-items: flex-end;
+    padding: 0;
+    margin: 0 0 var(--typography-spacing-vertical);
+    border: 0;
+
+    .date-input-part {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 0.25rem;
+
+      label {
+        margin: 0;
+        font-size: 0.8125rem;
+        color: var(--muted-color);
+      }
+
+      input {
+        inline-size: 4rem;
+        margin-bottom: 0;
+        font-variant-numeric: tabular-nums;
+        text-align: center;
+      }
+
+      &.date-year input {
+        inline-size: 5.5rem;
+      }
+
+      &.date-month input,
+      &.date-day input {
+        inline-size: 3.75rem;
+      }
+    }
+
+    .date-input-unit {
+      display: inline-flex;
+      gap: 0.35rem;
+      align-items: center;
+    }
+
+    input.date-year {
+      inline-size: 5.5rem;
+    }
+
+    input.date-month,
+    input.date-day {
+      inline-size: 3.75rem;
+    }
+  }
+
+  // Combobox Foundation (.combobox)
+  .combobox {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: var(--typography-spacing-vertical);
+  }
+
+  .combobox-control {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    input {
+      padding-inline-end: 2.5rem;
+      margin-bottom: 0;
+    }
+  }
+
+  .combobox-toggle {
+    position: absolute;
+    inset-inline-end: 0.25rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 2rem;
+    block-size: 2rem;
+    padding: 0;
+    margin: 0;
+    color: var(--sumi-text);
+    background-color: transparent;
+    background-image: var(--icon-chevron);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 1rem;
+    border: 0;
+    border-radius: var(--border-radius);
+    box-shadow: none;
+
+    &:active,
+    &:focus {
+      color: var(--sumi-text);
+      background-color: transparent;
+      border: 0;
+      box-shadow: none;
+    }
+
+    &:hover,
+    &:focus-visible {
+      background-color: color-mix(in oklch, var(--color-sumi) 10%, transparent);
+    }
+  }
+
+  .combobox-listbox {
+    position: absolute;
+    inset-block-start: calc(100% + 0.25rem);
+    inset-inline: 0;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    max-block-size: 15rem;
+    padding: 0.375rem;
+    margin: 0;
+    overflow-y: auto;
+    list-style: none;
+    background-color: var(--dropdown-background-color);
+    border: var(--border-width) solid var(--dropdown-border-color);
+    border-radius: var(--border-radius);
+    box-shadow: var(--dropdown-box-shadow);
+
+    &[hidden] {
+      display: none;
+    }
+
+    &[popover] {
+      position: fixed;
+      inset: auto;
+      margin: 0;
+      margin-block-start: 0.25rem;
+    }
+
+    [role="option"] {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 0.875rem;
+      margin: 0;
+      line-height: 1.4;
+      color: var(--sumi-text);
+      cursor: pointer;
+      border-radius: calc(var(--border-radius) * 0.75);
+
+      &:hover,
+      &[data-active="true"] {
+        background-color: var(--dropdown-hover-background-color);
+      }
+
+      &[aria-selected="true"] {
+        font-weight: var(--font-bold-weight);
+        color: var(--primary-text);
+        background-color: var(--primary-subtle);
+
+        &::after {
+          display: inline-block;
+          flex-shrink: 0;
+          inline-size: 1rem;
+          block-size: 1rem;
+          content: "";
+          background-color: var(--primary);
+          mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 13l4 4L19 7'/%3E%3C/svg%3E");
+          mask-repeat: no-repeat;
+          mask-position: center;
+          mask-size: contain;
+        }
+      }
     }
   }
 }

@@ -103,6 +103,37 @@
         --background-color: var(--contrast-focus);
       }
     }
+
+    // External link (Iconoir open-new-window)
+    &.link-external::after,
+    &[target="_blank"]:not([role="button"], .no-external-icon)::after {
+      display: inline-block;
+      inline-size: 0.9em;
+      block-size: 0.9em;
+      margin-inline-start: 0.25em;
+      vertical-align: -0.1em;
+      content: "";
+      background-color: currentcolor;
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 3h-6m6 0l-9 9m9-9v6'/%3E%3Cpath d='M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6'/%3E%3C/svg%3E");
+      mask-repeat: no-repeat;
+      mask-position: center;
+      mask-size: contain;
+    }
+
+    // Download link (Iconoir download)
+    &.link-download::before {
+      display: inline-block;
+      inline-size: 0.95em;
+      block-size: 0.95em;
+      margin-inline-end: 0.3em;
+      vertical-align: -0.14em;
+      content: "";
+      background-color: currentcolor;
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 20h12M12 4v12m0 0l3.5-3.5M12 16l-3.5-3.5'/%3E%3C/svg%3E");
+      mask-repeat: no-repeat;
+      mask-position: center;
+      mask-size: contain;
+    }
   }
 
   // Headings

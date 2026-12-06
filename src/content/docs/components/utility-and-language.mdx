@@ -1,0 +1,63 @@
+---
+title: ユーティリティリンク・言語切替
+description: ヘッダーやフッターに配置するユーティリティリンク（.utility-links）と、DADS 準拠のランゲージセレクター（.lang-selector）を解説します。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+`scss/components/_utility-links.scss` は、サイト共通の案内リンクを簡潔に並べる **`.utility-links`** と、表示言語を切り替える **`.lang-selector`** を提供します。
+
+## 1. ユーティリティリンク（`.utility-links`）
+
+ヘッダー右上（`.align-end`）やフッター中央（`.align-center`）に置くコンパクトな補助リンク群です。外部サイトへ遷移する場合は `.link-external`（または `target="_blank"`）を併用すると Iconoir の外部リンクアイコンが自動表示されます。
+
+<WabiPreview
+  title="ユーティリティリンク（.utility-links）"
+  html={`
+<ul class="utility-links align-end">
+  <li><a href="#faq">よくあるご質問</a></li>
+  <li><a href="#contact">お問い合わせ</a></li>
+  <li><a href="#privacy">プライバシーポリシー</a></li>
+  <li><a href="https://example.com" class="link-external">関連サイト</a></li>
+</ul>
+  `}
+/>
+
+## 2. ランゲージセレクター（`.lang-selector`）
+
+DADS のガイドラインに従い、トリガーボタン自体の表記は現在選択中の言語に関わらず英語の **`Language`** と地球アイコン（Iconoir `globe`）で固定し、メニュー内の各選択肢はそれぞれの言語の表記（`日本語` / `English` 等）を並べます。
+
+<WabiPreview
+  title="ランゲージセレクター（Popover API + .lang-selector）"
+  height="220px"
+  html={`
+<div style="display: flex; justify-content: flex-end;">
+  <div class="lang-selector">
+    <button type="button" class="lang-selector-trigger with-icon" popovertarget="demo-lang-menu">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2S2 6.477 2 12s4.477 10 10 10" />
+        <path d="m2.5 12.5l5.5 2L7 18l1 3m9-.5l-.5-2.5l-2.5-1v-3.5l3-1l4.5.5M19 5.5L18.5 7l-3.5.5v3l2.5-1h2l2 1m-19 0l2.5-2L7.5 8l2-3l-1-2" />
+      </svg>
+      <span>Language</span>
+      <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m6 9l6 6l6-6" />
+      </svg>
+    </button>
+
+    <div id="demo-lang-menu" popover class="popover-menu">
+      <ul>
+        <li><a href="#ja" lang="ja" aria-current="true">日本語</a></li>
+        <li><a href="#en" lang="en">English</a></li>
+        <li><a href="#zh-cn" lang="zh-Hans">简体中文</a></li>
+        <li><a href="#ko" lang="ko">한국어</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+  `}
+/>
+
+## アクセシビリティのポイント
+
+- トリガーの `Language` には世界共通で言語設定メニューと分かるよう地球アイコンを添え、各言語リンクには必ず正しい `lang` 属性（例: `lang="en"`, `lang="ja"`）を付与してください。
+- 現在表示中の言語項目には `aria-current="true"` を設定すると、視覚的なハイライトと支援技術への現在地伝達を同時に行えます。

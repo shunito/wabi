@@ -66,6 +66,48 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
   `}
 />
 
+## 3. 外部リンク・ダウンロードリンク（`.link-external` / `.link-download`）
+
+`a.link-external`（または `target="_blank"` の通常リンク）には Iconoir `open-new-window` アイコンを、`a.link-download` には `download` アイコンを自動表示します（`.no-external-icon` で無効化可）。
+
+<WabiPreview
+  title="外部リンク・ダウンロードリンク"
+  html={`
+<div class="stack">
+  <p style="margin: 0;">
+    詳細仕様は
+    <a href="https://design.digital.go.jp/dads/" class="link-external">デジタル庁デザインシステム</a>
+    または
+    <a href="https://iconoir.com/" target="_blank" rel="noopener noreferrer">Iconoir 公式サイト</a>
+    をご覧ください。
+  </p>
+  <p style="margin: 0;">
+    <a href="#sample-spec" class="link-download">デザインガイドライン仕様書（PDF・1.2MB）</a>
+  </p>
+</div>
+  `}
+/>
+
+## 4. 画像・フィギュア（`figure.media` / `.aspect-*`）
+
+`figure.media` と `figcaption` により画像・動画と注釈文の組版を統一し、`.aspect-16-9`・`.aspect-4-3`・`.aspect-3-2`・`.aspect-1-1` で比率トリミングを行います。
+
+<WabiPreview
+  title="figure.media とアスペクト比ユーティリティ"
+  html={`
+<div class="auto-grid" style="--grid-min: 14rem;">
+  <figure class="media">
+    <img src="/img/aleksandar-jason-a562ZEFKW8I-unsplash-2000x1000.jpg" class="aspect-16-9" alt="16:9 比率のサンプル画像" />
+    <figcaption>16:9（.aspect-16-9）のキャプション付きメディア</figcaption>
+  </figure>
+  <figure class="media">
+    <img src="/img/aleksandar-jason-a562ZEFKW8I-unsplash-2000x1000.jpg" class="aspect-4-3" alt="4:3 比率のサンプル画像" />
+    <figcaption>4:3（.aspect-4-3）のカード向けメディア</figcaption>
+  </figure>
+</div>
+  `}
+/>
+
 ## 主要 CSS 変数
 
 - `--color` / `--muted-color`

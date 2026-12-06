@@ -17,5 +17,21 @@ export default {
         ],
       },
     ],
+    'selector-pseudo-element-no-unknown': [
+      true,
+      {
+        ignorePseudoElements: [
+          'scroll-button',
+          'scroll-marker',
+          'scroll-marker-group',
+        ],
+      },
+    ],
+    'selector-pseudo-class-no-unknown': [
+      true,
+      {
+        ignorePseudoClasses: ['target-current'],
+      },
+    ],
   },
 };

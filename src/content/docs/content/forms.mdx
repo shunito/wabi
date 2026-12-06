@@ -121,3 +121,113 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
 </div>
   `}
 />
+
+## 4. 検索ボックス（`.search-box`）
+
+検索入力欄と送信ボタン（任意のカテゴリ `<select>`）を隙間なく連携させる DADS 準拠のサイト内検索パターンです。
+
+<WabiPreview
+  title="検索ボックス (.search-box)"
+  html={`
+<div class="stack">
+  <form class="search-box" role="search">
+    <input type="search" aria-label="サイト内検索" placeholder="キーワードを入力..." />
+    <button type="submit" class="with-icon">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m17 17l4 4M3 11a8 8 0 1 0 16 0a8 8 0 0 0-16 0" />
+      </svg>
+      <span>検索</span>
+    </button>
+  </form>
+
+  <form class="search-box" role="search">
+    <select aria-label="検索対象カテゴリ">
+      <option value="all">すべて</option>
+      <option value="docs">ドキュメント</option>
+      <option value="news">お知らせ</option>
+    </select>
+    <input type="search" aria-label="カテゴリ別検索" placeholder="記事タイトルや用語..." />
+    <button type="submit" class="secondary">検索する</button>
+  </form>
+</div>
+  `}
+/>
+
+## 5. 年・月・日 分割日付入力（`.date-input-group`）
+
+DADS では、生年月日や有効期限など利用者がすでに把握している日付に対して、カレンダーピッカーよりも年・月・日の 3 枠への直接入力を推奨しています。
+
+<WabiPreview
+  title="年・月・日 分割日付入力 (.date-input-group)"
+  html={`
+<div class="form-field">
+  <fieldset class="date-input-group">
+    <legend class="label-row">
+      生年月日
+      <span class="badge-required">必須</span>
+    </legend>
+    <p class="support-text" style="flex-basis: 100%; margin-bottom: 0.25rem;">
+      西暦4桁と月・日を半角数字で入力してください（例: 1995年 4月 12日）
+    </p>
+    <div class="date-input-part date-year">
+      <label for="dob-year">年</label>
+      <input type="text" id="dob-year" inputmode="numeric" maxlength="4" placeholder="1995" />
+    </div>
+    <div class="date-input-part date-month">
+      <label for="dob-month">月</label>
+      <input type="text" id="dob-month" inputmode="numeric" maxlength="2" placeholder="04" />
+    </div>
+    <div class="date-input-part date-day">
+      <label for="dob-day">日</label>
+      <input type="text" id="dob-day" inputmode="numeric" maxlength="2" placeholder="12" />
+    </div>
+  </fieldset>
+</div>
+  `}
+/>
+
+## 6. コンボボックス（`<datalist>` / `.combobox`）
+
+標準の `<input list="...">` に加えて、カスタム実装や今後の WAI-ARIA APG 対応 JS 向けに `.combobox` / `.combobox-listbox` の CSS 基盤を用意しています。
+
+<WabiPreview
+  title="コンボボックス（標準 datalist と .combobox リストボックス基盤）"
+  height="270px"
+  html={`
+<div class="auto-grid" style="--grid-min: 14rem;">
+  <div class="form-field">
+    <label for="pref-datalist">標準 datalist 例</label>
+    <input type="text" id="pref-datalist" list="pref-options" placeholder="都道府県を入力・選択" />
+    <datalist id="pref-options">
+      <option value="東京都"></option>
+      <option value="神奈川県"></option>
+      <option value="大阪府"></option>
+      <option value="京都府"></option>
+      <option value="福岡県"></option>
+    </datalist>
+  </div>
+
+  <div class="form-field">
+    <label for="pref-combo">カスタム .combobox 基盤（展開イメージ）</label>
+    <div class="combobox">
+      <div class="combobox-control">
+        <input
+          type="text"
+          id="pref-combo"
+          role="combobox"
+          aria-expanded="true"
+          aria-controls="combo-list-demo"
+          value="東京"
+        />
+        <button type="button" class="combobox-toggle" aria-label="候補リストを閉じる"></button>
+      </div>
+      <ul id="combo-list-demo" role="listbox" class="combobox-listbox">
+        <li role="option" aria-selected="true">東京都</li>
+        <li role="option" aria-selected="false">京都府</li>
+        <li role="option" aria-selected="false">東大阪市</li>
+      </ul>
+    </div>
+  </div>
+</div>
+  `}
+/>

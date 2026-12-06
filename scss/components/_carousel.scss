@@ -1,0 +1,138 @@
+/**
+ * Carousel / Image Slider (.carousel / .carousel-multi)
+ * Zero-JS CSS Scroll Snap base + progressive CSS Carousel (::scroll-button / ::scroll-marker)
+ */
+
+@layer component.carousel {
+  .carousel {
+    position: relative;
+    margin-block: var(--typography-spacing-vertical);
+  }
+
+  .carousel-track {
+    display: grid;
+    grid-auto-columns: var(--carousel-item-width, 100%);
+    grid-auto-flow: column;
+    gap: var(--carousel-gap, var(--block-spacing-horizontal));
+    padding: 0 0 0.75rem;
+    margin: 0;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    list-style: none;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+
+    &.carousel-multi {
+      --carousel-item-width: min(100%, 18rem);
+    }
+  }
+
+  .carousel-slide {
+    margin: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+
+    > figure.media,
+    > article.card {
+      height: 100%;
+      margin: 0;
+    }
+  }
+
+  .carousel-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.5rem;
+  }
+
+  .carousel-dot {
+    display: inline-block;
+    inline-size: 0.55rem;
+    block-size: 0.55rem;
+    padding: 0;
+    margin: 0;
+    background-color: var(--sumi-border);
+    border: 0;
+    border-radius: 50%;
+    transition: background-color var(--transition), transform var(--transition);
+
+    &:hover,
+    &[aria-current="true"] {
+      background-color: var(--primary);
+      transform: scale(1.2);
+    }
+  }
+
+  // Progressive enhancement: CSS Carousel native controls (Chrome 135+)
+  /* stylelint-disable selector-type-no-unknown */
+  @supports selector(::scroll-button(left)) {
+    .carousel-native .carousel-track {
+      anchor-name: --wabi-carousel;
+      scroll-marker-group: after;
+
+      &::scroll-button(left),
+      &::scroll-button(right) {
+        position: fixed;
+        z-index: 10;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        inline-size: 2.25rem;
+        block-size: 2.25rem;
+        padding: 0;
+        position-anchor: --wabi-carousel;
+        font-size: 1rem;
+        color: var(--sumi-text);
+        cursor: pointer;
+        background-color: var(--surface-elevated);
+        border: var(--border-width) solid var(--sumi-border);
+        border-radius: 50%;
+        box-shadow: var(--card-box-shadow);
+      }
+
+      &::scroll-button(left) {
+        margin-inline-end: -1rem;
+        position-area: inline-start center;
+        content: "←" / "前へ";
+      }
+
+      &::scroll-button(right) {
+        margin-inline-start: -1rem;
+        position-area: inline-end center;
+        content: "→" / "次へ";
+      }
+
+      &::scroll-button(*):disabled {
+        cursor: default;
+        opacity: 0.35;
+      }
+
+      &::scroll-marker-group {
+        display: flex;
+        gap: 0.4rem;
+        justify-content: center;
+        padding-top: 0.5rem;
+      }
+
+      .carousel-slide::scroll-marker {
+        display: inline-block;
+        inline-size: 0.55rem;
+        block-size: 0.55rem;
+        cursor: pointer;
+        content: "";
+        background-color: var(--sumi-border);
+        border-radius: 50%;
+        transition: background-color var(--transition), transform var(--transition);
+      }
+
+      .carousel-slide::scroll-marker:target-current {
+        background-color: var(--primary);
+        transform: scale(1.2);
+      }
+    }
+  }
+  /* stylelint-enable selector-type-no-unknown */
+}

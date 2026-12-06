@@ -47,4 +47,44 @@
   svg:not(:root) {
     overflow: hidden;
   }
+
+  // Media figure & caption (DADS)
+  figure.media {
+    margin: 0 0 var(--typography-spacing-vertical);
+
+    img,
+    video {
+      display: block;
+      inline-size: 100%;
+      border-radius: var(--border-radius);
+    }
+
+    figcaption {
+      margin-top: 0.5rem;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      color: var(--muted-color);
+    }
+  }
+
+  // Aspect ratio helpers
+  .aspect-16-9 {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .aspect-4-3 {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .aspect-3-2 {
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+
+  .aspect-1-1 {
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
 }

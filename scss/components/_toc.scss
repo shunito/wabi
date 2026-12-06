@@ -1,0 +1,84 @@
+/**
+ * Table of Contents (nav.toc)
+ * DADS-aligned in-page navigation for long articles and documentation
+ */
+
+@layer component.toc {
+  nav.toc {
+    display: block;
+    padding: var(--block-spacing-vertical) var(--block-spacing-horizontal);
+    margin-bottom: var(--typography-spacing-vertical);
+    background-color: var(--surface-subtle);
+    border: var(--border-width) solid var(--border-color);
+    border-radius: calc(var(--border-radius) * 2);
+
+    &.toc-sticky {
+      position: sticky;
+      top: 1.5rem;
+    }
+
+    .toc-title {
+      margin: 0 0 0.65rem;
+      font-size: 0.875rem;
+      font-weight: var(--font-bold-weight);
+      color: var(--header-color);
+    }
+
+    ol,
+    ul {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      align-items: stretch;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+
+      &:first-of-type,
+      &:last-of-type {
+        margin-inline: 0;
+      }
+
+      ol,
+      ul {
+        padding-inline-start: 0.875rem;
+        margin-top: 0.15rem;
+        border-inline-start: 1px solid var(--border-color);
+      }
+    }
+
+    li {
+      display: block;
+      padding: 0;
+      margin: 0;
+
+      &::before {
+        content: none;
+      }
+    }
+
+    a {
+      display: block;
+      padding: 0.3rem 0.65rem;
+      margin: 0;
+      font-size: 0.875rem;
+      line-height: 1.45;
+      color: var(--muted-color);
+      text-decoration: none;
+      border-radius: var(--border-radius);
+
+      &:hover,
+      &:focus-visible {
+        color: var(--sumi-text);
+        background-color: color-mix(in oklch, var(--color-sumi) 8%, transparent);
+      }
+
+      &[aria-current="true"],
+      &[aria-current="location"] {
+        font-weight: var(--font-bold-weight);
+        color: var(--primary);
+        background-color: var(--primary-subtle);
+      }
+    }
+  }
+}

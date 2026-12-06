@@ -4,14 +4,16 @@ import Layout from "../../layouts/Layout.astro";
 
 <Layout title="7. utilities デモ — Wabi CSS" pageLang="ja">
   <main id="demo-main" class="container stack gap-4">
-    <!-- Surface & Tones -->
-    <section id="layer-util-surface" class="stack gap-2">
-      <h2>Layer 7: utilities — サーフェス・和色 6 色トーン・枠線</h2>
+    <!-- Surface, Tones, Text Color, Border & Shadow -->
+    <section id="layer-util-surface" class="stack gap-3">
+      <h2>Layer 7: utilities — 背景・和色トーン・文字色・枠線・角丸・影</h2>
+
+      <h3>背景・サーフェス（.bg-*）と和色 6 色トーン（.tone-*）</h3>
       <div class="auto-grid gap-2" style="--grid-min: 11rem;">
         <div class="bg-base border p-2 rounded">.bg-base .border</div>
         <div class="bg-subtle border-subtle p-2 rounded">.bg-subtle .border-subtle</div>
         <div class="bg-muted border-strong p-2 rounded">.bg-muted .border-strong</div>
-        <div class="bg-elevated p-2 rounded-lg shadow">.bg-elevated .rounded-lg .shadow</div>
+        <div class="bg-elevated border-none p-2 rounded-lg shadow">.bg-elevated .rounded-lg .shadow</div>
       </div>
 
       <div class="auto-grid gap-2" style="--grid-min: 12rem;">
@@ -22,32 +24,128 @@ import Layout from "../../layouts/Layout.astro";
         <div class="tone-kuchiba p-2 rounded">.tone-kuchiba（朽葉）</div>
         <div class="tone-akane p-2 rounded">.tone-akane（茜）</div>
       </div>
+
+      <h3>文字色（.text-*）と角丸バリアント（.rounded*）</h3>
+      <div class="cluster">
+        <span class="text-default font-bold">.text-default</span>
+        <span class="text-muted">.text-muted</span>
+        <span class="text-ai">.text-ai</span>
+        <span class="text-ruri">.text-ruri</span>
+        <span class="text-koke">.text-koke</span>
+        <span class="text-kuchiba">.text-kuchiba</span>
+        <span class="text-akane">.text-akane</span>
+      </div>
+
+      <div class="cluster">
+        <span class="bg-subtle border px-3 py-1 rounded-none">.rounded-none</span>
+        <span class="bg-subtle border px-3 py-1 rounded">.rounded</span>
+        <span class="bg-subtle border px-3 py-1 rounded-lg">.rounded-lg</span>
+        <span class="bg-subtle border px-3 py-1 rounded-pill">.rounded-pill</span>
+      </div>
     </section>
 
-    <!-- Typography & Spacing & Layout -->
-    <section id="layer-util-typo" class="stack gap-2">
-      <h2>タイポグラフィ・スペーシング・表示／配置</h2>
+    <!-- Typography, Spacing & Display -->
+    <section id="layer-util-typo" class="stack gap-3">
+      <h2>タイポグラフィ・スペーシング・表示／幅</h2>
+
       <div class="bg-subtle border p-3 rounded stack gap-2">
         <div class="d-flex justify-between items-center gap-2">
           <span class="text-sm text-muted">注文番号 <code class="font-mono">#WB-2026</code></span>
           <span class="text-lg font-bold tabular-nums text-ai">¥12,800</span>
         </div>
-        <p class="truncate mb-0" style="max-inline-size: 24rem;">
-          .truncate は 1 行に収まらないテキストを末尾の三点リーダで省略します。
-        </p>
-        <p class="max-w-prose text-sm text-muted mb-0">
-          .max-w-prose は本文の 1 行文字数を 65ch に制限します。
-        </p>
-        <div class="d-flex items-center gap-2">
-          <span class="chip">gap-2</span>
-          <span class="chip info ms-auto">ms-auto</span>
+        <div class="d-flex justify-between text-xs text-muted">
+          <span class="text-start">.text-start</span>
+          <span class="text-center">.text-center</span>
+          <span class="text-end">.text-end</span>
         </div>
+        <div class="cluster">
+          <span class="text-xs">.text-xs</span>
+          <span class="text-sm">.text-sm</span>
+          <span class="text-base font-normal">.text-base</span>
+          <span class="text-lg font-bold">.text-lg .font-bold</span>
+          <span class="text-xl">.text-xl</span>
+        </div>
+        <p class="truncate mb-0" style="max-inline-size: 24rem;">
+          .truncate は 1 行に収まらないテキストを末尾の三点リーダ（...）で省略します。
+        </p>
+        <p class="line-clamp-2 text-sm text-muted mb-0" style="max-inline-size: 28rem;">
+          .line-clamp-2 はカードの概要文などで指定行数（2 行）を超えた部分を三点リーダで省略します。複数行のテキスト量がばらつく場合でもカード高さを整えやすくなります。
+        </p>
+      </div>
+
+      <h3>スペーシング（.p-* / .px-* / .py-* / .gap-* / .ms-auto / .mx-auto）と表示・幅</h3>
+      <div class="border rounded p-3 stack gap-2">
+        <div class="d-flex items-center gap-2 p-2 bg-subtle rounded">
+          <span class="chip">p-2</span>
+          <span class="chip info">gap-2</span>
+          <span class="chip success ms-auto">ms-auto</span>
+        </div>
+        <div class="tone-ai px-4 py-2 rounded text-center mx-auto w-auto">
+          <code>.px-4.py-2.mx-auto.w-auto</code>
+        </div>
+        <p class="max-w-prose text-sm text-muted mb-0">
+          <code>.max-w-prose</code> は 1 行文字数を 65ch 以内に保ち、長文の可読性を維持します。
+        </p>
+        <button type="button" class="outline w-full">全幅ボタン（.w-full）</button>
       </div>
     </section>
 
-    <!-- Icons, Loading & Tooltip -->
-    <section id="layer-util-state" class="stack gap-2">
-      <h2>アイコン (.with-icon)・ローディング・APG ツールチップ</h2>
+    <!-- Alignment -->
+    <section id="layer-util-alignment" class="stack gap-3">
+      <h2>配置（.justify-* / .items-* / .self-*）</h2>
+
+      <h3>主軸の配置（.justify-*）</h3>
+      <div class="stack gap-2">
+        <div class="d-flex justify-start gap-2 p-2 bg-subtle border rounded">
+          <span class="tone-ai px-2 py-1 rounded text-sm">.justify-start</span>
+          <span class="tone-ai px-2 py-1 rounded text-sm">Item 2</span>
+        </div>
+        <div class="d-flex justify-center gap-2 p-2 bg-subtle border rounded">
+          <span class="tone-ruri px-2 py-1 rounded text-sm">.justify-center</span>
+          <span class="tone-ruri px-2 py-1 rounded text-sm">Item 2</span>
+        </div>
+        <div class="d-flex justify-end gap-2 p-2 bg-subtle border rounded">
+          <span class="tone-koke px-2 py-1 rounded text-sm">.justify-end</span>
+          <span class="tone-koke px-2 py-1 rounded text-sm">Item 2</span>
+        </div>
+        <div class="d-flex justify-between gap-2 p-2 bg-subtle border rounded">
+          <span class="tone-kuchiba px-2 py-1 rounded text-sm">.justify-between</span>
+          <span class="tone-kuchiba px-2 py-1 rounded text-sm">Item 2</span>
+        </div>
+      </div>
+
+      <h3>交差軸の配置（.items-*）</h3>
+      <div class="auto-grid gap-3" style="--grid-min: 18rem;">
+        <div class="d-flex items-start gap-2 p-2 bg-subtle border rounded" style="min-block-size: 6.5rem;">
+          <span class="tone-ai px-2 py-1 rounded text-sm">.items-start</span>
+          <span class="tone-sumi px-2 py-3 rounded text-sm">Tall</span>
+        </div>
+        <div class="d-flex items-center gap-2 p-2 bg-subtle border rounded" style="min-block-size: 6.5rem;">
+          <span class="tone-ruri px-2 py-1 rounded text-sm">.items-center</span>
+          <span class="tone-sumi px-2 py-3 rounded text-sm">Tall</span>
+        </div>
+        <div class="d-flex items-end gap-2 p-2 bg-subtle border rounded" style="min-block-size: 6.5rem;">
+          <span class="tone-koke px-2 py-1 rounded text-sm">.items-end</span>
+          <span class="tone-sumi px-2 py-3 rounded text-sm">Tall</span>
+        </div>
+        <div class="d-flex items-stretch gap-2 p-2 bg-subtle border rounded" style="min-block-size: 6.5rem;">
+          <span class="tone-kuchiba px-2 py-1 rounded text-sm">.items-stretch</span>
+          <span class="tone-sumi px-2 py-3 rounded text-sm">Tall</span>
+        </div>
+      </div>
+
+      <h3>個別要素の配置（.self-*）</h3>
+      <div class="grid p-2 bg-subtle border rounded" style="min-block-size: 7rem; --grid-gap: 0.75rem;">
+        <div class="span-1 span-md-2 span-lg-4 self-start tone-ai p-2 rounded text-center text-sm">.self-start</div>
+        <div class="span-1 span-md-2 span-lg-4 self-center tone-ruri p-2 rounded text-center text-sm">.self-center</div>
+        <div class="span-1 span-md-2 span-lg-4 self-end tone-koke p-2 rounded text-center text-sm">.self-end</div>
+        <div class="span-1 span-md-2 span-lg-4 self-stretch tone-kuchiba p-2 rounded text-center text-sm">.self-stretch</div>
+      </div>
+    </section>
+
+    <!-- Icons, Loading & Tooltip (4 directions) -->
+    <section id="layer-util-state" class="stack gap-3">
+      <h2>アイコン（.icon-* / .with-icon）・ローディング・APG ツールチップ（4 方向）</h2>
       <div class="cluster">
         <button type="button" class="btn-inline with-icon">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -57,17 +155,35 @@ import Layout from "../../layouts/Layout.astro";
         </button>
 
         <button type="button" class="btn-inline outline secondary" aria-busy="true">読み込み中…</button>
+      </div>
 
-        <button
-          type="button"
-          class="btn-inline outline"
-          data-tooltip-target="util-tip-1"
-          aria-describedby="util-tip-1"
-        >
-          ホバー / フォーカスでツールチップ
+      <div class="cluster border rounded p-3" style="justify-content: center; padding-block: 3rem;">
+        <button type="button" class="btn-inline outline" data-tooltip-target="util-tip-top" aria-describedby="util-tip-top">
+          Top (Default)
         </button>
-        <div id="util-tip-1" popover="manual" role="tooltip">
-          <div class="tooltip-body">APG Tooltip（Hoverable・Esc キーで閉じる）</div>
+        <div id="util-tip-top" popover="manual" role="tooltip">
+          <div class="tooltip-body">上に表示（Esc で閉じる）</div>
+        </div>
+
+        <button type="button" class="btn-inline outline" data-tooltip-target="util-tip-bottom" aria-describedby="util-tip-bottom">
+          Bottom
+        </button>
+        <div id="util-tip-bottom" popover="manual" role="tooltip" class="tooltip-bottom">
+          <div class="tooltip-body">下に表示（.tooltip-bottom）</div>
+        </div>
+
+        <button type="button" class="btn-inline outline" data-tooltip-target="util-tip-left" aria-describedby="util-tip-left">
+          Left
+        </button>
+        <div id="util-tip-left" popover="manual" role="tooltip" class="tooltip-left">
+          <div class="tooltip-body">左に表示（.tooltip-left）</div>
+        </div>
+
+        <button type="button" class="btn-inline outline" data-tooltip-target="util-tip-right" aria-describedby="util-tip-right">
+          Right
+        </button>
+        <div id="util-tip-right" popover="manual" role="tooltip" class="tooltip-right">
+          <div class="tooltip-body">右に表示（.tooltip-right）</div>
         </div>
       </div>
 

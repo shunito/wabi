@@ -4,12 +4,21 @@ import Layout from "../../layouts/Layout.astro";
 
 <Layout title="5. contents デモ — Wabi CSS" pageLang="ja">
   <main id="demo-main" class="container stack gap-4">
-    <!-- Typography -->
-    <section id="layer-contents-typography" class="stack gap-2">
-      <h2>Layer 5: contents — タイポグラフィ・引用・リスト・メディア</h2>
+    <!-- Typography & Media -->
+    <section id="layer-contents-typography" class="stack gap-3">
+      <h2>Layer 5: contents — タイポグラフィ・リンク・メディア</h2>
+
+      <hgroup>
+        <h3>見出しグループ（hgroup）と文章修飾クラス</h3>
+        <p>サブタイトルとして扱われる最後の要素（--muted-color）</p>
+      </hgroup>
+
+      <p class="leads">リード文（.leads）: 導入や概要を 1.2rem 太字で明快に伝えます。</p>
       <p class="max-w-prose">
         セマンティック HTML 要素に対して、クラスを付けずとも読みやすい見出し階層・本文行間・引用・リスト・インライン装飾を適用します。
       </p>
+      <p class="subtext">補足テキスト（.subtext）: 0.9rem・ミュートカラー</p>
+      <p class="muted">注釈テキスト（.muted）: 0.8rem・ミュートカラー</p>
 
       <blockquote>
         デザインシステムの役割は、視覚的な統一感と同時にアクセシビリティの基盤を静かに支えることです。
@@ -36,7 +45,7 @@ import Layout from "../../layouts/Layout.astro";
         </div>
 
         <div>
-          <h3>インライン装飾・リンク</h3>
+          <h3>リンク・インライン装飾</h3>
           <p class="cluster gap-2">
             <a href="#top">Primary Link</a>
             <a href="#top" class="secondary">Secondary</a>
@@ -47,34 +56,74 @@ import Layout from "../../layouts/Layout.astro";
           <p class="cluster gap-2">
             <strong>Bold</strong>
             <em>Italic</em>
+            <u>Underline</u>
             <del>Deleted</del>
             <ins>Inserted</ins>
+            <abbr title="Cascading Style Sheets">CSS</abbr>
+            <span>H<sub>2</sub>O / 2<sup>10</sup></span>
+            <small>Small</small>
             <kbd>Cmd+K</kbd>
             <mark>Highlight</mark>
           </p>
         </div>
       </div>
 
-      <figure class="media" style="max-inline-size: 28rem;">
-        <img
-          src="/img/aleksandar-jason-a562ZEFKW8I-unsplash-2000x1000.jpg"
-          class="aspect-16-9"
-          alt="山の風景（16:9 メディア例）"
-        />
-        <figcaption>figure.media + .aspect-16-9 によるキャプション付きメディア</figcaption>
-      </figure>
+      <h3>メディア・アスペクト比ユーティリティ（figure.media + .aspect-*）</h3>
+      <div class="auto-grid gap-3" style="--grid-min: 13rem;">
+        <figure class="media">
+          <img
+            src="/img/aleksandar-jason-a562ZEFKW8I-unsplash-2000x1000.jpg"
+            class="aspect-16-9"
+            alt="山の風景（16:9）"
+          />
+          <figcaption>.aspect-16-9（16:9）</figcaption>
+        </figure>
+        <figure class="media">
+          <img
+            src="/img/aleksandar-jason-a562ZEFKW8I-unsplash-2000x1000.jpg"
+            class="aspect-4-3"
+            alt="山の風景（4:3）"
+          />
+          <figcaption>.aspect-4-3（4:3）</figcaption>
+        </figure>
+        <figure class="media">
+          <img
+            src="/img/aleksandar-jason-a562ZEFKW8I-unsplash-2000x1000.jpg"
+            class="aspect-3-2"
+            alt="山の風景（3:2）"
+          />
+          <figcaption>.aspect-3-2（3:2）</figcaption>
+        </figure>
+        <figure class="media">
+          <img
+            src="/img/aleksandar-jason-a562ZEFKW8I-unsplash-2000x1000.jpg"
+            class="aspect-1-1"
+            alt="山の風景（1:1）"
+          />
+          <figcaption>.aspect-1-1（1:1）</figcaption>
+        </figure>
+      </div>
     </section>
 
     <!-- Buttons -->
     <section id="layer-contents-buttons" class="stack gap-2">
-      <h2>ボタン（基本・サイズ・Ghost・Danger・APG Toggle）</h2>
+      <h2>ボタン（基本・Outline・サイズ・Ghost・Danger・DADS 特殊・APG Toggle）</h2>
 
       <div class="auto-grid gap-2" style="--grid-min: 9rem;">
         <button type="button">Primary</button>
         <button type="button" class="secondary">Secondary</button>
         <button type="button" class="contrast">Contrast</button>
-        <button type="button" class="outline">Outline</button>
         <button type="button" class="danger">Danger</button>
+        <button type="button" disabled>Disabled</button>
+      </div>
+
+      <div class="auto-grid gap-2" style="--grid-min: 9rem;">
+        <button type="button" class="outline">Primary Outline</button>
+        <button type="button" class="outline secondary">Secondary Outline</button>
+        <button type="button" class="outline contrast">Contrast Outline</button>
+        <button type="button" class="outline danger">Danger Outline</button>
+        <a href="#layer-contents-buttons" role="button">Link as Button</a>
+        <a role="button">Disabled Link</a>
       </div>
 
       <div class="cluster">
@@ -82,14 +131,35 @@ import Layout from "../../layouts/Layout.astro";
         <button type="button" class="btn-inline btn-sm">SM</button>
         <button type="button" class="btn-inline">MD</button>
         <button type="button" class="btn-inline btn-lg">LG</button>
-        <button type="button" class="btn-inline ghost">Ghost</button>
+        <button type="button" class="btn-inline ghost">Ghost Primary</button>
+        <button type="button" class="btn-inline ghost secondary">Ghost Secondary</button>
+        <button type="button" class="btn-inline ghost danger">Ghost Danger</button>
         <button type="button" class="btn-inline outline" aria-pressed="false" data-apg-toggle>
           お気に入り (Toggle)
         </button>
         <button type="button" class="btn-inline" aria-disabled="true">
           aria-disabled（フォーカス可）
         </button>
-        <button type="button" class="btn-inline" disabled>Disabled</button>
+      </div>
+
+      <div class="cluster">
+        <button type="button" class="hamburger-btn outline secondary" aria-label="メニューを開く">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 5h18M3 12h18M3 19h18" />
+          </svg>
+          <span>メニュー (.hamburger-btn)</span>
+        </button>
+        <button type="button" class="icon-btn outline secondary" aria-label="設定">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 15a3 3 0 1 0 0-6a3 3 0 0 0 0 6" />
+            <path d="m19.622 10.395l-1.097-2.65L20 6l-2-2l-1.735 1.483l-2.707-1.113L12.935 2h-1.954l-.632 2.401l-2.645 1.115L6 4L4 6l1.453 1.789l-1.08 2.657L2 11v2l2.401.656L5.516 16.3L4 18l2 2l1.791-1.46l2.606 1.072L11 22h2l.604-2.387l2.651-1.098C16.697 18.832 18 20 18 20l2-2l-1.484-1.75l1.098-2.652l2.386-.62V11z" />
+          </svg>
+        </button>
+        <button type="button" class="scroll-top-btn secondary outline" aria-label="ページトップへ戻る">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 21V3m0 0l8.5 8.5M12 3l-8.5 8.5" />
+          </svg>
+        </button>
       </div>
     </section>
 
@@ -125,6 +195,10 @@ import Layout from "../../layouts/Layout.astro";
         </div>
 
         <div class="auto-grid gap-2" style="--grid-min: 12rem;">
+          <label for="c-search-single">
+            検索 (type="search")
+            <input type="search" id="c-search-single" placeholder="キーワードを入力..." />
+          </label>
           <label for="c-select">
             セレクト
             <select id="c-select">
@@ -142,9 +216,10 @@ import Layout from "../../layouts/Layout.astro";
           </label>
         </div>
 
-        <div class="auto-grid gap-2" style="--grid-min: 12rem;">
+        <div class="auto-grid gap-2" style="--grid-min: 11rem;">
           <label for="c-date">日付<input type="date" id="c-date" /></label>
           <label for="c-time">時刻<input type="time" id="c-time" /></label>
+          <label for="c-color">カラー<input type="color" id="c-color" value="#007799" /></label>
           <label for="c-range">レンジ<input type="range" id="c-range" min="0" max="100" value="45" /></label>
         </div>
 
@@ -152,25 +227,44 @@ import Layout from "../../layouts/Layout.astro";
           お問い合わせ内容（field-sizing: content 自動伸縮）
           <textarea id="c-memo" placeholder="複数行入力すると高さが自動で広がります..."></textarea>
         </label>
+
+        <div class="file-dropzone">
+          <p class="support-text">ここにファイルをドロップするか、下のボタンから選択してください（.file-dropzone）。</p>
+          <input type="file" aria-label="添付ファイル" />
+        </div>
       </form>
 
-      <div class="auto-grid gap-3" style="--grid-min: 14rem;">
-        <div>
+      <div class="auto-grid gap-3" style="--grid-min: 16rem;">
+        <div class="stack gap-2">
           <h3>検索ボックス（.search-box）</h3>
+          <form class="search-box" role="search">
+            <input type="search" aria-label="単独検索キーワード" placeholder="キーワード..." />
+            <button type="submit">検索</button>
+          </form>
           <form class="search-box" role="search">
             <select aria-label="検索カテゴリ">
               <option value="all">すべて</option>
               <option value="docs">文書</option>
             </select>
-            <input type="search" aria-label="検索キーワード" placeholder="キーワード..." />
-            <button type="submit">検索</button>
+            <input type="search" aria-label="カテゴリ別検索キーワード" placeholder="カテゴリ検索..." />
+            <button type="submit" class="secondary">検索する</button>
           </form>
         </div>
 
-        <div>
-          <h3>APG コンボボックス（.combobox）</h3>
+        <div class="stack gap-2">
+          <h3>コンボボックス（datalist / APG .combobox）</h3>
           <div class="form-field">
-            <label for="c-combo-input">都市を選択・検索</label>
+            <label for="c-datalist-input">標準 datalist</label>
+            <input type="text" id="c-datalist-input" list="c-datalist-options" placeholder="都市を入力・選択..." />
+            <datalist id="c-datalist-options">
+              <option value="東京都"></option>
+              <option value="大阪府"></option>
+              <option value="京都府"></option>
+              <option value="福岡県"></option>
+            </datalist>
+          </div>
+          <div class="form-field">
+            <label for="c-combo-input">APG コンボボックス（入力または ▼ で選択）</label>
             <div class="combobox">
               <div class="combobox-control">
                 <input
@@ -235,8 +329,42 @@ import Layout from "../../layouts/Layout.astro";
     </section>
 
     <!-- Tables & Code -->
-    <section id="layer-contents-tables" class="stack gap-2">
-      <h2>テーブル（.striped.hoverable）とコード</h2>
+    <section id="layer-contents-tables" class="stack gap-3">
+      <h2>テーブル（6 パターン）とコード・キーボード入力</h2>
+
+      <h3>1. 基本テーブル（caption + tfoot + .tabular-nums）</h3>
+      <figure class="scroller">
+        <table>
+          <caption>四半期別利用状況</caption>
+          <thead>
+            <tr>
+              <th scope="col">部門</th>
+              <th scope="col">対象サービス</th>
+              <th scope="col" class="text-end">利用者数</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">窓口申請</th>
+              <td>住民証明書オンライン請求</td>
+              <td class="text-end tabular-nums">12,480</td>
+            </tr>
+            <tr>
+              <th scope="row">税務手続き</th>
+              <td>電子申告ポータル</td>
+              <td class="text-end tabular-nums">8,920</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row" colspan="2">合計</th>
+              <td class="text-end tabular-nums">21,400</td>
+            </tr>
+          </tfoot>
+        </table>
+      </figure>
+
+      <h3>2. ストライプ＋行ホバー（.striped.hoverable）</h3>
       <figure class="scroller">
         <table class="striped hoverable">
           <thead>
@@ -259,20 +387,142 @@ import Layout from "../../layouts/Layout.astro";
             </tr>
             <tr>
               <th scope="row">utilities</th>
-              <td>余白・タイポグラフィ・フォーカス制御</td>
+              <td>余白・タイポグラフィ・配置・ツールチップ</td>
               <td class="text-end tabular-nums">7</td>
             </tr>
           </tbody>
-          <tfoot>
-            <tr>
-              <th scope="row" colspan="2">レイヤー総数</th>
-              <td class="text-end tabular-nums">7</td>
-            </tr>
-          </tfoot>
         </table>
       </figure>
-      <pre><code>/* CSS Cascade Layers 優先順位 */
-@layer foundation, layout, a11y, i18n, contents, component, utilities;</code></pre>
+
+      <h3>3. 枠線付き格子テーブル（.bordered）</h3>
+      <figure class="scroller">
+        <table class="bordered">
+          <thead>
+            <tr>
+              <th scope="col">機能</th>
+              <th scope="col">Standard</th>
+              <th scope="col">Enterprise</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">カスタムテーマ</th>
+              <td>基本色のみ</td>
+              <td>全トークン + 監査</td>
+            </tr>
+            <tr>
+              <th scope="row">アクセシビリティ</th>
+              <td>WCAG AA</td>
+              <td>WCAG AAA 対応相談</td>
+            </tr>
+          </tbody>
+        </table>
+      </figure>
+
+      <h3>4. コンパクト密度・状態ハイライト（.compact.hoverable + aria-selected / .is-*）</h3>
+      <figure class="scroller">
+        <table class="compact hoverable">
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">処理名</th>
+              <th scope="col">状態</th>
+              <th scope="col" class="text-end">時間</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr aria-selected="true">
+              <th scope="row">JOB-101</th>
+              <td>トークンビルド（選択中）</td>
+              <td><span class="chip primary">実行中</span></td>
+              <td class="text-end tabular-nums">12s</td>
+            </tr>
+            <tr class="is-info">
+              <th scope="row">JOB-102</th>
+              <td>構成チェック</td>
+              <td><span class="chip info">情報</span></td>
+              <td class="text-end tabular-nums">8s</td>
+            </tr>
+            <tr class="is-success">
+              <th scope="row">JOB-103</th>
+              <td>a11y 自動検証</td>
+              <td><span class="chip success">完了</span></td>
+              <td class="text-end tabular-nums">38s</td>
+            </tr>
+            <tr class="is-warning">
+              <th scope="row">JOB-104</th>
+              <td>画像サイズ最適化</td>
+              <td><span class="chip warning">要確認</span></td>
+              <td class="text-end tabular-nums">1m 04s</td>
+            </tr>
+            <tr class="is-danger">
+              <th scope="row">JOB-105</th>
+              <td>外部 API チェック</td>
+              <td><span class="chip danger">エラー</span></td>
+              <td class="text-end tabular-nums">45s</td>
+            </tr>
+          </tbody>
+        </table>
+      </figure>
+
+      <h3>5. 固定ヘッダー＆先頭列固定（.sticky-header.sticky-col）</h3>
+      <figure class="scroller" tabindex="0" role="region" aria-labelledby="demo-sticky-caption" style="max-block-size: 14rem;">
+        <table class="bordered striped hoverable sticky-header sticky-col" style="min-inline-size: 48rem;">
+          <caption id="demo-sticky-caption">月次稼働集計（縦横にスクロールできます）</caption>
+          <thead>
+            <tr>
+              <th scope="col">都道府県</th>
+              <th scope="col" class="text-end">1月</th>
+              <th scope="col" class="text-end">2月</th>
+              <th scope="col" class="text-end">3月</th>
+              <th scope="col" class="text-end">4月</th>
+              <th scope="col" class="text-end">稼働率</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">北海道</th><td class="text-end tabular-nums">1,240</td><td class="text-end tabular-nums">1,180</td><td class="text-end tabular-nums">1,310</td><td class="text-end tabular-nums">1,295</td><td class="text-end tabular-nums">99.98%</td></tr>
+            <tr><th scope="row">宮城県</th><td class="text-end tabular-nums">940</td><td class="text-end tabular-nums">965</td><td class="text-end tabular-nums">1,020</td><td class="text-end tabular-nums">990</td><td class="text-end tabular-nums">99.95%</td></tr>
+            <tr><th scope="row">東京都</th><td class="text-end tabular-nums">8,420</td><td class="text-end tabular-nums">8,510</td><td class="text-end tabular-nums">8,890</td><td class="text-end tabular-nums">9,120</td><td class="text-end tabular-nums">99.99%</td></tr>
+            <tr><th scope="row">神奈川県</th><td class="text-end tabular-nums">4,150</td><td class="text-end tabular-nums">4,210</td><td class="text-end tabular-nums">4,390</td><td class="text-end tabular-nums">4,460</td><td class="text-end tabular-nums">99.97%</td></tr>
+            <tr><th scope="row">大阪府</th><td class="text-end tabular-nums">4,860</td><td class="text-end tabular-nums">4,920</td><td class="text-end tabular-nums">5,080</td><td class="text-end tabular-nums">5,150</td><td class="text-end tabular-nums">99.99%</td></tr>
+            <tr><th scope="row">福岡県</th><td class="text-end tabular-nums">2,410</td><td class="text-end tabular-nums">2,480</td><td class="text-end tabular-nums">2,560</td><td class="text-end tabular-nums">2,610</td><td class="text-end tabular-nums">99.97%</td></tr>
+          </tbody>
+        </table>
+      </figure>
+
+      <h3>6. レスポンシブ・カード化（.cq + table.responsive-stack）</h3>
+      <div class="cq">
+        <table class="responsive-stack hoverable">
+          <thead>
+            <tr>
+              <th scope="col">申請者</th>
+              <th scope="col">手続き種別</th>
+              <th scope="col">状態</th>
+              <th scope="col" class="text-end">申請日</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">佐藤 花子</th>
+              <td data-label="手続き種別">転入届オンライン申請</td>
+              <td data-label="状態"><span class="chip success">受付完了</span></td>
+              <td data-label="申請日" class="text-end tabular-nums">2026-12-05</td>
+            </tr>
+            <tr>
+              <th scope="row">鈴木 一郎</th>
+              <td data-label="手続き種別">マイナンバーカード更新</td>
+              <td data-label="状態"><span class="chip primary">審査中</span></td>
+              <td data-label="申請日" class="text-end tabular-nums">2026-12-06</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>コードブロック・キーボード入力（pre / code / kbd）</h3>
+      <p>ショートカット <kbd>⌘</kbd> + <kbd>K</kbd> で検索し、<code>npm run build:css</code> でビルドします。</p>
+      <pre><code><em>/* CSS Cascade Layers 優先順位 */</em>
+<b>@layer</b> <i>foundation</i>, <i>layout</i>, <i>a11y</i>, <i>i18n</i>, <i>contents</i>, <i>component</i>, <i>utilities</i>;
+<b>:root</b> &#123; <i>--primary</i>: <u>#007799</u>; &#125;</code></pre>
     </section>
   </main>
 </Layout>

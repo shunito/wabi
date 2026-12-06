@@ -69,6 +69,10 @@
   // Progressive enhancement: CSS Carousel native controls (Chrome 135+)
   /* stylelint-disable selector-type-no-unknown */
   @supports selector(::scroll-button(left)) {
+    .carousel-native .carousel-controls {
+      display: none;
+    }
+
     .carousel-native .carousel-track {
       anchor-name: --wabi-carousel;
       scroll-marker-group: after;

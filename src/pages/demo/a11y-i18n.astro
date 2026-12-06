@@ -6,20 +6,53 @@ import Layout from "../../layouts/Layout.astro";
   <main id="demo-main" class="container stack gap-4">
     <!-- Layer 3: a11y -->
     <section id="layer-a11y" class="stack gap-2">
-      <h2>Layer 3: a11y（アクセシビリティ補助）</h2>
+      <h2>Layer 3: a11y（アクセシビリティ補助・統一二重フォーカスリング）</h2>
 
-      <article class="card stack gap-2">
+      <article class="card stack gap-3">
         <h3>高コントラスト二重フォーカスリング（:focus-visible）</h3>
-        <p class="text-sm text-muted">
-          キーボードの <kbd>Tab</kbd> キーで移動すると、ページ最上部の <code>.skip-link</code> や各コントロールに二重フォーカスリングが表示されます。
+        <p class="text-sm text-muted mb-0">
+          キーボードの <kbd>Tab</kbd> キーで移動すると、外側（<code>--focus-ring-outer</code>）と内側（<code>--focus-ring-inner</code>）の二重フォーカスリングが表示され、最内側の枠線は非表示になります。
         </p>
+
         <div class="cluster">
           <button type="button" class="btn-inline">Primary Focus</button>
           <button type="button" class="btn-inline secondary outline">Secondary Outline</button>
           <button type="button" class="btn-inline" aria-disabled="true">aria-disabled（フォーカス可）</button>
-          <a href="#layer-i18n">リンクフォーカス</a>
+          <a href="#layer-i18n">テキストリンクフォーカス</a>
         </div>
-        <p class="text-sm">
+
+        <div class="auto-grid gap-2" style="--grid-min: 12rem;">
+          <div>
+            <label for="a11y-focus-input" class="text-sm">テキスト入力</label>
+            <input type="text" id="a11y-focus-input" placeholder="Tab でフォーカス確認" />
+          </div>
+          <div>
+            <label for="a11y-focus-select" class="text-sm">セレクト</label>
+            <select id="a11y-focus-select">
+              <option value="1">選択肢 1</option>
+              <option value="2">選択肢 2</option>
+            </select>
+          </div>
+          <div>
+            <label for="a11y-focus-date" class="text-sm">日付ピッカー</label>
+            <input type="date" id="a11y-focus-date" />
+          </div>
+        </div>
+
+        <div class="tabs" data-apg-tabs>
+          <div role="tablist" aria-label="フォーカスリング確認用タブ">
+            <button type="button" role="tab" id="a11y-tab-1" aria-selected="true" aria-controls="a11y-panel-1" tabindex="0">タブ 1</button>
+            <button type="button" role="tab" id="a11y-tab-2" aria-selected="false" aria-controls="a11y-panel-2" tabindex="-1">タブ 2</button>
+          </div>
+          <div role="tabpanel" id="a11y-panel-1" aria-labelledby="a11y-tab-1" tabindex="0">
+            <p class="text-sm mb-0">タブ項目も内向きインセット二重リングで上部ボーダー欠けを防いでいます。</p>
+          </div>
+          <div role="tabpanel" id="a11y-panel-2" aria-labelledby="a11y-tab-2" tabindex="0" hidden>
+            <p class="text-sm mb-0">左右矢印キーでタブ切替が可能です。</p>
+          </div>
+        </div>
+
+        <p class="text-sm mb-0">
           スクリーンリーダー向け隠しテキスト例（<code>.sr-only</code> / <code>.visually-hidden</code>）:
           <button type="button" class="icon-btn outline secondary">
             <span class="sr-only">設定を開く</span>
@@ -54,7 +87,7 @@ import Layout from "../../layouts/Layout.astro";
 
       <article class="card stack gap-2" dir="rtl" lang="ar">
         <h3>RTL レイアウト確認（<code>dir="rtl"</code>）</h3>
-        <nav aria-label="パンくず（RTL）">
+        <nav aria-label="breadcrumb">
           <ul>
             <li><a href="#rtl-home">الرئيسية</a></li>
             <li><a href="#rtl-docs">المكونات</a></li>
@@ -65,6 +98,14 @@ import Layout from "../../layouts/Layout.astro";
           <summary>عنوان الأكورديون (RTL)</summary>
           <p>تتكيف الأسهم والمسافات تلقائياً مع اتجاه الكتابة من اليمين إلى اليسار.</p>
         </details>
+        <div>
+          <label for="rtl-prog" class="text-sm">تقدّم غير محدد (RTL animation)</label>
+          <progress id="rtl-prog" aria-label="تقدّم غير محدد"></progress>
+        </div>
+        <form class="search-box" role="search">
+          <input type="search" aria-label="بحث RTL" placeholder="ابحث هنا..." />
+          <button type="submit">بحث</button>
+        </form>
       </article>
     </section>
   </main>

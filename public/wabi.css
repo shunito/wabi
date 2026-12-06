@@ -5237,33 +5237,42 @@ dialog article.modal .close:hover, dialog article.modal .close:focus-visible {
   nav li > * {
     --spacing: 0;
   }
-  nav :where(a, [role=link]) {
+  nav :where(a:not([role=button]), [role=link]) {
     display: inline-block;
     margin: calc(0.4rem * -1) calc(0.875rem * -1);
     margin: calc(var(--nav-link-spacing-vertical) * -1) calc(var(--nav-link-spacing-horizontal) * -1);
     padding: 0.4rem 0.875rem;
     padding: var(--nav-link-spacing-vertical) var(--nav-link-spacing-horizontal);
     line-height: 1.4;
-    -webkit-text-decoration: none;
+    -webkit-text-decoration: underline;
     border-radius: 0.25rem;
     border-radius: var(--border-radius);
-    text-decoration: none;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentcolor 35%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    transition: color 0.2s ease-in-out, text-decoration-color 0.2s ease-in-out;
+    transition: color var(--transition), text-decoration-color var(--transition);
   }
-  nav [aria-current]:where(a, [role=link]) {
-    -webkit-text-decoration: none;
-    text-decoration: none;
+  nav [aria-current]:where(a:not([role=button]), [role=link]) {
+    -webkit-text-decoration: underline;
+    text-decoration: underline;
+    text-decoration-color: currentcolor;
   }
-  nav :where(a, [role=link]):hover {
-    -webkit-text-decoration: none;
-    text-decoration: none;
+  nav :where(a:not([role=button]), [role=link]):hover {
+    -webkit-text-decoration: underline;
+    text-decoration: underline;
+    text-decoration-color: currentcolor;
   }
-  nav :where(a, [role=link]):active {
-    -webkit-text-decoration: none;
-    text-decoration: none;
+  nav :where(a:not([role=button]), [role=link]):active {
+    -webkit-text-decoration: underline;
+    text-decoration: underline;
+    text-decoration-color: currentcolor;
   }
-  nav :where(a, [role=link]):focus {
-    -webkit-text-decoration: none;
-    text-decoration: none;
+  nav :where(a:not([role=button]), [role=link]):focus-visible {
+    -webkit-text-decoration: underline;
+    text-decoration: underline;
+    text-decoration-color: currentcolor;
   }
   nav [role=button],
   nav button {
@@ -5271,6 +5280,8 @@ dialog article.modal .close:hover, dialog article.modal .close:focus-visible {
     margin: 0;
     padding: 0.45rem 1.15rem;
     line-height: 1.4;
+    -webkit-text-decoration: none;
+    text-decoration: none;
   }
   nav[aria-label=breadcrumb] {
     align-items: center;
@@ -5328,21 +5339,27 @@ dialog article.modal .close:hover, dialog article.modal .close:focus-visible {
     display: block;
     margin: 0;
     padding: 0.45rem 0.875rem;
+    line-height: 1.4;
+    -webkit-text-decoration: none;
     border-radius: 0.25rem;
     border-radius: var(--border-radius);
-    line-height: 1.4;
+    text-decoration: none;
   }
   aside li a:hover, aside li a:focus-visible {
+    -webkit-text-decoration: none;
     background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
     background-color: var(--surface-subtle);
+    text-decoration: none;
   }
   aside li a[aria-current=page] {
-    background-color: color-mix(in oklch, light-dark(oklch(41% 0.12 215deg), oklch(83% 0.085 215deg)) 11%, transparent);
-    background-color: var(--primary-subtle);
     color: light-dark(oklch(41% 0.12 215deg), oklch(83% 0.085 215deg));
     color: var(--primary);
     font-weight: 600;
     font-weight: var(--font-bold-weight);
+    -webkit-text-decoration: none;
+    background-color: color-mix(in oklch, light-dark(oklch(41% 0.12 215deg), oklch(83% 0.085 215deg)) 11%, transparent);
+    background-color: var(--primary-subtle);
+    text-decoration: none;
   }
   aside li [role=button] {
     margin: inherit;
@@ -5384,14 +5401,20 @@ dialog article.modal .close:hover, dialog article.modal .close:focus-visible {
     gap: 0.3em;
     color: light-dark(oklch(35% 0.016 240deg), oklch(86% 0.01 240deg));
     color: var(--muted-color);
-    -webkit-text-decoration: none;
-    text-decoration: none;
+    -webkit-text-decoration: underline;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentcolor 35%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    transition: color 0.2s ease-in-out, text-decoration-color 0.2s ease-in-out;
+    transition: color var(--transition), text-decoration-color var(--transition);
   }
   .utility-links a:hover, .utility-links a:focus-visible {
     color: light-dark(oklch(41% 0.12 215deg), oklch(83% 0.085 215deg));
     color: var(--primary);
     -webkit-text-decoration: underline;
     text-decoration: underline;
+    text-decoration-color: currentcolor;
   }
   .lang-selector {
     display: inline-flex;
@@ -5665,14 +5688,20 @@ nav.toc a:hover, nav.toc a:focus-visible {
   .site-footer-links a {
     color: light-dark(oklch(35% 0.016 240deg), oklch(86% 0.01 240deg));
     color: var(--muted-color);
-    -webkit-text-decoration: none;
-    text-decoration: none;
+    -webkit-text-decoration: underline;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentcolor 35%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    transition: color 0.2s ease-in-out, text-decoration-color 0.2s ease-in-out;
+    transition: color var(--transition), text-decoration-color var(--transition);
   }
   .site-footer-links a:hover, .site-footer-links a:focus-visible {
     color: light-dark(oklch(41% 0.12 215deg), oklch(83% 0.085 215deg));
     color: var(--primary);
     -webkit-text-decoration: underline;
     text-decoration: underline;
+    text-decoration-color: currentcolor;
   }
   .site-footer-bottom {
     display: flex;
@@ -6256,6 +6285,9 @@ ol.stepper > li.is-complete::after {
   }
   /* stylelint-disable selector-type-no-unknown */
   @supports selector(::scroll-button(left)) {
+    .carousel-native .carousel-controls {
+      display: none;
+    }
     .carousel-native .carousel-track {
       anchor-name: --wabi-carousel;
       scroll-marker-group: after;

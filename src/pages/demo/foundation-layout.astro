@@ -5,8 +5,8 @@ import Layout from "../../layouts/Layout.astro";
 <Layout title="1-2. foundation / layout デモ — Wabi CSS" pageLang="ja">
   <main id="demo-main" class="container stack gap-4">
     <!-- Layer 1: foundation -->
-    <section id="layer-foundation" class="stack gap-2">
-      <h2>Layer 1: foundation（サーフェス・ボーダー・和色トークン）</h2>
+    <section id="layer-foundation" class="stack gap-3">
+      <h2>Layer 1: foundation（サーフェス・ボーダー・和色・アイコン）</h2>
       <p class="text-sm text-muted">
         OKLCH 知覚均等スケールと <code>light-dark()</code> により、ライト／ダークの両テーマで自動適応します。
       </p>
@@ -30,6 +30,23 @@ import Layout from "../../layouts/Layout.astro";
         </div>
       </div>
 
+      <h3>ボーダー 3 段階階層</h3>
+      <div class="auto-grid gap-2" style="--grid-min: 13rem;">
+        <div class="p-2 rounded" style="border: 1px solid var(--border-subtle);">
+          <strong>--border-subtle</strong>
+          <p class="text-xs text-muted mb-0">テーブル行・補助区切り</p>
+        </div>
+        <div class="p-2 rounded" style="border: 1px solid var(--border-color);">
+          <strong>--border-color</strong>
+          <p class="text-xs text-muted mb-0">入力枠・カード・通常枠線</p>
+        </div>
+        <div class="p-2 rounded" style="border: 1px solid var(--border-strong);">
+          <strong>--border-strong</strong>
+          <p class="text-xs text-muted mb-0">強調枠・フォーカス隣接</p>
+        </div>
+      </div>
+
+      <h3>和色 6 色セマンティックトークン</h3>
       <div class="auto-grid gap-2" style="--grid-min: 12rem;">
         <div class="p-2 rounded" style="background-color: var(--sumi-subtle); border: 1px solid var(--sumi-border); color: var(--sumi-text);">墨 (sumi)</div>
         <div class="p-2 rounded" style="background-color: var(--ai-subtle); border: 1px solid var(--ai-border); color: var(--ai-text);">藍 (ai / primary)</div>
@@ -38,11 +55,33 @@ import Layout from "../../layouts/Layout.astro";
         <div class="p-2 rounded" style="background-color: var(--kuchiba-subtle); border: 1px solid var(--kuchiba-border); color: var(--kuchiba-text);">朽葉 (kuchiba / warning)</div>
         <div class="p-2 rounded" style="background-color: var(--akane-subtle); border: 1px solid var(--akane-border); color: var(--akane-text);">茜 (akane / danger)</div>
       </div>
+
+      <h3>アイコンサイズ（Iconoir 1.5px / .icon-sm・.icon・.icon-lg・.with-icon）</h3>
+      <div class="cluster">
+        <span class="with-icon text-sm">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m17 17l4 4M3 11a8 8 0 1 0 16 0a8 8 0 0 0-16 0" />
+          </svg>
+          <span>.icon-sm (0.875em)</span>
+        </span>
+        <span class="with-icon">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m17 17l4 4M3 11a8 8 0 1 0 16 0a8 8 0 0 0-16 0" />
+          </svg>
+          <span>.icon (1.15em)</span>
+        </span>
+        <span class="with-icon text-lg">
+          <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m17 17l4 4M3 11a8 8 0 1 0 16 0a8 8 0 0 0-16 0" />
+          </svg>
+          <span>.icon-lg (1.5em)</span>
+        </span>
+      </div>
     </section>
 
     <!-- Layer 2: layout -->
     <section id="layer-layout" class="stack gap-3">
-      <h2>Layer 2: layout（16 分割グリッド・プリミティブ・コンテナ）</h2>
+      <h2>Layer 2: layout（16 分割グリッド・Subgrid・プリミティブ・コンテナクエリ）</h2>
 
       <h3>16 分割レスポンシブグリッド（4 → 8 → 16）</h3>
       <div class="grid layout-sample">
@@ -60,11 +99,66 @@ import Layout from "../../layouts/Layout.astro";
         </div>
       </div>
 
-      <h3>オートグリッド（.auto-grid）</h3>
+      <h3>16 分割固定（.grid-16）と非対称エディトリアル比率</h3>
+      <div class="grid grid-16 layout-sample">
+        <div class="span-3">3 col</div>
+        <div class="span-10">10 col（メイン）</div>
+        <div class="span-3">3 col</div>
+      </div>
+
+      <h3>オートグリッド（.auto-grid と .auto-grid-fill）</h3>
       <div class="auto-grid layout-sample" style="--grid-min: 8rem;">
-        <div>auto-grid 1</div>
-        <div>auto-grid 2</div>
-        <div>auto-grid 3</div>
+        <div>auto-grid 1 (auto-fit)</div>
+        <div>auto-grid 2 (auto-fit)</div>
+        <div>auto-grid 3 (auto-fit)</div>
+      </div>
+      <div class="auto-grid-fill layout-sample" style="--grid-min: 10rem;">
+        <div>auto-grid-fill 1</div>
+        <div>auto-grid-fill 2</div>
+      </div>
+
+      <h3>上下位置揃え（--grid-align と .self-*）</h3>
+      <div class="grid layout-sample" style="--grid-align: center; min-block-size: 7rem;">
+        <div class="span-1 span-md-2 span-lg-4 self-start">.self-start</div>
+        <div class="span-1 span-md-2 span-lg-4">.grid (--grid-align: center)</div>
+        <div class="span-1 span-md-2 span-lg-4 self-end">.self-end</div>
+        <div class="span-1 span-md-2 span-lg-4 self-stretch">.self-stretch</div>
+      </div>
+
+      <h3>CSS Subgrid（.subgrid-rows によるカード行揃え）</h3>
+      <div class="auto-grid card-holder" style="--grid-min: 14rem;">
+        <article class="card subgrid-rows">
+          <header><strong>見出し 1</strong></header>
+          <p class="text-sm">複数行にわたる長い本文があっても、隣接カードと見出し・本文・フッターの水平ラインが自動で揃います。</p>
+          <footer><small class="text-muted">Footer A</small></footer>
+        </article>
+        <article class="card subgrid-rows">
+          <header><strong>見出し 2</strong></header>
+          <p class="text-sm">短い本文でも位置が揃います。</p>
+          <footer><small class="text-muted">Footer B</small></footer>
+        </article>
+      </div>
+
+      <h3>コンテナクエリ（.cq + article.card.card-adaptive）</h3>
+      <div class="grid items-start">
+        <div class="cq span-4 span-md-5 span-lg-10">
+          <article class="card card-adaptive">
+            <div class="tone-ai p-3 rounded d-flex justify-center items-center" style="min-height: 6rem;">Media (Wide)</div>
+            <div class="stack gap-1">
+              <h4>広いコンテナ内（34rem 以上で横並び）</h4>
+              <p class="text-sm text-muted mb-0">親幅に応じて 2 カラム横並びへ適応します。</p>
+            </div>
+          </article>
+        </div>
+        <div class="cq span-4 span-md-3 span-lg-6">
+          <article class="card card-adaptive">
+            <div class="tone-sumi p-3 rounded d-flex justify-center items-center" style="min-height: 6rem;">Media (Narrow)</div>
+            <div class="stack gap-1">
+              <h4>狭いコンテナ内</h4>
+              <p class="text-sm text-muted mb-0">同じ HTML のまま縦積みを維持します。</p>
+            </div>
+          </article>
+        </div>
       </div>
 
       <h3>プリミティブ（.stack / .cluster / .switcher）</h3>
@@ -111,7 +205,13 @@ import Layout from "../../layouts/Layout.astro";
     </section>
   </main>
 
-  <div class="content-grid">
+  <div class="content-grid stack gap-2 mt-4">
+    <div class="p-3 border rounded bg-subtle">
+      <strong>.content-grid 既定トラック（content）</strong> — 本文基準幅に収まります。
+    </div>
+    <div class="breakout p-3 border rounded tone-ai">
+      <strong>.breakout トラック</strong> — 図表や比較表向けに左右へひと回り広がります。
+    </div>
     <section class="full" aria-label="フルブリード画像レイアウト">
       <img
         src="/img/aleksandar-jason-a562ZEFKW8I-unsplash-2000x1000.jpg"

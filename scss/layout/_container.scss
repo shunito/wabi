@@ -8,9 +8,8 @@
 @layer layout.container {
   .page {
     width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
-
 
   .page > :where(header, main, footer),
   section {
@@ -39,21 +38,19 @@
     }
   }
 
-  .page > :where(.container, .container-fluid) {
+  .container,
+  .container-fluid {
     width: 100%;
     max-width: 100%;
-    padding-right: var(--spacing);
-    padding-left: var(--spacing);
-    margin-right: auto;
-    margin-left: auto;
+    padding-inline: var(--spacing);
+    margin-inline: auto;
   }
 
-  .page > .container {
+  .container {
     @if map.get($breakpoints, "sm") {
       @media (min-width: map.get($breakpoints, "sm")) {
         max-width: map.get($viewports, "sm");
-        padding-right: 0;
-        padding-left: 0;
+        padding-inline: 0;
       }
     }
 
@@ -76,10 +73,38 @@
     }
   }
 
-  .container-full {
-    padding: 0;
-    margin-right: calc( 50% - 50vw );
-    margin-left: calc( 50% - 50vw );
-  }
+  // Named-line full-bleed content grid
+  .content-grid {
+    --content-padding: var(--block-spacing-horizontal);
 
+    display: grid;
+    grid-template-columns:
+      [full-start] minmax(var(--content-padding), 1fr)
+      [breakout-start] minmax(
+        0,
+        calc((var(--breakout-max-width) - var(--content-max-width)) / 2)
+      )
+      [content-start] min(
+        100% - (var(--content-padding) * 2),
+        var(--content-max-width)
+      )
+      [content-end] minmax(
+        0,
+        calc((var(--breakout-max-width) - var(--content-max-width)) / 2)
+      )
+      [breakout-end] minmax(var(--content-padding), 1fr)
+      [full-end];
+
+    > :not(.breakout, .full) {
+      grid-column: content;
+    }
+
+    > .breakout {
+      grid-column: breakout;
+    }
+
+    > .full {
+      grid-column: full;
+    }
+  }
 }

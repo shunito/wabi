@@ -1,8 +1,10 @@
 # Wabi CSS
 
-CSS Cascade Layers（`@layer`）を基盤にした、セマンティック・軽量・カスタマイズ可能な CSS フレームワークです。
+CSS Cascade Layers（`@layer`）とゼロ依存のモダン CSS レイアウト（`4 → 8 → 16` 分割 CSS Grid / Subgrid / Container Queries）を基盤にした、セマンティック・軽量・カスタマイズ可能な CSS フレームワークです。
 
+- **ゼロ依存＆軽量**: 外部 CSS フレームワーク（Bootstrap 等）に依存せず、CSS 標準機能のみで構築されています。
 - **@layer 7 層構造**: `foundation`, `layout`, `a11y`, `i18n`, `contents`, `component`, `utilities` の明確な優先順位により、別サイトのスタイルと競合せず安全に上書きできます。
+- **モダン 16 分割レイアウトシステム**: 段階スケール（`4 → 8 → 16`）の `.grid`、Intrinsic な `.auto-grid`、`.subgrid-rows`/`.subgrid-cols`、Named-line フルブリード `.content-grid`、`.stack`/`.cluster`/`.switcher`/`.cq` プリミティブを同梱しています。
 - **セマンティック HTML ファースト**: `h1`〜`h6`、フォーム、ボタン、テーブル、`details`、`dialog`、`nav` など標準 HTML 要素に既定スタイルを提供します。
 - **ライト / ダークテーマ**: `prefers-color-scheme` と `data-theme="light" | "dark"` の双方に対応しています。
 - **デザインシステムドキュメント**: Astro + Starlight によるインタラクティブなライブプレビュー付きドキュメントを同梱しています。

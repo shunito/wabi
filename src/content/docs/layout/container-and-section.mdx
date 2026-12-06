@@ -1,18 +1,22 @@
 ---
 title: コンテナとセクション
-description: .page、.container、.container-fluid、.container-full、section、figure.scroller によるページ骨格とレスポンシブ余白を解説します。
+description: Named-line フルブリードグリッド（.content-grid）、.page、.container、.container-fluid、section、figure.scroller を解説します。
 ---
 
 import WabiPreview from '../../../components/docs/WabiPreview.astro';
 
-Wabi CSS のレイアウトは **`scss/layout/_sectioning.scss`・`_container.scss`・`_section.scss`・`_scroller.scss`** で構成されています。
+Wabi CSS v0.2.0 では従来の `50vw` ハック（`.container-full`）を廃止し、Named Grid Lines を使った **`.content-grid`**（`content` / `.breakout` / `.full`）を採用しています。スクロールバー幅による横はみ出しを起こさず、安全にフルブリードレイアウトを構築できます。
 
-## 基本のページ構造
+## 1. Named-line フルブリードコンテナ（`.content-grid`）
 
-最もシンプルな構成は `.page` で全体を包み、直下に `<header>`, `<main>`, `<footer>` を配置するパターンです。`.page` は `overflow-x: hidden` を持つため、後述する `.container-full`（`50% - 50vw` のフルブリード）を使っても横スクロールバーが発生しません。
+`.content-grid` の直下に置いた要素は、クラス指定に応じて 3 段階の横幅トラックへ自動配置されます。
+
+- **クラスなし（既定）**: `content` トラック（`--content-max-width`、既定 `var(--viewport-xl)`）
+- **`.breakout`**: `breakout` トラック（コンテンツ幅より左右に広がった強調幅）
+- **`.full`**: `full` トラック（画面端から端までの完全フルブリード）
 
 <WabiPreview
-  title="コンテナとフルワイズ（ビューポート切替対応）"
+  title=".content-grid による 3 段階幅の制御"
   showViewportToggle={true}
   noPadding={true}
   extraCss={`
@@ -20,49 +24,48 @@ Wabi CSS のレイアウトは **`scss/layout/_sectioning.scss`・`_container.sc
       padding: 1rem;
       border: 1px dashed var(--primary);
       border-radius: var(--border-radius);
-      margin-bottom: 0.75rem;
+      margin-block: 0.5rem;
+    }
+    .demo-breakout {
+      padding: 1rem;
+      background: var(--code-background-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      margin-block: 0.5rem;
     }
     .demo-full {
       padding: 1.25rem;
       background: var(--primary-focus);
       border-block: 1px solid var(--primary);
       text-align: center;
+      margin-block: 0.5rem;
     }
   `}
   html={`
 <div class="page">
-  <header class="container">
-    <div class="demo-box"><strong>header.container</strong>（ビューポート幅に連動）</div>
-  </header>
-  <main class="container">
-    <section>
-      <div class="demo-box"><strong>main.container &gt; section</strong>（下マージンあり）</div>
-    </section>
-    <section class="container-full">
-      <div class="demo-full"><strong>.container-full</strong>（親コンテナを突き抜けて画面全幅）</div>
+  <main class="content-grid">
+    <div class="demo-box">
+      <strong>既定トラック（content）</strong> — 本文の読みやすい最大幅に収まります。
+    </div>
+    <div class="demo-breakout breakout">
+      <strong>.breakout トラック</strong> — 図表や比較表などを本文より少し広げて表示します。
+    </div>
+    <section class="demo-full full">
+      <strong>.full トラック</strong> — <code>50vw</code> を使わず安全に画面全幅へ広がります。
     </section>
   </main>
 </div>
   `}
 />
 
-## クラスと要素の役割
+## 2. 従来型コンテナ・セクション・スクローラー
 
 | クラス / 要素 | レイヤー | 挙動 |
 | :--- | :--- | :--- |
-| `.page` | `layout.container` | `width: 100%; overflow-x: hidden;`。フルブリード要素の親として推奨 |
-| `.page > .container` | `layout.container` | `sm` 以上で最大幅が `--viewport-*`（510 / 700 / 920 / 1130px）に固定 |
-| `.page > .container-fluid` | `layout.container` | 常に画面全幅（左右に `var(--spacing)` のパディング） |
-| `.container-full` | `layout.container` | `margin-inline: calc(50% - 50vw)` で親 `.container` を抜けて全幅表示 |
-| `body > :where(header, main, footer)` | `layout.sectionings` | `.page` を使わない場合のセマンティック直下コンテナ |
+| `.page` | `layout.container` | `width: 100%; overflow-x: clip;`（`position: sticky` を阻害しないクリップ） |
+| `.content-grid` | `layout.container` | `full` / `breakout` / `content` の 3 トラックを持つ Named-line コンテナ |
+| `.container` | `layout.container` | `sm` 以上で最大幅が `--viewport-*`（510 / 700 / 920 / 1130px）に固定 |
+| `.container-fluid` | `layout.container` | 常に親幅 100%（左右に `var(--spacing)` の余白） |
+| `body > :where(header, main, footer)` | `layout.sectionings` | `.page` や `.content-grid` を使わない場合の直下コンテナ |
 | `section` | `layout.section` | 下方向に `var(--block-spacing-vertical)` の余白を付与 |
-| `figure.scroller` | `layout.scroller` | `overflow-x: auto` で幅の広い `<table>` 等を横スクロール可能にする |
-
-## レスポンシブな垂直スペーシング
-
-`.page > :where(header, main, footer)` と `section` では、画面幅が広くなるにつれて `--block-spacing-vertical` が自動的に増加します。
-
-- `sm`（576px+）: `calc(var(--spacing) * 1.5)`
-- `md`（768px+）: `calc(var(--spacing) * 1.8)`
-- `lg`（992px+）: `calc(var(--spacing) * 2)`
-- `xl`（1200px+）: `calc(var(--spacing) * 2.4)`
+| `figure.scroller` | `layout.scroller` | `overflow-x: auto; scrollbar-gutter: stable;` で幅広要素を横スクロール化 |

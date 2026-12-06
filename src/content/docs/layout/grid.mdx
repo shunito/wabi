@@ -1,18 +1,26 @@
 ---
-title: グリッドシステム
-description: 自動等幅の .grid、CSS Grid 12 カラム（.g-col-*）、Bootstrap Flexbox グリッド（.row / .col-*）の使い分けを解説します。
+title: グリッドシステム (16分割 & Subgrid)
+description: 4 → 8 → 16 の段階スケール 16分割 CSS Grid、Intrinsic 自動グリッド（.auto-grid）、および CSS Subgrid（.subgrid-rows / .subgrid-cols）を解説します。
 ---
 
 import WabiPreview from '../../../components/docs/WabiPreview.astro';
 
-Wabi CSS は **用途に合わせて 2 種類のグリッド記法**（CSS Grid ベースの `.grid` と、Flexbox ベースの `.row` / `.col-*`）を提供しています。
+Wabi CSS v0.2.0 は外部ライブラリ（Bootstrap 等）に依存しない、純粋なモダン CSS Grid ベースのレイアウトシステムを採用しています。用途に応じて **16分割明示グリッド（`.grid`）**・**Intrinsic 自動グリッド（`.auto-grid`）**・**Subgrid（`.subgrid-rows` / `.subgrid-cols`）** を使い分けます。
 
-## 1. CSS Grid（`.grid` / `.g-col-*` / `--bs-columns`）
+## 1. 段階スケール 16分割グリッド（`4 → 8 → 16`）
 
-`.grid` は 12 カラムベースの CSS Grid（`repeat(var(--bs-columns, 12), 1fr)`）として機能します。子要素に `.g-col-*`（例: `.g-col-12 .g-col-sm-6 .g-col-md-4`）を指定してカラム幅を制御するか、`style="--bs-columns: 3;"` のように `--bs-columns` を変更して均等カラム構成にします。
+`.grid` は画面幅に応じてカラム数とギャップが段階的に拡大するプログレッシブ設計です。子要素は既定で全幅（`span var(--grid-columns)`）を取るため、スパン指定を忘れた要素が狭い列に押し込まれることがありません。
+
+| ブレークポイント | 最小幅 | `--grid-columns` | `--grid-gap` | 利用可能なスパン・開始位置クラス |
+| :--- | :--- | :---: | :--- | :--- |
+| ベース (`xs`) | `0px` | `4` | `calc(var(--spacing) * 2)` | `.span-1`〜`4`, `.span-full`, `.start-1`〜`4` |
+| `sm` | `576px` | `4` | `calc(var(--spacing) * 2)` | `.span-sm-1`〜`4`, `.span-sm-full`, `.start-sm-1`〜`4` |
+| `md` | `768px` | `8` | `calc(var(--spacing) * 3)` | `.span-md-1`〜`8`, `.span-md-full`, `.start-md-1`〜`8` |
+| `lg` | `992px` | **`16`** | `calc(var(--spacing) * 4)` | `.span-lg-1`〜`16`, `.span-lg-full`, `.start-lg-1`〜`16` |
+| `xl` | `1200px` | **`16`** | `calc(var(--spacing) * 4)` | `.span-xl-1`〜`16`, `.span-xl-full`, `.start-xl-1`〜`16` |
 
 <WabiPreview
-  title="CSS Grid（--bs-columns と .g-col-*）"
+  title="段階スケール（Full / 768px / 375px を切り替えて確認）"
   showViewportToggle={true}
   extraCss={`
     .sample-cell {
@@ -24,25 +32,60 @@ Wabi CSS は **用途に合わせて 2 種類のグリッド記法**（CSS Grid 
     }
   `}
   html={`
-<div class="grid" style="--bs-columns: 3; margin-bottom: 1rem;">
-  <div class="sample-cell">Col 1 (--bs-columns: 3)</div>
-  <div class="sample-cell">Col 2</div>
-  <div class="sample-cell">Col 3</div>
+<div class="grid" style="margin-bottom: 1rem;">
+  <div class="sample-cell span-2 span-md-4 span-lg-10">span-2 / md-4 / lg-10</div>
+  <div class="sample-cell span-2 span-md-4 span-lg-6">span-2 / md-4 / lg-6</div>
 </div>
 
 <div class="grid">
-  <div class="sample-cell g-col-12 g-col-sm-6 g-col-md-4">.g-col-12 .g-col-sm-6 .g-col-md-4</div>
-  <div class="sample-cell g-col-12 g-col-sm-6 g-col-md-8">.g-col-12 .g-col-sm-6 .g-col-md-8</div>
+  <div class="sample-cell span-4 span-md-6 span-lg-10 start-md-2 start-lg-4">
+    中央オフセット (start-md-2 / start-lg-4)
+  </div>
 </div>
   `}
 />
 
-## 2. Flexbox グリッド（`.row` / `.col-*`）
+## 2. 16分割固定（`.grid-16`）と非対称エディトリアル
 
-Bootstrap 5 Grid の `.row` と `.col-*` クラスも利用可能です。`.container` クラスは Wabi 独自の `.container` を優先するため、Bootstrap 側のコンテナ生成（`$enable-container-classes: false`）は無効化されています。
+画面幅を問わず常に 16 トラックとして扱いたい場合は `.grid-16` を併用します。`10 + 6` や `4 + 8 + 4`、左右余白を残した `start: 4` + `span: 10` など、12分割では実現しにくい繊細なエディトリアル比率が組めます（16カラム全体の実画面は [フルデモページ](/demo/) でも確認できます）。
 
 <WabiPreview
-  title="Flexbox Grid（.row / .col-*）"
+  title="16分割エディトリアルレイアウト（.grid.grid-16）"
+  extraCss={`
+    .sample-cell {
+      padding: 0.75rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      text-align: center;
+      background: var(--code-background-color);
+    }
+  `}
+  html={`
+<div class="grid grid-16" style="margin-bottom: 1rem;">
+  <div class="sample-cell" style="--col-span: 10;">Feature (10/16)</div>
+  <div class="sample-cell" style="--col-span: 6;">Aside (6/16)</div>
+</div>
+
+<div class="grid grid-16" style="margin-bottom: 1rem;">
+  <div class="sample-cell" style="--col-span: 4;">Nav (4/16)</div>
+  <div class="sample-cell" style="--col-span: 8;">Main (8/16)</div>
+  <div class="sample-cell" style="--col-span: 4;">Meta (4/16)</div>
+</div>
+
+<div class="grid grid-16">
+  <div class="sample-cell" style="--col-start: 4; --col-span: 10;">
+    Article Body (start: 4, span: 10)
+  </div>
+</div>
+  `}
+/>
+
+## 3. Intrinsic 自動グリッド（`.auto-grid` / `.auto-grid-fill`）
+
+16 は 3 や 5 で割り切れないため、カード一覧やフォーム要素の均等並びには **`.auto-grid`** を使います。メディアクエリなしで、子要素の最小幅（`--grid-min`, 既定 `14rem`）に応じて列数が自動調整されます。
+
+<WabiPreview
+  title="メディアクエリ不要の自動グリッド（.auto-grid）"
   showViewportToggle={true}
   extraCss={`
     .sample-cell {
@@ -54,19 +97,40 @@ Bootstrap 5 Grid の `.row` と `.col-*` クラスも利用可能です。`.cont
     }
   `}
   html={`
-<div class="row">
-  <div class="col-12 col-sm-8"><div class="sample-cell">.col-12 .col-sm-8</div></div>
-  <div class="col-12 col-sm-4"><div class="sample-cell">.col-12 .col-sm-4</div></div>
+<div class="auto-grid" style="--grid-min: 10rem;">
+  <div class="sample-cell">Item 1</div>
+  <div class="sample-cell">Item 2</div>
+  <div class="sample-cell">Item 3</div>
+  <div class="sample-cell">Item 4</div>
+  <div class="sample-cell">Item 5</div>
 </div>
   `}
 />
 
-## カスタマイズ用変数
+## 4. CSS Subgrid（`.subgrid-rows` / `.subgrid-cols`）
 
-| 変数名 | 既定値 | 対象 |
-| :--- | :--- | :--- |
-| `--grid-spacing-horizontal` | `var(--spacing)` | `.grid` の列間隔 |
-| `--grid-spacing-vertical` | `0` | `.grid` の行間隔 |
-| `--bs-columns` | `12` | `.grid` + `.g-col-*` の総カラム数 |
-| `--bs-rows` | `1` | `.grid` の行数 |
-| `--bs-gap` | `var(--spacing)` | Bootstrap CSS Grid のギャップ |
+カード同士で本文の行数が異なっていても、`.auto-grid` 内の各カードに `.subgrid-rows` を指定すると親グリッドの行トラックを共有し、ヘッダ・本文・フッタのラインを水平に揃えられます。
+
+<WabiPreview
+  title="Subgrid によるカード行トラックの整列（.subgrid-rows）"
+  showViewportToggle={true}
+  html={`
+<div class="auto-grid" style="--grid-min: 12rem;">
+  <article class="card subgrid-rows">
+    <header><strong>Card A</strong></header>
+    <p>短いテキストです。</p>
+    <footer><small>Footer A</small></footer>
+  </article>
+  <article class="card subgrid-rows">
+    <header><strong>Card B（タイトルが長い場合でも揃います）</strong></header>
+    <p>こちらは説明文が長めに入っていますが、同じ行内の兄弟カードとフッタ位置がぴたりと揃います。</p>
+    <footer><small>Footer B</small></footer>
+  </article>
+  <article class="card subgrid-rows">
+    <header><strong>Card C</strong></header>
+    <p>標準的な長さのテキスト。</p>
+    <footer><small>Footer C</small></footer>
+  </article>
+</div>
+  `}
+/>

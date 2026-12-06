@@ -1,24 +1,119 @@
 /**
  * Grid
- * Minimal grid system with auto-layout columns
+ * Progressive 4 -> 8 -> 16 column CSS Grid, intrinsic auto-grid, and subgrid
  */
 
 @use "sass:map";
 @use "../variables" as *;
 
+@mixin grid-utilities($columns, $infix: "") {
+  $sep: "";
+
+  @if $infix != "" {
+    $sep: "-#{$infix}";
+  }
+
+  @for $i from 1 through $columns {
+    .span#{$sep}-#{$i} {
+      --col-span: #{$i};
+    }
+
+    .start#{$sep}-#{$i} {
+      --col-start: #{$i};
+    }
+  }
+
+  .span#{$sep}-full {
+    --col-start: 1;
+    --col-span: var(--grid-columns);
+  }
+}
+
 @layer layout.grid {
   .grid {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--grid-spacing-vertical) var(--grid-spacing-horizontal);
+    grid-template-columns: repeat(var(--grid-columns, 4), minmax(0, 1fr));
+    gap: var(--grid-gap, 1rem);
     margin: 0;
 
-    @media (min-width: map.get($breakpoints, "lg")) {
-      grid-template-columns: repeat(auto-fit, minmax(0%, 1fr));
+    > * {
+      grid-column: var(--col-start, auto) / span var(--col-span, var(--grid-columns));
+      min-inline-size: 0;
     }
+  }
 
-    & > * {
-      min-width: 0; // HACK for childs in overflow
+  .grid-16 {
+    --grid-columns: 16;
+  }
+
+  @include grid-utilities(4);
+
+  @if map.get($breakpoints, "sm") {
+    @media (min-width: map.get($breakpoints, "sm")) {
+      @include grid-utilities(4, "sm");
     }
+  }
+
+  @if map.get($breakpoints, "md") {
+    @media (min-width: map.get($breakpoints, "md")) {
+      @include grid-utilities(8, "md");
+    }
+  }
+
+  @if map.get($breakpoints, "lg") {
+    @media (min-width: map.get($breakpoints, "lg")) {
+      @include grid-utilities(16, "lg");
+    }
+  }
+
+  @if map.get($breakpoints, "xl") {
+    @media (min-width: map.get($breakpoints, "xl")) {
+      @include grid-utilities(16, "xl");
+    }
+  }
+
+  // Intrinsic auto-responsive grids (no media queries required)
+  .auto-grid {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, var(--grid-min, 14rem)), 1fr)
+    );
+    gap: var(--grid-gap, 1rem);
+    margin: 0;
+
+    > * {
+      min-inline-size: 0;
+    }
+  }
+
+  .auto-grid-fill {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(min(100%, var(--grid-min, 14rem)), 1fr)
+    );
+    gap: var(--grid-gap, 1rem);
+    margin: 0;
+
+    > * {
+      min-inline-size: 0;
+    }
+  }
+
+  // Subgrid helpers
+  .subgrid-rows {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    /* stylelint-disable-next-line declaration-block-no-duplicate-properties */
+    grid-template-rows: subgrid;
+    grid-row: span var(--row-span, 3);
+  }
+
+  .subgrid-cols {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+    /* stylelint-disable-next-line declaration-block-no-duplicate-properties */
+    grid-template-columns: subgrid;
   }
 }

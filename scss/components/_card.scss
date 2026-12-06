@@ -41,4 +41,17 @@
       border-bottom-left-radius: var(--border-radius);
     }
   }
+
+  .cq article.card.card-adaptive {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--block-spacing-vertical) var(--block-spacing-horizontal);
+    align-items: start;
+  }
+
+  @container (inline-size >= 34rem) {
+    article.card.card-adaptive {
+      grid-template-columns: minmax(10rem, 14rem) 1fr;
+    }
+  }
 }

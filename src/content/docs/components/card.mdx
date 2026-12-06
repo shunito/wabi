@@ -1,31 +1,31 @@
 ---
 title: カード (article.card)
-description: header / footer 付きカードレイアウトと .card-holder によるレスポンシブグリッド配置を解説します。
+description: header / footer 付きカードレイアウト、.auto-grid + .subgrid-rows による行揃え、および Container Query 対応の .card-adaptive を解説します。
 ---
 
 import WabiPreview from '../../../components/docs/WabiPreview.astro';
 
 `scss/components/_card.scss` では `<article class="card">` をグリッドコンテナ（`grid-template-rows: auto 1fr auto`）として定義しています。カード内に直下の `<header>` や `<footer>` があると、カードの内側余白をネガティブマージンで打ち消して端まで広がるヘッダ・フッタ領域を描画します。
 
+## `.auto-grid.card-holder` + `.subgrid-rows`
+
+`.auto-grid.card-holder` 内に `<article class="card subgrid-rows">` を並べると、本文の長さが異なっていても兄弟カード同士のヘッダ・本文・フッタの高さが揃います。また、親に `.cq` を付けて `article.card.card-adaptive` を使うと、コンテナ幅に応じて縦積み↔2カラム横並びに自動適応します（詳細は [プリミティブとコンテナクエリ](/layout/primitives/) を参照）。
+
 <WabiPreview
-  title="article.card と .card-holder"
+  title="article.card と .auto-grid.card-holder + .subgrid-rows"
   showViewportToggle={true}
   html={`
-<div class="grid card-holder">
-  <div class="g-col-12 g-col-md-6">
-    <article class="card">
-      <header><strong>Card Header</strong></header>
-      <p>本文の量が異なるカード同士でも、<code>height: 100%</code> と <code>1fr</code> によってフッタの位置が揃います。</p>
-      <footer><small>Card Footer</small></footer>
-    </article>
-  </div>
-  <div class="g-col-12 g-col-md-6">
-    <article class="card">
-      <header><strong>短いカード</strong></header>
-      <p>短いテキスト。</p>
-      <footer><small>Card Footer</small></footer>
-    </article>
-  </div>
+<div class="auto-grid card-holder" style="--grid-min: 14rem;">
+  <article class="card subgrid-rows">
+    <header><strong>Card Header</strong></header>
+    <p>本文の量が異なるカード同士でも、<code>.subgrid-rows</code> によってヘッダ・本文・フッタの行ラインが揃います。</p>
+    <footer><small>Card Footer</small></footer>
+  </article>
+  <article class="card subgrid-rows">
+    <header><strong>短いカード</strong></header>
+    <p>短いテキスト。</p>
+    <footer><small>Card Footer</small></footer>
+  </article>
 </div>
   `}
 />

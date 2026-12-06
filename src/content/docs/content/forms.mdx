@@ -29,10 +29,10 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
     <option value="2">オプション 2</option>
   </select>
 
-  <div class="grid">
-    <label for="f-date" class="g-col-12 g-col-sm-4">日付<input type="date" id="f-date" /></label>
-    <label for="f-time" class="g-col-12 g-col-sm-4">時刻<input type="time" id="f-time" /></label>
-    <label for="f-color" class="g-col-12 g-col-sm-4">カラー<input type="color" id="f-color" value="#007799" /></label>
+  <div class="auto-grid" style="--grid-min: 10rem;">
+    <label for="f-date">日付<input type="date" id="f-date" /></label>
+    <label for="f-time">時刻<input type="time" id="f-time" /></label>
+    <label for="f-color">カラー<input type="color" id="f-color" value="#007799" /></label>
   </div>
 
   <label for="f-range">レンジスライダー<input type="range" id="f-range" min="0" max="100" value="60" /></label>
@@ -48,16 +48,16 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
 <WabiPreview
   title="Valid / Invalid / Disabled 状態"
   html={`
-<div class="grid">
-  <label for="v-ok" class="g-col-12 g-col-sm-4">
+<div class="auto-grid" style="--grid-min: 10rem;">
+  <label for="v-ok">
     Valid
     <input type="text" id="v-ok" value="ok@example.com" aria-invalid="false" />
   </label>
-  <label for="v-ng" class="g-col-12 g-col-sm-4">
+  <label for="v-ng">
     Invalid
     <input type="text" id="v-ng" value="invalid" aria-invalid="true" />
   </label>
-  <label for="v-dis" class="g-col-12 g-col-sm-4">
+  <label for="v-dis">
     Disabled
     <input type="text" id="v-dis" placeholder="入力不可" disabled />
   </label>
@@ -72,22 +72,22 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
 <WabiPreview
   title="チェックボックス・ラジオ・スイッチ"
   html={`
-<div class="grid">
-  <fieldset class="g-col-12 g-col-sm-4">
+<div class="auto-grid" style="--grid-min: 10rem;">
+  <fieldset>
     <legend><strong>Checkboxes</strong></legend>
     <label><input type="checkbox" checked /> 選択済み</label>
     <label><input type="checkbox" /> 未選択</label>
     <label><input type="checkbox" disabled checked /> 無効</label>
   </fieldset>
 
-  <fieldset class="g-col-12 g-col-sm-4">
+  <fieldset>
     <legend><strong>Radio buttons</strong></legend>
     <label><input type="radio" name="r-demo" checked /> 選択肢 A</label>
     <label><input type="radio" name="r-demo" /> 選択肢 B</label>
     <label><input type="radio" name="r-demo" disabled /> 無効</label>
   </fieldset>
 
-  <fieldset class="g-col-12 g-col-sm-4">
+  <fieldset>
     <legend><strong>Switches (.switch)</strong></legend>
     <label><input type="checkbox" class="switch" checked /> ON</label>
     <label><input type="checkbox" class="switch" /> OFF</label>

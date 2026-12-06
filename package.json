@@ -1,7 +1,7 @@
 {
   "name": "wabi-css",
   "type": "module",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Layer-based semantic CSS framework for building responsive, accessible, and customizable websites.",
   "license": "MIT",
   "style": "./dist/wabi.min.css",
@@ -37,10 +37,10 @@
     "preview": "astro preview",
     "astro": "astro",
     "build:css": "run-s build:css:expanded build:css:minify build:css:sync-public",
-    "build:css:expanded": "sass scss/wabi.scss dist/wabi.css --style=expanded --silence-deprecation=import,if-function,global-builtin,color-functions --quiet-deps && postcss dist/wabi.css -o dist/wabi.css",
-    "build:css:minify": "sass scss/wabi.scss dist/wabi.min.css --style=compressed --silence-deprecation=import,if-function,global-builtin,color-functions --quiet-deps && postcss dist/wabi.min.css -o dist/wabi.min.css",
+    "build:css:expanded": "sass scss/wabi.scss dist/wabi.css --style=expanded && postcss dist/wabi.css -o dist/wabi.css",
+    "build:css:minify": "sass scss/wabi.scss dist/wabi.min.css --style=compressed && postcss dist/wabi.min.css -o dist/wabi.min.css",
     "build:css:sync-public": "node -e \"import('node:fs').then(fs => { fs.mkdirSync('public', { recursive: true }); for (const f of ['wabi.css', 'wabi.css.map', 'wabi.min.css', 'wabi.min.css.map']) { if (fs.existsSync('dist/' + f)) fs.copyFileSync('dist/' + f, 'public/' + f); } })\"",
-    "dev:css": "sass scss/wabi.scss public/wabi.css --style=expanded --silence-deprecation=import,if-function,global-builtin,color-functions --quiet-deps --watch",
+    "dev:css": "sass scss/wabi.scss public/wabi.css --style=expanded --watch",
     "dev-compile": "npm run build:css",
     "prepack": "npm run build:css",
     "lint": "run-s lint:css lint:js",
@@ -48,9 +48,6 @@
     "lint:js": "eslint .",
     "lint:dist": "markuplint \"./docs-dist/**/*.html\"",
     "lint:astro": "markuplint \"./src/**/*.astro\""
-  },
-  "dependencies": {
-    "bootstrap": "^5.3.9"
   },
   "devDependencies": {
     "@astrojs/starlight": "^0.43.2",

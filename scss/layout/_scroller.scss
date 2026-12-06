@@ -9,8 +9,9 @@
     padding: 0;
     margin: 0;
 
-    &.scroller{
+    &.scroller {
       overflow-x: auto;
+      scrollbar-gutter: stable;
     }
 
     figcaption {

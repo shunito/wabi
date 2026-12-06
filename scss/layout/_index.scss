@@ -1,6 +1,6 @@
 @use "sectioning"; // body, header, main, footer
-@use "container"; // .container, .container-fluid
+@use "container"; // .page, .container, .container-fluid, .content-grid
 @use "section"; // section
-@use "grid"; // .grid
-@use "scroller"; // figure
-@use "bootstrap-grid";
+@use "grid"; // .grid (4/8/16), .auto-grid, .subgrid-*
+@use "primitives"; // .stack, .cluster, .switcher, .cq
+@use "scroller"; // figure.scroller

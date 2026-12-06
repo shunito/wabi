@@ -1,0 +1,41 @@
+/**
+ * Layout Primitives
+ * Stack, Cluster, Switcher, and Container Query context
+ */
+
+@layer layout.primitives {
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--stack-gap, var(--spacing));
+
+    > * {
+      margin-block: 0;
+    }
+  }
+
+  .cluster {
+    display: flex;
+    flex-wrap: wrap;
+    /* stylelint-disable-next-line declaration-block-no-duplicate-properties */
+    flex-wrap: balance;
+    gap: var(--cluster-gap, var(--spacing));
+    align-items: safe center;
+  }
+
+  .switcher {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--switcher-gap, calc(var(--spacing) * 2));
+
+    > * {
+      flex-grow: 1;
+      flex-basis: calc((var(--switcher-threshold, 36rem) - 100%) * 999);
+      min-inline-size: 0;
+    }
+  }
+
+  .cq {
+    container-type: inline-size;
+  }
+}

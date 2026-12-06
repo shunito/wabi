@@ -1,6 +1,6 @@
 ---
 title: タイポグラフィとスペーシング
-description: scss/_variables.scss で定義されているフォント・余白・トランジション・ブレークポイント・ビューポートのトークン一覧です。
+description: scss/_variables.scss で定義されているフォント・余白・トランジション・ブレークポイント・ビューポート・レイアウトのトークン一覧です。
 ---
 
 Wabi CSS は `@layer foundation.variables` 内の `:root` にグローバルな基本トークンを定義しています。
@@ -34,8 +34,6 @@ Wabi CSS は `@layer foundation.variables` 内の `:root` にグローバルな�
 | `--text-decoration` | `underline` | リンクの下線設定 |
 | `--block-spacing-vertical` | `var(--spacing)` | セクション／カード内の上下余白（画面幅で倍率増加） |
 | `--block-spacing-horizontal` | `calc(var(--spacing) * 2)` | セクション／カード内の左右余白 |
-| `--grid-spacing-vertical` | `0` | `.grid` の行ギャップ |
-| `--grid-spacing-horizontal` | `var(--spacing)` | `.grid` の列ギャップ |
 | `--form-element-spacing-vertical` | `0.4rem` | ボタン・フォーム要素の上下パディング |
 | `--form-element-spacing-horizontal` | `0.5rem` | ボタン・フォーム要素の左右パディング |
 | `--nav-element-spacing-vertical` | `1rem` | `nav li` の上下パディング |
@@ -45,10 +43,16 @@ Wabi CSS は `@layer foundation.variables` 内の `:root` にグローバルな�
 | `--transition` | `0.2s ease-in-out` | トランジション用トークン |
 | `--modal-overlay-backdrop-filter` | `blur(0.25rem)` | モーダル背景のブラー |
 
-## Bootstrap Grid 連携トークン
+## モダンレイアウトトークン（`scss/_variables.scss`）
 
 | CSS 変数 | 既定値 | 用途 |
 | :--- | :--- | :--- |
-| `--bs-rows` | `1` | CSS Grid モードの行数 |
-| `--bs-columns` | `12` | CSS Grid モードのカラム数 |
-| `--bs-gap` | `var(--spacing)` | CSS Grid モードのギャップ |
+| `--grid-columns` | `4`（`md`: `8` / `lg`: `16`） | `.grid` の段階スケールカラム数 |
+| `--grid-gap` | `calc(var(--spacing) * 2)`（`md`: `*3` / `lg`: `*4`） | `.grid` / `.auto-grid` のギャップ |
+| `--grid-min` | `14rem` | `.auto-grid` の 1 カラム最小幅 |
+| `--stack-gap` | `calc(var(--spacing) * 2)` | `.stack` の縦間隔 |
+| `--cluster-gap` | `var(--spacing)` | `.cluster` の要素間隔 |
+| `--switcher-gap` | `calc(var(--spacing) * 2)` | `.switcher` の間隔 |
+| `--switcher-threshold` | `36rem` | `.switcher` の折り返し基準幅 |
+| `--content-max-width` | `var(--viewport-xl)` | `.content-grid` の本文トラック最大幅 |
+| `--breakout-max-width` | `calc(var(--content-max-width) + 12rem)` | `.content-grid` の `.breakout` トラック最大幅 |

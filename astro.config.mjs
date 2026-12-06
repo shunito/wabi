@@ -41,7 +41,8 @@ export default defineConfig({
           label: 'レイアウト',
           items: [
             { label: 'コンテナとセクション', slug: 'layout/container-and-section' },
-            { label: 'グリッドシステム', slug: 'layout/grid' },
+            { label: 'グリッドシステム (16分割 & Subgrid)', slug: 'layout/grid' },
+            { label: 'プリミティブとコンテナクエリ', slug: 'layout/primitives' },
           ],
         },
         {

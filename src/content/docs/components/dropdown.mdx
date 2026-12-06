@@ -1,0 +1,72 @@
+---
+title: ドロップダウン (details.dropdown)
+description: details.dropdown によるクリック開閉メニュー、nav 内ドロップダウン、および li.list によるホバー／フォーカス展開を解説します。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+`scss/components/_dropdown.scss` は `<details class="dropdown">` と、`<nav>` 内の `<li class="list">` によるドロップダウンメニューを提供します。
+
+## 1. フォーム・単独利用（`<details class="dropdown">`）
+
+`summary` の直後に `<ul>` を配置すると、クリックで開閉するドロップダウンリストになります。
+
+<WabiPreview
+  title="単独利用の details.dropdown"
+  height="240px"
+  html={`
+<details class="dropdown">
+  <summary aria-haspopup="listbox">アクションを選択</summary>
+  <ul>
+    <li><a href="#edit">編集する</a></li>
+    <li><a href="#duplicate">複製する</a></li>
+    <li><a href="#delete">削除する</a></li>
+  </ul>
+</details>
+  `}
+/>
+
+## 2. ナビゲーション内のドロップダウン（`nav` + `details.dropdown` / `li.list`）
+
+`<nav>` の中では `details.dropdown` に加えて `<li class="list">`（ホバー／フォーカス展開）も利用できます。
+
+<WabiPreview
+  title="nav 内のドロップダウン"
+  height="240px"
+  html={`
+<nav>
+  <ul>
+    <li><strong>Brand</strong></li>
+  </ul>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li class="list">
+      <a href="#menu" aria-haspopup="true">Menu</a>
+      <ul>
+        <li><a href="#item1">Item 1</a></li>
+        <li><a href="#item2">Item 2</a></li>
+      </ul>
+    </li>
+    <li>
+      <details class="dropdown">
+        <summary aria-haspopup="listbox" role="link">Theme</summary>
+        <ul>
+          <li><a href="#light">Light</a></li>
+          <li><a href="#dark">Dark</a></li>
+        </ul>
+      </details>
+    </li>
+  </ul>
+</nav>
+  `}
+/>
+
+## 主要 CSS 変数
+
+| CSS 変数 | 説明 |
+| :--- | :--- |
+| `--dropdown-background-color` | メニューパネルの背景色 |
+| `--dropdown-border-color` | メニューパネルの枠線色 |
+| `--dropdown-box-shadow` | メニューパネルの影 |
+| `--dropdown-color` | メニュー項目テキスト色 |
+| `--dropdown-hover-background-color` | メニュー項目ホバー時の背景色 |

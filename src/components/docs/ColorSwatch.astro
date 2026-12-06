@@ -1,0 +1,99 @@
+---
+export interface SwatchItem {
+  name: string;
+  value: string;
+  token?: string;
+  note?: string;
+}
+
+export interface Props {
+  items: SwatchItem[];
+  columns?: number;
+}
+
+const { items, columns = 3 } = Astro.props;
+---
+
+<div class="wabi-swatches not-content" style={`--swatch-cols: ${columns};`}>
+  {
+    items.map((item) => (
+      <div class="wabi-swatch-card">
+        <div
+          class="wabi-swatch-color"
+          style={`background-color: ${item.value};`}
+          aria-hidden="true"
+        />
+        <div class="wabi-swatch-meta">
+          <div class="wabi-swatch-name">{item.name}</div>
+          {item.token && <code class="wabi-swatch-token">{item.token}</code>}
+          <div class="wabi-swatch-value">{item.value}</div>
+          {item.note && <div class="wabi-swatch-note">{item.note}</div>}
+        </div>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .wabi-swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 0.75rem;
+    margin: 1rem 0 1.5rem;
+  }
+
+  @media (min-width: 720px) {
+    .wabi-swatches {
+      grid-template-columns: repeat(var(--swatch-cols, 3), minmax(0, 1fr));
+    }
+  }
+
+  .wabi-swatch-card {
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.5rem;
+    overflow: hidden;
+    background-color: var(--sl-color-bg-nav);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .wabi-swatch-color {
+    height: 3.25rem;
+    border-bottom: 1px solid var(--sl-color-hairline);
+  }
+
+  .wabi-swatch-meta {
+    padding: 0.625rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    font-size: 0.8rem;
+  }
+
+  .wabi-swatch-name {
+    font-weight: 600;
+    color: var(--sl-color-text);
+  }
+
+  .wabi-swatch-token {
+    font-size: 0.72rem;
+    background: var(--sl-color-gray-6);
+    padding: 0.1rem 0.3rem;
+    border-radius: 0.25rem;
+    width: fit-content;
+    word-break: break-all;
+  }
+
+  .wabi-swatch-value {
+    color: var(--sl-color-gray-2);
+    font-family: var(--sl-font-mono);
+    font-size: 0.72rem;
+    word-break: break-all;
+  }
+
+  .wabi-swatch-note {
+    color: var(--sl-color-gray-3);
+    font-size: 0.72rem;
+    margin-top: 0.15rem;
+  }
+</style>

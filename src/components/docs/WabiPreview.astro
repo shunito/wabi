@@ -1,0 +1,434 @@
+---
+import { Code } from '@astrojs/starlight/components';
+import { randomUUID } from 'node:crypto';
+
+export interface Props {
+  html: string;
+  title?: string;
+  height?: string;
+  minHeight?: number;
+  lang?: 'ja' | 'en';
+  showLangToggle?: boolean;
+  showViewportToggle?: boolean;
+  includeModalScript?: boolean;
+  extraCss?: string;
+  codeOpen?: boolean;
+  noPadding?: boolean;
+}
+
+const {
+  html,
+  title = 'プレビュー',
+  height,
+  minHeight = 120,
+  lang = 'ja',
+  showLangToggle = false,
+  showViewportToggle = false,
+  includeModalScript = false,
+  extraCss = '',
+  codeOpen = true,
+  noPadding = false,
+} = Astro.props;
+
+const previewId = `wabi-preview-${randomUUID().slice(0, 8)}`;
+const trimmedHtml = html.trim();
+const isFixedHeight = Boolean(height);
+const closeScript = '</' + 'script>';
+
+const iframeSrcDoc = `<!DOCTYPE html>
+<html lang="${lang}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="stylesheet" href="/wabi.css" />
+    <style>
+      html {
+        height: auto;
+      }
+      body {
+        margin: 0;
+        height: auto;
+        min-height: 0;
+        background-color: var(--background-color);
+        color: var(--color);
+        padding: ${noPadding ? '0' : '1.25rem'};
+      }
+      ${extraCss}
+    </style>
+  </head>
+  <body>
+    ${trimmedHtml}
+    ${includeModalScript ? `<script src="/js/modal.js" defer>${closeScript}` : ''}
+    <script>
+      (function () {
+        const previewId = ${JSON.stringify(previewId)};
+        const notifyHeight = () => {
+          const bodyRectH = document.body
+            ? Math.ceil(document.body.getBoundingClientRect().height)
+            : 0;
+          const bodyScrollH = document.body ? document.body.scrollHeight : 0;
+          const h = Math.max(bodyRectH, bodyScrollH) + 2;
+          window.parent.postMessage({ type: 'wabi-resize', id: previewId, height: h }, '*');
+        };
+
+        window.addEventListener('message', (event) => {
+          const data = event.data;
+          if (!data || typeof data !== 'object') return;
+          if (data.type === 'wabi-theme') {
+            if (data.theme === 'light' || data.theme === 'dark') {
+              document.documentElement.setAttribute('data-theme', data.theme);
+            } else {
+              document.documentElement.removeAttribute('data-theme');
+            }
+          }
+          if (data.type === 'wabi-lang' && (data.lang === 'ja' || data.lang === 'en')) {
+            document.documentElement.setAttribute('lang', data.lang);
+            requestAnimationFrame(notifyHeight);
+          }
+        });
+
+        if (typeof ResizeObserver !== 'undefined') {
+          const ro = new ResizeObserver(notifyHeight);
+          ro.observe(document.documentElement);
+          if (document.body) ro.observe(document.body);
+        }
+        window.addEventListener('load', notifyHeight);
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(notifyHeight);
+        }
+        setTimeout(notifyHeight, 100);
+        window.parent.postMessage({ type: 'wabi-ready', id: previewId }, '*');
+        notifyHeight();
+      })();
+    ${closeScript}
+  </body>
+</html>`;
+---
+
+<div
+  class="wabi-preview not-content"
+  data-preview-id={previewId}
+  data-fixed-height={isFixedHeight ? 'true' : 'false'}
+  data-min-height={minHeight}
+  data-theme-mode="auto"
+  data-lang={lang}
+>
+  <div class="wabi-preview-toolbar">
+    <span class="wabi-preview-title">{title}</span>
+    <div class="wabi-preview-controls">
+      {
+        showViewportToggle && (
+          <div class="wabi-preview-group" role="group" aria-label="ビューポート幅">
+            <button type="button" data-viewport="100%" class="is-active">
+              Full
+            </button>
+            <button type="button" data-viewport="768px">768px</button>
+            <button type="button" data-viewport="375px">375px</button>
+          </div>
+        )
+      }
+      {
+        showLangToggle && (
+          <div class="wabi-preview-group" role="group" aria-label="言語切替">
+            <button
+              type="button"
+              data-lang-btn="ja"
+              class={lang === 'ja' ? 'is-active' : ''}
+            >
+              JA
+            </button>
+            <button
+              type="button"
+              data-lang-btn="en"
+              class={lang === 'en' ? 'is-active' : ''}
+            >
+              EN
+            </button>
+          </div>
+        )
+      }
+      <div class="wabi-preview-group" role="group" aria-label="テーマ切替">
+        <button type="button" data-theme-btn="auto" class="is-active">
+          Auto
+        </button>
+        <button type="button" data-theme-btn="light">Light</button>
+        <button type="button" data-theme-btn="dark">Dark</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wabi-preview-stage">
+    <iframe
+      id={previewId}
+      title={title}
+      class="wabi-preview-iframe"
+      sandbox="allow-scripts allow-same-origin"
+      srcdoc={iframeSrcDoc}
+      style={height ? `height: ${height};` : `height: ${minHeight}px;`}
+    ></iframe>
+  </div>
+
+  <details class="wabi-preview-code" open={codeOpen}>
+    <summary>HTML コードを表示</summary>
+    <div class="wabi-preview-code-body">
+      <Code code={trimmedHtml} lang="html" />
+    </div>
+  </details>
+</div>
+
+<script>
+  const getParentTheme = () => {
+    const attr = document.documentElement.getAttribute('data-theme');
+    if (attr === 'light' || attr === 'dark') return attr;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches
+      ? 'dark'
+      : 'light';
+  };
+
+  const syncIframeTheme = (container: HTMLElement) => {
+    const iframe = container.querySelector('iframe');
+    if (!iframe?.contentWindow) return;
+    const mode = container.dataset.themeMode || 'auto';
+    const resolved = mode === 'auto' ? getParentTheme() : mode;
+    iframe.contentWindow.postMessage(
+      { type: 'wabi-theme', theme: resolved },
+      '*'
+    );
+  };
+
+  const syncIframeLang = (container: HTMLElement) => {
+    const iframe = container.querySelector('iframe');
+    if (!iframe?.contentWindow) return;
+    const lang = container.dataset.lang || 'ja';
+    iframe.contentWindow.postMessage({ type: 'wabi-lang', lang }, '*');
+  };
+
+  const initPreviews = () => {
+    document
+      .querySelectorAll<HTMLElement>('.wabi-preview')
+      .forEach((container) => {
+        if (container.dataset.initialized === 'true') return;
+        container.dataset.initialized = 'true';
+
+        const iframe = container.querySelector('iframe');
+        if (iframe) {
+          iframe.addEventListener('load', () => {
+            syncIframeTheme(container);
+            syncIframeLang(container);
+          });
+        }
+
+        container
+          .querySelectorAll<HTMLButtonElement>('[data-theme-btn]')
+          .forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const mode = btn.dataset.themeBtn || 'auto';
+              container.dataset.themeMode = mode;
+              container
+                .querySelectorAll('[data-theme-btn]')
+                .forEach((b) => b.classList.remove('is-active'));
+              btn.classList.add('is-active');
+              syncIframeTheme(container);
+            });
+          });
+
+        container
+          .querySelectorAll<HTMLButtonElement>('[data-lang-btn]')
+          .forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const lang = btn.dataset.langBtn || 'ja';
+              container.dataset.lang = lang;
+              container
+                .querySelectorAll('[data-lang-btn]')
+                .forEach((b) => b.classList.remove('is-active'));
+              btn.classList.add('is-active');
+              syncIframeLang(container);
+            });
+          });
+
+        container
+          .querySelectorAll<HTMLButtonElement>('[data-viewport]')
+          .forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const width = btn.dataset.viewport || '100%';
+              container
+                .querySelectorAll('[data-viewport]')
+                .forEach((b) => b.classList.remove('is-active'));
+              btn.classList.add('is-active');
+              if (iframe) {
+                iframe.style.width = width;
+              }
+            });
+          });
+      });
+  };
+
+  if (!(window as unknown as Record<string, boolean>).__wabiPreviewListenerAdded) {
+    (window as unknown as Record<string, boolean>).__wabiPreviewListenerAdded = true;
+
+    window.addEventListener('message', (event) => {
+      const data = event.data;
+      if (!data || typeof data !== 'object') return;
+
+      if (data.type === 'wabi-ready' && typeof data.id === 'string') {
+        const container = document.querySelector<HTMLElement>(
+          `.wabi-preview[data-preview-id="${data.id}"]`
+        );
+        if (container) {
+          syncIframeTheme(container);
+          syncIframeLang(container);
+        }
+      }
+
+      if (
+        data.type === 'wabi-resize' &&
+        typeof data.id === 'string' &&
+        typeof data.height === 'number'
+      ) {
+        const container = document.querySelector<HTMLElement>(
+          `.wabi-preview[data-preview-id="${data.id}"]`
+        );
+        if (!container || container.dataset.fixedHeight === 'true') return;
+        const iframe = container.querySelector('iframe');
+        const minH = Number(container.dataset.minHeight || 120);
+        if (iframe) {
+          iframe.style.height = `${Math.max(minH, Math.ceil(data.height))}px`;
+        }
+      }
+    });
+
+    const observer = new MutationObserver(() => {
+      document
+        .querySelectorAll<HTMLElement>('.wabi-preview[data-theme-mode="auto"]')
+        .forEach(syncIframeTheme);
+    });
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
+  }
+
+  initPreviews();
+  document.addEventListener('astro:page-load', initPreviews);
+</script>
+
+<style>
+  .wabi-preview {
+    margin: 1.5rem 0;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.5rem;
+    overflow: hidden;
+    background-color: var(--sl-color-bg-nav);
+  }
+
+  .wabi-preview-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.5rem 0.875rem;
+    border-bottom: 1px solid var(--sl-color-hairline);
+    background-color: var(--sl-color-gray-6);
+    font-size: 0.8125rem;
+  }
+
+  .wabi-preview-title {
+    font-weight: 600;
+    color: var(--sl-color-text);
+  }
+
+  .wabi-preview-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .wabi-preview-group {
+    display: inline-flex;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.375rem;
+    overflow: hidden;
+  }
+
+  .wabi-preview-group button {
+    appearance: none;
+    border: 0;
+    border-right: 1px solid var(--sl-color-hairline);
+    background: var(--sl-color-bg);
+    color: var(--sl-color-gray-2);
+    padding: 0.2rem 0.55rem;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .wabi-preview-group button:last-child {
+    border-right: 0;
+  }
+
+  .wabi-preview-group button:hover {
+    color: var(--sl-color-text);
+  }
+
+  .wabi-preview-group button.is-active {
+    background: var(--sl-color-accent);
+    color: var(--sl-color-white);
+    font-weight: 600;
+  }
+
+  .wabi-preview-stage {
+    display: flex;
+    justify-content: center;
+    min-width: 0;
+    background: repeating-conic-gradient(
+        var(--sl-color-gray-6) 0% 25%,
+        var(--sl-color-bg) 0% 50%
+      )
+      50% / 16px 16px;
+    overflow-x: auto;
+  }
+
+  .wabi-preview-iframe {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    border: 0;
+    background: transparent;
+    transition: width 0.2s ease;
+  }
+
+  .wabi-preview-code {
+    border-top: 1px solid var(--sl-color-hairline);
+    background-color: var(--sl-color-bg);
+  }
+
+  .wabi-preview-code summary {
+    padding: 0.45rem 0.875rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--sl-color-gray-2);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .wabi-preview-code summary:hover {
+    color: var(--sl-color-text);
+  }
+
+  .wabi-preview-code-body {
+    border-top: 1px solid var(--sl-color-hairline);
+  }
+
+  .wabi-preview-code-body :global(.expressive-code) {
+    margin: 0;
+  }
+
+  .wabi-preview-code-body :global(.expressive-code pre),
+  .wabi-preview-code-body :global(.expressive-code .frame) {
+    border-radius: 0;
+    border: 0;
+  }
+</style>

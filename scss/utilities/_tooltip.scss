@@ -6,49 +6,49 @@
     position: relative;
 
     &:not(a, button, input) {
-      border-bottom: 1px dotted;
       text-decoration: none;
       cursor: help;
+      border-bottom: 1px dotted;
     }
 
     &[data-placement="top"]::before,
     &[data-placement="top"]::after,
     &::before,
     &::after {
-      display: block;
-      z-index: 99;
       position: absolute;
       bottom: 100%;
       left: 50%;
+      z-index: 99;
+      display: block;
       padding: 0.25rem 0.5rem;
       overflow: hidden;
-      transform: translate(-50%, -0.25rem);
-      border-radius: var(--border-radius);
-      background: var(--tooltip-background-color);
-      content: attr(data-tooltip);
-      color: var(--tooltip-color);
+      text-overflow: ellipsis;
+      font-size: 0.875rem;
       font-style: normal;
       font-weight: var(--font-weight);
-      font-size: 0.875rem;
-      text-decoration: none;
-      text-overflow: ellipsis;
+      color: var(--tooltip-color);
       white-space: nowrap;
-      opacity: 0;
+      text-decoration: none;
       pointer-events: none;
+      content: attr(data-tooltip);
+      background: var(--tooltip-background-color);
+      border-radius: var(--border-radius);
+      opacity: 0;
+      transform: translate(-50%, -0.25rem);
     }
 
     // Caret
     &[data-placement="top"]::after,
     &::after {
       padding: 0;
-      transform: translate(-50%, 0rem);
+      color: var(--tooltip-background-color);
+      content: "";
+      background-color: transparent;
       border-top: 0.3rem solid;
       border-right: 0.3rem solid transparent;
       border-left: 0.3rem solid transparent;
       border-radius: 0;
-      background-color: transparent;
-      content: "";
-      color: var(--tooltip-background-color);
+      transform: translate(-50%, 0);
     }
 
     &[data-placement="bottom"] {
@@ -59,44 +59,38 @@
         transform: translate(-50%, 0.25rem);
       }
 
-      &:after {
-        transform: translate(-50%, -0.3rem);
+      &::after {
         border: 0.3rem solid transparent;
         border-bottom: 0.3rem solid;
+        transform: translate(-50%, -0.3rem);
       }
     }
 
     &[data-placement="left"] {
       &::before,
       &::after {
-        top: 50%;
-        right: 100%;
-        bottom: auto;
-        left: auto;
+        inset: 50% 100% auto auto;
         transform: translate(-0.25rem, -50%);
       }
 
-      &:after {
-        transform: translate(0.3rem, -50%);
+      &::after {
         border: 0.3rem solid transparent;
         border-left: 0.3rem solid;
+        transform: translate(0.3rem, -50%);
       }
     }
 
     &[data-placement="right"] {
       &::before,
       &::after {
-        top: 50%;
-        right: auto;
-        bottom: auto;
-        left: 100%;
+        inset: 50% auto auto 100%;
         transform: translate(0.25rem, -50%);
       }
 
-      &:after {
-        transform: translate(-0.3rem, -50%);
+      &::after {
         border: 0.3rem solid transparent;
         border-right: 0.3rem solid;
+        transform: translate(-0.3rem, -50%);
       }
     }
 
@@ -111,13 +105,14 @@
 
     // Animations, excluding touch devices
     @media (hover: hover) and (pointer: fine) {
-      &[data-placement="bottom"]:focus,
-      &[data-placement="bottom"]:hover &:focus,
+      &[data-placement="top"]:focus,
+      &[data-placement="top"]:hover,
+      &:focus,
       &:hover {
         &::before,
         &::after {
-          animation-duration: 0.2s;
           animation-name: tooltip-slide-top;
+          animation-duration: 0.2s;
         }
 
         &::after {
@@ -130,8 +125,8 @@
         &:hover {
           &::before,
           &::after {
-            animation-duration: 0.2s;
             animation-name: tooltip-slide-bottom;
+            animation-duration: 0.2s;
           }
 
           &::after {
@@ -145,8 +140,8 @@
         &:hover {
           &::before,
           &::after {
-            animation-duration: 0.2s;
             animation-name: tooltip-slide-left;
+            animation-duration: 0.2s;
           }
 
           &::after {
@@ -160,8 +155,8 @@
         &:hover {
           &::before,
           &::after {
-            animation-duration: 0.2s;
             animation-name: tooltip-slide-right;
+            animation-duration: 0.2s;
           }
 
           &::after {
@@ -173,101 +168,113 @@
 
     @keyframes tooltip-slide-top {
       from {
-        transform: translate(-50%, 0.75rem);
         opacity: 0;
+        transform: translate(-50%, 0.75rem);
       }
+
       to {
-        transform: translate(-50%, -0.25rem);
         opacity: 1;
+        transform: translate(-50%, -0.25rem);
       }
     }
 
     @keyframes tooltip-caret-slide-top {
-      from {
+      0% {
         opacity: 0;
       }
+
       50% {
-        transform: translate(-50%, -0.25rem);
         opacity: 0;
+        transform: translate(-50%, -0.25rem);
       }
-      to {
-        transform: translate(-50%, 0rem);
+
+      100% {
         opacity: 1;
+        transform: translate(-50%, 0);
       }
     }
 
     @keyframes tooltip-slide-bottom {
       from {
-        transform: translate(-50%, -0.75rem);
         opacity: 0;
+        transform: translate(-50%, -0.75rem);
       }
+
       to {
-        transform: translate(-50%, 0.25rem);
         opacity: 1;
+        transform: translate(-50%, 0.25rem);
       }
     }
 
     @keyframes tooltip-caret-slide-bottom {
-      from {
+      0% {
         opacity: 0;
       }
+
       50% {
-        transform: translate(-50%, -0.5rem);
         opacity: 0;
+        transform: translate(-50%, -0.5rem);
       }
-      to {
-        transform: translate(-50%, -0.3rem);
+
+      100% {
         opacity: 1;
+        transform: translate(-50%, -0.3rem);
       }
     }
 
     @keyframes tooltip-slide-left {
       from {
-        transform: translate(0.75rem, -50%);
         opacity: 0;
+        transform: translate(0.75rem, -50%);
       }
+
       to {
-        transform: translate(-0.25rem, -50%);
         opacity: 1;
+        transform: translate(-0.25rem, -50%);
       }
     }
 
     @keyframes tooltip-caret-slide-left {
-      from {
+      0% {
         opacity: 0;
       }
+
       50% {
-        transform: translate(0.05rem, -50%);
         opacity: 0;
+        transform: translate(0.05rem, -50%);
       }
-      to {
-        transform: translate(0.3rem, -50%);
+
+      100% {
         opacity: 1;
+        transform: translate(0.3rem, -50%);
       }
     }
 
     @keyframes tooltip-slide-right {
       from {
-        transform: translate(-0.75rem, -50%);
         opacity: 0;
+        transform: translate(-0.75rem, -50%);
       }
+
       to {
-        transform: translate(0.25rem, -50%);
         opacity: 1;
+        transform: translate(0.25rem, -50%);
       }
     }
 
     @keyframes tooltip-caret-slide-right {
-      from {
+      0% {
         opacity: 0;
       }
+
       50% {
-        transform: translate(-0.05rem, -50%);
         opacity: 0;
+        transform: translate(-0.05rem, -50%);
       }
-      to {
-        transform: translate(-0.3rem, -50%);
+
+      100% {
         opacity: 1;
+        transform: translate(-0.3rem, -50%);
       }
     }
   }

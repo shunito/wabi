@@ -1,0 +1,54 @@
+---
+title: モーダル (dialog)
+description: ネイティブ dialog 要素と article.modal を組み合わせたモーダルダイアログの実装方法と補助スクリプトを解説します。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+`scss/components/_modal.scss` は HTML 標準の `<dialog>` と内部の `<article class="modal">` に対して、オーバーレイのブラー背景・レスポンシブ最大幅（`sm` / `md` の `--viewport-*` に連動）・閉じるボタン（`.close`）・フッタ配置を定義します。
+
+## ライブプレビュー（クリックで開閉可能）
+
+`public/js/modal.js` を読み込むと、`data-toggle="modal"` と `data-target="<dialog-id>"` 属性だけでモーダルの開閉・Esc キー終了・外側クリック終了・背景スクロール固定（`.modal-is-open` / `--scrollbar-width`）が動作します。
+
+<WabiPreview
+  title="dialog + article.modal"
+  height="320px"
+  includeModalScript={true}
+  html={`
+<button class="contrast" data-target="modal-demo" data-toggle="modal">
+  モーダルを開く
+</button>
+
+<dialog id="modal-demo" aria-labelledby="modal-demo-title">
+  <article class="modal">
+    <header>
+      <button
+        class="close"
+        aria-label="閉じる"
+        data-target="modal-demo"
+        data-toggle="modal"
+      ></button>
+      <h3 id="modal-demo-title">操作の確認</h3>
+    </header>
+    <p>変更内容を保存しますか？この操作は後から取り消すことができます。</p>
+    <footer>
+      <button class="secondary" data-target="modal-demo" data-toggle="modal">キャンセル</button>
+      <button data-target="modal-demo" data-toggle="modal">確定する</button>
+    </footer>
+  </article>
+</dialog>
+  `}
+/>
+
+## アクセシビリティのポイント
+
+- `<dialog>` には `aria-labelledby` を設定し、モーダル内の見出し ID と紐付けてください。
+- 閉じるアイコン専用の `<button class="close">` には必ず `aria-label="閉じる"` などのアクセシブルネームを付与します。
+- `modal.js` を使わず自前の JS で制御する場合も、`dialog.showModal()` / `dialog.close()` を使用すればネイティブのフォーカストラップと Esc 終了を利用できます。
+
+## 主要 CSS 変数
+
+- `--modal-overlay-background-color`
+- `--modal-overlay-backdrop-filter`（既定値: `blur(0.25rem)`）
+- `--scrollbar-width`（`modal.js` が自動で設定）

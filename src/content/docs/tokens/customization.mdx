@@ -1,0 +1,86 @@
+---
+title: カスタマイズ実践
+description: CSS カスタムプロパティや Sass 変数を使って、Wabi CSS を別サイトのブランドに合わせてカスタマイズする具体例です。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+Wabi CSS を別サイトへ応用する場合、**CSS カスタムプロパティの上書き**（ビルド不要）と **SCSS 変数の設定**（色相やブレークポイントの根本変更）の 2 通りのアプローチがあります。
+
+## 1. CSS カスタムプロパティでブランドを差し替える
+
+ビルド済みの `wabi.min.css` を読み込んだあと、`:root`（または `[data-theme="dark"]`）のトークンを上書きするだけで、ボタン・リンク・フォーカス・プログレスバー・チェックボックスの色が一括で変わります。
+
+<WabiPreview
+  title="カスタムブランドカラーの例（Teal / Rounded）"
+  extraCss={`
+    :root {
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --primary-focus: rgba(15, 118, 110, 0.22);
+      --border-radius: 0.75rem;
+      --outline-width: 2px;
+    }
+    [data-theme="dark"] {
+      --primary: #5eead4;
+      --primary-hover: #99f6e4;
+      --primary-focus: rgba(94, 234, 212, 0.25);
+      --primary-inverse: #042f2e;
+    }
+  `}
+  html={`
+<div class="grid">
+  <button class="g-col-12 g-col-sm-6">Brand Primary</button>
+  <button class="g-col-12 g-col-sm-6 outline">Brand Outline</button>
+</div>
+<label for="custom-input">
+  メールアドレス
+  <input type="email" id="custom-input" placeholder="you@example.com" />
+</label>
+<progress value="65" max="100"></progress>
+  `}
+/>
+
+```css
+/* site-theme.css（wabi.min.css の後に読み込む） */
+:root {
+  --primary: #0f766e;
+  --primary-hover: #115e59;
+  --primary-focus: rgba(15, 118, 110, 0.22);
+  --border-radius: 0.75rem;
+}
+
+[data-theme="dark"] {
+  --primary: #5eead4;
+  --primary-hover: #99f6e4;
+  --primary-focus: rgba(94, 234, 212, 0.25);
+  --primary-inverse: #042f2e;
+}
+```
+
+## 2. SCSS 変数（`!default`）で色相・ブレークポイントを変更する
+
+`scss/theme/_colors.scss` と `scss/_variables.scss` の変数はすべて `!default` 付きで宣言されています。`@use ... with (...)` を使うと、10 段階のパレット全体とアイコン SVG の色まで一貫して生成し直せます。
+
+```scss
+// サイトの main.scss
+@use "wabi-css/scss/theme/colors" with (
+  $primary-hue: 260deg, // パープル系へ変更
+  $grey-hue: 240deg
+);
+
+@use "wabi-css/scss/variables" with (
+  $viewports: (
+    sm: 540px,
+    md: 720px,
+    lg: 960px,
+    xl: 1200px,
+  )
+);
+
+@use "wabi-css/scss/wabi";
+```
+
+## 3. SVG データ URI アイコンについて
+
+チェックボックス・セレクト矢印・検索虫眼鏡・バリデーションアイコンは `--icon-*` 変数にインライン SVG として格納されています。アイコンの色を変えたい場合は、`scss/theme/_colors.scss` の `$primary-hue` や `$grey-700` を SCSS 側で変更するか、CSS 側で `--icon-checkbox` 等を再定義してください。

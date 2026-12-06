@@ -3,13 +3,14 @@
 
 @layer a11y {
   .visually-hidden {
-    clip: rect(0 0 0 0);
-    clip-path: inset(50%);
+    position: absolute;
+    width: 1px;
     height: 1px;
     overflow: hidden;
-    position: absolute;
     white-space: nowrap;
-    width: 1px;
+    /* stylelint-disable-next-line property-no-deprecated */
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
   }
 
   // Change the cursor on control elements in all browsers (opinionated)
@@ -29,8 +30,9 @@
   }
 
   [aria-hidden="false"][hidden]:not(:focus) {
-    clip: rect(0, 0, 0, 0);
     position: absolute;
+    /* stylelint-disable-next-line property-no-deprecated */
+    clip: rect(0, 0, 0, 0);
   }
 
   // User interaction
@@ -44,7 +46,6 @@
   summary,
   textarea,
   [tabindex] {
-    -ms-touch-action: manipulation;
     touch-action: manipulation;
   }
 

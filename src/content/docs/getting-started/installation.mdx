@@ -1,0 +1,110 @@
+---
+title: 導入・別サイトへの応用
+description: Wabi CSS を別サイトや別プロジェクトへ取り込むための複数の導入方法を説明します。
+---
+
+import { Tabs, TabItem, Aside } from '@astrojs/starlight/components';
+
+Wabi CSS は **ビルド済み CSS の読み込み**、**npm パッケージとしての導入**、**SCSS ソースの直接カスタマイズ** の 3 通りの方法で別サイトへ組み込めます。
+
+## 1. 導入方法を選ぶ
+
+<Tabs>
+  <TabItem label="ビルド済み CSS を直接コピー">
+    静的 HTML サイトや既存の CMS テーマなど、ビルドパイプラインを触らずに導入したい場合に最適です。
+
+    1. 本リポジトリで `npm run build:css` を実行し、`dist/wabi.min.css`（または `dist/wabi.css`）を生成します。
+    2. 対象サイトの静的アセットディレクトリ（例: `public/css/wabi.min.css`）へコピーします。
+    3. HTML の `<head>` 内で読み込みます。ライト・ダークテーマの FOUC を防ぐため `<meta name="color-scheme" content="light dark">` の併用を推奨します。
+
+    ```html
+    <!DOCTYPE html>
+    <html lang="ja">
+      <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="color-scheme" content="light dark" />
+        <link rel="stylesheet" href="/css/wabi.min.css" />
+        <link rel="stylesheet" href="/css/site-overrides.css" />
+      </head>
+      <body>
+        <div class="page">
+          <main class="container">
+            <h1>Hello Wabi</h1>
+          </main>
+        </div>
+      </body>
+    </html>
+    ```
+  </TabItem>
+
+  <TabItem label="npm / ローカル・GitHub 参照">
+    Vite、Astro、Next.js などのモダンなフロントエンドプロジェクトから `package.json` 経由で利用します。
+
+    ```json
+    {
+      "dependencies": {
+        "wabi-css": "file:../wabi"
+      }
+    }
+    ```
+
+    GitHub リポジトリを直接参照する場合：
+
+    ```sh
+    npm install github:<owner>/wabi
+    ```
+
+    JavaScript / TypeScript エントリーファイルまたはレイアウトで読み込みます：
+
+    ```ts
+    // 圧縮版 CSS（default）
+    import 'wabi-css';
+
+    // 非圧縮版 CSS
+    import 'wabi-css/css';
+    ```
+  </TabItem>
+
+  <TabItem label="SCSS ソースを取り込む">
+    カラーパレットやブレークポイント自体を Sass 変数で変更したい場合は、`scss/wabi.scss` をインポートします。
+
+    ```scss
+    // 1. 必要に応じて変数を事前設定（!default 変数）
+    @use "wabi-css/scss/theme/colors" with (
+      $primary-hue: 220deg,
+      $grey-hue: 215deg
+    );
+
+    // 2. Wabi 本体を取り込む
+    @use "wabi-css/scss/wabi";
+
+    // 3. サイト固有のスタイルを @layer 外または後続レイヤーに記述
+    @layer site {
+      .hero {
+        padding-block: 3rem;
+      }
+    }
+    ```
+  </TabItem>
+</Tabs>
+
+## 2. エクスポート定義（`package.json`）
+
+| import パス | 出力ファイル | 用途 |
+| :--- | :--- | :--- |
+| `wabi-css` / `wabi-css/min` | `dist/wabi.min.css` | 本番利用向け圧縮 CSS |
+| `wabi-css/css` | `dist/wabi.css` | デバッグ向け展開 CSS |
+| `wabi-css/scss` | `scss/wabi.scss` | SCSS エントリーポイント |
+| `wabi-css/scss/*` | `scss/*` | 個別モジュール（例: `wabi-css/scss/theme/colors`） |
+
+## 3. オプションの補助 JavaScript
+
+Wabi CSS のほとんどの要素は CSS のみで動作しますが、以下の 2 つは必要に応じて `public/js/` からコピーまたは参考にできます。
+
+- **モーダル制御（`public/js/modal.js`）**: `data-toggle="modal"` と `data-target="<dialog-id>"` による `<dialog>` の開閉、Esc キー・背景クリック閉じ、スクロールバー幅補正（`--scrollbar-width`）を担当します。
+- **テーマスイッチャー（`public/js/minimal-theme-switcher.js`）**: `data-theme-switcher="auto|light|dark"` リンクで `<html data-theme="...">` と `localStorage` を切り替えます。
+
+<Aside type="note">
+  ブラウザの `color-scheme` 設定だけに従う場合は、`minimal-theme-switcher.js` を読み込まなくても `prefers-color-scheme: dark` で自動的にダークテーマが適用されます。
+</Aside>

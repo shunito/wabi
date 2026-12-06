@@ -1,0 +1,98 @@
+---
+title: フォーム要素
+description: テキスト入力、検索、セレクト、ファイル、レンジ、日付・時刻・カラー、チェックボックス、ラジオ、スイッチ（.switch）、および検証状態を解説します。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+フォーム関連スタイルは 3 つの SCSS ファイル（`_form.scss`, `_form-checkbox-radio.scss`, `_form-alt-input-types.scss`）で構成されています。
+
+## テキスト入力・セレクト・各種 Input
+
+`input`・`select`・`textarea` は親幅 100% で統一された高さとパディングを持ち、直後の `<small>` は自動的にミュート色のヘルプテキストになります。
+
+<WabiPreview
+  title="基本フォームと特殊 Input"
+  html={`
+<form>
+  <label for="f-search">検索 (type="search")</label>
+  <input type="search" id="f-search" placeholder="キーワードを入力..." />
+
+  <label for="f-text">テキスト入力</label>
+  <input type="text" id="f-text" placeholder="お名前" />
+  <small>入力欄直後の small 要素は補足説明として自動配置されます。</small>
+
+  <label for="f-select">セレクト</label>
+  <select id="f-select" required>
+    <option value="" selected>選択してください…</option>
+    <option value="1">オプション 1</option>
+    <option value="2">オプション 2</option>
+  </select>
+
+  <div class="grid">
+    <label for="f-date" class="g-col-12 g-col-sm-4">日付<input type="date" id="f-date" /></label>
+    <label for="f-time" class="g-col-12 g-col-sm-4">時刻<input type="time" id="f-time" /></label>
+    <label for="f-color" class="g-col-12 g-col-sm-4">カラー<input type="color" id="f-color" value="#007799" /></label>
+  </div>
+
+  <label for="f-range">レンジスライダー<input type="range" id="f-range" min="0" max="100" value="60" /></label>
+  <label for="f-file">ファイル選択<input type="file" id="f-file" /></label>
+</form>
+  `}
+/>
+
+## バリデーション状態と無効状態
+
+`aria-invalid="false"` で Valid（緑枠＋チェックアイコン）、`aria-invalid="true"` で Invalid（赤枠＋警告アイコン）が適用されます。
+
+<WabiPreview
+  title="Valid / Invalid / Disabled 状態"
+  html={`
+<div class="grid">
+  <label for="v-ok" class="g-col-12 g-col-sm-4">
+    Valid
+    <input type="text" id="v-ok" value="ok@example.com" aria-invalid="false" />
+  </label>
+  <label for="v-ng" class="g-col-12 g-col-sm-4">
+    Invalid
+    <input type="text" id="v-ng" value="invalid" aria-invalid="true" />
+  </label>
+  <label for="v-dis" class="g-col-12 g-col-sm-4">
+    Disabled
+    <input type="text" id="v-dis" placeholder="入力不可" disabled />
+  </label>
+</div>
+  `}
+/>
+
+## チェックボックス・ラジオ・スイッチ（`.switch`）
+
+`input[type="checkbox"]` に `.switch` クラスを付けるとトグルスイッチとして描画されます。
+
+<WabiPreview
+  title="チェックボックス・ラジオ・スイッチ"
+  html={`
+<div class="grid">
+  <fieldset class="g-col-12 g-col-sm-4">
+    <legend><strong>Checkboxes</strong></legend>
+    <label><input type="checkbox" checked /> 選択済み</label>
+    <label><input type="checkbox" /> 未選択</label>
+    <label><input type="checkbox" disabled checked /> 無効</label>
+  </fieldset>
+
+  <fieldset class="g-col-12 g-col-sm-4">
+    <legend><strong>Radio buttons</strong></legend>
+    <label><input type="radio" name="r-demo" checked /> 選択肢 A</label>
+    <label><input type="radio" name="r-demo" /> 選択肢 B</label>
+    <label><input type="radio" name="r-demo" disabled /> 無効</label>
+  </fieldset>
+
+  <fieldset class="g-col-12 g-col-sm-4">
+    <legend><strong>Switches (.switch)</strong></legend>
+    <label><input type="checkbox" class="switch" checked /> ON</label>
+    <label><input type="checkbox" class="switch" /> OFF</label>
+    <label><input type="checkbox" class="switch" disabled /> 無効</label>
+  </fieldset>
+</div>
+  `}
+/>

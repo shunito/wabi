@@ -1,0 +1,29 @@
+---
+title: プログレスバー (progress)
+description: 確定状態（value 属性あり）と不確定状態（value 属性なし）の progress 要素のスタイルとモーション配慮を解説します。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+`scss/components/_progress.scss` はネイティブの `<progress>` 要素をカスタマイズします。
+
+- `value` と `max` を指定すると確定プログレスバーになります。
+- `value` を省略すると不確定状態（`progress:indeterminate`）となり、`@media (prefers-reduced-motion: no-preference)` 環境ではスライドアニメーションが再生されます。RTL（`[dir="rtl"]`）時は進行方向も反転します。
+
+<WabiPreview
+  title="確定・不確定プログレスバー"
+  html={`
+<label for="prog-det">進捗 45%</label>
+<progress id="prog-det" value="45" max="100" aria-label="進捗状況"></progress>
+
+<label for="prog-ind">読み込み中（不確定）</label>
+<progress id="prog-ind" aria-label="読み込み中"></progress>
+  `}
+/>
+
+## 主要 CSS 変数
+
+| CSS 変数 | 説明 |
+| :--- | :--- |
+| `--progress-background-color` | トラック背景色 |
+| `--progress-color` | インジケータバーの色（既定値: `var(--primary)`） |

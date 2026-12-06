@@ -1,0 +1,55 @@
+---
+title: ナビゲーション (nav)
+description: 水平ヘッダナビゲーション、パンくずリスト（aria-label="breadcrumb"）、aside 内の垂直ナビゲーションの仕様を説明します。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+`scss/components/_nav.scss` は `<nav>` と内部の `<ul>` / `<ol>` に Flexbox ベースの水平ナビゲーションを適用します。また Safari の VoiceOver が `list-style: none` 時にリストセマンティクスを無視する問題を防ぐため、`:where(nav li)::before` にゼロ幅スペース（`\200B`）を挿入しています。
+
+## 水平ナビゲーション & パンくずリスト
+
+`<nav>` 直下に複数の `<ul>` を置くと、`justify-content: space-between` で左右に分かれて配置されます。また `nav[aria-label="breadcrumb"]` は各リスト項目間に `/` 区切りを自動挿入します。
+
+<WabiPreview
+  title="水平 nav とパンくずリスト"
+  html={`
+<nav style="margin-bottom: 1rem;">
+  <ul>
+    <li><strong>Wabi Site</strong></li>
+  </ul>
+  <ul>
+    <li><a href="#docs">Docs</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#start" role="button">Start</a></li>
+  </ul>
+</nav>
+
+<nav aria-label="breadcrumb">
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#components">Components</a></li>
+    <li><a href="#navigation" aria-current="page">Navigation</a></li>
+  </ul>
+</nav>
+  `}
+/>
+
+## 垂直ナビゲーション（`<aside>` 内）
+
+`<aside>` の内部に `<nav>` を置くと、`display: block` の縦型サイドバーメニューに切り替わります。
+
+<WabiPreview
+  title="aside 内の垂直ナビゲーション"
+  html={`
+<aside style="max-width: 240px; border: 1px solid var(--border-color); border-radius: var(--border-radius); padding: 0.5rem;">
+  <nav>
+    <ul>
+      <li><a href="#overview" aria-current="page">概要</a></li>
+      <li><a href="#tokens">トークン</a></li>
+      <li><a href="#components">コンポーネント</a></li>
+    </ul>
+  </nav>
+</aside>
+  `}
+/>

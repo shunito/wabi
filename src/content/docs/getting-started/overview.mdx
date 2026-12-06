@@ -1,0 +1,32 @@
+---
+title: 設計思想と概要
+description: Wabi CSS の設計方針、ベースとなるライブラリ、および他サイトへ応用する際の基本概念を解説します。
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+**Wabi CSS** は、標準的なセマンティック HTML をそのまま美しく整えつつ、プロジェクト固有のデザインやレイアウト要件へ柔軟に適応させるために設計された **レイヤーベース CSS フレームワーク** です。
+
+## 設計の柱
+
+1. **CSS Cascade Layers（`@layer`）の全面採用**
+   スタイルの優先順位をセレクタの詳細度（Specificity）ではなく、レイヤーの宣言順で制御します。別サイトに組み込む際、独自のスタイルシートが Wabi の既定スタイルに負けるストレスを解消します。
+2. **セマンティック HTML + 最小限のコンポーネントクラス**
+   基本のタイポグラフィやフォームは HTML 要素に対してスタイルを当て、Card（`article.card`）・Accordion（`details.accordion`）・Dropdown（`details.dropdown`）・Switch（`.switch`）など意図を明確にしたい要素だけ軽量なクラスを付与します。
+3. **CSS カスタムプロパティによるテーマとトークン**
+   色・余白・角丸・フォントサイズ・ブレークポイントは `:root` の CSS 変数で管理されており、Sass を再コンパイルしなくても実行時にテーマやブランドカラーを切り替えられます。
+4. **アクセシビリティ（a11y）と国際化（i18n）の標準装備**
+   `sanitize.css` ベースの初期化、`prefers-reduced-motion` の尊重、`[aria-invalid]`・`[aria-busy]`・`[dir="rtl"]`・`[lang="ja"]` / `[lang="en"]` のタイポグラフィ最適化を組み込んでいます。
+
+## ベース技術スタック
+
+| 要素 | 採用技術 / 参考元 | 役割 |
+| :--- | :--- | :--- |
+| CSS リセット基盤 | `sanitize.css` v13（同梱） | ブラウザ間の差異吸収・`forms.css`・`assets.css`・`reduce-motion.css` |
+| スタイル体系 | Pico.css 思想ベース + 独自拡張 | セマンティック HTML 要素の既定スタイルと変数設計 |
+| グリッド拡張 | Bootstrap Grid v5（`bootstrap-grid`） | `.row` / `.col-*` と CSS Grid `.grid` / `.g-col-*` の提供 |
+| ドキュメント | Astro + Starlight | ライブプレビュー付きデザインシステム解説 |
+
+<Aside type="tip">
+  すべてのコンポーネントとフォーム要素を一画面で俯瞰したい場合は、[フルデモページ](/demo/) もあわせて確認できます。
+</Aside>

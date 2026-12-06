@@ -1,0 +1,57 @@
+---
+title: カスケードレイヤー設計
+description: Wabi CSS が定義する 7 つの CSS Cascade Layers（@layer）の構造と、安全な上書き方法を解説します。
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Wabi CSS のエントリーポイント（`scss/wabi.scss`）では、最初に `scss/_layer.scss` を読み込み、CSS ファイルの先頭でレイヤーの優先順位を宣言しています。
+
+```css
+@layer foundation, layout, a11y, i18n, contents, component, utilities;
+```
+
+後ろに宣言されたレイヤーほど優先度が高く、**`@layer` に属さない通常の CSS（unlayered CSS）はすべての `@layer` よりも常に優先**されます。
+
+## レイヤー階層一覧
+
+| 優先順 | レイヤー名 | 主なサブレイヤー・対象 | 含まれるファイル |
+| :---: | :--- | :--- | :--- |
+| 1（最弱） | `foundation` | `foundation.variables`, `foundation.sanitize` | `_variables.scss`, `theme/_default.scss`, `theme/_dark.scss`, `foundation/*` |
+| 2 | `layout` | `layout.sectionings`, `layout.container`, `layout.section`, `layout.grid` | `layout/*`（Bootstrap Grid 含む） |
+| 3 | `a11y` | `.visually-hidden`, `[aria-controls]`, `[disabled]`, `[dir="rtl"]` | `_a11y.scss` |
+| 4 | `i18n` | `[lang="ja"]`, `[lang="en"]` のフォント・行間 | `_i18n.scss` |
+| 5 | `contents` | `contents.typography`, `contents.embedded`, `contents.button`, `contents.form`, `contents.table`, `contents.code`, `contents.miscs`, `contents.sentences` | `content/*` |
+| 6 | `component` | `component.accordion`, `component.card`, `component.dialog`, `component.nav`, `component.progress`, `component.dropdown` | `components/*` |
+| 7（最強） | `utilities` | `utilities.loading`, `utilities.tooltip` | `utilities/*` |
+
+## 別サイトで安全にカスタマイズ・上書きする方法
+
+### 方法 A: `@layer` の外（通常の CSS）で書く（最も簡単）
+
+別サイト側の CSS を `@layer` で囲まずに書けば、詳細度（`button` 対 `.btn` 等）を気にせず Wabi のスタイルを確実に上書きできます。
+
+```css
+/* Wabi の @layer contents.button より常に優先される */
+button {
+  border-radius: 9999px;
+}
+```
+
+### 方法 B: 専用レイヤーを宣言順の最後に追加する
+
+サイト側でも `@layer` 整理を行いたい場合は、HTML の `<head>` や CSS の先頭で Wabi のレイヤーの後ろに自サイトのレイヤーを追加します。
+
+```css
+@layer foundation, layout, a11y, i18n, contents, component, utilities, site;
+
+@layer site {
+  article.card {
+    border: 1px solid var(--border-color);
+  }
+}
+```
+
+<Aside type="caution">
+  Wabi CSS を読み込んだ後に、Tailwind CSS などの他フレームワークの `@layer` 宣言を混ぜる場合は、レイヤーの宣言順（どのファイルが先に `@layer ...;` を評価するか）に注意してください。最初に評価された `@layer` の順序が確定します。
+</Aside>

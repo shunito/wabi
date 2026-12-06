@@ -5,14 +5,14 @@
 @layer component.accordion {
   details.accordion {
     display: block;
-    margin-bottom: var(--spacing);
     padding-bottom: var(--spacing);
+    margin-bottom: var(--spacing);
     border-bottom: var(--border-width) solid var(--accordion-border-color);
 
     summary {
       line-height: 1rem;
-      list-style-type: none;
       cursor: pointer;
+      list-style-type: none;
 
       &:not([role]) {
         color: var(--accordion-close-summary-color);
@@ -33,17 +33,17 @@
 
       // Marker
       &::after {
+        float: right;
         display: block;
         width: 1rem;
         height: 1rem;
         margin-inline-start: calc(var(--spacing, 1rem) * 0.5);
-        float: right;
-        transform: rotate(-90deg);
+        content: "";
         background-image: var(--icon-chevron);
+        background-repeat: no-repeat;
         background-position: right center;
         background-size: 1rem auto;
-        background-repeat: no-repeat;
-        content: "";
+        transform: rotate(-90deg);
       }
 
       &:focus {

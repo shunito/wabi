@@ -14,8 +14,8 @@
   code,
   kbd,
   samp {
-    font-size: 0.875em; // 2
     font-family: var(--font-family); // 1
+    font-size: 0.875em; // 2
   }
 
   // Prevent overflow of the container in all browsers (opinionated)
@@ -30,11 +30,11 @@
   pre,
   code,
   kbd {
-    border-radius: var(--border-radius);
-    background: var(--code-background-color);
-    color: var(--code-color);
     font-weight: var(--font-weight);
     line-height: initial;
+    color: var(--code-color);
+    background: var(--code-background-color);
+    border-radius: var(--border-radius);
   }
 
   code,
@@ -51,9 +51,9 @@
     > code {
       display: block;
       padding: var(--spacing);
-      background: none;
       font-size: 14px;
       line-height: var(--line-height);
+      background: none;
     }
   }
 
@@ -61,14 +61,14 @@
   code {
     // Tags
     b {
-      color: var(--code-tag-color);
       font-weight: var(--font-weight);
+      color: var(--code-tag-color);
     }
 
     // Properties
     i {
-      color: var(--code-property-color);
       font-style: normal;
+      color: var(--code-property-color);
     }
 
     // Values
@@ -79,15 +79,15 @@
 
     // Comments
     em {
-      color: var(--code-comment-color);
       font-style: normal;
+      color: var(--code-comment-color);
     }
   }
 
   // kbd
   kbd {
-    background-color: var(--code-kbd-background-color);
-    color: var(--code-kbd-color);
     vertical-align: baseline;
+    color: var(--code-kbd-color);
+    background-color: var(--code-kbd-background-color);
   }
 }

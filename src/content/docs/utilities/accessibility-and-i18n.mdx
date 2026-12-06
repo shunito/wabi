@@ -1,0 +1,54 @@
+---
+title: アクセシビリティと国際化
+description: a11y レイヤー（.visually-hidden 等）、i18n レイヤー（[lang="ja"] / [lang="en"]）、RTL サポート、axe-core 検証について解説します。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+## 1. アクセシビリティ（`scss/_a11y.scss`）
+
+`@layer a11y` では以下のアクセシビリティ補助スタイルを標準提供しています。
+
+- **`.visually-hidden`**: スクリーンリーダーには読み上げさせつつ視覚的に隠すユーティリティクラス。
+- **`[aria-controls]`**: 操作対象を持つ要素に `cursor: pointer` を設定。
+- **`[aria-disabled="true"]` / `[disabled]`**: `cursor: not-allowed` を設定。
+- **`[aria-hidden="false"][hidden]`**: フォーカス時のみ表示されるスキップリンク等のパターンに対応。
+- **`touch-action: manipulation`**: タップ遅延の抑制。
+- **`prefers-reduced-motion`**: `scss/foundation/reduce-motion.css` により、OS で視差効果・モーションを減らす設定が有効な場合はアニメーションとスクロール動作を抑制します。
+
+## 2. 国際化（`scss/_i18n.scss`）と RTL
+
+`[lang="ja"]` と `[lang="en"]` に応じて、フォントファミリーと行間（`--line-height`）を自動で最適化します。
+
+| 属性 | `--line-height` | フォント優先順位 |
+| :--- | :---: | :--- |
+| `[lang="ja"]` | `1.8` | `system-ui`, `Noto Sans JP`, `Hiragino Kaku Gothic ProN`, `Meiryo`, ... |
+| `[lang="en"]` | `1.6` | `"Arial"`, `"Helvetica Neue"`, `"Helvetica"`, `system-ui`, ... |
+
+プレビュー右上の **JA / EN** ボタンで `html[lang]` を切り替えて行間とフォントの変化を確認できます。
+
+<WabiPreview
+  title="lang 属性によるフォントと行間の切り替え"
+  showLangToggle={true}
+  lang="ja"
+  html={`
+<article class="card">
+  <h3>タイポグラフィと行間の比較</h3>
+  <p>
+    日本語コンテンツ（lang="ja"）では可読性を高めるために <code>--line-height: 1.8</code> と日本語フォントスタックが適用されます。
+    一方、英語（lang="en"）では <code>--line-height: 1.6</code> の引き締まった行間に切り替わります。
+  </p>
+  <p>
+    Semantic HTML elements and CSS Cascade Layers make multi-language sites easy to maintain.
+  </p>
+</article>
+  `}
+/>
+
+### RTL（右横書き）サポート
+
+`[dir="rtl"]` を指定すると、`nav[aria-label="breadcrumb"]` の区切り記号（`/` → `\`）、アコーディオンの矢印位置、検索・バリデーションアイコン位置などが RTL 方向に適応します。
+
+## 3. `axe-core` による自動検証（フルデモページ）
+
+本リポジトリのフルデモページ（`src/layouts/Layout.astro`）では開発・プレビュー時に `axe-core` を実行し、ブラウザのコンソールへアクセシビリティ違反の有無を出力する仕組みを備えています。

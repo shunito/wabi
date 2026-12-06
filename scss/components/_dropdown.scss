@@ -11,29 +11,29 @@
 
   details.dropdown summary + ul,
   details.dropdown li.list > ul {
-    display: flex;
-    z-index: 99;
     position: absolute;
     top: auto;
     right: 0;
     left: 0;
+    z-index: 99;
+    display: flex;
     flex-direction: column;
-    margin: 0;
     padding: 0;
-    border: var(--border-width) solid var(--dropdown-border-color);
-    border-radius: var(--border-radius);
-    border-top-right-radius: 0;
-    border-top-left-radius: 0;
-    background-color: var(--dropdown-background-color);
-    box-shadow: var(--card-box-shadow);
+    margin: 0;
     color: var(--dropdown-color);
     white-space: nowrap;
+    background-color: var(--dropdown-background-color);
+    border: var(--border-width) solid var(--dropdown-border-color);
+    border-radius: var(--border-radius);
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    box-shadow: var(--card-box-shadow);
 
     li {
       width: 100%;
-      margin-bottom: 0;
       padding: calc(var(--form-element-spacing-vertical) * 0.5)
         var(--form-element-spacing-horizontal);
+      margin-bottom: 0;
       list-style: none;
 
       &:first-of-type {
@@ -46,14 +46,14 @@
 
       a {
         display: block;
-        margin: calc(var(--form-element-spacing-vertical) * -0.5)
-          calc(var(--form-element-spacing-horizontal) * -1);
         padding: calc(var(--form-element-spacing-vertical) * 0.5)
           var(--form-element-spacing-horizontal);
+        margin: calc(var(--form-element-spacing-vertical) * -0.5)
+          calc(var(--form-element-spacing-horizontal) * -1);
         overflow: hidden;
+        text-overflow: ellipsis;
         color: var(--dropdown-color);
         text-decoration: none;
-        text-overflow: ellipsis;
 
         &:hover {
           background-color: var(--dropdown-hover-background-color);
@@ -66,16 +66,16 @@
   details.dropdown summary,
   li.list > a {
     &::after {
+      float: right;
       display: block;
       width: 1rem;
       height: calc(1rem * var(--line-height, 1.5));
       margin-inline-start: 0.5rem;
-      float: right;
-      transform: rotate(0deg);
+      content: "";
+      background-repeat: no-repeat;
       background-position: right center;
       background-size: 1rem auto;
-      background-repeat: no-repeat;
-      content: "";
+      transform: rotate(0deg);
     }
   }
 
@@ -90,23 +90,20 @@
       white-space: nowrap;
 
       &:not([role]) {
-        height: calc(
-          1rem * var(--line-height) + var(--form-element-spacing-vertical) * 2 +
-            var(--border-width) * 2
-        );
+        height: calc(1rem * var(--line-height) + var(--form-element-spacing-vertical) * 2 + var(--border-width) * 2);
         padding: var(--form-element-spacing-vertical)
           var(--form-element-spacing-horizontal);
+        line-height: inherit;
+        color: var(--form-element-placeholder-color);
+        cursor: pointer;
+        background-color: var(--form-element-background-color);
         border: var(--border-width) solid var(--form-element-border-color);
         border-radius: var(--border-radius);
-        background-color: var(--form-element-background-color);
-        color: var(--form-element-placeholder-color);
-        line-height: inherit;
-        cursor: pointer;
 
         &:active,
         &:focus {
-          border-color: var(--form-element-active-border-color);
           background-color: var(--form-element-active-background-color);
+          border-color: var(--form-element-active-border-color);
         }
 
         &:focus {
@@ -121,16 +118,13 @@
       border-bottom-left-radius: 0;
 
       &::before {
-        display: block;
-        z-index: 1;
         position: fixed;
-        top: 0;
-        right: 0;
-        bottom: 0;
-        left: 0;
-        background: none;
-        content: "";
+        inset: 0;
+        z-index: 1;
+        display: block;
         cursor: default;
+        content: "";
+        background: none;
       }
     }
   }
@@ -166,8 +160,8 @@
     }
 
     summary + ul {
-      margin-top: var(--outline-width);
       margin-inline-start: 0;
+      margin-top: var(--outline-width);
     }
 
     summary[role="link"] {
@@ -175,10 +169,10 @@
       line-height: var(--line-height);
 
       + ul {
+        margin-inline-start: calc(var(--nav-link-spacing-horizontal) * -1);
         margin-top: calc(
           var(--nav-link-spacing-vertical) + var(--outline-width)
         );
-        margin-inline-start: calc(var(--nav-link-spacing-horizontal) * -1);
       }
     }
   }
@@ -195,11 +189,8 @@
 
     > ul {
       display: none;
+      margin-inline-start: calc(var(--nav-element-spacing-horizontal) - var(--nav-link-spacing-horizontal));
       margin-top: calc(var(--nav-link-spacing-vertical) + var(--outline-width));
-      margin-inline-start: calc(
-        var(--nav-element-spacing-horizontal) -
-          var(--nav-link-spacing-horizontal)
-      );
     }
 
     > a::after {

@@ -3,6 +3,7 @@
  * Container and responsive spacings for header, main, footer
  */
 
+@use "sass:map";
 @use "../variables" as *;
 
 @layer layout.sectionings {
@@ -16,34 +17,35 @@
   
     > :where( header, main, footer ) {
       width: 100%;
-      margin-right: auto;
-      margin-left: auto;
   
       // Semantic container
       padding: var(--block-spacing-vertical) var(--block-spacing-horizontal);
-      @if map-get($breakpoints, "sm") {
-        @media (min-width: map-get($breakpoints, "sm")) {
-          max-width: map-get($viewports, "sm");
+      margin-right: auto;
+      margin-left: auto;
+
+      @if map.get($breakpoints, "sm") {
+        @media (min-width: map.get($breakpoints, "sm")) {
+          max-width: map.get($viewports, "sm");
           padding-right: 0;
           padding-left: 0;
         }
       }
 
-      @if map-get($breakpoints, "md") {
-        @media (min-width: map-get($breakpoints, "md")) {
-          max-width: map-get($viewports, "md");
+      @if map.get($breakpoints, "md") {
+        @media (min-width: map.get($breakpoints, "md")) {
+          max-width: map.get($viewports, "md");
         }
       }
 
-      @if map-get($breakpoints, "lg") {
-        @media (min-width: map-get($breakpoints, "lg")) {
-          max-width: map-get($viewports, "lg");
+      @if map.get($breakpoints, "lg") {
+        @media (min-width: map.get($breakpoints, "lg")) {
+          max-width: map.get($viewports, "lg");
         }
       }
 
-      @if map-get($breakpoints, "xl"){
-        @media (min-width: map-get($breakpoints, "xl")) {
-          max-width: map-get($viewports, "xl");
+      @if map.get($breakpoints, "xl"){
+        @media (min-width: map.get($breakpoints, "xl")) {
+          max-width: map.get($viewports, "xl");
         }
       }
 

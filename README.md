@@ -1,54 +1,67 @@
-# Astro Starter Kit: Basics
+# Wabi CSS
 
-``` sh
-npm create astro@latest -- --template basics
+CSS Cascade Layers（`@layer`）を基盤にした、セマンティック・軽量・カスタマイズ可能な CSS フレームワークです。
+
+- **@layer 7 層構造**: `foundation`, `layout`, `a11y`, `i18n`, `contents`, `component`, `utilities` の明確な優先順位により、別サイトのスタイルと競合せず安全に上書きできます。
+- **セマンティック HTML ファースト**: `h1`〜`h6`、フォーム、ボタン、テーブル、`details`、`dialog`、`nav` など標準 HTML 要素に既定スタイルを提供します。
+- **ライト / ダークテーマ**: `prefers-color-scheme` と `data-theme="light" | "dark"` の双方に対応しています。
+- **デザインシステムドキュメント**: Astro + Starlight によるインタラクティブなライブプレビュー付きドキュメントを同梱しています。
+
+## 別サイトへの導入
+
+### 1. npm / ローカルパス / GitHub から導入
+
+```json
+{
+  "dependencies": {
+    "wabi-css": "file:../wabi"
+  }
+}
 ```
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/basics)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/basics)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/basics/devcontainer.json)
+```ts
+// 圧縮版 CSS（default）
+import 'wabi-css';
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+// 非圧縮版 CSS
+import 'wabi-css/css';
+```
 
-![basics](https://user-images.githubusercontent.com/4677417/186188965-73453154-fdec-4d6b-9c34-cb35c248ae5b.png)
+SCSS ソースを取り込んで変数をカスタマイズする場合：
 
-## 🚀 Project Structure
+```scss
+@use "wabi-css/scss/theme/colors" with (
+  $primary-hue: 220deg
+);
+@use "wabi-css/scss/wabi";
+```
 
-Inside of your Astro project, you'll see the following folders and files:
+### 2. ビルド済み CSS ファイルを直接コピー
 
-``` plaintext
-/
-├── public/
-│   └── favicon.svg
+`npm run build:css` で生成される `dist/wabi.min.css`（または `dist/wabi.css`）を対象サイトに配置し、`<link rel="stylesheet">` で読み込みます。
+
+## コマンド一覧
+
+| コマンド | 内容 |
+| :--- | :--- |
+| `npm run build:css` | `scss/wabi.scss` をコンパイル・PostCSS 処理し `dist/` と `public/` に出力 |
+| `npm run dev` | CSS ビルド後、Astro Starlight ドキュメントの開発サーバーを起動 |
+| `npm run build` | CSS ビルドとドキュメントサイト（`docs-dist/`）の本番ビルドを実行 |
+| `npm run preview` | ビルド済みドキュメントサイトをローカルプレビュー |
+| `npm run lint` | Stylelint（`scss/**/*.scss`）と ESLint を実行 |
+| `npm run lint:astro` | `.astro` ファイルに Markuplint を実行 |
+
+## ディレクトリ構成
+
+```text
+wabi/
+├── scss/                 # Wabi CSS フレームワーク本体（SCSS ソース）
+├── dist/                 # 配布用ビルド済み CSS（wabi.css / wabi.min.css）
+├── public/               # 静的アセット・補助 JS（modal.js 等）
 ├── src/
-│   ├── components/
-│   │   └── Card.astro
-│   ├── layouts/
-│   │   └── Layout.astro
-│   └── pages/
-│       └── index.astro
-└── package.json
+│   ├── content/docs/     # Astro Starlight デザインシステムドキュメント（MDX）
+│   ├── components/docs/  # WabiPreview / ColorSwatch 等ドキュメント用コンポーネント
+│   ├── pages/demo.astro  # 全要素一覧フルデモページ（/demo）
+│   └── styles/           # Starlight カスタムテーマ
+└── docs-dist/            # ドキュメントサイトビルド出力先
 ```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                | Action                                           |
-| :--------------------- | :----------------------------------------------- |
-| `npm install`          | Installs dependencies                            |
-| `npm run dev`          | Starts local dev server at `localhost:3000`      |
-| `npm run build`        | Build your production site to `./dist/`          |
-| `npm run preview`      | Preview your build locally, before deploying     |
-| `npm run astro ...`    | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).

@@ -2,10 +2,10 @@
  * Container
  */
 
+@use "sass:map";
 @use "../variables" as *;
 
 @layer layout.container {
-
   .page {
     width: 100%;
     overflow-x: hidden;
@@ -14,26 +14,26 @@
 
   .page > :where(header, main, footer),
   section {
-    @if map-get($breakpoints, "sm") {
-      @media (min-width: map-get($breakpoints, "sm")) {
+    @if map.get($breakpoints, "sm") {
+      @media (min-width: map.get($breakpoints, "sm")) {
         --block-spacing-vertical: calc(var(--spacing) * 1.5);
       }
     }
 
-    @if map-get($breakpoints, "md") {
-      @media (min-width: map-get($breakpoints, "md")) {
+    @if map.get($breakpoints, "md") {
+      @media (min-width: map.get($breakpoints, "md")) {
         --block-spacing-vertical: calc(var(--spacing) * 1.8);
       }
     }
 
-    @if map-get($breakpoints, "lg") {
-      @media (min-width: map-get($breakpoints, "lg")) {
+    @if map.get($breakpoints, "lg") {
+      @media (min-width: map.get($breakpoints, "lg")) {
         --block-spacing-vertical: calc(var(--spacing) * 2);
       }
     }
 
-    @if map-get($breakpoints, "xl") {
-      @media (min-width: map-get($breakpoints, "xl")) {
+    @if map.get($breakpoints, "xl") {
+      @media (min-width: map.get($breakpoints, "xl")) {
         --block-spacing-vertical: calc(var(--spacing) * 2.4);
       }
     }
@@ -42,44 +42,44 @@
   .page > :where(.container, .container-fluid) {
     width: 100%;
     max-width: 100%;
-    margin-right: auto;
-    margin-left: auto;
     padding-right: var(--spacing);
     padding-left: var(--spacing);
+    margin-right: auto;
+    margin-left: auto;
   }
 
   .page > .container {
-    @if map-get($breakpoints, "sm") {
-      @media (min-width: map-get($breakpoints, "sm")) {
-        max-width: map-get($viewports, "sm");
+    @if map.get($breakpoints, "sm") {
+      @media (min-width: map.get($breakpoints, "sm")) {
+        max-width: map.get($viewports, "sm");
         padding-right: 0;
         padding-left: 0;
       }
     }
 
-    @if map-get($breakpoints, "md") {
-      @media (min-width: map-get($breakpoints, "md")) {
-        max-width: map-get($viewports, "md");
+    @if map.get($breakpoints, "md") {
+      @media (min-width: map.get($breakpoints, "md")) {
+        max-width: map.get($viewports, "md");
       }
     }
 
-    @if map-get($breakpoints, "lg") {
-      @media (min-width: map-get($breakpoints, "lg")) {
-        max-width: map-get($viewports, "lg");
+    @if map.get($breakpoints, "lg") {
+      @media (min-width: map.get($breakpoints, "lg")) {
+        max-width: map.get($viewports, "lg");
       }
     }
 
-    @if map-get($breakpoints, "xl") {
-      @media (min-width: map-get($breakpoints, "xl")) {
-        max-width: map-get($viewports, "xl");
+    @if map.get($breakpoints, "xl") {
+      @media (min-width: map.get($breakpoints, "xl")) {
+        max-width: map.get($viewports, "xl");
       }
     }
   }
 
   .container-full {
+    padding: 0;
     margin-right: calc( 50% - 50vw );
     margin-left: calc( 50% - 50vw );
-    padding: 0;
   }
 
 }

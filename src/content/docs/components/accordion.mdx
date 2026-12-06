@@ -1,0 +1,40 @@
+---
+title: アコーディオン (details.accordion)
+description: ネイティブ HTML の details / summary 要素を使ったアコーディオンと、button 風スタイルの使い方を解説します。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+`scss/components/_accordion.scss` は `<details class="accordion">` に対してブラウザ標準のマーカーを置き換え、開閉に応じて回転するシェブロンアイコン（`--icon-chevron`）を付与します。JavaScript は不要です。
+
+<WabiPreview
+  title="アコーディオンのバリエーション"
+  html={`
+<details class="accordion">
+  <summary>通常のアコーディオン（初期閉）</summary>
+  <p>ネイティブの <code>&lt;details&gt;</code> 要素なのでキーボード操作やスクリーンリーダーにも標準対応しています。</p>
+</details>
+
+<details class="accordion" open>
+  <summary>初期状態で開いたアコーディオン（open 属性）</summary>
+  <ul>
+    <li>リスト項目 1</li>
+    <li>リスト項目 2</li>
+  </ul>
+</details>
+
+<details class="accordion">
+  <summary role="button">ボタンスタイル（role="button"）</summary>
+  <p><code>&lt;summary role="button"&gt;</code> を指定すると全幅ボタン風の見た目になります。</p>
+</details>
+  `}
+/>
+
+## 主要 CSS 変数
+
+| CSS 変数 | 説明 |
+| :--- | :--- |
+| `--accordion-border-color` | 下部区切り線の色 |
+| `--accordion-close-summary-color` | 閉じた状態の `summary` 文字色 |
+| `--accordion-open-summary-color` | 開いた状態の `summary` 文字色 |
+| `--accordion-active-summary-color` | ホバー / フォーカス時の文字色 |

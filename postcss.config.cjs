@@ -1,9 +1,13 @@
-  module.exports = {
-    plugins: {
-      'postcss-preset-env': {},
-      autoprefixer: {},
-      'css-declaration-sorter': {
-        order: 'smacss'
+module.exports = {
+  plugins: {
+    'postcss-preset-env': {
+      features: {
+        'cascade-layers': false,
       },
     },
-  }
+    autoprefixer: {},
+    'css-declaration-sorter': {
+      order: 'smacss',
+    },
+  },
+};

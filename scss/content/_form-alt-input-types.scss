@@ -46,11 +46,12 @@
       ) {
       --icon-position: 0.75rem;
       --icon-width: 1rem;
+
       padding-right: calc(var(--icon-width) + var(--icon-position));
       background-image: var(--icon-date);
+      background-repeat: no-repeat;
       background-position: center right var(--icon-position);
       background-size: var(--icon-width) auto;
-      background-repeat: no-repeat;
     }
 
     // Time
@@ -67,11 +68,11 @@
   [type="week"] {
     &::-webkit-calendar-picker-indicator {
       width: var(--icon-width);
-      margin-right: calc(var(--icon-width) * -1);
-      background-image: none;
-      margin-left: var(--icon-position);
-      border-radius: var(--border-radius);
       padding: 0;
+      margin-right: calc(var(--icon-width) * -1);
+      margin-left: var(--icon-position);
+      background-image: none;
+      border-radius: var(--border-radius);
     }
   }
 
@@ -89,30 +90,31 @@
   // File
   [type="file"] {
     --color: var(--muted-color);
+
     padding: calc(var(--form-element-spacing-vertical) * 0.5) 0;
+    background: none;
     border: 0;
     border-radius: 0;
-    background: none;
 
     @mixin file-selector-button {
       --background-color: var(--secondary);
       --border-color: var(--secondary);
       --color: var(--secondary-inverse);
+
+      padding: calc(var(--form-element-spacing-vertical) * 0.5) calc(var(--form-element-spacing-vertical) * 2);
+      margin-inline: 0 calc(var(--spacing) / 2);
       margin-right: calc(var(--spacing) / 2);
       margin-left: 0;
-      margin-inline-start: 0;
-      margin-inline-end: calc(var(--spacing) / 2);
-      padding: calc(var(--form-element-spacing-vertical) * 0.5) calc(var(--form-element-spacing-vertical) *2) ;
-      border: var(--border-width) solid var(--border-color);
-      border-radius: var(--border-radius);
-      background-color: var(--background-color);
-      box-shadow: var(--box-shadow);
-      color: var(--color);
-      font-weight: var(--font-weight);
       font-size: 90%;
+      font-weight: var(--font-weight);
       line-height: var(--line-height);
+      color: var(--color);
       text-align: center;
       cursor: pointer;
+      background-color: var(--background-color);
+      border: var(--border-width) solid var(--border-color);
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
 
       &:is(:hover, :active, :focus) {
         --background-color: var(--secondary-hover);
@@ -140,20 +142,19 @@
     $height-thumb: 1.25rem;
     $border-thumb: 2px;
 
-    // Styles
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    appearance: none;
     width: 100%;
     height: $height-thumb;
+
+    // Styles
+    appearance: none;
     background: none;
 
     // Slider Track
     @mixin slider-track {
       width: 100%;
       height: $height-track;
-      border-radius: var(--border-radius);
       background-color: var(--range-border-color);
+      border-radius: var(--border-radius);
     }
 
     &::-webkit-slider-runnable-track {
@@ -170,16 +171,16 @@
 
     // Slider Thumb
     @mixin slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
       width: $height-thumb;
       height: $height-thumb;
       margin-top: #{(-($height-thumb * 0.5) + ($height-track * 0.5))};
+      appearance: none;
+      cursor: pointer;
+      background-color: var(--range-thumb-color);
       border: $border-thumb solid var(--range-thumb-border-color);
       border-radius: 50%;
-      background-color: var(--range-thumb-color);
-      cursor: pointer;
     }
+
     &::-webkit-slider-thumb {
       @include slider-thumb;
     }
@@ -223,11 +224,11 @@
       padding-inline-start: calc(
         var(--form-element-spacing-horizontal) + 1.75rem
       );
-      border-radius: 5rem;
       background-image: var(--icon-search);
+      background-repeat: no-repeat;
       background-position: center left 1.125rem;
       background-size: 1rem auto;
-      background-repeat: no-repeat;
+      border-radius: 5rem;
 
       &[aria-invalid] {
         padding-inline-start: calc(
@@ -249,8 +250,8 @@
   // Cancel button
   [type="search"] {
     &::-webkit-search-cancel-button {
-      -webkit-appearance: none;
       display: none;
+      appearance: none;
     }
   }
 

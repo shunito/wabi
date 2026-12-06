@@ -1,0 +1,40 @@
+---
+title: カード (article.card)
+description: header / footer 付きカードレイアウトと .card-holder によるレスポンシブグリッド配置を解説します。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+`scss/components/_card.scss` では `<article class="card">` をグリッドコンテナ（`grid-template-rows: auto 1fr auto`）として定義しています。カード内に直下の `<header>` や `<footer>` があると、カードの内側余白をネガティブマージンで打ち消して端まで広がるヘッダ・フッタ領域を描画します。
+
+<WabiPreview
+  title="article.card と .card-holder"
+  showViewportToggle={true}
+  html={`
+<div class="grid card-holder">
+  <div class="g-col-12 g-col-md-6">
+    <article class="card">
+      <header><strong>Card Header</strong></header>
+      <p>本文の量が異なるカード同士でも、<code>height: 100%</code> と <code>1fr</code> によってフッタの位置が揃います。</p>
+      <footer><small>Card Footer</small></footer>
+    </article>
+  </div>
+  <div class="g-col-12 g-col-md-6">
+    <article class="card">
+      <header><strong>短いカード</strong></header>
+      <p>短いテキスト。</p>
+      <footer><small>Card Footer</small></footer>
+    </article>
+  </div>
+</div>
+  `}
+/>
+
+## 主要 CSS 変数
+
+| CSS 変数 | 説明 |
+| :--- | :--- |
+| `--card-background-color` | カード本体の背景色 |
+| `--card-border-color` | `header` / `footer` の境界線色 |
+| `--card-box-shadow` | 多層エレベーションシャドウ |
+| `--card-sectionning-background-color` | `header` / `footer` の背景色 |

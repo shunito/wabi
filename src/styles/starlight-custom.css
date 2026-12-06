@@ -1,0 +1,53 @@
+/* Wabi CSS Primary (hsl 195deg) に合わせた Starlight アクセントカラー調整 */
+:root {
+  --sl-color-accent-low: #0b3c49;
+  --sl-color-accent: #007799;
+  --sl-color-accent-high: #8fd6eb;
+
+  /* 日本語技術ドキュメント向けのフォント・横幅・ジャンプ率設定 */
+  --sl-font:
+    'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic',
+    'Meiryo', var(--sl-font-system);
+  --sl-content-width: 52rem;
+  --sl-line-height: 1.8;
+  --sl-line-height-headings: 1.4;
+
+  /* モバイル基準のジャンプ率 */
+  --sl-text-h1: 1.5rem; /* 24px */
+  --sl-text-h2: 1.25rem; /* 20px */
+  --sl-text-h3: 1.125rem; /* 18px */
+  --sl-text-h4: 1.0625rem; /* 17px */
+  --sl-text-h5: 1rem; /* 16px */
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: #d3eef6;
+  --sl-color-accent: #006a8a;
+  --sl-color-accent-high: #003e52;
+}
+
+@media (min-width: 50em) {
+  :root {
+    /* デスクトップ向けの落ち着いた日本語ジャンプ率（本文 16px 基準） */
+    --sl-text-h1: 1.875rem; /* 30px (1.875x) */
+    --sl-text-h2: 1.4375rem; /* 23px (1.44x) */
+    --sl-text-h3: 1.1875rem; /* 19px (1.19x) */
+    --sl-text-h4: 1.0625rem; /* 17px (1.06x) */
+    --sl-text-h5: 1rem; /* 16px (1.0x) */
+  }
+}
+
+.sl-markdown-content :is(h1, h2, h3, h4, h5, h6) {
+  letter-spacing: 0.01em;
+  font-feature-settings: 'palt';
+}
+
+.sl-markdown-content h2 {
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--sl-color-hairline);
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1.25;
+}

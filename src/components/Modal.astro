@@ -1,6 +1,5 @@
 ---
-import { randomUUID } from "node:crypto";
-import Headings from "./Headings.astro";
+import Headings from './Headings.astro';
 
 const { id = "modal" } = Astro.props;
 const titleId = `${id}-title`;
@@ -17,7 +16,7 @@ const titleId = `${id}-title`;
     >
     </button>
 
-    <Headings lebel="h3">
+    <Headings level="h3">
       <span id={titleId}>Confirm your action!</span>
     </Headings>
 

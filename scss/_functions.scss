@@ -1,4 +1,12 @@
+@use "sass:color";
+@use "sass:math";
+@use "sass:string";
+
 // Output color in RGB format
 @function to-rgb($color) {
-    @return unquote("rgb(#{red($color)}, #{green($color)}, #{blue($color)})");
+  $r: math.round(color.channel($color, "red", $space: rgb));
+  $g: math.round(color.channel($color, "green", $space: rgb));
+  $b: math.round(color.channel($color, "blue", $space: rgb));
+
+  @return string.unquote("rgb(#{$r}, #{$g}, #{$b})");
 }

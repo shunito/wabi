@@ -3,15 +3,17 @@
  * Minimal grid system with auto-layout columns
  */
 
+@use "sass:map";
+@use "../variables" as *;
+
 @layer layout.grid {
   .grid {
-    grid-column-gap: var(--grid-spacing-horizontal);
-    grid-row-gap: var(--grid-spacing-vertical);
     display: grid;
     grid-template-columns: 1fr;
+    gap: var(--grid-spacing-vertical) var(--grid-spacing-horizontal);
     margin: 0;
 
-    @media (min-width: --breakpoint-lg) {
+    @media (min-width: map.get($breakpoints, "lg")) {
       grid-template-columns: repeat(auto-fit, minmax(0%, 1fr));
     }
 

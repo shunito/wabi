@@ -3,26 +3,25 @@
  */
 
 @layer component.card {
-
   .card-holder {
-    margin: calc( var(--block-spacing-horizontal) *2) 0;
+    margin: calc(var(--block-spacing-horizontal) * 2) 0;
   }
 
   article.card {
     display: grid;
     grid-template-rows: auto 1fr auto;
-    margin: 0;
-    padding: var(--block-spacing-vertical) var(--block-spacing-horizontal);
-    border-radius: var(--border-radius);
-    background: var(--card-background-color);
-    box-shadow: var(--card-box-shadow);
     height: 100%;
+    padding: var(--block-spacing-vertical) var(--block-spacing-horizontal);
+    margin: 0;
+    background: var(--card-background-color);
+    border-radius: var(--border-radius);
+    box-shadow: var(--card-box-shadow);
 
     > header,
     > footer {
+      padding: calc(var(--block-spacing-vertical) * 0.66) var(--block-spacing-horizontal);
       margin-right: calc(var(--block-spacing-horizontal) * -1);
       margin-left: calc(var(--block-spacing-horizontal) * -1);
-      padding: calc(var(--block-spacing-vertical) * 0.66) var(--block-spacing-horizontal);
       background-color: var(--card-sectionning-background-color);
     }
 
@@ -30,8 +29,8 @@
       margin-top: calc(var(--block-spacing-vertical) * -1);
       margin-bottom: var(--block-spacing-vertical);
       border-bottom: var(--border-width) solid var(--card-border-color);
-      border-top-right-radius: var(--border-radius);
       border-top-left-radius: var(--border-radius);
+      border-top-right-radius: var(--border-radius);
     }
 
     > footer {

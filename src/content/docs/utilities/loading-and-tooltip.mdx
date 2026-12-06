@@ -1,0 +1,48 @@
+---
+title: ローディングとツールチップ
+description: "[aria-busy=\"true\"] によるスピナー表示と、[data-tooltip] による 4 方向ツールチップの使い方を解説します。"
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+`utilities` レイヤー（`scss/utilities/_loading.scss`, `_tooltip.scss`）は、Wabi CSS の中で最も高いレイヤー優先度を持ちます。
+
+## ローディング状態（`[aria-busy="true"]`）
+
+`input`, `select`, `textarea` 以外の要素に `aria-busy="true"` を設定すると、自動的に回転スピナー（`::before`）と `cursor: progress` が適用されます。ボタンやリンクでは `pointer-events: none` となり二重送信も防げます。
+
+<WabiPreview
+  title="aria-busy='true' のスピナー"
+  html={`
+<div class="grid">
+  <button class="g-col-12 g-col-sm-6" aria-busy="true">送信中…</button>
+  <button class="g-col-12 g-col-sm-6 secondary outline" aria-busy="true">読み込み中…</button>
+</div>
+<article class="card" aria-busy="true" style="margin-top: 1rem;"></article>
+  `}
+/>
+
+## ツールチップ（`[data-tooltip]`）
+
+任意の要素に `data-tooltip="テキスト"` を指定すると、ホバー／フォーカス時にツールチップを表示します。`data-placement` に `top`（既定）・`bottom`・`left`・`right` を指定できます。
+
+<WabiPreview
+  title="4 方向ツールチップ（ホバーまたはフォーカスで確認）"
+  height="180px"
+  html={`
+<div style="display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center; padding-block: 2.5rem;">
+  <button style="width: auto;" data-tooltip="上のツールチップ" data-placement="top">Top</button>
+  <button style="width: auto;" data-tooltip="下のツールチップ" data-placement="bottom">Bottom</button>
+  <button style="width: auto;" data-tooltip="左のツールチップ" data-placement="left">Left</button>
+  <button style="width: auto;" data-tooltip="右のツールチップ" data-placement="right">Right</button>
+</div>
+<p style="text-align: center; margin: 0;">
+  テキスト中の <abbr title="Abbreviation" data-tooltip="省略語の補足説明">Abbr.</abbr> にも利用できます。
+</p>
+  `}
+/>
+
+## 主要 CSS 変数
+
+- `--loading-spinner-opacity`: スピナーの不透明度（既定値 `0.5`）
+- `--tooltip-background-color` / `--tooltip-color`: ツールチップの背景色・文字色

@@ -1,0 +1,77 @@
+---
+title: タイポグラフィと文章
+description: 見出し、hgroup / .headings、段落修飾クラス（.leads, .subtext, .muted）、リンク、引用、インライン装飾の仕様です。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+`scss/content/_typography.scss` と `scss/content/_sentence.scss` により、特別なクラスを付けなくても読みやすい文書階層が整います。
+
+## 見出しと見出しグループ（`hgroup` / `.headings`）
+
+`<hgroup>` または `.headings` で複数の要素を囲むと、直前の余白を詰めつつ最後の子要素（サブタイトル）が `--muted-color`・通常ウェイトで表示されます。
+
+<WabiPreview
+  title="見出し・文章クラス（.leads / .subtext / .muted）"
+  html={`
+<hgroup>
+  <h1>Heading 1（1.75rem）</h1>
+  <p>サブタイトルとして扱われる最後の要素</p>
+</hgroup>
+
+<h2>Heading 2（1.375rem）</h2>
+<p class="leads">リード文（.leads）: 1.2rem・太字で導入文を強調します。</p>
+<p>通常の段落テキストです。縦方向の間隔は <code>--typography-spacing-vertical</code> で制御されます。</p>
+<p class="subtext">補足テキスト（.subtext）: 0.9rem・ミュートカラー</p>
+<p class="muted">注釈テキスト（.muted）: 0.8rem・ミュートカラー</p>
+
+<h3>Heading 3（1.1875rem）</h3>
+<h4>Heading 4（1.0625rem / 太字）</h4>
+<h5>Heading 5（1rem / 通常）</h5>
+<h6>Heading 6（0.875rem / ミュート）</h6>
+  `}
+/>
+
+## リンク・引用・リスト・インライン要素
+
+<WabiPreview
+  title="リンク・引用・リスト・インライン要素"
+  html={`
+<p>
+  <a href="#primary">Primary Link</a> /
+  <a href="#secondary" class="secondary">Secondary Link</a> /
+  <a href="#contrast" class="contrast">Contrast Link</a>
+</p>
+
+<p>
+  <strong>Bold</strong>, <em>Italic</em>, <u>Underline</u>,
+  <mark>Highlight</mark>, <ins>Inserted</ins>, <del>Deleted</del>,
+  <abbr title="Cascading Style Sheets">CSS</abbr>,
+  H<sub>2</sub>O, 2<sup>10</sup>, <small>Small</small>
+</p>
+
+<blockquote>
+  素の HTML 要素だけで読みやすいデザインシステムを構築できます。
+  <footer><cite>Wabi CSS 設計メモ</cite></footer>
+</blockquote>
+
+<ul>
+  <li>箇条書きアイテム 1（<code>list-style: square</code>）</li>
+  <li>箇条書きアイテム 2
+    <ul>
+      <li>ネストされたアイテム</li>
+    </ul>
+  </li>
+</ul>
+  `}
+/>
+
+## 主要 CSS 変数
+
+- `--color` / `--muted-color`
+- `--primary` / `--primary-hover` / `--primary-focus`
+- `--secondary` / `--secondary-hover` / `--secondary-focus`
+- `--contrast` / `--contrast-hover` / `--contrast-focus`
+- `--mark-background-color` / `--mark-color`
+- `--ins-color` / `--del-color`
+- `--blockquote-border-color` / `--blockquote-footer-color`

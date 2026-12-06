@@ -1,0 +1,72 @@
+---
+title: グリッドシステム
+description: 自動等幅の .grid、CSS Grid 12 カラム（.g-col-*）、Bootstrap Flexbox グリッド（.row / .col-*）の使い分けを解説します。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+Wabi CSS は **用途に合わせて 2 種類のグリッド記法**（CSS Grid ベースの `.grid` と、Flexbox ベースの `.row` / `.col-*`）を提供しています。
+
+## 1. CSS Grid（`.grid` / `.g-col-*` / `--bs-columns`）
+
+`.grid` は 12 カラムベースの CSS Grid（`repeat(var(--bs-columns, 12), 1fr)`）として機能します。子要素に `.g-col-*`（例: `.g-col-12 .g-col-sm-6 .g-col-md-4`）を指定してカラム幅を制御するか、`style="--bs-columns: 3;"` のように `--bs-columns` を変更して均等カラム構成にします。
+
+<WabiPreview
+  title="CSS Grid（--bs-columns と .g-col-*）"
+  showViewportToggle={true}
+  extraCss={`
+    .sample-cell {
+      padding: 0.75rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      text-align: center;
+      background: var(--code-background-color);
+    }
+  `}
+  html={`
+<div class="grid" style="--bs-columns: 3; margin-bottom: 1rem;">
+  <div class="sample-cell">Col 1 (--bs-columns: 3)</div>
+  <div class="sample-cell">Col 2</div>
+  <div class="sample-cell">Col 3</div>
+</div>
+
+<div class="grid">
+  <div class="sample-cell g-col-12 g-col-sm-6 g-col-md-4">.g-col-12 .g-col-sm-6 .g-col-md-4</div>
+  <div class="sample-cell g-col-12 g-col-sm-6 g-col-md-8">.g-col-12 .g-col-sm-6 .g-col-md-8</div>
+</div>
+  `}
+/>
+
+## 2. Flexbox グリッド（`.row` / `.col-*`）
+
+Bootstrap 5 Grid の `.row` と `.col-*` クラスも利用可能です。`.container` クラスは Wabi 独自の `.container` を優先するため、Bootstrap 側のコンテナ生成（`$enable-container-classes: false`）は無効化されています。
+
+<WabiPreview
+  title="Flexbox Grid（.row / .col-*）"
+  showViewportToggle={true}
+  extraCss={`
+    .sample-cell {
+      padding: 0.75rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      text-align: center;
+      background: var(--code-background-color);
+    }
+  `}
+  html={`
+<div class="row">
+  <div class="col-12 col-sm-8"><div class="sample-cell">.col-12 .col-sm-8</div></div>
+  <div class="col-12 col-sm-4"><div class="sample-cell">.col-12 .col-sm-4</div></div>
+</div>
+  `}
+/>
+
+## カスタマイズ用変数
+
+| 変数名 | 既定値 | 対象 |
+| :--- | :--- | :--- |
+| `--grid-spacing-horizontal` | `var(--spacing)` | `.grid` の列間隔 |
+| `--grid-spacing-vertical` | `0` | `.grid` の行間隔 |
+| `--bs-columns` | `12` | `.grid` + `.g-col-*` の総カラム数 |
+| `--bs-rows` | `1` | `.grid` の行数 |
+| `--bs-gap` | `var(--spacing)` | Bootstrap CSS Grid のギャップ |

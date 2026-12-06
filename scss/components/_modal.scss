@@ -1,6 +1,7 @@
 /**
  * Modal (<dialog>)
  */
+@use "sass:map";
 @use "../variables" as *;
 
 @layer component.dialog {
@@ -9,13 +10,10 @@
   }
 
   dialog {
-    display: flex;
-    z-index: 999;
     position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
+    inset: 0;
+    z-index: 999;
+    display: flex;
     align-items: center;
     justify-content: center;
     width: inherit;
@@ -23,53 +21,53 @@
     height: inherit;
     min-height: 100%;
     padding: var(--spacing);
+    color: var(--color);
+    background-color: var(--modal-overlay-background-color);
     border: 0;
     backdrop-filter: var(--modal-overlay-backdrop-filter);
-    background-color: var(--modal-overlay-background-color);
-    color: var(--color);
 
     // Content
     article.modal {
       max-height: calc(100vh - var(--spacing) * 2);
-      overflow: auto;
       padding: var(--block-spacing-vertical) var(--block-spacing-horizontal);
-      border-radius: var(--border-radius);
+      overflow: auto;
       background: var(--card-background-color);
+      border-radius: var(--border-radius);
       box-shadow: var(--card-box-shadow);
  
-      @if map-get($breakpoints, "sm") {
-        @media (min-width: map-get($breakpoints, "sm")) {
-          max-width: map-get($viewports, "sm");
+      @if map.get($breakpoints, "sm") {
+        @media (min-width: map.get($breakpoints, "sm")) {
+          max-width: map.get($viewports, "sm");
         }
       }
 
-      @if map-get($breakpoints, "md") {
-        @media (min-width: map-get($breakpoints, "md")) {
-          max-width: map-get($viewports, "md");
+      @if map.get($breakpoints, "md") {
+        @media (min-width: map.get($breakpoints, "md")) {
+          max-width: map.get($viewports, "md");
         }
       }
 
       > header,
       > footer {
+        padding: calc(var(--block-spacing-vertical) * 0.5) var(--block-spacing-horizontal);
         margin-right: calc(var(--block-spacing-horizontal) * -1);
         margin-left: calc(var(--block-spacing-horizontal) * -1);
-        padding: calc(var(--block-spacing-vertical) * 0.5) var(--block-spacing-horizontal);
         background-color: var(--card-sectionning-background-color);
       }
 
       > header {
         .close {
+          float: right;
           margin: 0;
           margin-left: var(--spacing);
-          float: right;
         }
       }
 
       > footer {
-        text-align: right;
         grid-template-columns: 1fr 1fr;
         margin-top: var(--block-spacing-vertical);
         margin-bottom: calc(var(--block-spacing-vertical) * -1);
+        text-align: right;
         border-top: var(--border-width) solid var(--card-border-color);
         border-bottom-right-radius: var(--border-radius);
         border-bottom-left-radius: var(--border-radius);
@@ -93,15 +91,16 @@
       .close {
         --background-color: inherit;
         --border-color: inherit;
+
         display: block;
         width: 1rem;
         height: 1rem;
         margin-bottom: 0;
         margin-left: auto;
         background-image: var(--icon-close);
+        background-repeat: no-repeat;
         background-position: center;
         background-size: auto 1rem;
-        background-repeat: no-repeat;
         opacity: 0.5;
 
         &:is([aria-current], :hover, :active, :focus) {
@@ -119,7 +118,7 @@
 
   // Utilities
   .modal-is-open {
-    padding-right: var(--scrollbar-width, 0px);
+    padding-right: var(--scrollbar-width, 0);
     overflow: hidden;
     pointer-events: none;
     touch-action: none;

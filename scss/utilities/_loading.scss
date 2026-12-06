@@ -14,22 +14,21 @@
       display: inline-block;
       width: 1em;
       height: 1em;
-      border: 0.1875em solid currentcolor;
-      border-radius: 1em;
-      border-right-color: transparent;
-      content: "";
       vertical-align: text-bottom;
       vertical-align: -0.125em; // Visual alignment
-      animation: spinner 0.75s linear infinite;
+      content: "";
+      border: 0.1875em solid currentcolor;
+      border-right-color: transparent;
+      border-radius: 1em;
       opacity: var(--loading-spinner-opacity);
+      animation: spinner 0.75s linear infinite;
     }
 
     &:not(:empty) {
       &::before {
+        margin-inline: 0 calc(var(--spacing) * 0.5);
         margin-right: calc(var(--spacing) * 0.5);
         margin-left: 0;
-        margin-inline-start: 0;
-        margin-inline-end: calc(var(--spacing) * 0.5);
       }
     }
 

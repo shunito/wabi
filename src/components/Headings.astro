@@ -1,8 +1,8 @@
 ---
-const { lebel = "h1" } = Astro.props;
-const Element = lebel;
+const { level, lebel = 'h1' } = Astro.props;
+const Element = level ?? lebel;
 ---
 
 <Element>
-    <slot />
+  <slot />
 </Element>

@@ -1,0 +1,49 @@
+---
+title: ボタン
+description: button、input[type="submit"|"button"|"reset"]、[role="button"] のカラーバリエーションとアウトライン・無効状態を解説します。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+`scss/content/_button.scss` では、`<button>`、`input[type="button" | "submit" | "reset"]`、および `a[role="button"]` に統一されたスタイルを適用します。
+
+## カラーバリエーションと `.outline`
+
+`<button>` は既定で `display: block; width: 100%;` のブロック要素として振る舞うため、横並びにする場合は `.grid` 内で使用します。`<a role="button">` は `display: inline-block` です。
+
+<WabiPreview
+  title="ボタンのバリエーション"
+  html={`
+<div class="grid" style="margin-bottom: 0.75rem;">
+  <button class="g-col-12 g-col-sm-4">Primary</button>
+  <button class="g-col-12 g-col-sm-4 secondary">Secondary</button>
+  <button class="g-col-12 g-col-sm-4 contrast">Contrast</button>
+</div>
+<div class="grid" style="margin-bottom: 0.75rem;">
+  <button class="g-col-12 g-col-sm-4 outline">Primary Outline</button>
+  <button class="g-col-12 g-col-sm-4 outline secondary">Secondary Outline</button>
+  <button class="g-col-12 g-col-sm-4 outline contrast">Contrast Outline</button>
+</div>
+<div class="grid">
+  <button class="g-col-12 g-col-sm-4" disabled>Disabled</button>
+  <a href="#link-btn" role="button" class="g-col-12 g-col-sm-4">Link as Button</a>
+  <a role="button" class="g-col-12 g-col-sm-4">Disabled Link (no href)</a>
+</div>
+  `}
+/>
+
+## 仕様と注意点
+
+- **リンクボタンの無効化**: `a[role="button"]:not([href])` は自動的に `opacity: 0.5; pointer-events: none;` になります。
+- **`<input type="reset">`**: 自動的に `.secondary` と同じ配色になります。
+- **ドロップシャドウのカスタマイズ**: `--button-box-shadow` と `--button-hover-box-shadow` を上書きすることでボタンに影を付けられます（無効にする場合は `none` ではなく `0 0 0 rgba(0, 0, 0, 0)` を維持してください）。
+
+## 主要 CSS 変数
+
+| CSS 変数 | 説明 |
+| :--- | :--- |
+| `--primary` / `--primary-hover` / `--primary-inverse` | 通常ボタンの背景・ホバー・文字色 |
+| `--secondary` / `--secondary-hover` / `--secondary-inverse` | `.secondary` / `input[type="reset"]` |
+| `--contrast` / `--contrast-hover` / `--contrast-inverse` | `.contrast` |
+| `--button-box-shadow` / `--button-hover-box-shadow` | ボタン影のトークン |
+| `--outline-width` | フォーカスリングの幅 |

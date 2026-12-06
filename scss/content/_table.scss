@@ -12,9 +12,9 @@
   // 2. Remove text indentation from table contents in Chrome, Edge, and Safari
   :where(table) {
     width: 100%;
-    border-collapse: collapse; // 1
-    border-spacing: 0;
     text-indent: 0; // 2
+    border-spacing: 0;
+    border-collapse: collapse; // 1
   }
 
   // Pico
@@ -24,12 +24,12 @@
   th,
   td {
     padding: calc(var(--spacing) / 2) var(--spacing);
-    border-bottom: var(--border-width) solid var(--table-border-color);
-    color: var(--color);
-    font-weight: var(--font-weight);
     font-size: var(--font-size);
+    font-weight: var(--font-weight);
+    color: var(--color);
     text-align: left;
     text-align: start;
+    border-bottom: var(--border-width) solid var(--table-border-color);
   }
 
   // Footer

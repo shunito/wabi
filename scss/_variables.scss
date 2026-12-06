@@ -1,3 +1,5 @@
+@use "sass:map";
+
 // Breakpoints
 // 'null' disable the breakpoint
 $breakpoints: (
@@ -23,6 +25,7 @@ $viewports: (
       "Cantarell", "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
       "Segoe UI Symbol", "Noto Color Emoji";
     --line-height: 1.5;
+    --heading-line-height: 1.4;
     --font-weight: 400;
     --font-bold-weight: 600;
     --font-size: 16px;
@@ -47,43 +50,43 @@ $viewports: (
     --modal-overlay-backdrop-filter: blur(0.25rem);
   
     // Break Point
-    --breakpoint-xs: #{map-get($breakpoints, "xs")};
-    --breakpoint-sm: #{map-get($breakpoints, "sm")};
-    --breakpoint-md: #{map-get($breakpoints, "md")};
-    --breakpoint-lg: #{map-get($breakpoints, "lg")};
-    --breakpoint-xl: #{map-get($breakpoints, "xl")};
+    --breakpoint-xs: #{map.get($breakpoints, "xs")};
+    --breakpoint-sm: #{map.get($breakpoints, "sm")};
+    --breakpoint-md: #{map.get($breakpoints, "md")};
+    --breakpoint-lg: #{map.get($breakpoints, "lg")};
+    --breakpoint-xl: #{map.get($breakpoints, "xl")};
   
     // Viewports
-    --viewport-sm: #{map-get($viewports, "sm")};
-    --viewport-md: #{map-get($viewports, "md")};
-    --viewport-lg: #{map-get($viewports, "lg")};
-    --viewport-xl: #{map-get($viewports, "xl")};
+    --viewport-sm: #{map.get($viewports, "sm")};
+    --viewport-md: #{map.get($viewports, "md")};
+    --viewport-lg: #{map.get($viewports, "lg")};
+    --viewport-xl: #{map.get($viewports, "xl")};
   
     // Bootstrap Grid
     --bs-rows: 1;
     --bs-gap: var(--spacing);
     --bs-columns: 12;
   
-    @if map-get($breakpoints, "sm") {
-      @media (min-width: map-get($breakpoints, "sm")) {
+    @if map.get($breakpoints, "sm") {
+      @media (min-width: map.get($breakpoints, "sm")) {
         --font-size: 16px;
       }
     }
   
-    @if map-get($breakpoints, "md") {
-      @media (min-width: map-get($breakpoints, "md")) {
+    @if map.get($breakpoints, "md") {
+      @media (min-width: map.get($breakpoints, "md")) {
         --font-size: 17px;
       }
     }
   
-    @if map-get($breakpoints, "lg") {
-      @media (min-width: map-get($breakpoints, "lg")) {
+    @if map.get($breakpoints, "lg") {
+      @media (min-width: map.get($breakpoints, "lg")) {
         --font-size: 18px;
       }
     }
   
-    @if map-get($breakpoints, "xl") {
-      @media (min-width: map-get($breakpoints, "xl")) {
+    @if map.get($breakpoints, "xl") {
+      @media (min-width: map.get($breakpoints, "xl")) {
         --font-size: 19px;
       }
     }

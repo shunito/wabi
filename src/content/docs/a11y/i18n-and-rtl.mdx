@@ -1,18 +1,21 @@
 ---
-title: 国際化 (i18n) と RTL
-description: "@layer i18n（scss/_i18n.scss）による [lang=\"ja\"] / [lang=\"en\"] のフォント・行間自動最適化と [dir=\"rtl\"] サポートを解説します。"
+title: 国際化 (i18n) と日本語組版・縦書き・RTL
+description: "@layer i18n（scss/_i18n.scss）による :lang() 自動組版（日本語 JLREQ・CJK 字形分離）、縦書き（.vertical-rl）・縦中横（.tcy）、ルビ・傍点、欧文ハイフネーション、BiDi・RTL サポートを解説します。"
 ---
 
 import WabiPreview from '../../../components/docs/WabiPreview.astro';
 
-## 1. 言語ごとのタイポグラフィ最適化（`scss/_i18n.scss`）
+## 1. 言語ごとのタイポグラフィ＆CJK 字形最適化（`scss/_i18n.scss`）
 
-`[lang="ja"]` と `[lang="en"]` に応じて、フォントファミリーと行間（`--line-height`）を自動で最適化します。
+`lang` 属性に応じて `:where([lang]):lang(...)` でフォントスタック・行間・引用符・折り返し規則を自動で最適化します。東アジア圏（日本語・簡体字・繁体字・韓国語）でフォントを明示的に分離することで、中国語や韓国語の画面に誤って日本語字形が混じる問題も防ぎます。
 
-| 属性 | `--line-height` | フォント優先順位 |
-| :--- | :---: | :--- |
-| `[lang="ja"]` | `1.8` | `system-ui`, `Noto Sans JP`, `Hiragino Kaku Gothic ProN`, `Meiryo`, ... |
-| `[lang="en"]` | `1.6` | `"Arial"`, `"Helvetica Neue"`, `"Helvetica"`, `system-ui`, ... |
+| セレクタ | `--line-height` | 引用符 (`<q>`) | 主な組版設定・フォント |
+| :--- | :---: | :---: | :--- |
+| `:lang(ja)` | `1.8` | 「」 / 『』 | `Hiragino Sans`, `BIZ UDPGothic`, `Yu Gothic`, `Noto Sans JP` / `line-break: strict` / 和欧アキ |
+| `:lang(en)` | `1.6` | “” / ‘’ | `Segoe UI`, `Helvetica Neue`, `Arial` / `font-kerning: normal` |
+| `:lang(zh-Hans)` | `1.75` | “” / ‘’ | `PingFang SC`, `Microsoft YaHei`, `Noto Sans SC` |
+| `:lang(zh-Hant)` | `1.75` | 「」 / 『』 | `PingFang TC`, `Microsoft JhengHei`, `Noto Sans TC` |
+| `:lang(ko)` | `1.7` | — | `Apple SD Gothic Neo`, `Malgun Gothic`, `Noto Sans KR` / `word-break: keep-all` |
 
 プレビュー右上の **JA / EN** ボタンで `html[lang]` を切り替えて行間とフォントの変化を確認できます。
 
@@ -34,7 +37,131 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
   `}
 />
 
-## 2. RTL（右横書き）サポート
+<WabiPreview
+  title="CJK 漢字字形と組版ルールの比較（ja / zh-Hans / zh-Hant / ko）"
+  html={`
+<div class="auto-grid gap-2" style="--grid-min: 14rem;">
+  <div class="card p-3" lang="ja">
+    <p class="text-xs text-muted mb-1"><code>lang="ja"</code>（日本語）</p>
+    <p class="text-lg mb-1">直・骨・海・関・今・令</p>
+    <p class="text-sm text-muted mb-0"><q>和文引用符</q> と厳密な禁則処理を適用します。</p>
+  </div>
+  <div class="card p-3" lang="zh-Hans">
+    <p class="text-xs text-muted mb-1"><code>lang="zh-Hans"</code>（簡体字）</p>
+    <p class="text-lg mb-1">直・骨・海・关・今・令</p>
+    <p class="text-sm text-muted mb-0"><q>简体中文引号</q> に対応フォントを割り当てます。</p>
+  </div>
+  <div class="card p-3" lang="zh-Hant">
+    <p class="text-xs text-muted mb-1"><code>lang="zh-Hant"</code>（繁体字）</p>
+    <p class="text-lg mb-1">直・骨・海・關・今・令</p>
+    <p class="text-sm text-muted mb-0"><q>繁體中文引號</q> に対応フォントを割り当てます。</p>
+  </div>
+  <div class="card p-3" lang="ko">
+    <p class="text-xs text-muted mb-1"><code>lang="ko"</code>（韓国語・keep-all）</p>
+    <p class="text-lg mb-1">直・骨・海・關・한국어</p>
+    <p class="text-sm text-muted mb-0">한글 단어 단위로 자연스럽게 줄바꿈됩니다.</p>
+  </div>
+</div>
+  `}
+/>
+
+---
+
+## 2. 日本語組版（JLREQ・和欧間・約物・ルビ・傍点・引用符）
+
+`:lang(ja)` では以下の日本語組版ルールを自動適用し、装飾用のルビ（`<ruby>`）・傍点クラス（`.text-emphasis` / `.text-emphasis-sesame`）を備えています。なお `code` / `pre` / `kbd` / `samp` 内では和欧間アキ・約物詰めを自動で無効化し、コード片の視認性を損なわないようにしています。
+
+- **見出しの詰めと文節改行**: `h1`〜`h4` 限定で `font-feature-settings: "palt" 1` と `word-break: auto-phrase` を適用。
+- **和欧間自動アキ＆約物詰め**: `text-autospace: normal`・`text-spacing-trim: trim-start`（対応ブラウザでの段階的強化）。
+- **ルビ（`<ruby>` / `<rt>`）**: `ruby-position: over; ruby-align: center;` と読みやすい `<rt>` サイズ調整。
+- **傍点・圏点**: `.text-emphasis`（黒丸ドット）・`.text-emphasis-sesame`（ゴマ点）。横書きは文字の上、縦書きは文字の右へ自動配置されます。
+
+<WabiPreview
+  title="日本語組版（見出し palt・和欧間・引用符 <q>・ルビ・傍点）"
+  html={`
+<article class="card stack gap-2" lang="ja">
+  <h3>日本語の美しい組版とWabi CSS設計</h3>
+  <p>
+    漢字とEnglishや数字123が混在しても、和欧間の自動アキや「始め括弧」の約物詰めが自然に効きます。
+    インラインコード <code>npm run build</code> の内部では余計なアキを入れません。
+  </p>
+  <p>
+    引用要素 <code>&lt;q&gt;</code> の例：<q>引き算の美学で、<q>静かな調和</q>を保つ</q>（日英で自動的に括弧が変わります）。
+  </p>
+  <p>
+    ルビと傍点の例：
+    <ruby>侘<rt>わ</rt>寂<rt>び</rt></ruby>の精神と、
+    <span class="text-emphasis">重要な語句</span>（黒丸傍点）・
+    <span class="text-emphasis-sesame">強調したい語句</span>（ゴマ点）。
+  </p>
+  <p lang="en" class="mb-0">
+    English quote example: <q>Clarity emerges when <q>every detail</q> has purpose.</q>
+  </p>
+</article>
+  `}
+/>
+
+---
+
+## 3. 縦書き（`.vertical-rl`）・縦中横（`.tcy`）・正立英字（`.text-upright`）
+
+和文の見出し・名言・書籍風カードを縦組みで表現するオプトインクラスです。
+
+| クラス | CSS 定義 | 用途 |
+| :--- | :--- | :--- |
+| `.vertical-rl` | `writing-mode: vertical-rl; text-orientation: mixed; line-height: 1.9;` | 右から左へ流す縦書きコンテナ（横スクロール自動対応） |
+| `.tcy` | `text-combine-upright: all;` | 縦書き中の 2 桁数字・記号（`12`, `!?` など）を 1 文字幅に横組みで収める（縦中横） |
+| `.text-upright` | `text-orientation: upright;` | 縦書き中の短い英単語（`CSS`, `UI` 等）を 90° 倒さず正立させる |
+
+<WabiPreview
+  title="縦書き・縦中横（.tcy）・正立英字（.text-upright）・縦書きルビ/傍点"
+  html={`
+<div class="card p-4 bg-subtle">
+  <div class="vertical-rl mx-auto" lang="ja" style="block-size: 16rem;">
+    <h3 class="mt-0">「<ruby>侘<rt>わ</rt>寂<rt>び</rt></ruby>」の<span class="text-upright">CSS</span>設計</h3>
+    <p>
+      <span class="tcy">2026</span>年<span class="tcy">12</span>月<span class="tcy">07</span>日、縦書きでも自然な<span class="text-emphasis-sesame">静謐</span>な組版を実現できます<span class="tcy">!?</span>
+    </p>
+    <p class="text-muted text-sm">
+      ルビも傍点も縦書き方向に合わせて自動で右側へ配置されます。
+    </p>
+  </div>
+</div>
+  `}
+/>
+
+---
+
+## 4. 欧文ハイフネーション・BiDi（双方向テキスト）・RTL
+
+| クラス | CSS 定義 | 用途 |
+| :--- | :--- | :--- |
+| `.hyphens-auto` | `hyphens: auto; overflow-wrap: break-word;` | 狭いカラムの欧文（`:lang(en)`）で単語を自動ハイフネーション |
+| `.bidi-isolate` | `unicode-bidi: isolate;` | 多言語ユーザー名など双方向テキストの並び崩れ防止（`<bdi>` 同等） |
+| `.ltr-inline` | `direction: ltr; unicode-bidi: isolate;` | RTL 文章内で電話番号・URL・コード片を左から右（LTR）のまま保護 |
+
+<WabiPreview
+  title="欧文ハイフネーション（.hyphens-auto）と RTL 内 BiDi 保護（.ltr-inline）"
+  html={`
+<div class="auto-grid gap-3" style="--grid-min: 15rem;">
+  <div class="card p-3" lang="en">
+    <p class="text-xs text-muted mb-1"><code>.hyphens-auto</code>（狭い幅での自動ハイフン）</p>
+    <p class="hyphens-auto mb-0" style="max-inline-size: 13rem; border-inline-end: 1px dashed var(--border-color); padding-inline-end: 0.5rem;">
+      Internationalization and accessibility infrastructure require extraordinary maintainability across multilingual interfaces.
+    </p>
+  </div>
+
+  <div class="card p-3" dir="rtl" lang="ar">
+    <p class="text-xs text-muted mb-1"><code>[dir="rtl"]</code> 内の <code>.ltr-inline</code> 保護</p>
+    <p class="mb-0">
+      رقم الدعم الفني: <span class="ltr-inline">+81-3-1234-5678</span> أو الكود <code class="ltr-inline">v0.3.0</code> متاح الآن.
+    </p>
+  </div>
+</div>
+  `}
+/>
+
+### `[dir="rtl"]` 自動対応コンポーネント一覧
 
 `[dir="rtl"]` を指定すると、論理プロパティベースの各コンポーネントが自動で右横書きレイアウトへ適応します。
 

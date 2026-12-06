@@ -1,18 +1,128 @@
-// Internationalization
-// ––––––––––––––––––––
+/**
+ * Internationalization (i18n), Japanese Typography (JLREQ), Vertical Writing & BiDi
+ */
 
 @layer i18n {
-  [lang="ja"] {
-    --font-family: system-ui, -apple-system, "Segoe UI", "Roboto", "Ubuntu",
-      "Cantarell", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Meiryo",
+  // Japanese typography (JLREQ basics, strict line breaking, auto spacing)
+  :where([lang]):lang(ja) {
+    --font-family:
+      system-ui, -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN",
+      "BIZ UDPGothic", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", "Meiryo",
       sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
       "Noto Color Emoji";
     --line-height: 1.8;
+
+    text-autospace: normal;
+    text-spacing-trim: trim-start;
+    line-break: strict;
+    quotes: "「" "」" "『" "』";
+
+    :where(h1, h2, h3, h4) {
+      font-feature-settings: "palt" 1;
+      word-break: auto-phrase;
+    }
+
+    :where(p, li, dd, blockquote, figcaption) {
+      overflow-wrap: break-word;
+    }
+
+    :where(code, pre, kbd, samp) {
+      text-autospace: no-autospace;
+      text-spacing-trim: space-all;
+      line-break: auto;
+    }
   }
 
-  [lang="en"] {
-    --font-family: "Arial", "Helvetica Neue", "Helvetica", system-ui,
-      -apple-system, "Segoe UI", "Roboto", "Ubuntu", "Cantarell", sans-serif;
+  // English / Latin typography
+  :where([lang]):lang(en) {
+    --font-family: system-ui, -apple-system, "Segoe UI", "Helvetica Neue", "Arial", sans-serif;
     --line-height: 1.6;
+
+    font-kerning: normal;
+    quotes: "“" "”" "‘" "’";
+  }
+
+  // Simplified Chinese (glyph separation)
+  :where([lang]):lang(zh-Hans) {
+    --font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    --line-height: 1.75;
+
+    quotes: "“" "”" "‘" "’";
+  }
+
+  // Traditional Chinese (glyph separation)
+  :where([lang]):lang(zh-Hant) {
+    --font-family: system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    --line-height: 1.75;
+
+    quotes: "「" "」" "『" "』";
+  }
+
+  // Korean (Hangul word-unit wrapping)
+  :where([lang]):lang(ko) {
+    --font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    --line-height: 1.7;
+
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  // Ruby & Text Emphasis (Bouten / Kenten)
+  ruby {
+    ruby-position: over;
+    ruby-align: center;
+  }
+
+  rt {
+    font-size: 0.55em;
+    font-weight: var(--font-weight);
+    line-height: 1.1;
+  }
+
+  .text-emphasis {
+    text-emphasis: filled dot;
+    text-emphasis-position: over right;
+  }
+
+  .text-emphasis-sesame {
+    text-emphasis: filled sesame;
+    text-emphasis-position: over right;
+  }
+
+  // Vertical writing (.vertical-rl), Tate-chu-yoko (.tcy) & upright Latin (.text-upright)
+  .vertical-rl {
+    --line-height: 1.9;
+
+    max-width: 100%;
+    overflow-x: auto;
+    line-height: var(--line-height);
+    letter-spacing: 0.04em;
+    text-emphasis-position: over right;
+    text-underline-position: right;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+
+  .tcy {
+    text-combine-upright: all;
+  }
+
+  .text-upright {
+    text-orientation: upright;
+  }
+
+  // Latin hyphenation & BiDi isolation
+  .hyphens-auto {
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+
+  .bidi-isolate {
+    unicode-bidi: isolate;
+  }
+
+  .ltr-inline {
+    direction: ltr;
+    unicode-bidi: isolate;
   }
 }

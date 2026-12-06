@@ -67,26 +67,64 @@ import Layout from "../../layouts/Layout.astro";
 
     <!-- Layer 4: i18n -->
     <section id="layer-i18n" class="stack gap-3">
-      <h2>Layer 4: i18n（日英タイポグラフィ・RTL サポート）</h2>
+      <h2>Layer 4: i18n（日英 CJK 組版・日本語組版・縦書き／縦中横・RTL）</h2>
 
       <div class="switcher">
         <article class="card" lang="ja">
           <h3>日本語 (<code>lang="ja"</code>)</h3>
           <p>
-            日本語コンテンツでは可読性を確保するために <code>--line-height: 1.8</code> と和文対応フォントスタックが自動適用されます。
+            日本語コンテンツでは可読性を確保するために <code>--line-height: 1.8</code>、厳密な禁則処理、和欧間の自動アキと和文対応フォントスタックが自動適用されます。
           </p>
         </article>
 
         <article class="card" lang="en">
           <h3>English (<code>lang="en"</code>)</h3>
-          <p>
-            English content switches automatically to <code>--line-height: 1.6</code> and clean Latin typography without overriding base styles.
+          <p class="hyphens-auto">
+            English content switches automatically to <code>--line-height: 1.6</code>, kerning, and clean Latin typography. With <code>.hyphens-auto</code>, extraordinary internationalization words wrap cleanly.
           </p>
         </article>
       </div>
 
+      <article class="card stack gap-2" lang="ja">
+        <h3>日本語組版（見出し palt・和欧間・引用符 &lt;q&gt;・ルビ・傍点）</h3>
+        <p class="mb-0">
+          漢字とWabi CSSや数字2026が混在する文章での自動アキに加え、<q>入れ子の引用符も <q>自動切替</q> されます</q>。
+          また <ruby>侘<rt>わ</rt>寂<rt>び</rt></ruby> へのルビや、
+          <span class="text-emphasis">黒丸傍点</span>・
+          <span class="text-emphasis-sesame">ゴマ点傍点</span> に対応します。
+        </p>
+      </article>
+
+      <article class="card p-4 bg-subtle" lang="ja">
+        <h3 class="mb-2">縦書き（<code>.vertical-rl</code>）・縦中横（<code>.tcy</code>）・正立英字（<code>.text-upright</code>）</h3>
+        <div class="vertical-rl mx-auto" style="block-size: 16rem;">
+          <h4 class="mt-0">「<ruby>侘<rt>わ</rt>寂<rt>び</rt></ruby>」の<span class="text-upright">CSS</span>設計</h4>
+          <p>
+            <span class="tcy">2026</span>年<span class="tcy">12</span>月<span class="tcy">07</span>日、縦書きでも自然な<span class="text-emphasis-sesame">静謐</span>な組版を実現できます<span class="tcy">!?</span>
+          </p>
+          <p class="text-muted text-sm mb-0">
+            ルビも傍点も縦書き方向に合わせて自動で右側へ配置されます。
+          </p>
+        </div>
+      </article>
+
+      <div class="auto-grid gap-2" style="--grid-min: 14rem;">
+        <article class="card p-3" lang="zh-Hans">
+          <h3 class="text-sm text-muted">簡体字 (<code>zh-Hans</code>)</h3>
+          <p class="mb-0">直・骨・海・关：<q>简体中文排版与字体分离</q></p>
+        </article>
+        <article class="card p-3" lang="zh-Hant">
+          <h3 class="text-sm text-muted">繁体字 (<code>zh-Hant</code>)</h3>
+          <p class="mb-0">直・骨・海・關：<q>繁體中文引號與字形優化</q></p>
+        </article>
+        <article class="card p-3" lang="ko">
+          <h3 class="text-sm text-muted">韓国語 (<code>ko / keep-all</code>)</h3>
+          <p class="mb-0">한글 단어 단위로 자연스럽게 줄바꿈됩니다.</p>
+        </article>
+      </div>
+
       <article class="card stack gap-2" dir="rtl" lang="ar">
-        <h3>RTL レイアウト確認（<code>dir="rtl"</code>）</h3>
+        <h3>RTL ＆ BiDi 保護確認（<code>dir="rtl"</code> + <code>.ltr-inline</code>）</h3>
         <nav aria-label="breadcrumb">
           <ul>
             <li><a href="#rtl-home">الرئيسية</a></li>
@@ -94,6 +132,9 @@ import Layout from "../../layouts/Layout.astro";
             <li><a href="#rtl-cur" aria-current="page">التفاصيل</a></li>
           </ul>
         </nav>
+        <p class="mb-0">
+          رقم الدعم الفني: <span class="ltr-inline">+81-3-1234-5678</span> / الإصدار <code class="ltr-inline">v0.3.0</code>
+        </p>
         <details class="accordion">
           <summary>عنوان الأكورديون (RTL)</summary>
           <p>تتكيف الأسهم والمسافات تلقائياً مع اتجاه الكتابة من اليمين إلى اليسار.</p>

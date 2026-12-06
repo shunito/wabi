@@ -386,7 +386,13 @@
         if (opt) {
           opt.setAttribute('data-active', 'true');
           input.setAttribute('aria-activedescendant', opt.id);
-          opt.scrollIntoView({ block: 'nearest' });
+          const optTop = opt.offsetTop;
+          const optBottom = optTop + opt.offsetHeight;
+          if (optTop < listbox.scrollTop) {
+            listbox.scrollTop = optTop;
+          } else if (optBottom > listbox.scrollTop + listbox.clientHeight) {
+            listbox.scrollTop = optBottom - listbox.clientHeight;
+          }
         } else {
           input.removeAttribute('aria-activedescendant');
         }
@@ -411,8 +417,27 @@
 
       const isOpen = () => input.getAttribute('aria-expanded') === 'true';
 
+      const updateListboxPlacement = () => {
+        const win = doc.defaultView || window;
+        const rect = box.getBoundingClientRect();
+        const spaceBelow = Math.floor(win.innerHeight - rect.bottom - 12);
+        const spaceAbove = Math.floor(rect.top - 12);
+        if (spaceBelow < 180 && spaceAbove > spaceBelow) {
+          listbox.classList.add('is-above');
+          listbox.style.maxBlockSize = `${Math.max(96, Math.min(240, spaceAbove))}px`;
+        } else {
+          listbox.classList.remove('is-above');
+          if (spaceBelow < 240) {
+            listbox.style.maxBlockSize = `${Math.max(96, spaceBelow)}px`;
+          } else {
+            listbox.style.removeProperty('max-block-size');
+          }
+        }
+      };
+
       const open = (showAll) => {
         filterOptions(showAll ? '' : input.value);
+        updateListboxPlacement();
         listbox.hidden = false;
         input.setAttribute('aria-expanded', 'true');
         if (toggle) toggle.setAttribute('aria-label', '候補リストを閉じる');
@@ -420,6 +445,8 @@
 
       const close = () => {
         listbox.hidden = true;
+        listbox.classList.remove('is-above');
+        listbox.style.removeProperty('max-block-size');
         input.setAttribute('aria-expanded', 'false');
         setActive(null);
         if (toggle) toggle.setAttribute('aria-label', '候補リストを開く');

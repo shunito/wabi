@@ -1,0 +1,31 @@
+---
+title: スペーシング (.m* / .p* / .gap-*)
+description: "@layer utilities.spacing が提供する論理プロパティベースの余白・自動配置マージン・ギャップユーティリティを解説します。"
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+基準変数 `--spacing`（既定 `0.5rem`）に連動した **6 段階（`0 / 1 / 2 / 3 / 4 / 6` = `0 / 0.5rem / 1rem / 1.5rem / 2rem / 3rem`）** を論理プロパティ（`margin-block` / `margin-inline` / `padding-block` / `padding-inline`）で提供します。
+
+| 種類 | クラスパターン | スケール / 効果 |
+| :--- | :--- | :--- |
+| **外余白 (Margin)** | `.m-{n}`, `.mt-{n}`, `.mb-{n}`, `.my-{n}`, `.mx-{n}` | `0, 1, 2, 3, 4, 6`（全周囲・始端・終端・上下・左右） |
+| **自動配置 Margin** | `.mx-auto`, `.ms-auto`, `.me-auto` | 中央寄せ（`margin-inline: auto`）・始端余白自動・終端余白自動 |
+| **内余白 (Padding)** | `.p-{n}`, `.px-{n}`, `.py-{n}` | `0, 1, 2, 3, 4, 6` |
+| **ギャップ (Gap)** | `.gap-{n}` | `0, 1, 2, 3, 4, 6`（Flex / Grid の要素間隔） |
+
+<WabiPreview
+  title="スペーシングと auto マージンの組み合わせ"
+  html={`
+<div class="border rounded p-3 bg-base">
+  <div class="d-flex items-center gap-2 p-2 bg-subtle rounded mb-2">
+    <span class="chip">p-2</span>
+    <span class="chip info">gap-2</span>
+    <span class="chip success ms-auto">ms-auto で終端寄せ</span>
+  </div>
+  <div class="tone-ai px-4 py-2 rounded">
+    <code>.px-4.py-2</code>（左右 2rem・上下 1rem）
+  </div>
+</div>
+  `}
+/>

@@ -1,0 +1,49 @@
+---
+title: サイトフッター (.site-footer)
+description: サイトマップ多段グリッド（.site-footer-grid）と下部コピーライト＆ユーティリティリンク（.site-footer-bottom）を備えたサイトフッターを解説します。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+`scss/components/_landmark.scss` の **`.site-footer`** は、`auto-fit` グリッドによるカテゴリ別サイトマップ（`.site-footer-grid`）と、コピーライトおよび補助リンクを収める下部バー（`.site-footer-bottom`）を提供します。
+
+<WabiPreview
+  title="サイトフッター（.site-footer）"
+  noPadding={true}
+  html={`
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer-grid">
+      <div>
+        <p class="site-footer-heading">サービス</p>
+        <ul class="site-footer-links">
+          <li><a href="#online">オンライン申請</a></li>
+          <li><a href="#guide">利用ガイド</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="site-footer-heading">サポート</p>
+        <ul class="site-footer-links">
+          <li><a href="#faq">よくあるご質問</a></li>
+          <li><a href="#contact">お問い合わせ</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="site-footer-heading">このサイトについて</p>
+        <ul class="site-footer-links">
+          <li><a href="#privacy">プライバシーポリシー</a></li>
+          <li><a href="#a11y">アクセシビリティ方針</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-footer-bottom">
+      <span>© 2026 Wabi Portal</span>
+      <ul class="utility-links">
+        <li><a href="#terms">利用規約</a></li>
+        <li><a href="#sitemap">サイトマップ</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+  `}
+/>

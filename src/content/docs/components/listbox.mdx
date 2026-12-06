@@ -1,0 +1,41 @@
+---
+title: リストボックス ([role="listbox"])
+description: WAI-ARIA APG 準拠のリストボックス（単一選択・複数選択 aria-multiselectable・グループ見出し）を解説します。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+`scss/components/_listbox.scss` の `[role="listbox"]` は、単一選択（`↑`/`↓` + `Home`/`End` でアクティブ追従選択）および複数選択（`aria-multiselectable="true"`・`Space`/`Enter` トグル・`Ctrl/Cmd + A` 全選択）に対応します。`[role="group"]` と `.listbox-group-label` によるグループ見出しもサポートしています。（キーボード操作には `/js/wabi-apg.js` を併用）
+
+<WabiPreview
+  title="APG Listbox（単一選択 ＆ aria-multiselectable='true' 複数選択）"
+  html={`
+<div class="auto-grid gap-3" style="--grid-min: 14rem;">
+  <div>
+    <p id="lb-single-label" class="font-bold text-sm mb-1">単一選択（テーマ言語）</p>
+    <ul role="listbox" aria-labelledby="lb-single-label" data-apg-listbox tabindex="0">
+      <li id="lb-s1" role="option" aria-selected="true">日本語 (Japanese)</li>
+      <li id="lb-s2" role="option" aria-selected="false">English (US)</li>
+      <li id="lb-s3" role="option" aria-selected="false">한국어 (Korean)</li>
+      <li id="lb-s4" role="option" aria-selected="false" aria-disabled="true">Français（準備中）</li>
+    </ul>
+  </div>
+
+  <div>
+    <p id="lb-multi-label" class="font-bold text-sm mb-1">複数選択（グループ付き・Space で切替）</p>
+    <div role="listbox" aria-labelledby="lb-multi-label" aria-multiselectable="true" data-apg-listbox tabindex="0">
+      <div role="group" aria-labelledby="lb-grp-1">
+        <div id="lb-grp-1" class="listbox-group-label">フロントエンド</div>
+        <div id="lb-m1" role="option" aria-selected="true">OKLCH カラー</div>
+        <div id="lb-m2" role="option" aria-selected="false">CSS Grid (16分割)</div>
+      </div>
+      <div role="group" aria-labelledby="lb-grp-2">
+        <div id="lb-grp-2" class="listbox-group-label">アクセシビリティ</div>
+        <div id="lb-m3" role="option" aria-selected="true">WAI-ARIA APG</div>
+        <div id="lb-m4" role="option" aria-selected="false">DADS 高コントラスト</div>
+      </div>
+    </div>
+  </div>
+</div>
+  `}
+/>

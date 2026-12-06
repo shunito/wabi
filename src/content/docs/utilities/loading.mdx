@@ -1,0 +1,25 @@
+---
+title: ローディング ([aria-busy="true"])
+description: "@layer utilities.loading が提供する [aria-busy=\"true\"] による自動スピナー表示と二重送信防止の仕様を解説します。"
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+`input`、`select`、`textarea` 以外の要素に `aria-busy="true"` を設定すると、自動的に回転スピナー（`::before`）と `cursor: progress` が適用されます。ボタンやリンクでは `pointer-events: none` となり二重送信も防げます。
+
+<WabiPreview
+  title="aria-busy='true' のスピナー"
+  html={`
+<div class="auto-grid" style="--grid-min: 10rem;">
+  <button aria-busy="true">送信中…</button>
+  <button class="secondary outline" aria-busy="true">読み込み中…</button>
+</div>
+<article class="card" aria-busy="true" style="margin-top: 1rem;"></article>
+  `}
+/>
+
+## 主要 CSS 変数
+
+| CSS 変数 | 説明 |
+| :--- | :--- |
+| `--loading-spinner-opacity` | スピナーの不透明度（既定値 `0.5`） |

@@ -1,0 +1,24 @@
+---
+title: メディア・画像
+description: figure.media と figcaption の組版、およびアスペクト比ユーティリティ（.aspect-16-9 / .aspect-4-3 / .aspect-3-2 / .aspect-1-1）を解説します。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+`figure.media` と `figcaption` により画像・動画と注釈文の組版を統一し、`.aspect-16-9`・`.aspect-4-3`・`.aspect-3-2`・`.aspect-1-1` で比率トリミングを行います。
+
+<WabiPreview
+  title="figure.media とアスペクト比ユーティリティ"
+  html={`
+<div class="auto-grid" style="--grid-min: 14rem;">
+  <figure class="media">
+    <img src="/img/aleksandar-jason-a562ZEFKW8I-unsplash-2000x1000.jpg" class="aspect-16-9" alt="16:9 比率のサンプル画像" />
+    <figcaption>16:9（.aspect-16-9）のキャプション付きメディア</figcaption>
+  </figure>
+  <figure class="media">
+    <img src="/img/aleksandar-jason-a562ZEFKW8I-unsplash-2000x1000.jpg" class="aspect-4-3" alt="4:3 比率のサンプル画像" />
+    <figcaption>4:3（.aspect-4-3）のカード向けメディア</figcaption>
+  </figure>
+</div>
+  `}
+/>

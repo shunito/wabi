@@ -1,0 +1,33 @@
+---
+title: 文字色 (.text-*)
+description: "@layer utilities.surface が提供する、テーマ自動対応の文字色ユーティリティ（.text-default / .text-muted / 和色 6 色）を解説します。"
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+テキストの色をセマンティックトークン・和色トークンに沿って変更するユーティリティです。`light-dark()` によりライト／ダーク両テーマへ自動対応します。
+
+| クラス | エイリアス | CSS 変数 | 用途 |
+| :--- | :--- | :--- | :--- |
+| `.text-default` | — | `--sumi-text` | 基本の文字色（高コントラスト） |
+| `.text-muted` | — | `--muted-color` | 補足・注釈・キャプション向け控えめ色 |
+| `.text-ai` | `.text-primary` | `--primary` | ブランド強調色 |
+| `.text-ruri` | `.text-info` | `--info` | 案内・情報 |
+| `.text-koke` | `.text-success` | `--success` | 成功・正常 |
+| `.text-kuchiba` | `.text-warning` | `--warning` | 注意・警告 |
+| `.text-akane` | `.text-danger` | `--danger` | エラー・危険 |
+
+<WabiPreview
+  title="文字色ユーティリティ（.text-*）"
+  html={`
+<div class="stack gap-1">
+  <p class="text-default">.text-default — 通常の本文テキスト</p>
+  <p class="text-muted">.text-muted — 補足やメタデータテキスト</p>
+  <p class="text-ai">.text-ai / .text-primary — 藍（Primary）</p>
+  <p class="text-ruri">.text-ruri / .text-info — 瑠璃（Info）</p>
+  <p class="text-koke">.text-koke / .text-success — 苔（Success）</p>
+  <p class="text-kuchiba">.text-kuchiba / .text-warning — 朽葉（Warning）</p>
+  <p class="text-akane">.text-akane / .text-danger — 茜（Danger）</p>
+</div>
+  `}
+/>

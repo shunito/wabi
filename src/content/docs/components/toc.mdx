@@ -1,0 +1,29 @@
+---
+title: 目次 (nav.toc)
+description: 階層インデント・現在地ハイライト（aria-current="true"）・スクロール追従（.toc-sticky）を備えた目次コンポーネント（nav.toc）を解説します。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+`scss/components/_toc.scss` の `<nav class="toc" aria-label="目次">` を使うと、水平 `<nav>` 用の横並びスタイルを自動リセットし、階層インデントと現在地ハイライト（`aria-current="true"`）を備えた縦型目次を構築できます。`.toc-sticky` を付けるとスクロール追従（`position: sticky; top: 1.5rem;`）します。
+
+<WabiPreview
+  title="目次（nav.toc）"
+  html={`
+<nav class="toc" aria-label="このページの目次" style="max-width: 22rem;">
+  <p class="toc-title">目次</p>
+  <ol>
+    <li><a href="#overview" aria-current="true">1. 制度の概要</a></li>
+    <li>
+      <a href="#requirements">2. 申請条件と対象</a>
+      <ol>
+        <li><a href="#req-personal">個人の場合</a></li>
+        <li><a href="#req-corp">法人の場合</a></li>
+      </ol>
+    </li>
+    <li><a href="#documents">3. 必要書類</a></li>
+    <li><a href="#faq">4. よくあるご質問</a></li>
+  </ol>
+</nav>
+  `}
+/>

@@ -1,0 +1,37 @@
+---
+title: 表示・幅 (.d-* / .w-* / .max-w-prose)
+description: "@layer utilities.layout が提供する display 切り替え、幅（.w-full / .w-auto）、および可読行長（.max-w-prose）ユーティリティを解説します。"
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+要素の表示形式（`display`）と横幅サイズ（`inline-size` / `max-inline-size`）を制御するユーティリティです。
+
+| グループ | クラス | CSS 定義 | 用途 |
+| :--- | :--- | :--- | :--- |
+| **Display** | `.d-none` | `display: none;` | 非表示 |
+| **Display** | `.d-block` | `display: block;` | ブロック表示 |
+| **Display** | `.d-inline-block` | `display: inline-block;` | インラインブロック表示 |
+| **Display** | `.d-flex` | `display: flex;` | フレックスコンテナ化 |
+| **Display** | `.d-inline-flex` | `display: inline-flex;` | インラインフレックスコンテナ化 |
+| **Display** | `.d-grid` | `display: grid;` | グリッドコンテナ化 |
+| **幅** | `.w-full` | `inline-size: 100%;` | 親幅いっぱいへ広げる |
+| **幅** | `.w-auto` | `inline-size: auto;` | 内容幅に戻す（`button` 等の全幅解除） |
+| **可読行長** | `.max-w-prose` | `max-inline-size: 65ch;` | 1 行あたりの文字数を読みやすい長さに制限 |
+
+<WabiPreview
+  title="表示（.d-*）・幅（.w-*）・可読行長（.max-w-prose）"
+  html={`
+<div class="border rounded p-3 stack gap-2">
+  <div class="d-flex gap-2">
+    <span class="tone-sumi p-2 rounded">.d-flex 子要素 1</span>
+    <span class="tone-sumi p-2 rounded">.d-flex 子要素 2</span>
+  </div>
+  <p class="max-w-prose text-sm text-muted mb-0">
+    .max-w-prose は 1 行あたりの長さを 65ch 以内に抑え、長文の可読性を保ちます。ボタンを親幅いっぱいに広げたい場合は .w-full を指定し、逆に自動幅にしたい場合は .w-auto を使います。
+  </p>
+  <button type="button" class="outline w-full">全幅アクション（.w-full）</button>
+  <button type="button" class="secondary w-auto">自動幅（.w-auto）</button>
+</div>
+  `}
+/>

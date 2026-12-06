@@ -22,12 +22,12 @@ Wabi CSS は **本体（`dist/wabi.css`）をゼロ依存の純 CSS として維
 
 | パターン | 主な ARIA / HTML | キーボード・a11y 要点 | 詳細ページ |
 | :--- | :--- | :--- | :--- |
-| **Tooltip** | `[popover="manual"][role="tooltip"]` + `aria-describedby` | ホバー / フォーカス表示・Hoverable・`Esc` 閉じ | [ローディングとツールチップ](/utilities/loading-and-tooltip/) |
+| **Tooltip** | `[popover="manual"][role="tooltip"]` + `aria-describedby` | ホバー / フォーカス表示・Hoverable・`Esc` 閉じ | [ツールチップ](/utilities/tooltip/) |
 | **Tabs** | `[role="tablist"]`, `[role="tab"]`, `[role="tabpanel"]` | Roving Tabindex・矢印キー（水平/垂直）・`Home`/`End`・手動切替 | [タブ (tabs)](/components/tabs/) |
 | **Menu Button** | `aria-haspopup="menu"`, `aria-expanded`, `role="menu"`, `role="menuitem"` | `↑`/`↓` 循環・`Home`/`End`・先頭文字検索・`Esc` でトリガー復帰 | [ドロップダウン](/components/dropdown/) |
 | **Dialog / Alert Dialog** | `<dialog closedby="any" \| "none">`, `role="alertdialog"` | `<h3>` → `.close` フォーカス順・破壊的操作時の安全側初期フォーカス | [モーダル (dialog)](/components/modal/) |
-| **Toggle Button / Switch** | `[aria-pressed]`, `input[role="switch"]`, `button[role="switch"][aria-checked]` | 状態切替・`aria-disabled="true"` 時のフォーカス保持 | [ボタン](/content/buttons/) / [フォーム要素](/content/forms/) |
-| **Tri-state Checkbox** | `[data-apg-mixed-group]`, `aria-checked="mixed"` | 親子の選択状態に応じて `:indeterminate` と `mixed` を双方向同期 | [フォーム要素](/content/forms/) |
-| **Combobox** | `role="combobox"`, `aria-autocomplete="list"`, `aria-activedescendant` | 入力フィルタリング・`↑`/`↓` 候補移動・`Enter` 確定・`Esc` 閉じ | [フォーム要素](/content/forms/) |
-| **Listbox / Toolbar / Tree** | `role="listbox"`, `role="toolbar"`, `role="tree"` | 単一/複数選択・Roving Tabindex・階層展開折りたたみ | [APG ウィジェット](/components/apg-widgets/) |
-| **Meter / Carousel** | `<meter>`, `[role="meter"]`, `aria-roledescription="carousel" / "slide"` | 適正値可視化・スライド番号の明示 | [プログレス・メーター](/components/progress/) / [カルーセル](/components/carousel/) |
+| **Toggle Button / Switch** | `[aria-pressed]`, `input[role="switch"]`, `button[role="switch"][aria-checked]` | 状態切替・`aria-disabled="true"` 時のフォーカス保持 | [ボタン](/content/buttons/) / [スイッチ](/content/switch/) |
+| **Tri-state Checkbox** | `[data-apg-mixed-group]`, `aria-checked="mixed"` | 親子の選択状態に応じて `:indeterminate` と `mixed` を双方向同期 | [チェックボックス](/content/checkbox/) |
+| **Combobox** | `role="combobox"`, `aria-autocomplete="list"`, `aria-activedescendant` | 入力フィルタリング・`↑`/`↓` 候補移動・`Enter` 確定・`Esc` 閉じ | [コンボボックス](/content/combobox/) |
+| **Listbox / Toolbar / Tree** | `role="listbox"`, `role="toolbar"`, `role="tree"` | 単一/複数選択・Roving Tabindex・階層展開折りたたみ | [リストボックス](/components/listbox/) / [ツールバー](/components/toolbar/) / [ツリービュー](/components/tree/) |
+| **Meter / Carousel** | `[role="meter"]`, `aria-roledescription="carousel" / "slide"` | 適正値可視化・スライド番号の明示 | [メーター](/components/meter/) / [カルーセル](/components/carousel/) |

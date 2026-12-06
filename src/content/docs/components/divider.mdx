@@ -1,0 +1,21 @@
+---
+title: ディバイダー (.divider-*)
+description: 区切り線（通常 hr / .divider-dashed / .divider-label）のバリエーションを解説します。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+`scss/components/_list.scss` が提供する区切り線パターンです。標準の `<hr>` に加えて破線（`.divider-dashed`）や中央見出しラベル付きの `.divider-label` を利用できます。
+
+<WabiPreview
+  title="ディバイダー（hr / .divider-dashed / .divider-label）"
+  html={`
+<p class="text-sm text-muted">標準の水平線（hr）</p>
+<hr />
+
+<p class="text-sm text-muted">破線ディバイダー（.divider-dashed）</p>
+<hr class="divider-dashed" />
+
+<div class="divider-label">ラベル付きディバイダー（.divider-label）</div>
+  `}
+/>

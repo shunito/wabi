@@ -1,0 +1,46 @@
+---
+title: ツリービュー ([role="tree"])
+description: WAI-ARIA APG 準拠の階層ツリービュー（[role="tree"] / .tree-label・矢印キー展開折りたたみ）を解説します。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+`scss/components/_tree.scss` が提供する階層構造を持つナビゲーションやファイル一覧向けのパターンです。`<li role="treeitem">` の直下に `.tree-label` を配置することで、ネストされた `[role="group"]` を巻き込まずにフォーカスリングや選択ハイライトを綺麗に描画します（キーボード操作には `/js/wabi-apg.js` を併用）。
+
+| キー操作 | 動作 |
+| :--- | :--- |
+| `↑` / `↓` | 表示されている次の項目・前の項目へ移動 |
+| `→` | 閉じているノードを展開／すでに開いていれば最初の子へ移動 |
+| `←` | 開いているノードを閉じる／それ以外は親ノードへ戻る |
+| `Home` / `End` | ツリーの先頭・末尾の可視項目へ移動 |
+| `Enter` / `Space` | 項目を選択（親ノードは展開・折りたたみもトグル） |
+
+<WabiPreview
+  title="APG Tree View（ファイルツリー階層）"
+  html={`
+<p id="tree-label" class="font-bold text-sm mb-1">プロジェクト構成</p>
+<ul role="tree" aria-labelledby="tree-label">
+  <li role="treeitem" aria-expanded="true" aria-selected="false" tabindex="0">
+    <span class="tree-label">scss/</span>
+    <ul role="group">
+      <li role="treeitem" aria-expanded="true" aria-selected="false" tabindex="-1">
+        <span class="tree-label">components/</span>
+        <ul role="group">
+          <li role="treeitem" aria-selected="true" tabindex="-1"><span class="tree-label">_accordion.scss</span></li>
+          <li role="treeitem" aria-selected="false" tabindex="-1"><span class="tree-label">_listbox.scss</span></li>
+          <li role="treeitem" aria-selected="false" tabindex="-1"><span class="tree-label">_tree.scss</span></li>
+        </ul>
+      </li>
+      <li role="treeitem" aria-expanded="false" aria-selected="false" tabindex="-1">
+        <span class="tree-label">utilities/</span>
+        <ul role="group" hidden>
+          <li role="treeitem" aria-selected="false" tabindex="-1"><span class="tree-label">_surface.scss</span></li>
+          <li role="treeitem" aria-selected="false" tabindex="-1"><span class="tree-label">_tooltip.scss</span></li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li role="treeitem" aria-selected="false" tabindex="-1"><span class="tree-label">README.md</span></li>
+</ul>
+  `}
+/>

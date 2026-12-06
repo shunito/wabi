@@ -1,0 +1,39 @@
+---
+title: 枠線・角丸・影 (.border* / .rounded* / .shadow)
+description: "@layer utilities.surface が提供する 3 段階ボーダー階層、角丸バリアント、およびカードシャドウユーティリティを解説します。"
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+`--border-width`、`--border-radius`、`--card-box-shadow` と連動してボックスの輪郭や浮き上がりを整えるユーティリティです。
+
+| グループ | クラス | 適用内容 |
+| :--- | :--- | :--- |
+| **枠線** | `.border` | `var(--border-width) solid var(--border-color)`（標準枠線） |
+| **枠線** | `.border-subtle` | `var(--border-width) solid var(--border-subtle)`（控えめな枠線） |
+| **枠線** | `.border-strong` | `var(--border-width) solid var(--border-strong)`（強調枠線） |
+| **枠線** | `.border-none` | `border: 0`（枠線解除） |
+| **角丸** | `.rounded` | `var(--border-radius)` |
+| **角丸** | `.rounded-lg` | `calc(var(--border-radius) * 2)` |
+| **角丸** | `.rounded-pill` | `9999px`（ピル型） |
+| **角丸** | `.rounded-none` | `0` |
+| **影** | `.shadow` | `var(--card-box-shadow)` |
+
+<WabiPreview
+  title="枠線・角丸・影ユーティリティ"
+  html={`
+<div class="auto-grid gap-2 mb-3" style="--grid-min: 11rem;">
+  <div class="bg-base border p-2 rounded">.border .rounded</div>
+  <div class="bg-subtle border-subtle p-2 rounded">.border-subtle .rounded</div>
+  <div class="bg-muted border-strong p-2 rounded-lg">.border-strong .rounded-lg</div>
+  <div class="bg-elevated border-none p-2 rounded-lg shadow">.border-none .rounded-lg .shadow</div>
+</div>
+
+<div class="cluster">
+  <span class="bg-subtle border px-3 py-1 rounded-none">.rounded-none</span>
+  <span class="bg-subtle border px-3 py-1 rounded">.rounded</span>
+  <span class="bg-subtle border px-3 py-1 rounded-lg">.rounded-lg</span>
+  <span class="bg-subtle border px-3 py-1 rounded-pill">.rounded-pill</span>
+</div>
+  `}
+/>

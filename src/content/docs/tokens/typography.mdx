@@ -1,0 +1,34 @@
+---
+title: タイポグラフィトークン
+description: scss/_variables.scss で定義されているフォント・行間・ウェイト・レスポンシブ --font-size・角丸・トランジション等のトークン一覧です。
+---
+
+Wabi CSS は `@layer foundation.variables` 内の `:root` にタイポグラフィとUI装飾の基本トークンを定義しています。余白やレイアウトサイズ系は [スペーシング・レイアウトトークン](/tokens/spacing/) を参照してください。
+
+## レスポンシブ基準フォントサイズ（`--font-size`）
+
+画面幅に応じてルート `html` の `font-size: var(--font-size)` が段階的に拡大し、`rem` 単位全体がスケーリングします。
+
+| ブレークポイント | 最小幅 | `--font-size` | `--viewport-*`（コンテナ最大幅） |
+| :--- | :--- | :--- | :--- |
+| `xs` | `0px` | `16px` | `100%` |
+| `sm` | `576px` | `16px` | `510px` |
+| `md` | `768px` | `17px` | `700px` |
+| `lg` | `992px` | `18px` | `920px` |
+| `xl` | `1200px` | `19px` | `1130px` |
+
+## フォント・表示トークン一覧
+
+| CSS 変数 | 既定値 | 用途 |
+| :--- | :--- | :--- |
+| `--font-family` | `system-ui, -apple-system, ...` | ベースフォント（`[lang]` で上書き可） |
+| `--line-height` | `1.5` | 基本行間（`[lang="ja"]` は `1.8`、`[lang="en"]` は `1.6`） |
+| `--heading-line-height` | `1.4` | 見出し（`h1`〜`h6`）の行間 |
+| `--font-weight` | `400` | 通常ウェイト |
+| `--font-bold-weight` | `600` | 見出し・`.leads` の太字ウェイト |
+| `--text-decoration` | `underline` | リンクの下線設定 |
+| `--border-radius` | `0.25rem` | ボタン・入力・カード・ドロップダウンの角丸 |
+| `--border-width` | `1px` | ボーダー太さ |
+| `--outline-width` | `3px` | フォーカスリングの幅 |
+| `--transition` | `0.2s ease-in-out` | トランジション用トークン |
+| `--modal-overlay-backdrop-filter` | `blur(0.25rem)` | モーダル背景のブラー |

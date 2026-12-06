@@ -258,8 +258,19 @@ import Layout from "../../layouts/Layout.astro";
       <label for="comp-prog-1" class="text-sm">プログレス (45%)</label>
       <progress id="comp-prog-1" value="45" max="100" aria-label="進捗"></progress>
 
-      <label for="comp-meter-1" class="text-sm">メーター (72%)</label>
-      <meter id="comp-meter-1" min="0" max="100" low="60" high="85" optimum="20" value="72">72%</meter>
+      <p id="comp-meter-label" class="text-sm mb-1">メーター (72%)</p>
+      <div
+        role="meter"
+        aria-labelledby="comp-meter-label"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="72"
+        aria-valuetext="72%"
+        class="kuchiba"
+        style="--meter-value: 72%;"
+      >
+        <span class="meter-bar"></span>
+      </div>
     </section>
   </main>
 </Layout>

@@ -1,0 +1,22 @@
+---
+title: 説明リスト (dl.description-list)
+description: DADS 準拠の説明リスト（dl.description-list / .bordered）の使い方を解説します。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+`scss/components/_list.scss` が提供する **`dl.description-list`** は、項目名（`<dt>`）と内容（`<dd>`）を水平または整理されたブロックで並べるメタデータ一覧パターンです。`.bordered` を付けると行間の区切り枠線が入ります。
+
+<WabiPreview
+  title="説明リスト（dl.description-list.bordered）"
+  html={`
+<dl class="description-list bordered">
+  <dt>サービス名</dt>
+  <dd>Wabi CSS Design System</dd>
+  <dt>バージョン</dt>
+  <dd>v0.3.0（ゼロ依存・OKLCH対応）</dd>
+  <dt>ライセンス</dt>
+  <dd>MIT License</dd>
+</dl>
+  `}
+/>

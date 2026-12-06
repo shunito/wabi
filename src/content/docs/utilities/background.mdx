@@ -1,0 +1,27 @@
+---
+title: 背景・サーフェス (.bg-*)
+description: "@layer utilities.surface が提供する 4 段階のサーフェス背景ユーティリティ（.bg-base / .bg-subtle / .bg-muted / .bg-elevated）を解説します。"
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+[カラーパレット](/tokens/colors/) で定義されたサーフェス用 CSS 変数（`--background-color` / `--surface-subtle` / `--surface-muted` / `--surface-elevated`）を適用し、ライト／ダーク両テーマで自動切替します。
+
+| クラス | CSS 変数 | 用途 |
+| :--- | :--- | :--- |
+| `.bg-base` | `--background-color` | ページ基準の背景面 |
+| `.bg-subtle` | `--surface-subtle` | 控えめな区分面・入力補助背景 |
+| `.bg-muted` | `--surface-muted` | 強調セクション・フッター・操作バー |
+| `.bg-elevated` | `--surface-elevated` | カード・ポップオーバー・浮き上がり面 |
+
+<WabiPreview
+  title="背景・サーフェスユーティリティ（.bg-*）"
+  html={`
+<div class="auto-grid gap-2" style="--grid-min: 11rem;">
+  <div class="bg-base border p-3 rounded">.bg-base（基準面）</div>
+  <div class="bg-subtle border p-3 rounded">.bg-subtle（控えめ）</div>
+  <div class="bg-muted border p-3 rounded">.bg-muted（補助面）</div>
+  <div class="bg-elevated border p-3 rounded shadow">.bg-elevated（浮き上がり）</div>
+</div>
+  `}
+/>

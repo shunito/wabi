@@ -1,15 +1,13 @@
 ---
-title: テーブルとコード
-description: 基本テーブル・ストライプ・格子枠線・行ホバー・コンパクト密度・固定ヘッダー/列・レスポンシブカード化と、pre / code / kbd の使い方を説明します。
+title: テーブル (table)
+description: 基本テーブル・ストライプ・格子枠線・行ホバー・コンパクト密度・固定ヘッダー/列・レスポンシブカード化の使い方を説明します。
 ---
 
 import WabiPreview from '../../../components/docs/WabiPreview.astro';
 
-## テーブル（`table` / `figure.scroller`）
-
 Wabi CSS のテーブルはセマンティック HTML（`<table>` / `<thead>` / `<tbody>` / `<tfoot>` / `<caption>`）をベースに、用途に応じてクラスを組み合わせて表示パターンを切り替えられます。数値列にはユーティリティの `.text-end` や `.tabular-nums` を併用すると桁揃えが安定します。
 
-### 1. 基本テーブル（水平線・キャプション・合計行）
+## 1. 基本テーブル（水平線・キャプション・合計行）
 
 クラスを付けない素の `<table>` は、読みやすい水平線のみのミニマルな構造です。`<caption>` で表題を、`<tfoot>` で合計・集計行を明示できます。
 
@@ -57,7 +55,7 @@ Wabi CSS のテーブルはセマンティック HTML（`<table>` / `<thead>` / 
   `}
 />
 
-### 2. ストライプ・行ホバー（`.striped` / `.hoverable`）
+## 2. ストライプ・行ホバー（`.striped` / `.hoverable`）
 
 `table.striped` を指定すると奇数行に `--table-row-stripped-background-color` が適用され、横方向の視線追従がしやすくなります。`.hoverable` を併用するとポインターを合わせた行がハイライトされます。（後方互換として `role="grid"` でもストライプになりますが、一般的なデータ表示表には `.striped` の使用を推奨します）
 
@@ -106,7 +104,7 @@ Wabi CSS のテーブルはセマンティック HTML（`<table>` / `<thead>` / 
   `}
 />
 
-### 3. 枠線付き格子テーブル（`.bordered`）
+## 3. 枠線付き格子テーブル（`.bordered`）
 
 `table.bordered` は全セルを四方の枠線で区切り、`<thead>` に控えめな背景色を付けます。料金プランの比較表や仕様マトリクスなど、縦横の交点を厳密に見比べたい場面に適しています。
 
@@ -155,7 +153,7 @@ Wabi CSS のテーブルはセマンティック HTML（`<table>` / `<thead>` / 
   `}
 />
 
-### 4. コンパクト密度・状態ハイライト・チップ併用（`.compact` + `aria-selected` / `.is-*`）
+## 4. コンパクト密度・状態ハイライト・チップ併用（`.compact` + `aria-selected` / `.is-*`）
 
 行数の多い一覧・管理画面向けには `.compact` でセル余白と文字サイズを引き締められます。行単位で `aria-selected="true"` や状態クラス（`.is-info` / `.is-success` / `.is-warning` / `.is-danger`）、セル内で `.chip` を組み合わせることでステータスや選択状態を明確に表現できます。
 
@@ -216,7 +214,7 @@ Wabi CSS のテーブルはセマンティック HTML（`<table>` / `<thead>` / 
   `}
 />
 
-### 5. 固定ヘッダー＆先頭列固定（`.sticky-header` / `.sticky-col`）
+## 5. 固定ヘッダー＆先頭列固定（`.sticky-header` / `.sticky-col`）
 
 高さ制限付き（`max-block-size`）の `<figure class="scroller" tabindex="0" role="region">` と組み合わせると、`table.sticky-header` は縦スクロール時にヘッダーを、`table.sticky-col` は横スクロール時に先頭列を固定します。キーボードでもスクロールできるよう、スクロール領域には `tabindex="0"` と `role="region"`（＋ラベル参照）を付与します。
 
@@ -317,7 +315,7 @@ Wabi CSS のテーブルはセマンティック HTML（`<table>` / `<thead>` / 
   `}
 />
 
-### 6. レスポンシブ・カード化（`.cq` + `table.responsive-stack`）
+## 6. レスポンシブ・カード化（`.cq` + `table.responsive-stack`）
 
 コンテナクエリ領域（`.cq`）の内部に `table.responsive-stack` を配置し、各 `<td>` に `data-label` 属性を付けておくと、コンテナ幅が `36rem` 未満になったとき自動的に 1 行 1 カードへ変形します。横スクロールを避けたい一覧画面に有効です（プレビュー右上の `375px` ボタンで確認できます）。
 
@@ -360,7 +358,7 @@ Wabi CSS のテーブルはセマンティック HTML（`<table>` / `<thead>` / 
   `}
 />
 
-### クラス・カスタムプロパティ一覧
+## クラス・カスタムプロパティ一覧
 
 | クラス / 属性 | 対象 | 役割 |
 | --- | --- | --- |
@@ -375,18 +373,3 @@ Wabi CSS のテーブルはセマンティック HTML（`<table>` / `<thead>` / 
 | `figure.scroller` | `<figure>` | 縦横スクロールラッパー（`overflow: auto; scrollbar-gutter: stable;`） |
 
 主な CSS カスタムプロパティ: `--table-border-color`、`--table-header-background-color`、`--table-row-stripped-background-color`、`--table-row-hover-background-color`、`--table-cell-padding-y`、`--table-cell-padding-x`。
-
-## コードブロックとキーボード入力（`pre` / `code` / `kbd`）
-
-`<code>` 内では `<b>`（タグ色）・`<i>`（プロパティ色）・`<u>`（値色）・`<em>`（コメント色）を使った軽量なセマンティックシンタックスカラーも定義されています。
-
-<WabiPreview
-  title="code / kbd / pre"
-  html={`
-<p>ショートカット <kbd>⌘</kbd> + <kbd>K</kbd> で検索し、<code>npm run build:css</code> でビルドします。</p>
-<pre><code><em>/* Wabi CSS Custom Property */</em>
-<b>:root</b> {
-  <i>--primary</i>: <u>#007799</u>;
-}</code></pre>
-  `}
-/>

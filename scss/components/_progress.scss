@@ -91,55 +91,7 @@
     }
   }
 
-  // Native <meter> & APG [role="meter"]
-  meter {
-    display: inline-block;
-    inline-size: 100%;
-    block-size: 0.625rem;
-    margin-bottom: calc(var(--spacing) * 0.5);
-    overflow: hidden;
-    vertical-align: baseline;
-    appearance: none;
-    background: var(--progress-background-color);
-    border: 0;
-    border-radius: 9999px;
-
-    &::-webkit-meter-bar {
-      block-size: 100%;
-      background: var(--progress-background-color);
-      border: 0;
-      border-radius: 9999px;
-    }
-
-    &::-webkit-meter-optimum-value {
-      background: var(--success);
-      border-radius: 9999px;
-    }
-
-    &::-webkit-meter-suboptimum-value {
-      background: var(--warning);
-      border-radius: 9999px;
-    }
-
-    &::-webkit-meter-even-less-good-value {
-      background: var(--danger);
-      border-radius: 9999px;
-    }
-
-    &::-moz-meter-bar {
-      background: var(--success);
-      border-radius: 9999px;
-    }
-
-    &:-moz-meter-sub-optimum::-moz-meter-bar {
-      background: var(--warning);
-    }
-
-    &:-moz-meter-sub-sub-optimum::-moz-meter-bar {
-      background: var(--danger);
-    }
-  }
-
+  // APG [role="meter"]
   [role="meter"] {
     position: relative;
     inline-size: 100%;
@@ -156,6 +108,11 @@
       background-color: var(--primary);
       border-radius: 9999px;
       transition: inline-size 0.25s ease;
+    }
+
+    &.meter-info .meter-bar,
+    &.ruri .meter-bar {
+      background-color: var(--info);
     }
 
     &.meter-success .meter-bar,

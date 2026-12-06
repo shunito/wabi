@@ -1,0 +1,35 @@
+---
+title: チェックボックス
+description: ネイティブ checkbox（選択・未選択・無効・:indeterminate）と APG 準拠の 3 状態チェックボックス（mixed）を解説します。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+`scss/content/_form-checkbox-radio.scss` により、システム依存のない統一されたチェックボックスと、親子の選択状態を同期する 3 状態（`aria-checked="mixed"` / `:indeterminate`）表現を提供します。
+
+<WabiPreview
+  title="通常チェックボックスと 3 状態チェックボックス (mixed)"
+  html={`
+<div class="auto-grid" style="--grid-min: 14rem;">
+  <fieldset>
+    <legend><strong>Checkboxes</strong></legend>
+    <label><input type="checkbox" checked /> 選択済み</label>
+    <label><input type="checkbox" /> 未選択</label>
+    <label><input type="checkbox" disabled checked /> 無効</label>
+  </fieldset>
+
+  <fieldset data-apg-mixed-group>
+    <legend><strong>3 状態チェックボックス（APG Tri-state / mixed）</strong></legend>
+    <label style="font-weight: var(--font-bold-weight);">
+      <input type="checkbox" data-apg-mixed-parent aria-checked="mixed" />
+      すべての通知カテゴリ
+    </label>
+    <div style="padding-inline-start: 1.5rem; margin-top: 0.35rem;">
+      <label><input type="checkbox" checked /> システム障害情報</label>
+      <label><input type="checkbox" /> 新機能のお知らせ</label>
+      <label><input type="checkbox" /> アンケート案内</label>
+    </div>
+  </fieldset>
+</div>
+  `}
+/>

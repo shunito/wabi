@@ -1,0 +1,28 @@
+---
+title: ステッパー (ol.stepper)
+description: 水平および垂直表示（.stepper-vertical）に対応したステップナビゲーション（ol.stepper）を解説します。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+`<ol class="stepper">` の直下 `<li>` に対して、`li.is-complete`（完了）・`li[aria-current="step"]`（現在）・通常 `<li>`（未着手）の 3 状態を自動レンダリングします。`.stepper-vertical` を追加すると縦型表示になります。
+
+<WabiPreview
+  title="水平ステッパーと垂直ステッパー"
+  html={`
+<ol class="stepper" aria-label="申請手続きの進捗">
+  <li class="is-complete">基本情報の入力</li>
+  <li class="is-complete">書類のアップロード</li>
+  <li aria-current="step">入力内容の確認</li>
+  <li>申請完了</li>
+</ol>
+
+<hr />
+
+<ol class="stepper stepper-vertical" aria-label="申請手続きの進捗（縦）">
+  <li class="is-complete">基本情報の入力</li>
+  <li aria-current="step">入力内容の確認</li>
+  <li>申請完了</li>
+</ol>
+  `}
+/>

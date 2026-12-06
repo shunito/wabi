@@ -50,6 +50,49 @@
       position-area: inline-end;
       position-try-fallbacks: flip-inline;
     }
+
+    // Arrow (triangle) for all 4 placements; supports both .tooltip-body and plain text
+    [popover]:where([role="tooltip"], .tooltip) {
+      .tooltip-body::before,
+      &:not(:has(.tooltip-body))::before {
+        position: absolute;
+        inset-block: auto -0.25rem;
+        inset-inline: 50% auto;
+        inline-size: 0.5rem;
+        block-size: 0.5rem;
+        pointer-events: none;
+        content: "";
+        background-color: var(--tooltip-background-color);
+        transform: translateX(-50%) rotate(45deg);
+      }
+    }
+
+    [popover].tooltip-bottom:where([role="tooltip"], .tooltip) {
+      .tooltip-body::before,
+      &:not(:has(.tooltip-body))::before {
+        inset-block: -0.25rem auto;
+        inset-inline: 50% auto;
+        transform: translateX(-50%) rotate(45deg);
+      }
+    }
+
+    [popover].tooltip-left:where([role="tooltip"], .tooltip) {
+      .tooltip-body::before,
+      &:not(:has(.tooltip-body))::before {
+        inset-block: 50% auto;
+        inset-inline: auto -0.25rem;
+        transform: translateY(-50%) rotate(45deg);
+      }
+    }
+
+    [popover].tooltip-right:where([role="tooltip"], .tooltip) {
+      .tooltip-body::before,
+      &:not(:has(.tooltip-body))::before {
+        inset-block: 50% auto;
+        inset-inline: -0.25rem auto;
+        transform: translateY(-50%) rotate(45deg);
+      }
+    }
   }
 
   @supports (container-type: anchored) {
@@ -58,30 +101,35 @@
       container-type: anchored;
     }
 
-    [popover][role="tooltip"] .tooltip-body::before,
-    [popover].tooltip .tooltip-body::before {
-      position: absolute;
-      inset-block-end: -0.25rem;
-      inset-inline-start: 50%;
-      inline-size: 0.5rem;
-      block-size: 0.5rem;
-      pointer-events: none;
-      content: "";
-      background-color: var(--tooltip-background-color);
-      transform: translateX(-50%) rotate(45deg);
-    }
-
-    [popover].tooltip-bottom .tooltip-body::before {
-      inset-block: -0.25rem auto;
-    }
-
     @container anchored(fallback: flip-block) {
-      [popover]:not(.tooltip-bottom) .tooltip-body::before {
-        inset-block: -0.25rem auto;
+      [popover]:where([role="tooltip"], .tooltip):not(.tooltip-bottom, .tooltip-left, .tooltip-right) {
+        .tooltip-body::before,
+        &:not(:has(.tooltip-body))::before {
+          inset-block: -0.25rem auto;
+        }
       }
 
-      [popover].tooltip-bottom .tooltip-body::before {
-        inset-block: auto -0.25rem;
+      [popover].tooltip-bottom:where([role="tooltip"], .tooltip) {
+        .tooltip-body::before,
+        &:not(:has(.tooltip-body))::before {
+          inset-block: auto -0.25rem;
+        }
+      }
+    }
+
+    @container anchored(fallback: flip-inline) {
+      [popover].tooltip-left:where([role="tooltip"], .tooltip) {
+        .tooltip-body::before,
+        &:not(:has(.tooltip-body))::before {
+          inset-inline: -0.25rem auto;
+        }
+      }
+
+      [popover].tooltip-right:where([role="tooltip"], .tooltip) {
+        .tooltip-body::before,
+        &:not(:has(.tooltip-body))::before {
+          inset-inline: auto -0.25rem;
+        }
       }
     }
   }

@@ -1,0 +1,212 @@
+---
+title: 配置 (.justify-* / .items-* / .self-*)
+description: "@layer utilities.layout が提供する Flex / Grid コンテナの主軸・交差軸配置（.justify-* / .items-*）と個別要素配置（.self-*）の全パターンを解説します。"
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+Flexbox および CSS Grid コンテナにおける子要素の配置（主軸・交差軸・個別要素）を制御するユーティリティです。
+
+## クラス一覧
+
+| グループ | クラス | CSS 定義 | 用途 |
+| :--- | :--- | :--- | :--- |
+| **主軸揃え** | `.justify-start` | `justify-content: flex-start;` | 開始端（左寄せ／RTL 時は右寄せ） |
+| **主軸揃え** | `.justify-center` | `justify-content: center;` | 中央寄せ |
+| **主軸揃え** | `.justify-end` | `justify-content: flex-end;` | 終端寄せ（右寄せ／RTL 時は左寄せ） |
+| **主軸揃え** | `.justify-between` | `justify-content: space-between;` | 両端揃え（均等間隔配置） |
+| **交差軸揃え** | `.items-start` | `align-items: flex-start;` | 上端（交差軸の開始側）に揃える |
+| **交差軸揃え** | `.items-center` | `align-items: center;` | 上下中央（交差軸の中央）に揃える |
+| **交差軸揃え** | `.items-end` | `align-items: flex-end;` | 下端（交差軸の終端側）に揃える |
+| **交差軸揃え** | `.items-stretch` | `align-items: stretch;` | コンテナの高さ（交差軸方向）いっぱいに伸ばす |
+| **個別要素揃え** | `.self-start` | `align-self: start;` | 指定した子要素だけを上端に揃える |
+| **個別要素揃え** | `.self-center` | `align-self: center;` | 指定した子要素だけを上下中央に揃える |
+| **個別要素揃え** | `.self-end` | `align-self: end;` | 指定した子要素だけを下端に揃える |
+| **個別要素揃え** | `.self-stretch` | `align-self: stretch;` | 指定した子要素だけを交差軸いっぱいに伸ばす |
+
+---
+
+## 1. 主軸の配置（`.justify-*`）
+
+`.d-flex` などの横並びコンテナ内で、要素群全体の水平位置を切り替えます。
+
+<WabiPreview
+  title="主軸の配置（.justify-start / .justify-center / .justify-end / .justify-between）"
+  html={`
+<div class="stack gap-2">
+  <div>
+    <p class="text-xs text-muted mb-1"><code>.justify-start</code>（開始端寄せ）</p>
+    <div class="d-flex justify-start gap-2 p-2 bg-subtle border rounded">
+      <span class="tone-ai px-3 py-1 rounded">Item 1</span>
+      <span class="tone-ai px-3 py-1 rounded">Item 2</span>
+      <span class="tone-ai px-3 py-1 rounded">Item 3</span>
+    </div>
+  </div>
+
+  <div>
+    <p class="text-xs text-muted mb-1"><code>.justify-center</code>（中央寄せ）</p>
+    <div class="d-flex justify-center gap-2 p-2 bg-subtle border rounded">
+      <span class="tone-ruri px-3 py-1 rounded">Item 1</span>
+      <span class="tone-ruri px-3 py-1 rounded">Item 2</span>
+      <span class="tone-ruri px-3 py-1 rounded">Item 3</span>
+    </div>
+  </div>
+
+  <div>
+    <p class="text-xs text-muted mb-1"><code>.justify-end</code>（終端寄せ）</p>
+    <div class="d-flex justify-end gap-2 p-2 bg-subtle border rounded">
+      <span class="tone-koke px-3 py-1 rounded">Item 1</span>
+      <span class="tone-koke px-3 py-1 rounded">Item 2</span>
+      <span class="tone-koke px-3 py-1 rounded">Item 3</span>
+    </div>
+  </div>
+
+  <div>
+    <p class="text-xs text-muted mb-1"><code>.justify-between</code>（両端均等配置）</p>
+    <div class="d-flex justify-between gap-2 p-2 bg-subtle border rounded">
+      <span class="tone-kuchiba px-3 py-1 rounded">Item 1</span>
+      <span class="tone-kuchiba px-3 py-1 rounded">Item 2</span>
+      <span class="tone-kuchiba px-3 py-1 rounded">Item 3</span>
+    </div>
+  </div>
+</div>
+  `}
+/>
+
+---
+
+## 2. 交差軸（上下）の配置（`.items-*`）
+
+高さのあるコンテナ内で、子要素全体の上下位置揃えを制御します。高さの異なる要素を並べるヘッダーやメディアカードで頻繁に利用します。
+
+<WabiPreview
+  title="交差軸の配置（.items-start / .items-center / .items-end / .items-stretch）"
+  html={`
+<div class="auto-grid gap-3" style="--grid-min: 18rem;">
+  <div>
+    <p class="text-xs text-muted mb-1"><code>.items-start</code>（上揃え）</p>
+    <div class="d-flex items-start gap-2 p-2 bg-subtle border rounded" style="min-block-size: 6.5rem;">
+      <span class="tone-ai px-2 py-1 rounded text-sm">Short</span>
+      <span class="tone-sumi px-2 py-3 rounded text-sm">Tall Box</span>
+      <span class="tone-ai px-2 py-1 rounded text-sm">Short</span>
+    </div>
+  </div>
+
+  <div>
+    <p class="text-xs text-muted mb-1"><code>.items-center</code>（上下中央揃え）</p>
+    <div class="d-flex items-center gap-2 p-2 bg-subtle border rounded" style="min-block-size: 6.5rem;">
+      <span class="tone-ruri px-2 py-1 rounded text-sm">Short</span>
+      <span class="tone-sumi px-2 py-3 rounded text-sm">Tall Box</span>
+      <span class="tone-ruri px-2 py-1 rounded text-sm">Short</span>
+    </div>
+  </div>
+
+  <div>
+    <p class="text-xs text-muted mb-1"><code>.items-end</code>（下揃え）</p>
+    <div class="d-flex items-end gap-2 p-2 bg-subtle border rounded" style="min-block-size: 6.5rem;">
+      <span class="tone-koke px-2 py-1 rounded text-sm">Short</span>
+      <span class="tone-sumi px-2 py-3 rounded text-sm">Tall Box</span>
+      <span class="tone-koke px-2 py-1 rounded text-sm">Short</span>
+    </div>
+  </div>
+
+  <div>
+    <p class="text-xs text-muted mb-1"><code>.items-stretch</code>（コンテナ全高に伸ばす）</p>
+    <div class="d-flex items-stretch gap-2 p-2 bg-subtle border rounded" style="min-block-size: 6.5rem;">
+      <span class="tone-kuchiba px-2 py-1 rounded text-sm">Stretch</span>
+      <span class="tone-sumi px-2 py-3 rounded text-sm">Tall Box</span>
+      <span class="tone-kuchiba px-2 py-1 rounded text-sm">Stretch</span>
+    </div>
+  </div>
+</div>
+  `}
+/>
+
+---
+
+## 3. 個別要素の上下配置（`.self-*`）
+
+コンテナ全体の指定に関わらず、特定の子要素・グリッドセルだけの上下位置を個別に変えたい場合に使用します。Flex コンテナ（`.d-flex`）と CSS Grid（`.grid`）のどちらでも同じクラスで動作します。
+
+<WabiPreview
+  title="個別要素の上下配置（Flex と Grid での .self-* 全 4 パターン）"
+  html={`
+<div class="stack gap-3">
+  <div>
+    <p class="text-xs text-muted mb-1">Flex コンテナ（<code>.d-flex</code>）内での個別配置</p>
+    <div class="d-flex gap-2 p-2 bg-subtle border rounded" style="min-block-size: 7rem;">
+      <div class="self-start tone-ai px-3 py-1 rounded text-sm">.self-start</div>
+      <div class="self-center tone-ruri px-3 py-1 rounded text-sm">.self-center</div>
+      <div class="self-end tone-koke px-3 py-1 rounded text-sm">.self-end</div>
+      <div class="self-stretch tone-kuchiba px-3 py-1 rounded text-sm">.self-stretch</div>
+    </div>
+  </div>
+
+  <div>
+    <p class="text-xs text-muted mb-1">CSS Grid（<code>.grid</code> + 均等 4 列）内での個別配置</p>
+    <div class="grid p-2 bg-subtle border rounded" style="min-block-size: 7rem; --grid-gap: 0.75rem;">
+      <div class="span-1 span-md-2 span-lg-4 self-start tone-ai p-2 rounded text-center text-sm">.self-start</div>
+      <div class="span-1 span-md-2 span-lg-4 self-center tone-ruri p-2 rounded text-center text-sm">.self-center</div>
+      <div class="span-1 span-md-2 span-lg-4 self-end tone-koke p-2 rounded text-center text-sm">.self-end</div>
+      <div class="span-1 span-md-2 span-lg-4 self-stretch tone-kuchiba p-2 rounded text-center text-sm">.self-stretch</div>
+    </div>
+  </div>
+</div>
+  `}
+/>
+
+---
+
+## 4. 実務での組み合わせ例
+
+`.justify-*` と `.items-*`（または `.self-*`）を組み合わせることで、追加 CSS を書かずに定番の UI レイアウトを組めます。
+
+<WabiPreview
+  title="よく使う組み合わせパターン"
+  html={`
+<div class="stack gap-3">
+  <div class="border rounded p-3 d-flex justify-between items-center gap-2">
+    <div>
+      <strong>ヘッダー／ツールバー行</strong>
+      <p class="text-xs text-muted mb-0"><code>.d-flex .justify-between .items-center</code></p>
+    </div>
+    <div class="d-flex items-center gap-2">
+      <button type="button" class="btn-inline btn-sm outline">キャンセル</button>
+      <button type="button" class="btn-inline btn-sm">保存する</button>
+    </div>
+  </div>
+
+  <div class="border rounded p-3 bg-subtle d-flex justify-center items-center" style="min-block-size: 7.5rem;">
+    <div class="text-center">
+      <p class="font-bold mb-1">完全中央配置の空状態パネル</p>
+      <p class="text-xs text-muted mb-2"><code>.d-flex .justify-center .items-center</code> で上下左右の中央に固定します。</p>
+      <button type="button" class="btn-inline btn-sm">新規作成</button>
+    </div>
+  </div>
+
+  <div class="border rounded p-3 d-flex justify-end items-center gap-2">
+    <span class="text-xs text-muted me-auto"><code>.justify-end</code>（＋補助テキストは <code>.me-auto</code>）</span>
+    <button type="button" class="btn-inline btn-sm secondary outline">戻る</button>
+    <button type="button" class="btn-inline btn-sm">次へ進む</button>
+  </div>
+
+  <div class="auto-grid gap-3" style="--grid-min: 16rem;">
+    <div class="border rounded p-3 d-flex justify-between items-start gap-2">
+      <div>
+        <strong class="text-sm">上揃え（.items-start）</strong>
+        <p class="text-xs text-muted mb-0">複数行の説明文がある場合でも、右側のアクションボタンをタイトル行と同じ上端に揃えます。</p>
+      </div>
+      <button type="button" class="btn-inline btn-xs outline">編集</button>
+    </div>
+
+    <div class="border rounded p-3 d-flex justify-between items-center gap-2">
+      <div>
+        <strong class="text-sm">中央揃え（.items-center）</strong>
+        <p class="text-xs text-muted mb-0">ブロック全体の垂直中央に右側のアクションボタンを配置したい場合の比較例です。</p>
+      </div>
+      <button type="button" class="btn-inline btn-xs outline">編集</button>
+    </div>
+  </div>
+</div>
+  `}
+/>

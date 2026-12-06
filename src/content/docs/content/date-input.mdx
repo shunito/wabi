@@ -1,0 +1,51 @@
+---
+title: 日付・時刻入力 (.date-input-group)
+description: ネイティブ input[type="date"] / time と、DADS 推奨の年・月・日分割日付入力（.date-input-group）を解説します。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+DADS では、生年月日や有効期限など利用者がすでに把握している日付に対して、カレンダーピッカーよりも年・月・日の 3 枠への直接入力（`.date-input-group`）を推奨しています。一方で、近日の予約日などカレンダーから選ぶ場合はネイティブの `<input type="date">` や `<input type="time">` を使用します。
+
+## 1. ネイティブ日付・時刻ピッカー
+
+<WabiPreview
+  title="ネイティブ input[type='date'] / input[type='time']"
+  html={`
+<div class="auto-grid" style="--grid-min: 12rem;">
+  <label for="f-date">日付<input type="date" id="f-date" /></label>
+  <label for="f-time">時刻<input type="time" id="f-time" /></label>
+</div>
+  `}
+/>
+
+## 2. 年・月・日 分割日付入力（`.date-input-group`）
+
+<WabiPreview
+  title="年・月・日 分割日付入力 (.date-input-group)"
+  html={`
+<div class="form-field">
+  <fieldset class="date-input-group">
+    <legend class="label-row">
+      生年月日
+      <span class="badge-required">必須</span>
+    </legend>
+    <p class="support-text" style="flex-basis: 100%; margin-bottom: 0.25rem;">
+      西暦4桁と月・日を半角数字で入力してください（例: 1995年 4月 12日）
+    </p>
+    <div class="date-input-part date-year">
+      <label for="dob-year">年</label>
+      <input type="text" id="dob-year" inputmode="numeric" maxlength="4" placeholder="1995" />
+    </div>
+    <div class="date-input-part date-month">
+      <label for="dob-month">月</label>
+      <input type="text" id="dob-month" inputmode="numeric" maxlength="2" placeholder="04" />
+    </div>
+    <div class="date-input-part date-day">
+      <label for="dob-day">日</label>
+      <input type="text" id="dob-day" inputmode="numeric" maxlength="2" placeholder="12" />
+    </div>
+  </fieldset>
+</div>
+  `}
+/>

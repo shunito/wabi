@@ -1,0 +1,21 @@
+---
+title: パンくずリスト (nav[aria-label="breadcrumb"])
+description: 現在位置の階層を示す nav[aria-label="breadcrumb"] の自動区切り文字・aria-current="page"・RTL 対応を解説します。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+`scss/components/_nav.scss` 内の `nav[aria-label="breadcrumb"]` は、各リスト項目間に `/` 区切り（RTL `[dir="rtl"]` 環境では `\`）を自動挿入し、`aria-current="page"` を現在ページとして装飾・無効化します。
+
+<WabiPreview
+  title="パンくずリスト（nav[aria-label='breadcrumb']）"
+  html={`
+<nav aria-label="breadcrumb">
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#components">Components</a></li>
+    <li><a href="#breadcrumb" aria-current="page">Breadcrumb</a></li>
+  </ul>
+</nav>
+  `}
+/>

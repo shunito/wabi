@@ -1,0 +1,36 @@
+---
+title: リソースリスト (ul.resource-list)
+description: DADS 準拠のリソース一覧（ul.resource-list / .resource-item）のリンク型・アクションボタン型を解説します。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+`scss/components/_list.scss` が提供する **`ul.resource-list`** は、文書・申請書・ダウンロード資料などを一覧表示するリストコンポーネントです。項目全体をリンクにする形式と、右側にアクションボタンを配置する形式の両方に対応します。
+
+<WabiPreview
+  title="リソースリスト（ul.resource-list）"
+  html={`
+<ul class="resource-list">
+  <li>
+    <a href="#doc1" class="resource-item">
+      <span class="resource-main">
+        <span class="resource-title">令和8年度 申請ガイドライン（PDF）</span>
+        <span class="resource-meta">更新日: 2026-12-01 ・ PDF 1.2 MB</span>
+      </span>
+      <span class="chip info">新規</span>
+    </a>
+  </li>
+  <li>
+    <div class="resource-item">
+      <div class="resource-main">
+        <span class="resource-title">デザインシステム仕様書</span>
+        <span class="resource-meta">更新日: 2026-12-06 ・ HTML / MDX</span>
+      </div>
+      <div class="resource-actions">
+        <button type="button" class="btn-sm outline">詳細を見る</button>
+      </div>
+    </div>
+  </li>
+</ul>
+  `}
+/>

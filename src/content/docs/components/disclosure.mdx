@@ -1,0 +1,23 @@
+---
+title: ディスクロージャー (details.disclosure)
+description: DADS 準拠の枠線のない軽量な本文内開閉 UI（details.disclosure）を解説します。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+`scss/components/_accordion.scss` に含まれる **ディスクロージャー（`details.disclosure`）** は、FAQ アコーディオンのような区切り線やカード枠を持たず、本文やフォーム補足説明の中に自然に溶け込む軽量な開閉 UI です。`::details-content` による純 CSS 開閉アニメーションにも対応しています。
+
+<WabiPreview
+  title="ディスクロージャー（details.disclosure）"
+  html={`
+<details class="disclosure">
+  <summary>補足情報を詳しく見る（details.disclosure）</summary>
+  <p>DADS のディスクロージャーに準拠した、枠線のない軽量な本文内開閉 UI です。操作手順の補助説明や申請要件の詳細などをコンパクトにまとめられます。</p>
+</details>
+
+<details class="disclosure" open style="margin-top: 0.75rem;">
+  <summary>初期状態で開いているディスクロージャー（open 属性）</summary>
+  <p><code>open</code> 属性を付けると初期展開状態になります。</p>
+</details>
+  `}
+/>

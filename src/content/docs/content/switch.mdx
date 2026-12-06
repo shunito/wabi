@@ -1,0 +1,22 @@
+---
+title: スイッチ (role="switch")
+description: input[type="checkbox"].switch[role="switch"] と button[role="switch"][aria-checked] の両パターンを解説します。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+設定画面などで即時オン・オフ切り替えを表すスイッチ UI です。`<input type="checkbox" class="switch" role="switch">` と APG 準拠の `<button type="button" role="switch" aria-checked="...">` の両方に対応しています。
+
+<WabiPreview
+  title="スイッチ（checkbox 型 / button[role='switch']）"
+  html={`
+<fieldset>
+  <legend><strong>Switches (role="switch")</strong></legend>
+  <label><input type="checkbox" class="switch" role="switch" checked /> checkbox 型 ON</label>
+  <label><input type="checkbox" class="switch" role="switch" /> checkbox 型 OFF</label>
+  <div style="margin-top: 0.75rem;">
+    <button type="button" role="switch" aria-checked="true">button[role="switch"] 通知オン</button>
+  </div>
+</fieldset>
+  `}
+/>

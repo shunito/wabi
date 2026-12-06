@@ -1,0 +1,20 @@
+---
+title: ユーティリティリンク (.utility-links)
+description: ヘッダーやフッターに配置するコンパクトな補助リンク群（.utility-links）の使い方を解説します。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+`scss/components/_utility-links.scss` が提供する **`.utility-links`** は、ヘッダー右上（`.align-end`）やフッター中央（`.align-center`）に置くコンパクトな補助リンク群です。外部サイトへ遷移する場合は `.link-external`（または `target="_blank"`）を併用すると Iconoir の外部リンクアイコンが自動表示されます。
+
+<WabiPreview
+  title="ユーティリティリンク（.utility-links）"
+  html={`
+<ul class="utility-links align-end">
+  <li><a href="#faq">よくあるご質問</a></li>
+  <li><a href="#contact">お問い合わせ</a></li>
+  <li><a href="#privacy">プライバシーポリシー</a></li>
+  <li><a href="https://example.com" class="link-external">関連サイト</a></li>
+</ul>
+  `}
+/>

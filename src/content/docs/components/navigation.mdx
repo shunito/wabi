@@ -1,20 +1,20 @@
 ---
 title: ナビゲーション (nav)
-description: 水平ヘッダナビゲーション、パンくずリスト（aria-label="breadcrumb"）、aside 内の垂直ナビゲーションの仕様を説明します。
+description: 水平ヘッダナビゲーションと aside 内の垂直ナビゲーションの仕様を説明します。
 ---
 
 import WabiPreview from '../../../components/docs/WabiPreview.astro';
 
-`scss/components/_nav.scss` は `<nav>` と内部の `<ul>` / `<ol>` に Flexbox ベースの水平ナビゲーションを適用します。また Safari の VoiceOver が `list-style: none` 時にリストセマンティクスを無視する問題を防ぐため、`:where(nav li)::before` にゼロ幅スペース（`\200B`）を挿入しています。
+`scss/components/_nav.scss` は `<nav>` と内部の `<ul>` / `<ol>` に Flexbox ベースの水平ナビゲーションを適用します。また Safari の VoiceOver が `list-style: none` 時にリストセマンティクスを無視する問題を防ぐため、`:where(nav li)::before` にゼロ幅スペース（`\200B`）を挿入しています。（パンくずリスト `nav[aria-label="breadcrumb"]` は [パンくずリスト](/components/breadcrumb/) で解説しています）
 
-## 水平ナビゲーション & パンくずリスト
+## 水平ナビゲーション
 
-`<nav>` 直下に複数の `<ul>` を置くと、`justify-content: space-between` で左右に分かれて配置されます。また `nav[aria-label="breadcrumb"]` は各リスト項目間に `/` 区切りを自動挿入します。
+`<nav>` 直下に複数の `<ul>` を置くと、`justify-content: space-between` で左右に分かれて配置されます。
 
 <WabiPreview
-  title="水平 nav とパンくずリスト"
+  title="水平ナビゲーション (nav)"
   html={`
-<nav style="margin-bottom: 1rem;">
+<nav>
   <ul>
     <li><strong>Wabi Site</strong></li>
   </ul>
@@ -22,14 +22,6 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
     <li><a href="#docs">Docs</a></li>
     <li><a href="#blog">Blog</a></li>
     <li><a href="#start" role="button">Start</a></li>
-  </ul>
-</nav>
-
-<nav aria-label="breadcrumb">
-  <ul>
-    <li><a href="#home">Home</a></li>
-    <li><a href="#components">Components</a></li>
-    <li><a href="#navigation" aria-current="page">Navigation</a></li>
   </ul>
 </nav>
   `}

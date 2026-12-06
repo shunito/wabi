@@ -1,0 +1,50 @@
+---
+title: リンク
+description: Primary / Secondary / Contrast リンク、外部リンクアイコン（.link-external）、ダウンロードリンク（.link-download）を解説します。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+`scss/content/_typography.scss` は `<a>` および `[role="link"]` に対してテーマに応じた下線・ホバー色・キーボードフォーカス表示を適用します。
+
+## 基本カラーバリエーション
+
+<WabiPreview
+  title="リンクの基本カラー（Primary / Secondary / Contrast）"
+  html={`
+<p class="cluster gap-3">
+  <a href="#primary">Primary Link</a>
+  <a href="#secondary" class="secondary">Secondary Link</a>
+  <a href="#contrast" class="contrast">Contrast Link</a>
+</p>
+  `}
+/>
+
+## 外部リンク・ダウンロードリンク（`.link-external` / `.link-download`）
+
+`a.link-external`（または `target="_blank"` の通常リンク）には Iconoir `open-new-window` アイコンを、`a.link-download` には `download` アイコンを自動表示します（`.no-external-icon` で無効化可）。
+
+<WabiPreview
+  title="外部リンク・ダウンロードリンク"
+  html={`
+<div class="stack">
+  <p style="margin: 0;">
+    詳細仕様は
+    <a href="https://design.digital.go.jp/dads/" class="link-external">デジタル庁デザインシステム</a>
+    または
+    <a href="https://iconoir.com/" target="_blank" rel="noopener noreferrer">Iconoir 公式サイト</a>
+    をご覧ください。
+  </p>
+  <p style="margin: 0;">
+    <a href="#sample-spec" class="link-download">デザインガイドライン仕様書（PDF・1.2MB）</a>
+  </p>
+</div>
+  `}
+/>
+
+## 主要 CSS 変数
+
+- `--primary` / `--primary-hover` / `--primary-focus`
+- `--secondary` / `--secondary-hover` / `--secondary-focus`
+- `--contrast` / `--contrast-hover` / `--contrast-focus`
+- `--text-decoration`

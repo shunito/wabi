@@ -1,0 +1,23 @@
+---
+title: ツールバー ([role="toolbar"])
+description: WAI-ARIA APG 準拠のツールバー（Roving Tabindex・Toggle Button・垂直セパレータ）を解説します。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+`scss/components/_toolbar.scss` の `[role="toolbar"]` は Roving Tabindex により、ツールバー全体に対して `Tab` キー 1 つで出入りし、内部の操作は `←`/`→`/`Home`/`End` で素早く移動できます（キーボード操作には `/js/wabi-apg.js` を併用）。`aria-pressed` を持つ Toggle Button や `[role="separator"]` と組み合わせて使用します。
+
+<WabiPreview
+  title="APG Toolbar（← / → で移動・Space / Enter で状態切替）"
+  html={`
+<div role="toolbar" aria-label="テキスト書式ツールバー">
+  <button type="button" class="outline" aria-pressed="true" data-apg-toggle>B（太字）</button>
+  <button type="button" class="outline" aria-pressed="false" data-apg-toggle>I（斜体）</button>
+  <button type="button" class="outline" aria-pressed="false" data-apg-toggle>U（下線）</button>
+  <span role="separator" aria-orientation="vertical"></span>
+  <button type="button" class="ghost secondary">左揃え</button>
+  <button type="button" class="ghost secondary">中央揃え</button>
+  <button type="button" class="ghost secondary">右揃え</button>
+</div>
+  `}
+/>

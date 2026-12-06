@@ -5,6 +5,10 @@
 
 @layer component.landmark {
   .site-header {
+    width: 100%;
+    max-width: none;
+    padding-block: 0;
+    padding-inline: max(var(--block-spacing-horizontal), 1.5rem);
     background-color: var(--background-color);
     border-bottom: var(--border-width) solid var(--border-color);
   }
@@ -52,10 +56,21 @@
   }
 
   .site-footer {
-    padding-block: calc(var(--block-spacing-vertical) * 2);
+    width: 100%;
+    max-width: none;
+    padding-block: max(calc(var(--block-spacing-vertical) * 2.5), 1.75rem);
+    padding-inline: max(var(--block-spacing-horizontal), 1.5rem);
     color: var(--color);
     background-color: var(--surface-subtle);
     border-top: var(--border-width) solid var(--border-color);
+  }
+
+  .site-header,
+  .site-footer {
+    > .container,
+    > .container-fluid {
+      padding-inline: 0;
+    }
   }
 
   .site-footer-grid {

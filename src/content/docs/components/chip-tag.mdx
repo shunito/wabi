@@ -1,0 +1,57 @@
+---
+title: チップタグ (.chip-tag)
+description: 選択トグル（aria-pressed）と削除ボタン（.chip-remove）を備えるインタラクティブなチップタグ（.chip-tag）を解説します。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+`scss/components/_chip.scss` の **`.chip-tag`（チップタグ）** は、角丸・浮き感・ホバー反応を持ち、`<button class="chip-tag" aria-pressed="false | true">` のようなフィルター選択トグルや、Iconoir `xmark` 付きの削除可能タグとして機能します。読むための静的ラベルには [チップラベル (`.chip`)](/components/chip-label/) を使用してください。
+
+<WabiPreview
+  title="削除可能タグと選択トグルタグ (.chip-tag)"
+  html={`
+<div class="stack">
+  <div>
+    <p style="margin-bottom: 0.45rem; font-size: 0.8125rem; color: var(--muted-color);">選択トグル（クリックして選択状態を切り替え）</p>
+    <div class="cluster">
+      <button type="button" class="chip-tag" aria-pressed="true" onclick="this.setAttribute('aria-pressed', String(this.getAttribute('aria-pressed') !== 'true'))">すべて</button>
+      <button type="button" class="chip-tag" aria-pressed="false" onclick="this.setAttribute('aria-pressed', String(this.getAttribute('aria-pressed') !== 'true'))">タイポグラフィ</button>
+      <button type="button" class="chip-tag ruri" aria-pressed="false" onclick="this.setAttribute('aria-pressed', String(this.getAttribute('aria-pressed') !== 'true'))">レイアウト (瑠璃)</button>
+      <button type="button" class="chip-tag koke" aria-pressed="true" onclick="this.setAttribute('aria-pressed', String(this.getAttribute('aria-pressed') !== 'true'))">公開済み (苔)</button>
+      <button type="button" class="chip-tag akane" aria-pressed="false" onclick="this.setAttribute('aria-pressed', String(this.getAttribute('aria-pressed') !== 'true'))">重要修正 (茜)</button>
+    </div>
+  </div>
+
+  <div>
+    <p style="margin-bottom: 0.45rem; font-size: 0.8125rem; color: var(--muted-color);">削除可能タグ（.chip-remove は Iconoir xmark を内蔵）</p>
+    <div class="cluster">
+      <span class="chip-tag">
+        東京都
+        <button type="button" class="chip-remove" aria-label="東京都を削除"></button>
+      </span>
+      <span class="chip-tag ai">
+        CSS Grid
+        <button type="button" class="chip-remove" aria-label="CSS Grid を削除"></button>
+      </span>
+      <span class="chip-tag solid ai">
+        選択中の条件
+        <button type="button" class="chip-remove" aria-label="選択中の条件を削除"></button>
+      </span>
+      <span class="chip-tag kuchiba">
+        要確認項目
+        <button type="button" class="chip-remove" aria-label="要確認項目を削除"></button>
+      </span>
+    </div>
+  </div>
+</div>
+  `}
+/>
+
+## 和色クラス・修飾子
+
+`.chip` と同じく、和色 6 色クラス（`.sumi`, `.ai` / `.primary`, `.ruri` / `.info`, `.koke` / `.success`, `.kuchiba` / `.warning`, `.akane` / `.danger`）および `.solid` / `.outline` を併用できます。
+
+## アクセシビリティのポイント
+
+- 削除ボタン（`.chip-remove`）はアイコンのみ（`font-size: 0` ＋ `::before` マスク）で描画されるため、**必ず `aria-label="〇〇を削除"`** のように対象名を含めたラベルを付けてください。
+- 選択トグルタグには `<button type="button" class="chip-tag">` を使い、`aria-pressed="true"` / `"false"` で状態を伝達してください（`.is-selected` や `aria-selected="true"` でも同じ見た目が適用されます）。

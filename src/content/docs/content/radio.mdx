@@ -1,0 +1,20 @@
+---
+title: ラジオボタン
+description: ネイティブ radio（選択・未選択・無効・fieldset/legend グループ構成）のスタイルを解説します。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+`scss/content/_form-checkbox-radio.scss` により、テーマカラーに連動しタップ領域とフォーカスリングが統一されたラジオボタンを描画します。
+
+<WabiPreview
+  title="ラジオボタン（Radio buttons）"
+  html={`
+<fieldset>
+  <legend><strong>Radio buttons</strong></legend>
+  <label><input type="radio" name="r-demo" checked /> 選択肢 A</label>
+  <label><input type="radio" name="r-demo" /> 選択肢 B</label>
+  <label><input type="radio" name="r-demo" disabled /> 無効</label>
+</fieldset>
+  `}
+/>

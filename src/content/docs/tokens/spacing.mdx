@@ -1,37 +1,16 @@
 ---
-title: タイポグラフィとスペーシング
-description: scss/_variables.scss で定義されているフォント・余白・トランジション・ブレークポイント・ビューポート・レイアウトのトークン一覧です。
+title: スペーシング・レイアウトトークン
+description: scss/_variables.scss で定義されている余白（--spacing）およびグリッド・プリミティブ・コンテナ最大幅のトークン一覧です。
 ---
 
-Wabi CSS は `@layer foundation.variables` 内の `:root` にグローバルな基本トークンを定義しています。
+Wabi CSS は `@layer foundation.variables` 内の `:root` にスペーシングおよびレイアウト制御用のカスタムプロパティを定義しています。
 
-## レスポンシブ基準フォントサイズ（`--font-size`）
-
-画面幅に応じてルート `html` の `font-size: var(--font-size)` が段階的に拡大し、`rem` 単位全体がスケーリングします。
-
-| ブレークポイント | 最小幅 | `--font-size` | `--viewport-*`（コンテナ最大幅） |
-| :--- | :--- | :--- | :--- |
-| `xs` | `0px` | `16px` | `100%` |
-| `sm` | `576px` | `16px` | `510px` |
-| `md` | `768px` | `17px` | `700px` |
-| `lg` | `992px` | `18px` | `920px` |
-| `xl` | `1200px` | `19px` | `1130px` |
-
-## 基本トークン一覧
+## 基本スペーシングトークン
 
 | CSS 変数 | 既定値 | 用途 |
 | :--- | :--- | :--- |
-| `--font-family` | `system-ui, -apple-system, ...` | ベースフォント（`[lang]` で上書き可） |
-| `--line-height` | `1.5` | 基本行間（`[lang="ja"]` は `1.8`、`[lang="en"]` は `1.6`） |
-| `--heading-line-height` | `1.4` | 見出し（`h1`〜`h6`）の行間 |
-| `--font-weight` | `400` | 通常ウェイト |
-| `--font-bold-weight` | `600` | 見出し・`.leads` の太字ウェイト |
-| `--border-radius` | `0.25rem` | ボタン・入力・カード・ドロップダウンの角丸 |
-| `--border-width` | `1px` | ボーダー太さ |
-| `--outline-width` | `3px` | フォーカスリングの幅 |
 | `--spacing` | `0.5rem` | 基本余白単位 |
 | `--typography-spacing-vertical` | `1.5rem` | 段落・見出し・リスト間の縦余白 |
-| `--text-decoration` | `underline` | リンクの下線設定 |
 | `--block-spacing-vertical` | `var(--spacing)` | セクション／カード内の上下余白（画面幅で倍率増加） |
 | `--block-spacing-horizontal` | `calc(var(--spacing) * 2.5)` | セクション／カード内の左右余白（画面幅で倍率増加） |
 | `--form-element-spacing-vertical` | `0.5rem` | ボタン・フォーム要素の上下パディング |
@@ -40,8 +19,6 @@ Wabi CSS は `@layer foundation.variables` 内の `:root` にグローバルな�
 | `--nav-element-spacing-horizontal` | `1rem` | `nav li` の左右パディング |
 | `--nav-link-spacing-vertical` | `0.4rem` | `nav a` の上下パディング |
 | `--nav-link-spacing-horizontal` | `0.875rem` | `nav a` の左右パディング |
-| `--transition` | `0.2s ease-in-out` | トランジション用トークン |
-| `--modal-overlay-backdrop-filter` | `blur(0.25rem)` | モーダル背景のブラー |
 
 ## モダンレイアウトトークン（`scss/_variables.scss`）
 

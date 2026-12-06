@@ -1,34 +1,15 @@
 ---
-title: ローディングとツールチップ
-description: "[aria-busy=\"true\"] によるスピナー表示と、Popover API + CSS Anchor Positioning + Anchored Container Queries によるモダンツールチップを解説します。"
+title: ツールチップ ([popover][role="tooltip"])
+description: Popover API + CSS Anchor Positioning + Anchored Container Queries による Wabi CSS v0.3.0 のモダンツールチップを解説します。
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 import WabiPreview from '../../../components/docs/WabiPreview.astro';
 
-`utilities` レイヤー（`scss/utilities/_loading.scss`, `_tooltip.scss`）は、Wabi CSS の中で最も高いレイヤー優先度を持ちます。
-
-## 1. ローディング状態（`[aria-busy="true"]`）
-
-`input`, `select`, `textarea` 以外の要素に `aria-busy="true"` を設定すると、自動的に回転スピナー（`::before`）と `cursor: progress` が適用されます。ボタンやリンクでは `pointer-events: none` となり二重送信も防げます。
-
-<WabiPreview
-  title="aria-busy='true' のスピナー"
-  html={`
-<div class="auto-grid" style="--grid-min: 10rem;">
-  <button aria-busy="true">送信中…</button>
-  <button class="secondary outline" aria-busy="true">読み込み中…</button>
-</div>
-<article class="card" aria-busy="true" style="margin-top: 1rem;"></article>
-  `}
-/>
-
-## 2. モダンツールチップ（`[popover][role="tooltip"]`）
-
 Wabi CSS v0.3.0 では、疑似要素に依存していた旧方式のツールチップを廃止し、**Popover API（`popover` + `popovertarget`）** と **CSS Anchor Positioning（`position-area` / `position-try-fallbacks`）**、および **Anchored Container Queries（`@container anchored(fallback: flip-block)`）** による実装へ一本化しました。
 
 - **Top Layer 描画**: 親の `overflow: hidden / clip` や `z-index` の影響を受けません。
-- **画面端での自動反転**: `position-try-fallbacks: flip-block, flip-inline` により、画面端に近づくと自動で反対側へ折り返し、`.tooltip-body` 内の矢印（`::before`）も `@container anchored()` で上下反転します。
+- **画面端での自動反転**: `position-try-fallbacks: flip-block, flip-inline` により、画面端に近づくと自動で反対側へ折り返し、吹き出しの矢印（`::before`）も `@container anchored()` で上下・左右反転します。
 - **WAI-ARIA APG / WCAG 1.4.13（Hover or Focus Content）準拠**: トリガーのホバー・フォーカスで開き、ツールチップ上にカーソルを乗せても消えない（Hoverable）うえ、`Escape` キーでフォーカスを移動させずに閉じられます（Dismissible）。プレビューおよび `/demo` のキーボード／ホバー制御には参考用の軽量ヘルパー `public/js/wabi-apg.js`（`/js/wabi-apg.js`）を使用しており、Popover 非利用環境向けに CSS のみの `.tooltip-wrap` パターンも備えています。
 
 <WabiPreview
@@ -68,7 +49,9 @@ Wabi CSS v0.3.0 では、疑似要素に依存していた旧方式のツール�
   >
     Left
   </button>
-  <div id="tip-left" popover="manual" role="tooltip" class="tooltip-left">左側に表示</div>
+  <div id="tip-left" popover="manual" role="tooltip" class="tooltip-left">
+    <div class="tooltip-body">左側に表示</div>
+  </div>
 
   <button
     type="button"
@@ -78,7 +61,9 @@ Wabi CSS v0.3.0 では、疑似要素に依存していた旧方式のツール�
   >
     Right
   </button>
-  <div id="tip-right" popover="manual" role="tooltip" class="tooltip-right">右側に表示</div>
+  <div id="tip-right" popover="manual" role="tooltip" class="tooltip-right">
+    <div class="tooltip-body">右側に表示</div>
+  </div>
 </div>
   `}
 />
@@ -89,5 +74,7 @@ Wabi CSS v0.3.0 では、疑似要素に依存していた旧方式のツール�
 
 ## 主要 CSS 変数
 
-- `--loading-spinner-opacity`: スピナーの不透明度（既定値 `0.5`）
-- `--tooltip-background-color` / `--tooltip-color`: ツールチップの背景色・文字色
+| CSS 変数 | 説明 |
+| :--- | :--- |
+| `--tooltip-background-color` | ツールチップの背景色 |
+| `--tooltip-color` | ツールチップの文字色 |

@@ -1,0 +1,98 @@
+---
+title: メーター ([role="meter"])
+description: 適正範囲・しきい値・使用率などを安定した見た目で表現する WAI-ARIA APG 準拠の [role="meter"] コンポーネントを解説します。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+進行中のタスクではなく、ディスク使用量やバッテリー残量・評価スコアなど「既知の最小値〜最大値内での現在値」を示す場合は WAI-ARIA APG 準拠の **`[role="meter"]`** を使用します。（進捗率表現には [プログレスバー](/components/progress/) を使用してください）
+
+ネイティブ `<meter>` はブラウザの Shadow DOM 実装差によりトラック高さや丸みが崩れやすいため、Wabi CSS では `[role="meter"]` + `<span class="meter-bar"></span>` により全ブラウザで一貫した見た目を提供します。
+
+<WabiPreview
+  title="APG [role='meter'] のカラー・状態バリエーション"
+  html={`
+<div class="stack gap-2">
+  <div>
+    <p id="meter-primary-label" class="text-sm mb-1">既定・藍（リソース割り当て: 68%）</p>
+    <div
+      role="meter"
+      aria-labelledby="meter-primary-label"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="68"
+      aria-valuetext="68% 割り当て済み"
+      style="--meter-value: 68%;"
+    >
+      <span class="meter-bar"></span>
+    </div>
+  </div>
+
+  <div>
+    <p id="meter-ok-label" class="text-sm mb-1">ストレージ使用率（正常 / .koke: 35%）</p>
+    <div
+      role="meter"
+      aria-labelledby="meter-ok-label"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="35"
+      aria-valuetext="35% 使用中（正常）"
+      class="koke"
+      style="--meter-value: 35%;"
+    >
+      <span class="meter-bar"></span>
+    </div>
+  </div>
+
+  <div>
+    <p id="meter-warn-label" class="text-sm mb-1">メモリ使用率（注意 / .kuchiba: 75%）</p>
+    <div
+      role="meter"
+      aria-labelledby="meter-warn-label"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="75"
+      aria-valuetext="75% 使用中（注意）"
+      class="kuchiba"
+      style="--meter-value: 75%;"
+    >
+      <span class="meter-bar"></span>
+    </div>
+  </div>
+
+  <div>
+    <p id="meter-crit-label" class="text-sm mb-1">CPU 負荷（危険 / .akane: 92%）</p>
+    <div
+      role="meter"
+      aria-labelledby="meter-crit-label"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="92"
+      aria-valuetext="92%（高負荷）"
+      class="akane"
+      style="--meter-value: 92%;"
+    >
+      <span class="meter-bar"></span>
+    </div>
+  </div>
+</div>
+  `}
+/>
+
+## カラーバリエーションと `--meter-value`
+
+`[role="meter"]` 要素に `style="--meter-value: 68%;"` のようにパーセンテージを指定し、用途に応じて以下のクラスを付与します。
+
+| クラス | 和色エイリアス | 色トークン | 主な用途 |
+| :--- | :--- | :--- | :--- |
+| （無指定） | — | `--primary` | 基本（藍）・標準使用量 |
+| `.meter-info` | `.ruri` | `--info` | 案内・情報メーター |
+| `.meter-success` | `.koke` | `--success` | 正常・適正範囲 |
+| `.meter-warning` | `.kuchiba` | `--warning` | 注意・警告域 |
+| `.meter-danger` | `.akane` | `--danger` | 危険・上限超過域 |
+
+## 必須 ARIA 属性・アクセシビリティの要点
+
+- `role="meter"` に加えて、`aria-valuemin`（最小値）、`aria-valuemax`（最大値）、`aria-valuenow`（現在値）を必ず指定します。
+- `aria-labelledby`（または `aria-label`）で何の計測値かを明示し、単位や状態を含む場合は `aria-valuetext`（例: `"75% 使用中（注意）"`）を併用します。
+- トラック背景色は `--progress-background-color` に連動します。

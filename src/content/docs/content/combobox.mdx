@@ -1,0 +1,55 @@
+---
+title: コンボボックス (.combobox / datalist)
+description: 標準の <input list="..."> (datalist) と、WAI-ARIA APG 仕様の .combobox（キーボード操作・絞り込み対応）を解説します。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+標準の `<input list="...">` に加えて、文字入力による絞り込み・`ArrowDown` / `ArrowUp`・`Enter`・`Esc` キー操作まで WAI-ARIA APG 仕様で動作する `.combobox`（参考ヘルパー `/js/wabi-apg.js` 連携）を提供しています。
+
+<WabiPreview
+  title="コンボボックス（標準 datalist と APG 動作 .combobox）"
+  height="290px"
+  html={`
+<div class="auto-grid" style="--grid-min: 14rem;">
+  <div class="form-field">
+    <label for="pref-datalist">標準 datalist 例</label>
+    <input type="text" id="pref-datalist" list="pref-options" placeholder="都道府県を入力・選択" />
+    <datalist id="pref-options">
+      <option value="東京都"></option>
+      <option value="神奈川県"></option>
+      <option value="大阪府"></option>
+      <option value="京都府"></option>
+      <option value="福岡県"></option>
+    </datalist>
+  </div>
+
+  <div class="form-field">
+    <label for="pref-combo">APG コンボボックス（入力または ▼ で選択）</label>
+    <div class="combobox">
+      <div class="combobox-control">
+        <input
+          type="text"
+          id="pref-combo"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-controls="combo-list-demo"
+          placeholder="都道府県を入力または選択..."
+        />
+        <button type="button" class="combobox-toggle" aria-label="候補リストを開く" aria-controls="combo-list-demo"></button>
+      </div>
+      <ul id="combo-list-demo" role="listbox" aria-label="都道府県候補" class="combobox-listbox" hidden>
+        <li id="combo-opt-1" role="option" aria-selected="false">東京都</li>
+        <li id="combo-opt-2" role="option" aria-selected="false">神奈川県</li>
+        <li id="combo-opt-3" role="option" aria-selected="false">大阪府</li>
+        <li id="combo-opt-4" role="option" aria-selected="false">京都府</li>
+        <li id="combo-opt-5" role="option" aria-selected="false" aria-disabled="true">北海道（メンテナンス中）</li>
+        <li id="combo-opt-6" role="option" aria-selected="false">福岡県</li>
+        <li class="combobox-empty" hidden>該当する候補がありません</li>
+      </ul>
+    </div>
+  </div>
+</div>
+  `}
+/>

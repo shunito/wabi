@@ -1,0 +1,49 @@
+---
+title: コンテナクエリ (.cq)
+description: Container Queries（.cq + .card-adaptive）を使って親コンテナ幅に応じた適応型レイアウトを組む方法を解説します。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+`.cq`（`container-type: inline-size`）で親要素をコンテナコンテキストにすると、画面全体ではなく **親の幅（`@container (inline-size >= 34rem)`）** に応じてコンポーネントのレイアウトが変化します。
+
+下の例では、**広い領域に置かれたカード** は横並び（2カラム）、**狭い領域に置かれた同じカード** は縦積み（1カラム）として同時にレンダリングされます。
+
+<WabiPreview
+  title="Container Query による適応型カード（.cq + .card-adaptive）"
+  showViewportToggle={true}
+  extraCss={`
+    .thumb {
+      display: grid;
+      place-items: center;
+      min-height: 8rem;
+      border-radius: var(--border-radius);
+      background: var(--primary-focus);
+      color: var(--primary);
+      font-weight: 600;
+    }
+  `}
+  html={`
+<div class="grid" style="align-items: start;">
+  <div class="cq span-4 span-md-5 span-lg-10">
+    <article class="card card-adaptive">
+      <div class="thumb">Media</div>
+      <div class="stack">
+        <h3>広いコンテナ内のカード</h3>
+        <p>親幅が 34rem 以上のときはメディアと本文が自動で横並びになります。</p>
+      </div>
+    </article>
+  </div>
+
+  <div class="cq span-4 span-md-3 span-lg-6">
+    <article class="card card-adaptive">
+      <div class="thumb">Media</div>
+      <div class="stack">
+        <h3>狭いサイドバー内の同じカード</h3>
+        <p>親幅が 34rem 未満のため、同じ HTML クラスのまま縦積みを維持します。</p>
+      </div>
+    </article>
+  </div>
+</div>
+  `}
+/>

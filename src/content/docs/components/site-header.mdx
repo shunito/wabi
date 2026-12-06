@@ -1,0 +1,51 @@
+---
+title: サイトヘッダー (.site-header)
+description: ユーティリティバー、ブランドロゴ、メインナビ、言語切替を組み合わせた DADS 準拠サイトヘッダー（.site-header）を解説します。
+---
+
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
+`scss/components/_landmark.scss` の **`.site-header`** は、ユーティリティリンク・言語切替バー（`.site-header-utility`）と、ブランドロゴ・メインナビ・アクション群（`.site-header-main`）の 2 段構造を持つサイト共通ヘッダーです。
+
+<WabiPreview
+  title="サイトヘッダー（.site-header）"
+  noPadding={true}
+  html={`
+<header class="site-header">
+  <div class="container">
+    <div class="site-header-utility">
+      <ul class="utility-links">
+        <li><a href="#faq">よくあるご質問</a></li>
+        <li><a href="#contact">お問い合わせ</a></li>
+      </ul>
+      <div class="lang-selector">
+        <button type="button" class="lang-selector-trigger with-icon" popovertarget="header-lang">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2S2 6.477 2 12s4.477 10 10 10" />
+            <path d="m2.5 12.5l5.5 2L7 18l1 3m9-.5l-.5-2.5l-2.5-1v-3.5l3-1l4.5.5M19 5.5L18.5 7l-3.5.5v3l2.5-1h2l2 1m-19 0l2.5-2L7.5 8l2-3l-1-2" />
+          </svg>
+          <span>Language</span>
+        </button>
+        <div id="header-lang" popover class="popover-menu">
+          <ul>
+            <li><a href="#ja" lang="ja" aria-current="true">日本語</a></li>
+            <li><a href="#en" lang="en">English</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="site-header-main">
+      <a href="#top" class="site-brand">Wabi Portal</a>
+      <nav aria-label="メインメニュー">
+        <ul>
+          <li><a href="#service">サービス案内</a></li>
+          <li><a href="#procedures">手続き一覧</a></li>
+          <li><a href="#news">お知らせ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+  `}
+/>

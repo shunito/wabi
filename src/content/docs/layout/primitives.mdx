@@ -1,13 +1,11 @@
 ---
-title: プリミティブとコンテナクエリ
-description: Every Layout 思想に基づく .stack、.cluster、.switcher、および Container Queries（.cq / .card-adaptive）の使い方を解説します。
+title: プリミティブ (.stack / .cluster / .switcher)
+description: Every Layout 思想に基づく .stack、.cluster、.switcher の使い方を解説します。
 ---
 
 import WabiPreview from '../../../components/docs/WabiPreview.astro';
 
-`scss/layout/_primitives.scss` は、グリッドを組むほどでもない 1 次元の並びや、親要素の幅だけで自動変形するコンポーネントレイアウトを簡潔に書けるプリミティブ群を提供します。
-
-## 1. `.stack` / `.cluster` / `.switcher`
+`scss/layout/_primitives.scss` は、グリッドを組むほどでもない 1 次元の並びを簡潔に書けるプリミティブ群を提供します。（親要素の幅に応じて変形する `.cq` は [コンテナクエリ](/layout/container-queries/) を参照してください）
 
 - **`.stack`**: 縦方向の要素間隔を `--stack-gap` で統一し、子要素の上下マージンをリセットします。
 - **`.cluster`**: タグ一覧やアクションボタン群などを横並びにし、幅が足りなければ自然に折り返します（対応ブラウザでは `flex-wrap: balance` も適用）。
@@ -42,51 +40,6 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
   <div class="switcher" style="--switcher-threshold: 30rem;">
     <div class="panel">Switcher Panel A（30rem 未満で縦積みに変化）</div>
     <div class="panel">Switcher Panel B</div>
-  </div>
-</div>
-  `}
-/>
-
-## 2. Container Queries（`.cq` + `.card-adaptive`）
-
-`.cq`（`container-type: inline-size`）で親要素をコンテナコンテキストにすると、画面全体ではなく **親の幅（`@container (inline-size >= 34rem)`）** に応じてコンポーネントのレイアウトが変化します。
-
-下の例では、**広い領域に置かれたカード** は横並び（2カラム）、**狭い領域に置かれた同じカード** は縦積み（1カラム）として同時にレンダリングされます。
-
-<WabiPreview
-  title="Container Query による適応型カード（.cq + .card-adaptive）"
-  showViewportToggle={true}
-  extraCss={`
-    .thumb {
-      display: grid;
-      place-items: center;
-      min-height: 8rem;
-      border-radius: var(--border-radius);
-      background: var(--primary-focus);
-      color: var(--primary);
-      font-weight: 600;
-    }
-  `}
-  html={`
-<div class="grid" style="align-items: start;">
-  <div class="cq span-4 span-md-5 span-lg-10">
-    <article class="card card-adaptive">
-      <div class="thumb">Media</div>
-      <div class="stack">
-        <h3>広いコンテナ内のカード</h3>
-        <p>親幅が 34rem 以上のときはメディアと本文が自動で横並びになります。</p>
-      </div>
-    </article>
-  </div>
-
-  <div class="cq span-4 span-md-3 span-lg-6">
-    <article class="card card-adaptive">
-      <div class="thumb">Media</div>
-      <div class="stack">
-        <h3>狭いサイドバー内の同じカード</h3>
-        <p>親幅が 34rem 未満のため、同じ HTML クラスのまま縦積みを維持します。</p>
-      </div>
-    </article>
   </div>
 </div>
   `}

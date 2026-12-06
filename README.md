@@ -1,17 +1,90 @@
-# Wabi CSS
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./src/assets/wabi-logo-dark.svg" />
+    <img src="./src/assets/wabi-logo-light.svg" alt="Wabi CSS" width="56" height="56" />
+  </picture>
+</p>
 
-CSS Cascade Layers（`@layer`）、OKLCH + `light-dark()` カラー、ゼロ依存の 16 分割モダン CSS レイアウト、および DADS 準拠コンポーネント＆最新ブラウザ API を基盤にしたセマンティック・軽量 CSS フレームワークです（**v0.3.0**）。
+<h1 align="center">Wabi CSS</h1>
 
-- **ゼロ依存＆軽量**: 外部 CSS フレームワーク（Bootstrap 等）に依存せず、CSS 標準機能のみで構築されています。
-- **OKLCH & `light-dark()`**: 知覚的に均一な OKLCH パレットと `light-dark()` / `color-mix(in oklch, ...)` により、`prefers-color-scheme` と `data-theme="light" | "dark"` に自動対応します。
-- **@layer 7 層構造**: `foundation`, `layout`, `a11y`, `i18n`, `contents`, `component`, `utilities` の明確な優先順位により、別サイトのスタイルと競合せず安全に上書きできます。
-- **モダン 16 分割レイアウトシステム**: 段階スケール（`4 → 8 → 16`）の `.grid`、Intrinsic な `.auto-grid`、`.subgrid-rows`/`.subgrid-cols`、Named-line フルブリード `.content-grid`、`.stack`/`.cluster`/`.switcher`/`.cq` プリミティブを同梱しています。
-- **最新ブラウザ API ＆ DADS 準拠 UI**: Popover + Anchor Positioning ツールチップ、`commandfor` モーダル／ドロワー、`@starting-style` アニメーション、`::details-content` アコーディオン／ディスクロージャー、`field-sizing: content`、バナー・チップ・ページネーション・ステッパー・タブ・リソースリストを備えています。
-- **デザインシステムドキュメント**: Astro + Starlight によるインタラクティブなライブプレビュー付きドキュメントを同梱しています。
+<p align="center">
+  侘び寂びの静けさと、最新 Web 標準をひとつの CSS に。<br />
+  CSS Cascade Layers（<code>@layer</code>）・OKLCH 和色パレット・ゼロ依存モダンレイアウト・DADS 準拠 UI を備えたセマンティック CSS フレームワーク
+</p>
 
-## 別サイトへの導入
+<p align="center">
+  <strong>v0.3.0</strong> · <strong>MIT License</strong> · <strong>ランタイム依存ゼロ</strong> · <code>dist/wabi.min.css</code> 約 21 KB (gzip)
+</p>
 
-### 1. npm / ローカルパス / GitHub から導入
+---
+
+## 主な特徴
+
+- **侘び寂び OKLCH カラー & `light-dark()`**
+  知覚均等な OKLCH カラースケールと `light-dark()` / `color-mix(in oklch, ...)` を全面採用。`prefers-color-scheme` と `data-theme="light" | "dark"` に自動追従し、6 つのセマンティックカラーに和色名（**墨・藍・瑠璃・苔・朽葉・茜**）を定義しています。
+- **`@layer` 7 層構造による安全なカスケード**
+  `foundation → layout → a11y → i18n → contents → component → utilities` の明確なレイヤー順により、詳細度（Specificity）の衝突なく別サイトの CSS から上書きできます。
+- **公式アイコンセット Iconoir（1.5px / MIT）**
+  日本語タイポグラフィの余白と調和する `1.5px` ラインの [Iconoir](https://iconoir.com/) を公式採用。内蔵 UI アイコン（`--icon-*` / `--banner-icon`）の統一に加え、`.icon` / `.with-icon` ユーティリティを提供します（ランタイム依存なし）。
+- **ゼロ依存 16 分割モダン CSS レイアウト**
+  外部グリッドライブラリを排し、段階スケール（`4 → 8 → 16`）の `.grid` / `.grid-16`、Intrinsic な `.auto-grid`、`.subgrid-rows` / `.subgrid-cols`、Named-line フルブリード `.content-grid`、Container Queries 対応 `.cq` / `.card-adaptive`、Stack / Cluster / Switcher プリミティブを収録しています。
+- **Zero-JS 優先の最新ブラウザ API & DADS 準拠コンポーネント**
+  Popover API + CSS Anchor Positioning ツールチップ、`commandfor` / `closedby="any"` モーダル＆ドロワー、`@starting-style` トランジション、`::details-content` アコーディオン／ディスクロージャー、`field-sizing: content`、`:user-invalid` に加え、デジタル庁デザインシステム（DADS）研究に基づくバナー・チップ（6 色 × 4 表現）・ページネーション・ステッパー・タブ・リソースリストを同梱しています。
+- **アクセシビリティ（a11y）と日本語最適化（i18n）**
+  DADS 準拠の高コントラスト二重 `:focus-visible` リング、`prefers-reduced-motion` の尊重、RTL 対応、および `[lang="ja"]` / `[lang="en"]` に応じた行間・余白・見出しバランス調整を標準装備しています。
+
+---
+
+## 和色セマンティックパレット
+
+標準のセマンティック名と「侘び寂び」の和色トークン（`--color-*`）の両方を利用できます。チップなどのコンポーネントでは標準クラス名・和色クラス名のどちらでも指定可能です。
+
+| セマンティック役割 | 和色名 | 和色トークン / クラス | 標準トークン / クラス | 色相（OKLCH） |
+| :--- | :--- | :--- | :--- | :--- |
+| Neutral | **墨** (`sumi`) | `--color-sumi` / `.sumi` | `--muted-color`, `--contrast` | `240deg` |
+| Primary | **藍** (`ai`) | `--color-ai` / `.ai` | `--primary` / `.primary` | `215deg` |
+| Info | **瑠璃** (`ruri`) | `--color-ruri` / `.ruri` | `--info` / `.info` | `245deg` |
+| Success | **苔** (`koke`) | `--color-koke` / `.koke` | `--success` / `.success` | `150deg` |
+| Warning | **朽葉** (`kuchiba`) | `--color-kuchiba` / `.kuchiba` | `--warning` / `.warning` | `80deg` |
+| Danger | **茜** (`akane`) | `--color-akane` / `.akane` | `--danger` / `.danger` | `25deg` |
+
+---
+
+## クイックスタート・別サイトへの導入
+
+### 1. ビルド済み CSS を直接読み込む
+
+`npm run build:css` で生成される `dist/wabi.min.css`（または `dist/wabi.css`）をコピーして読み込みます。
+
+```html
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="stylesheet" href="./wabi.min.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>こんにちは、Wabi CSS</h1>
+      <div class="banner banner-info" role="status">
+        <p class="banner-title">お知らせ</p>
+        <p class="banner-body">セマンティック HTML と OKLCH 和色パレットで静謐な UI を構築できます。</p>
+      </div>
+      <div class="cluster">
+        <span class="chip ai">藍 (Primary)</span>
+        <span class="chip ruri">瑠璃 (Info)</span>
+        <span class="chip koke">苔 (Success)</span>
+        <span class="chip kuchiba">朽葉 (Warning)</span>
+        <span class="chip akane">茜 (Danger)</span>
+      </div>
+    </main>
+  </body>
+</html>
+```
+
+### 2. npm（ローカルパス / GitHub）経由で導入
 
 ```json
 {
@@ -29,7 +102,7 @@ import 'wabi-css';
 import 'wabi-css/css';
 ```
 
-SCSS ソースを取り込んで変数をカスタマイズする場合：
+### 3. SCSS ソースを取り込んでカスタマイズ
 
 ```scss
 @use "wabi-css/scss/theme/colors" with (
@@ -38,9 +111,9 @@ SCSS ソースを取り込んで変数をカスタマイズする場合：
 @use "wabi-css/scss/wabi";
 ```
 
-### 2. ビルド済み CSS ファイルを直接コピー
+任意のライト/ダーク手動切替 UI を使う場合のみ、軽量スクリプト [`public/js/minimal-theme-switcher.js`](./public/js/minimal-theme-switcher.js)（`wabiPreferredColorScheme` キーで管理、`Auto` 時は `localStorage` を削除して OS 設定にリアルタイム追従）を読み込めます。
 
-`npm run build:css` で生成される `dist/wabi.min.css`（または `dist/wabi.css`）を対象サイトに配置し、`<link rel="stylesheet">` で読み込みます。
+---
 
 ## コマンド一覧
 
@@ -53,17 +126,49 @@ SCSS ソースを取り込んで変数をカスタマイズする場合：
 | `npm run lint` | Stylelint（`scss/**/*.scss`）と ESLint を実行 |
 | `npm run lint:astro` | `.astro` ファイルに Markuplint を実行 |
 
+---
+
 ## ディレクトリ構成
 
 ```text
 wabi/
-├── scss/                 # Wabi CSS フレームワーク本体（SCSS ソース）
+├── scss/
+│   ├── theme/            # OKLCH 和色パレット・light-dark() トークン・Iconoir 内蔵アイコン
+│   ├── foundation/       # sanitize.css ベースの正規化・document/forms 初期化
+│   ├── layout/           # コンテナ・16分割グリッド・Subgrid・プリミティブ
+│   ├── content/          # タイポグラフィ・ボタン・フォーム・テーブル・コード
+│   ├── components/       # カード・バナー・チップ・ドロワー・モーダル・タブ・ステッパー等
+│   └── utilities/        # .icon / .with-icon・ローディング・Popover ツールチップ
 ├── dist/                 # 配布用ビルド済み CSS（wabi.css / wabi.min.css）
-├── public/               # 静的アセット・任意テーマ切替 JS（minimal-theme-switcher.js）
+├── public/               # ファビコン・配布同期アセット・任意テーマ切替 JS
 ├── src/
-│   ├── content/docs/     # Astro Starlight デザインシステムドキュメント（MDX）
-│   ├── components/docs/  # WabiPreview / ColorSwatch 等ドキュメント用コンポーネント
+│   ├── assets/           # Wabi 公式ロゴ SVG（ライト／ダーク）
+│   ├── content/docs/     # Astro + Starlight デザインシステムドキュメント（MDX）
+│   ├── components/       # ドキュメント用プレビュー（WabiPreview 等）・デモ用部品
 │   ├── pages/demo.astro  # 全要素一覧フルデモページ（/demo）
 │   └── styles/           # Starlight カスタムテーマ
-└── docs-dist/            # ドキュメントサイトビルド出力先
+└── docs-dist/            # ドキュメントサイト本番ビルド出力先
 ```
+
+---
+
+## 謝辞（Acknowledgments）
+
+Wabi CSS は、優れた先達プロジェクトとオープンな設計思想に支えられて作られています。
+
+- **[Pico.css](https://picocss.com/)**
+  Wabi CSS の出発点であり、セマンティック HTML ファーストの設計哲学と最小限かつ誠実な変数構成の着想元です。Pico.css はすでにメンテナンスを終了していますが、マークアップ本来の美しさを大切にする同プロジェクトの功績に深く感謝と敬意を表します。Wabi CSS はその精神を受け継ぎつつ、`@layer`・OKLCH 和色パレット・最新ブラウザ API・ゼロ依存 16 分割グリッド・日本語タイポグラフィ最適化へと独自に発展させています。
+- **[デジタル庁デザインシステム（DADS）](https://design.digital.go.jp/dads/)**
+  バナー、チップ、ステッパー、ドロワー、エラーサマリー、高コントラストな二重フォーカスリングなどのアクセシビリティおよび UI パターン設計で多くの知見を参照しています。
+- **[Iconoir](https://iconoir.com/)**
+  Wabi CSS の公式アイコンセットとして採用しています（MIT License）。
+- **[sanitize.css](https://csstools.github.io/sanitize.css/)**
+  モダンなブラウザ差異吸収とフォーム・モーション配慮のベースとして活用しています。
+- **[Astro](https://astro.build/) & [Starlight](https://starlight.astro.build/)**
+  インタラクティブなライブプレビュー付きデザインシステムドキュメントの構築に使用しています。
+
+---
+
+## ライセンス
+
+[MIT License](./LICENSE) © 2023 Shunsuke Ito

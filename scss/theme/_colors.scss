@@ -1,4 +1,4 @@
-// Neutral (Grey) — OKLCH perceptual scale
+// Neutral / Grey — 墨 (Sumi) — OKLCH perceptual scale
 $grey-hue: 240deg !default;
 $grey-50: oklch(97% 0.006 $grey-hue) !default;
 $grey-100: oklch(93% 0.008 $grey-hue) !default;
@@ -12,7 +12,7 @@ $grey-800: oklch(26% 0.014 $grey-hue) !default;
 $grey-900: oklch(19% 0.012 $grey-hue) !default;
 $grey-950: oklch(14% 0.01 $grey-hue) !default;
 
-// Primary (Blue-Teal)
+// Primary — 藍 (Ai)
 $primary-hue: 215deg !default;
 $primary-50: oklch(96% 0.025 $primary-hue) !default;
 $primary-100: oklch(91% 0.045 $primary-hue) !default;
@@ -28,9 +28,9 @@ $primary-950: oklch(18% 0.05 $primary-hue) !default;
 
 // Black & White
 $black: oklch(14% 0.01 $grey-hue) !default;
-$white: oklch(100% 0 0deg) !default;
+$white: oklch(100% 0 none) !default;
 
-// Info (Blue)
+// Info — 瑠璃 (Ruri)
 $info-hue: 245deg !default;
 $info-50: oklch(96% 0.025 $info-hue) !default;
 $info-100: oklch(91% 0.05 $info-hue) !default;
@@ -41,7 +41,7 @@ $info-700: oklch(43% 0.14 $info-hue) !default;
 $info-800: oklch(34% 0.11 $info-hue) !default;
 $info-900: oklch(25% 0.08 $info-hue) !default;
 
-// Success (Green)
+// Success — 苔 (Koke)
 $green-hue: 150deg !default;
 $green-50: oklch(96% 0.03 $green-hue) !default;
 $green-100: oklch(91% 0.06 $green-hue) !default;
@@ -54,7 +54,7 @@ $green-700: oklch(43% 0.12 $green-hue) !default;
 $green-800: oklch(35% 0.095 $green-hue) !default;
 $green-900: oklch(26% 0.07 $green-hue) !default;
 
-// Warning (Amber)
+// Warning — 朽葉 (Kuchiba)
 $amber-hue: 80deg !default;
 $amber-50: oklch(97% 0.035 $amber-hue) !default;
 $amber-100: oklch(93% 0.075 $amber-hue) !default;
@@ -67,7 +67,7 @@ $amber-700: oklch(54% 0.13 $amber-hue) !default;
 $amber-800: oklch(44% 0.105 $amber-hue) !default;
 $amber-900: oklch(34% 0.08 $amber-hue) !default;
 
-// Danger / Error (Red)
+// Danger / Error — 茜 (Akane)
 $red-hue: 25deg !default;
 $red-50: oklch(96% 0.025 $red-hue) !default;
 $red-100: oklch(91% 0.055 $red-hue) !default;

@@ -51,10 +51,10 @@
     --box-shadow: var(--button-box-shadow, 0 0 0 rgb(0 0 0 / 0%));
 
     padding: var(--form-element-spacing-vertical)
-      var(--form-element-spacing-horizontal);
+      calc(var(--form-element-spacing-horizontal) * 1.15);
     font-size: 1rem;
     font-weight: var(--font-weight);
-    line-height: var(--line-height);
+    line-height: 1.4;
     color: var(--color);
     text-align: center;
     cursor: pointer;
@@ -196,20 +196,20 @@
 
   // Size variants
   .btn-xs {
-    padding: calc(var(--form-element-spacing-vertical) * 0.4)
+    padding: calc(var(--form-element-spacing-vertical) * 0.45)
       calc(var(--form-element-spacing-horizontal) * 0.75);
     font-size: 0.75rem;
   }
 
   .btn-sm {
     padding: calc(var(--form-element-spacing-vertical) * 0.65)
-      var(--form-element-spacing-horizontal);
+      calc(var(--form-element-spacing-horizontal) * 0.9);
     font-size: 0.875rem;
   }
 
   .btn-lg {
-    padding: calc(var(--form-element-spacing-vertical) * 1.4)
-      calc(var(--form-element-spacing-horizontal) * 1.8);
+    padding: calc(var(--form-element-spacing-vertical) * 1.3)
+      calc(var(--form-element-spacing-horizontal) * 1.5);
     font-size: 1.125rem;
   }
 
@@ -310,7 +310,7 @@
     align-items: center;
     justify-content: center;
     inline-size: auto;
-    padding: 0.45rem 0.75rem;
+    padding: 0.45rem 1rem;
   }
 
   .scroll-top-btn {

@@ -26,7 +26,7 @@
       justify-content: center;
       min-inline-size: 2.5rem;
       min-block-size: 2.5rem;
-      padding: 0.25rem 0.65rem;
+      padding: 0.35rem 0.875rem;
       margin: 0;
       font-weight: var(--font-weight);
       line-height: 1;
@@ -37,7 +37,7 @@
 
     a,
     button {
-      color: var(--color);
+      color: var(--sumi-text);
       background-color: transparent;
 
       &:hover,

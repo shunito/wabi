@@ -23,9 +23,10 @@
       gap: 0.4rem;
       align-items: center;
       inline-size: auto;
-      padding: 0.6rem 1rem;
+      padding: 0.55rem 1.25rem;
       margin: 0;
       font-weight: var(--font-weight);
+      line-height: 1.4;
       color: var(--muted-color);
       white-space: nowrap;
       cursor: pointer;
@@ -35,7 +36,7 @@
       border-radius: var(--border-radius) var(--border-radius) 0 0;
 
       &:hover {
-        color: var(--color);
+        color: var(--sumi-text);
         background-color: var(--surface-subtle);
       }
 
@@ -58,6 +59,7 @@
       }
 
       [role="tab"] {
+        padding: 0.45rem 1.125rem;
         border: var(--border-width) solid transparent;
         border-radius: 9999px;
 

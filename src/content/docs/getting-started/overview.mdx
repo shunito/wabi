@@ -1,31 +1,42 @@
 ---
 title: 設計思想と概要
-description: Wabi CSS の設計方針、ベースとなるライブラリ、および他サイトへ応用する際の基本概念を解説します。
+description: Wabi CSS の設計方針、v0.3.0 のベース技術スタック、および原点となったプロジェクトへの謝辞を解説します。
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-**Wabi CSS** は、標準的なセマンティック HTML をそのまま美しく整えつつ、プロジェクト固有のデザインやレイアウト要件へ柔軟に適応させるために設計された **レイヤーベース CSS フレームワーク** です。
+**Wabi CSS** は、標準的なセマンティック HTML をそのまま美しく整えつつ、日本語 Web サイトやモダンな Web アプリケーションへ無理なく組み込める **「侘び寂び」の思想を備えたレイヤーベース CSS フレームワーク** です。
 
 ## 設計の柱
 
 1. **CSS Cascade Layers（`@layer`）の全面採用**
-   スタイルの優先順位をセレクタの詳細度（Specificity）ではなく、レイヤーの宣言順で制御します。別サイトに組み込む際、独自のスタイルシートが Wabi の既定スタイルに負けるストレスを解消します。
-2. **セマンティック HTML + 最小限のコンポーネントクラス**
-   基本のタイポグラフィやフォームは HTML 要素に対してスタイルを当て、Card（`article.card`）・Accordion（`details.accordion`）・Dropdown（`details.dropdown`）・Switch（`.switch`）など意図を明確にしたい要素だけ軽量なクラスを付与します。
-3. **CSS カスタムプロパティによるテーマとトークン**
-   色・余白・角丸・フォントサイズ・ブレークポイントは `:root` の CSS 変数で管理されており、Sass を再コンパイルしなくても実行時にテーマやブランドカラーを切り替えられます。
-4. **アクセシビリティ（a11y）と国際化（i18n）の標準装備**
-   `sanitize.css` ベースの初期化、`prefers-reduced-motion` の尊重、`[aria-invalid]`・`[aria-busy]`・`[dir="rtl"]`・`[lang="ja"]` / `[lang="en"]` のタイポグラフィ最適化を組み込んでいます。
+   スタイルの優先順位をセレクタの詳細度（Specificity）ではなく、`foundation → layout → a11y → i18n → contents → component → utilities` の 7 層で制御します。別サイトに組み込む際、独自のスタイルシートがフレームワークに負ける衝突を防ぎます。
+2. **OKLCH + `light-dark()` と和色セマンティックパレット**
+   知覚均等色空間 OKLCH と CSS 標準 `light-dark()` を採用し、ライト／ダークの自動追従と一貫したコントラストを実現。6 つのセマンティックカラーには和色名（**墨・藍・瑠璃・苔・朽葉・茜**）を定義しています。
+3. **Zero-JS 優先・最新ブラウザ API と Iconoir 公式アイコン**
+   Popover + Anchor Positioning ツールチップ、`commandfor` モーダル／ドロワー、`::details-content` アコーディオン、`field-sizing: content` など CSS・HTML ネイティブ API を優先し、アイコンは日本語と調和する `1.5px` ラインの [Iconoir](https://iconoir.com/) を公式統一しています。
+4. **アクセシビリティ（a11y）と日本語・国際化（i18n）の標準装備**
+   DADS（デジタル庁デザインシステム）研究に基づく高コントラスト二重 `:focus-visible` リング、`prefers-reduced-motion` の尊重、`[lang="ja"]` / `[lang="en"]` / `[dir="rtl"]` の最適化を組み込んでいます。
 
 ## ベース技術スタック
 
 | 要素 | 採用技術 / 参考元 | 役割 |
 | :--- | :--- | :--- |
-| CSS リセット基盤 | `sanitize.css` v13（同梱） | ブラウザ間の差異吸収・`forms.css`・`assets.css`・`reduce-motion.css` |
-| スタイル体系 | Pico.css 思想ベース + 独自拡張 | セマンティック HTML 要素の既定スタイルと変数設計 |
-| グリッド・レイアウト | 独自モダン CSS レイアウト（依存ゼロ） | `4 → 8 → 16` 分割 CSS Grid、`.auto-grid`、Subgrid、Container Queries、Stack/Cluster/Switcher、Named-line コンテナ |
+| CSS リセット基盤 | `sanitize.css`（同梱） | ブラウザ間の差異吸収・`forms.css`・`assets.css`・`reduce-motion.css` |
+| カラー & テーマ | OKLCH + `light-dark()` + 和色トークン | 墨 / 藍 / 瑠璃 / 苔 / 朽葉 / 茜のライト・ダーク自動対応 |
+| 公式アイコン | Iconoir（`1.5px` / MIT） | 内蔵 UI アイコン統一・`.icon` / `.with-icon` ユーティリティ |
+| グリッド・レイアウト | 独自モダン CSS レイアウト（依存ゼロ） | `4 → 8 → 16` 分割 CSS Grid、`.auto-grid`、Subgrid、Container Queries、Stack / Cluster / Switcher、`.content-grid` |
+| UI コンポーネント | DADS 研究 + 最新 HTML/CSS API | バナー、6 色 × 4 表現チップ、モーダル、ドロワー、タブ、ページネーション、ステッパー、Popover ツールチップ |
 | ドキュメント | Astro + Starlight | ライブプレビュー付きデザインシステム解説 |
+
+## 謝辞（Acknowledgments）
+
+Wabi CSS は以下のオープンソースプロジェクトおよびデザインシステムの知見に支えられています。
+
+- **[Pico.css](https://picocss.com/)**: Wabi CSS の設計初期において、セマンティック HTML ファーストの哲学と簡潔なカスタムプロパティ体系の着想を与えてくれた原点です。メンテナンスを終了した現在も、その誠実な設計思想に深い敬意と感謝を表します。
+- **[デジタル庁デザインシステム（DADS）](https://design.digital.go.jp/dads/)**: 通知バナー・チップ・ステッパー・フォームバリデーション・フォーカス視認性など公共品質の UI パターンを参照しています。
+- **[Iconoir](https://iconoir.com/)**: 公式アイコンセット（MIT License）として採用しています。
+- **[sanitize.css](https://csstools.github.io/sanitize.css/)**・**[Astro](https://astro.build/)**・**[Starlight](https://starlight.astro.build/)**: CSS 正規化基盤およびドキュメントサイト構築に活用しています。
 
 <Aside type="tip">
   すべてのコンポーネントとフォーム要素を一画面で俯瞰したい場合は、[フルデモページ](/demo/) もあわせて確認できます。

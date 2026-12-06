@@ -18,11 +18,14 @@
     --muted-color: light-dark(#{$grey-700}, #{$grey-200});
     --muted-border-color: light-dark(#{$grey-100}, #{$grey-800});
 
-    // Primary colors
+    // Primary colors — 藍 (Ai)
     --primary: light-dark(#{$primary-700}, #{$primary-200});
     --primary-hover: light-dark(#{$primary-900}, #{$primary-300});
     --primary-focus: color-mix(in oklch, var(--primary) 22%, transparent);
     --primary-inverse: light-dark(#{$white}, #{$primary-950});
+    --primary-subtle: color-mix(in oklch, var(--primary) 11%, transparent);
+    --primary-border: color-mix(in oklch, var(--primary) 26%, transparent);
+    --primary-text: light-dark(#{$primary-900}, #{$primary-100});
 
     // Secondary colors
     --secondary: light-dark(#{$grey-600}, #{$grey-200});
@@ -38,26 +41,40 @@
 
     // Semantic feedback tokens (Quiet & modern OKLCH)
     --info: light-dark(#{$info-700}, #{$info-200});
-    --info-subtle: color-mix(in oklch, var(--info) 8%, var(--background-color));
+    --info-inverse: light-dark(#{$white}, #{$info-900});
+    --info-subtle: color-mix(in oklch, var(--info) 11%, transparent);
     --info-border: color-mix(in oklch, var(--info) 26%, transparent);
     --info-text: light-dark(#{$info-900}, #{$info-100});
     --success: light-dark(#{$green-700}, #{$green-300});
-    --success-subtle: color-mix(in oklch, var(--success) 8%, var(--background-color));
+    --success-inverse: light-dark(#{$white}, #{$green-900});
+    --success-subtle: color-mix(in oklch, var(--success) 11%, transparent);
     --success-border: color-mix(in oklch, var(--success) 26%, transparent);
     --success-text: light-dark(#{$green-900}, #{$green-100});
     --warning: light-dark(#{$amber-700}, #{$amber-300});
-    --warning-subtle: color-mix(in oklch, var(--warning) 9%, var(--background-color));
+    --warning-inverse: light-dark(#{$white}, #{$amber-900});
+    --warning-subtle: color-mix(in oklch, var(--warning) 13%, transparent);
     --warning-border: color-mix(in oklch, var(--warning) 30%, transparent);
     --warning-text: light-dark(#{$amber-900}, #{$amber-100});
     --danger: light-dark(#{$red-700}, #{$red-300});
     --danger-hover: light-dark(#{$red-800}, #{$red-200});
     --danger-inverse: light-dark(#{$white}, #{$red-900});
-    --danger-subtle: color-mix(in oklch, var(--danger) 7%, var(--background-color));
+    --danger-subtle: color-mix(in oklch, var(--danger) 10%, transparent);
     --danger-border: color-mix(in oklch, var(--danger) 28%, transparent);
     --danger-text: light-dark(#{$red-900}, #{$red-100});
-    --emergency-bg: color-mix(in oklch, var(--danger) 6%, var(--surface-elevated));
+    --emergency-bg: color-mix(in srgb, var(--danger) 6%, var(--surface-elevated));
     --emergency-border: color-mix(in oklch, var(--danger) 55%, transparent);
     --emergency-text: var(--color);
+
+    // Traditional Japanese color aliases (Wabi-Sabi palette)
+    --sumi-subtle: var(--surface-subtle);
+    --sumi-border: light-dark(#{$grey-300}, #{$grey-700});
+    --sumi-text: light-dark(#{$grey-900}, #{$grey-50});
+    --color-sumi: var(--muted-color);
+    --color-ai: var(--primary);
+    --color-ruri: var(--info);
+    --color-koke: var(--success);
+    --color-kuchiba: var(--warning);
+    --color-akane: var(--danger);
 
     // Focus ring (DADS high-contrast double ring)
     --focus-ring-outer: light-dark(#{$grey-950}, #{$white});

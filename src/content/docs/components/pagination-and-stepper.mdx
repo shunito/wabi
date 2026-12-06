@@ -14,7 +14,7 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
   html={`
 <nav class="pagination" aria-label="ページナビゲーション">
   <ul>
-    <li><a href="#prev" aria-disabled="true" aria-label="前のページ">‹ 前へ</a></li>
+    <li><a href="#prev" class="with-icon" aria-disabled="true" aria-label="前のページ"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6l-6 6l6 6" /></svg><span>前へ</span></a></li>
     <li><a href="#p1">1</a></li>
     <li><span class="ellipsis" aria-hidden="true">…</span></li>
     <li><a href="#p4">4</a></li>
@@ -22,7 +22,7 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
     <li><a href="#p6">6</a></li>
     <li><span class="ellipsis" aria-hidden="true">…</span></li>
     <li><a href="#p12">12</a></li>
-    <li><a href="#next" aria-label="次のページ">次へ ›</a></li>
+    <li><a href="#next" class="with-icon" aria-label="次のページ"><span>次へ</span><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6l6 6l-6 6" /></svg></a></li>
   </ul>
 </nav>
   `}

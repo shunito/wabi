@@ -16,24 +16,28 @@
     @if map.get($breakpoints, "sm") {
       @media (min-width: map.get($breakpoints, "sm")) {
         --block-spacing-vertical: calc(var(--spacing) * 1.5);
+        --block-spacing-horizontal: calc(var(--spacing) * 2.5);
       }
     }
 
     @if map.get($breakpoints, "md") {
       @media (min-width: map.get($breakpoints, "md")) {
         --block-spacing-vertical: calc(var(--spacing) * 1.8);
+        --block-spacing-horizontal: calc(var(--spacing) * 3);
       }
     }
 
     @if map.get($breakpoints, "lg") {
       @media (min-width: map.get($breakpoints, "lg")) {
         --block-spacing-vertical: calc(var(--spacing) * 2);
+        --block-spacing-horizontal: calc(var(--spacing) * 3.5);
       }
     }
 
     @if map.get($breakpoints, "xl") {
       @media (min-width: map.get($breakpoints, "xl")) {
         --block-spacing-vertical: calc(var(--spacing) * 2.4);
+        --block-spacing-horizontal: calc(var(--spacing) * 4);
       }
     }
   }
@@ -42,7 +46,7 @@
   .container-fluid {
     width: 100%;
     max-width: 100%;
-    padding-inline: var(--spacing);
+    padding-inline: var(--block-spacing-horizontal);
     margin-inline: auto;
   }
 

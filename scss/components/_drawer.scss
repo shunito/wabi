@@ -55,16 +55,36 @@
     }
 
     .close {
-      inline-size: 1.5rem;
-      block-size: 1.5rem;
+      display: inline-flex;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      inline-size: 2rem;
+      block-size: 2rem;
       padding: 0;
       margin: 0;
       background-color: transparent;
       background-image: var(--icon-close);
       background-repeat: no-repeat;
       background-position: center;
-      background-size: 1rem;
+      background-size: 1.125rem;
       border: 0;
+      border-radius: var(--border-radius);
+      box-shadow: none;
+      opacity: 0.7;
+
+      &:active,
+      &:focus {
+        background-color: transparent;
+        border: 0;
+        box-shadow: none;
+      }
+
+      &:hover,
+      &:focus-visible {
+        background-color: color-mix(in oklch, var(--color-sumi) 12%, transparent);
+        opacity: 1;
+      }
     }
   }
 

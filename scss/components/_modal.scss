@@ -28,7 +28,7 @@
       padding: var(--block-spacing-vertical) var(--block-spacing-horizontal);
       overflow: auto;
       background: var(--card-background-color);
-      border-radius: var(--border-radius);
+      border-radius: calc(var(--border-radius) * 2);
       box-shadow: var(--card-box-shadow);
 
       @if map.get($breakpoints, "sm") {
@@ -43,39 +43,6 @@
         }
       }
 
-      > header,
-      > footer {
-        padding: calc(var(--block-spacing-vertical) * 0.5) var(--block-spacing-horizontal);
-        margin-inline: calc(var(--block-spacing-horizontal) * -1);
-        background-color: var(--card-sectionning-background-color);
-      }
-
-      > header {
-        .close {
-          float: right;
-          margin: 0;
-          margin-inline-start: var(--spacing);
-        }
-      }
-
-      > footer {
-        grid-template-columns: 1fr 1fr;
-        margin-top: var(--block-spacing-vertical);
-        margin-bottom: calc(var(--block-spacing-vertical) * -1);
-        text-align: right;
-        border-top: var(--border-width) solid var(--card-border-color);
-        border-bottom-right-radius: var(--border-radius);
-        border-bottom-left-radius: var(--border-radius);
-
-        button {
-          margin: 0.5rem auto;
-
-          &:not(:first-of-type) {
-            margin-inline-start: calc(var(--spacing) * 0.5);
-          }
-        }
-      }
-
       p {
         &:last-of-type {
           margin: 0;
@@ -87,22 +54,87 @@
         --background-color: inherit;
         --border-color: inherit;
 
-        display: block;
-        width: 1rem;
-        height: 1rem;
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        inline-size: 2rem;
+        block-size: 2rem;
         padding: 0;
-        margin-bottom: 0;
-        margin-left: auto;
+        margin: 0;
+        margin-inline-start: auto;
         background-color: transparent;
         background-image: var(--icon-close);
         background-repeat: no-repeat;
         background-position: center;
-        background-size: auto 1rem;
+        background-size: 1.125rem;
         border: 0;
-        opacity: 0.65;
+        border-radius: var(--border-radius);
+        box-shadow: none;
+        opacity: 0.7;
 
-        &:is([aria-current], :hover, :active, :focus) {
+        &:active,
+        &:focus {
+          background-color: transparent;
+          border: 0;
+          box-shadow: none;
+        }
+
+        &:hover,
+        &:focus-visible {
+          background-color: color-mix(in oklch, var(--color-sumi) 12%, transparent);
           opacity: 1;
+        }
+      }
+
+      > .close {
+        float: right;
+        margin-inline-start: var(--spacing);
+      }
+
+      > header {
+        display: flex;
+        gap: var(--spacing);
+        align-items: center;
+        justify-content: space-between;
+        padding: calc(var(--block-spacing-vertical) * 0.85) var(--block-spacing-horizontal);
+        margin: calc(var(--block-spacing-vertical) * -1)
+          calc(var(--block-spacing-horizontal) * -1)
+          calc(var(--block-spacing-vertical) * 1.15);
+        background-color: var(--card-sectionning-background-color);
+        border-bottom: var(--border-width) solid var(--card-border-color);
+        border-radius: calc(var(--border-radius) * 2) calc(var(--border-radius) * 2) 0 0;
+
+        > :is(h1, h2, h3, h4, h5, h6, p) {
+          margin: 0;
+        }
+
+        .close {
+          float: none;
+          order: 1;
+          margin: 0;
+          margin-inline-start: auto;
+        }
+      }
+
+      > footer {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--spacing);
+        align-items: center;
+        justify-content: flex-end;
+        padding: calc(var(--block-spacing-vertical) * 0.85) var(--block-spacing-horizontal);
+        margin: calc(var(--block-spacing-vertical) * 1.25)
+          calc(var(--block-spacing-horizontal) * -1)
+          calc(var(--block-spacing-vertical) * -1);
+        background-color: var(--card-sectionning-background-color);
+        border-top: var(--border-width) solid var(--card-border-color);
+        border-radius: 0 0 calc(var(--border-radius) * 2) calc(var(--border-radius) * 2);
+
+        > button,
+        > [role="button"] {
+          inline-size: auto;
+          margin: 0;
         }
       }
     }

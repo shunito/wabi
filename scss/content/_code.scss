@@ -40,7 +40,7 @@
   code,
   kbd {
     display: inline-block;
-    padding: 0.375rem 0.5rem;
+    padding: 0.15em 0.45em;
   }
 
   pre {
@@ -50,7 +50,7 @@
 
     > code {
       display: block;
-      padding: var(--spacing);
+      padding: 1rem 1.25rem;
       font-size: 14px;
       line-height: var(--line-height);
       background: none;

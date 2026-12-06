@@ -62,7 +62,7 @@
     gap: var(--spacing) var(--block-spacing-horizontal);
     align-items: center;
     justify-content: space-between;
-    padding: var(--block-spacing-vertical) var(--spacing);
+    padding: var(--block-spacing-vertical) var(--block-spacing-horizontal);
     color: inherit;
     text-decoration: none;
     transition: background-color var(--transition);

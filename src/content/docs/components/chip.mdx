@@ -1,60 +1,144 @@
 ---
 title: チップラベル・チップタグ
-description: DADS 準拠の状態表示用チップラベル（.chip）と、絞り込み条件などに使う削除可能なチップタグ（.chip-tag）を解説します。
+description: セマンティック 6 色（和色名併用）× 4 表現で統一されたチップラベル（.chip）と、選択・削除に対応したインタラクティブなチップタグ（.chip-tag）を解説します。
 ---
 
 import WabiPreview from '../../../components/docs/WabiPreview.astro';
 
-`scss/components/_chip.scss` は、ステータスやカテゴリを示す **`.chip`（チップラベル）** と、ユーザーが選択・削除できる **`.chip-tag`（チップタグ）** を提供します。
+`scss/components/_chip.scss` は、役割の異なる 2 つのコンポーネントを **セマンティック 6 色（標準名／和色名の併用可）× 4 表現（Soft / Solid / Outline / Dot）** で体系化しています。
+
+- **`.chip`（チップラベル）**: ステータスや属性を静かに示すピル型ラベル（読むための表示要素）。
+- **`.chip-tag`（チップタグ）**: 絞り込み条件の切り替え（`aria-pressed`）や削除ボタン（`.chip-remove`・Iconoir `xmark`）を備える角丸の操作用タグ。
+
+---
+
+## 1. チップラベル（`.chip`）— 6 色 × 4 表現
+
+既定はすべて統一された淡色（Soft）トーンで、強調したい場合のみ `.solid` を併用します。
 
 <WabiPreview
-  title="チップラベル（.chip）とチップタグ（.chip-tag）"
+  title="チップラベル（Soft / Solid / Outline / Dot と和色クラス）"
   html={`
 <div class="stack">
-  <div class="cluster">
-    <span class="chip">Default</span>
-    <span class="chip primary">Primary</span>
-    <span class="chip info">審査中</span>
-    <span class="chip success">公開中</span>
-    <span class="chip warning">要確認</span>
-    <span class="chip danger">却下</span>
+  <div>
+    <p style="margin-bottom: 0.45rem; font-size: 0.8125rem; color: var(--muted-color);">Soft（既定）</p>
+    <div class="cluster">
+      <span class="chip sumi">墨 / Default</span>
+      <span class="chip primary">藍 / Primary</span>
+      <span class="chip info">瑠璃 / 審査中</span>
+      <span class="chip success">苔 / 公開中</span>
+      <span class="chip warning">朽葉 / 要確認</span>
+      <span class="chip danger">茜 / 却下</span>
+    </div>
   </div>
 
-  <div class="cluster">
-    <span class="chip outline primary">Outline Primary</span>
-    <span class="chip outline info">Outline Info</span>
-    <span class="chip outline success">Outline Success</span>
-    <span class="chip outline danger">Outline Danger</span>
+  <div>
+    <p style="margin-bottom: 0.45rem; font-size: 0.8125rem; color: var(--muted-color);">Solid（.solid — 強調表示）</p>
+    <div class="cluster">
+      <span class="chip solid sumi">墨 Solid</span>
+      <span class="chip solid ai">藍 (.ai)</span>
+      <span class="chip solid ruri">瑠璃 (.ruri)</span>
+      <span class="chip solid koke">苔 (.koke)</span>
+      <span class="chip solid kuchiba">朽葉 (.kuchiba)</span>
+      <span class="chip solid akane">茜 (.akane)</span>
+    </div>
   </div>
 
-  <div class="cluster">
-    <span class="chip chip-dot">待機中</span>
-    <span class="chip chip-dot primary">稼働中</span>
-    <span class="chip chip-dot info">処理中</span>
-    <span class="chip chip-dot success">正常</span>
-    <span class="chip chip-dot warning">注意</span>
-    <span class="chip chip-dot danger">停止</span>
+  <div>
+    <p style="margin-bottom: 0.45rem; font-size: 0.8125rem; color: var(--muted-color);">Outline（.outline）</p>
+    <div class="cluster">
+      <span class="chip outline sumi">墨 Outline</span>
+      <span class="chip outline primary">藍 Outline</span>
+      <span class="chip outline info">瑠璃 Outline</span>
+      <span class="chip outline success">苔 Outline</span>
+      <span class="chip outline warning">朽葉 Outline</span>
+      <span class="chip outline danger">茜 Outline</span>
+    </div>
   </div>
 
-  <div class="cluster">
-    <span class="chip-tag">
-      東京都
-      <button type="button" class="chip-remove" aria-label="東京都を削除">×</button>
-    </span>
-    <span class="chip-tag info">
-      CSS Grid
-      <button type="button" class="chip-remove" aria-label="CSS Grid を削除">×</button>
-    </span>
-    <span class="chip-tag primary">
-      選択中
-      <button type="button" class="chip-remove" aria-label="選択中を削除">×</button>
-    </span>
+  <div>
+    <p style="margin-bottom: 0.45rem; font-size: 0.8125rem; color: var(--muted-color);">Dot（.chip-dot — 静謐ステータス表示）</p>
+    <div class="cluster">
+      <span class="chip chip-dot sumi">待機中</span>
+      <span class="chip chip-dot primary">稼働中</span>
+      <span class="chip chip-dot info">処理中</span>
+      <span class="chip chip-dot success">正常</span>
+      <span class="chip chip-dot warning">注意</span>
+      <span class="chip chip-dot danger">停止</span>
+    </div>
   </div>
 </div>
   `}
 />
 
+---
+
+## 2. チップタグ（`.chip-tag`）— 選択トグルと削除
+
+`.chip-tag` は角丸・浮き感・ホバー反応を持ち、`<button class="chip-tag" aria-pressed="false | true">` のようなフィルター選択トグルや、Iconoir `xmark` 付きの削除可能タグとして機能します。
+
+<WabiPreview
+  title="削除可能タグと選択トグルタグ (.chip-tag)"
+  html={`
+<div class="stack">
+  <div>
+    <p style="margin-bottom: 0.45rem; font-size: 0.8125rem; color: var(--muted-color);">選択トグル（クリックして選択状態を切り替え）</p>
+    <div class="cluster">
+      <button type="button" class="chip-tag" aria-pressed="true" onclick="this.setAttribute('aria-pressed', String(this.getAttribute('aria-pressed') !== 'true'))">すべて</button>
+      <button type="button" class="chip-tag" aria-pressed="false" onclick="this.setAttribute('aria-pressed', String(this.getAttribute('aria-pressed') !== 'true'))">タイポグラフィ</button>
+      <button type="button" class="chip-tag ruri" aria-pressed="false" onclick="this.setAttribute('aria-pressed', String(this.getAttribute('aria-pressed') !== 'true'))">レイアウト (瑠璃)</button>
+      <button type="button" class="chip-tag koke" aria-pressed="true" onclick="this.setAttribute('aria-pressed', String(this.getAttribute('aria-pressed') !== 'true'))">公開済み (苔)</button>
+      <button type="button" class="chip-tag akane" aria-pressed="false" onclick="this.setAttribute('aria-pressed', String(this.getAttribute('aria-pressed') !== 'true'))">重要修正 (茜)</button>
+    </div>
+  </div>
+
+  <div>
+    <p style="margin-bottom: 0.45rem; font-size: 0.8125rem; color: var(--muted-color);">削除可能タグ（.chip-remove は Iconoir xmark を内蔵）</p>
+    <div class="cluster">
+      <span class="chip-tag">
+        東京都
+        <button type="button" class="chip-remove" aria-label="東京都を削除"></button>
+      </span>
+      <span class="chip-tag ai">
+        CSS Grid
+        <button type="button" class="chip-remove" aria-label="CSS Grid を削除"></button>
+      </span>
+      <span class="chip-tag solid ai">
+        選択中の条件
+        <button type="button" class="chip-remove" aria-label="選択中の条件を削除"></button>
+      </span>
+      <span class="chip-tag kuchiba">
+        要確認項目
+        <button type="button" class="chip-remove" aria-label="要確認項目を削除"></button>
+      </span>
+    </div>
+  </div>
+</div>
+  `}
+/>
+
+---
+
+## クラス一覧と和色エイリアス
+
+| セマンティック | 標準クラス | 和色クラス | 主な用途 |
+| :--- | :--- | :--- | :--- |
+| Neutral | （無指定） / `.sumi` | `.sumi`（墨） | デフォルト・待機・汎用タグ |
+| Primary | `.primary` | `.ai`（藍） | ブランド強調・選択中状態 |
+| Info | `.info` | `.ruri`（瑠璃） | 案内・審査中・処理中 |
+| Success | `.success` | `.koke`（苔） | 完了・正常・公開中 |
+| Warning | `.warning` | `.kuchiba`（朽葉） | 注意・保留・要確認 |
+| Danger | `.danger` | `.akane`（茜） | エラー・停止・却下 |
+
+### バリエーション修飾子
+- `.solid`: 塗りつぶし背景＋高コントラスト反転文字（重要表示・選択状態）
+- `.outline`: 透明背景＋同系統枠線
+- `.chip-dot`: ニュートラル面＋先頭のセマンティックカラー円ドット
+
+---
+
 ## アクセシビリティのポイント
 
-- 削除ボタン（`.chip-remove`）は視覚的には `×` アイコンのみであるため、必ず `aria-label="〇〇を削除"` のように対象名を含めたアクセシブルネームを付与してください。
-- 状態を表す `.chip` は情報伝達手段として色だけに頼らず、文字ラベルで状態を明示してください。
+- 削除ボタン（`.chip-remove`）はアイコンのみ（`font-size: 0` ＋ `::before` マスク）で描画されるため、**必ず `aria-label="〇〇を削除"`** のように対象名を含めたラベルを付けてください。
+- 選択トグルタグには `<button type="button" class="chip-tag">` を使い、`aria-pressed="true"` / `"false"` で状態を伝達してください（`.is-selected` や `aria-selected="true"` でも同じ見た目が適用されます）。
+- 状態を表す `.chip` は色だけに頼らず、文字ラベルで状態を明示してください。

@@ -21,15 +21,15 @@
     --typography-spacing-vertical: 1.5rem;
     --text-decoration: underline;
     --block-spacing-vertical: var(--spacing);
-    --block-spacing-horizontal: calc(var(--spacing) * 2);
+    --block-spacing-horizontal: calc(var(--spacing) * 2.5);
     --grid-spacing-vertical: 0;
     --grid-spacing-horizontal: var(--spacing);
-    --form-element-spacing-vertical: 0.4rem;
-    --form-element-spacing-horizontal: 0.5rem;
-    --nav-element-spacing-vertical: 1rem;
-    --nav-element-spacing-horizontal: 0.5rem;
-    --nav-link-spacing-vertical: 0.5rem;
-    --nav-link-spacing-horizontal: 0.5rem;
+    --form-element-spacing-vertical: 0.5rem;
+    --form-element-spacing-horizontal: 1rem;
+    --nav-element-spacing-vertical: 0.5rem;
+    --nav-element-spacing-horizontal: 1rem;
+    --nav-link-spacing-vertical: 0.4rem;
+    --nav-link-spacing-horizontal: 0.875rem;
     --form-label-font-weight: var(--font-weight);
     --transition: 0.2s ease-in-out;
     --modal-overlay-backdrop-filter: blur(0.25rem);
@@ -84,9 +84,9 @@
 @layer foundation.variables {
   :root {
     color-scheme: light dark;
-    --background-color: light-dark(oklch(100% 0 0deg), oklch(14% 0.01 240deg));
+    --background-color: light-dark(oklch(100% 0 none), oklch(14% 0.01 240deg));
     --surface-subtle: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
-    --surface-elevated: light-dark(oklch(100% 0 0deg), oklch(19% 0.012 240deg));
+    --surface-elevated: light-dark(oklch(100% 0 none), oklch(19% 0.012 240deg));
     --color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
     --header-color: light-dark(oklch(14% 0.01 240deg), oklch(97% 0.006 240deg));
     --border-color: light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
@@ -95,37 +95,52 @@
     --primary: light-dark(rgb(0, 84, 99), oklch(83% 0.085 215deg));
     --primary-hover: light-dark(rgb(0, 39, 47), oklch(74% 0.115 215deg));
     --primary-focus: color-mix(in oklch, var(--primary) 22%, transparent);
-    --primary-inverse: light-dark(oklch(100% 0 0deg), rgb(0, 21, 26));
+    --primary-inverse: light-dark(oklch(100% 0 none), rgb(0, 21, 26));
+    --primary-subtle: color-mix(in oklch, var(--primary) 11%, transparent);
+    --primary-border: color-mix(in oklch, var(--primary) 26%, transparent);
+    --primary-text: light-dark(rgb(0, 39, 47), oklch(91% 0.045 215deg));
     --secondary: light-dark(oklch(44% 0.016 240deg), oklch(86% 0.01 240deg));
     --secondary-hover: light-dark(oklch(35% 0.016 240deg), oklch(93% 0.008 240deg));
     --secondary-focus: color-mix(in oklch, var(--secondary) 18%, transparent);
-    --secondary-inverse: light-dark(oklch(100% 0 0deg), oklch(19% 0.012 240deg));
+    --secondary-inverse: light-dark(oklch(100% 0 none), oklch(19% 0.012 240deg));
     --contrast: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
-    --contrast-hover: light-dark(oklch(14% 0.01 240deg), oklch(100% 0 0deg));
+    --contrast-hover: light-dark(oklch(14% 0.01 240deg), oklch(100% 0 none));
     --contrast-focus: color-mix(in oklch, var(--contrast) 18%, transparent);
-    --contrast-inverse: light-dark(oklch(100% 0 0deg), oklch(14% 0.01 240deg));
+    --contrast-inverse: light-dark(oklch(100% 0 none), oklch(14% 0.01 240deg));
     --info: light-dark(rgb(0, 84, 135), oklch(83% 0.09 245deg));
-    --info-subtle: color-mix(in oklch, var(--info) 8%, var(--background-color));
+    --info-inverse: light-dark(oklch(100% 0 none), rgb(0, 36, 61));
+    --info-subtle: color-mix(in oklch, var(--info) 11%, transparent);
     --info-border: color-mix(in oklch, var(--info) 26%, transparent);
     --info-text: light-dark(rgb(0, 36, 61), rgb(200, 229, 255));
     --success: light-dark(rgb(0, 97, 41), oklch(76% 0.13 150deg));
-    --success-subtle: color-mix(in oklch, var(--success) 8%, var(--background-color));
+    --success-inverse: light-dark(oklch(100% 0 none), oklch(26% 0.07 150deg));
+    --success-subtle: color-mix(in oklch, var(--success) 11%, transparent);
     --success-border: color-mix(in oklch, var(--success) 26%, transparent);
     --success-text: light-dark(oklch(26% 0.07 150deg), oklch(91% 0.06 150deg));
     --warning: light-dark(rgb(144, 102, 0), oklch(83% 0.145 80deg));
-    --warning-subtle: color-mix(in oklch, var(--warning) 9%, var(--background-color));
+    --warning-inverse: light-dark(oklch(100% 0 none), rgb(75, 51, 0));
+    --warning-subtle: color-mix(in oklch, var(--warning) 13%, transparent);
     --warning-border: color-mix(in oklch, var(--warning) 30%, transparent);
     --warning-text: light-dark(rgb(75, 51, 0), rgb(255, 228, 184));
     --danger: light-dark(oklch(45% 0.175 25deg), oklch(73% 0.145 25deg));
     --danger-hover: light-dark(oklch(38% 0.145 25deg), rgb(255, 171, 163));
-    --danger-inverse: light-dark(oklch(100% 0 0deg), oklch(29% 0.11 25deg));
-    --danger-subtle: color-mix(in oklch, var(--danger) 7%, var(--background-color));
+    --danger-inverse: light-dark(oklch(100% 0 none), oklch(29% 0.11 25deg));
+    --danger-subtle: color-mix(in oklch, var(--danger) 10%, transparent);
     --danger-border: color-mix(in oklch, var(--danger) 28%, transparent);
     --danger-text: light-dark(oklch(29% 0.11 25deg), rgb(255, 214, 210));
-    --emergency-bg: color-mix(in oklch, var(--danger) 6%, var(--surface-elevated));
+    --emergency-bg: color-mix(in srgb, var(--danger) 6%, var(--surface-elevated));
     --emergency-border: color-mix(in oklch, var(--danger) 55%, transparent);
     --emergency-text: var(--color);
-    --focus-ring-outer: light-dark(oklch(14% 0.01 240deg), oklch(100% 0 0deg));
+    --sumi-subtle: var(--surface-subtle);
+    --sumi-border: light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    --sumi-text: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
+    --color-sumi: var(--muted-color);
+    --color-ai: var(--primary);
+    --color-ruri: var(--info);
+    --color-koke: var(--success);
+    --color-kuchiba: var(--warning);
+    --color-akane: var(--danger);
+    --focus-ring-outer: light-dark(oklch(14% 0.01 240deg), oklch(100% 0 none));
     --focus-ring-inner: oklch(84% 0.17 85deg);
     --mark-background-color: light-dark(rgb(255, 228, 184), oklch(83% 0.145 80deg));
     --mark-color: light-dark(oklch(14% 0.01 240deg), oklch(14% 0.01 240deg));
@@ -203,7 +218,8 @@
 :root {
     --primary: light-dark(oklch(41% 0.12 215deg), oklch(83% 0.085 215deg));
     --primary-hover: light-dark(oklch(25% 0.07 215deg), oklch(74% 0.115 215deg));
-    --primary-inverse: light-dark(oklch(100% 0 0deg), oklch(18% 0.05 215deg));
+    --primary-inverse: light-dark(oklch(100% 0 none), oklch(18% 0.05 215deg));
+    --primary-text: light-dark(oklch(25% 0.07 215deg), oklch(91% 0.045 215deg));
   }
 }
 }
@@ -213,6 +229,7 @@
 @supports (color: oklab(0% 0 0%)){
 :root {
     --info: light-dark(oklch(43% 0.14 245deg), oklch(83% 0.09 245deg));
+    --info-inverse: light-dark(oklch(100% 0 none), oklch(25% 0.08 245deg));
     --info-text: light-dark(oklch(25% 0.08 245deg), oklch(91% 0.05 245deg));
     --success: light-dark(oklch(43% 0.12 150deg), oklch(76% 0.13 150deg));
   }
@@ -232,6 +249,7 @@
 
 @supports (color: oklab(0% 0 0%)){
 :root {
+    --warning-inverse: light-dark(oklch(100% 0 none), oklch(34% 0.08 80deg));
     --warning-text: light-dark(oklch(34% 0.08 80deg), oklch(93% 0.075 80deg));
     --danger-hover: light-dark(oklch(38% 0.145 25deg), oklch(82% 0.105 25deg));
     --danger-text: light-dark(oklch(29% 0.11 25deg), oklch(91% 0.055 25deg));
@@ -259,7 +277,7 @@
     --icon-valid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(0, 97, 41)' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 13l4 4L19 7'/%3E%3C/svg%3E");
   }
   [data-theme=light] {
-    background-color: light-dark(oklch(100% 0 0deg), oklch(14% 0.01 240deg));
+    background-color: light-dark(oklch(100% 0 none), oklch(14% 0.01 240deg));
     background-color: var(--background-color);
     color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
     color: var(--color);
@@ -283,7 +301,7 @@
     }
   }
   [data-theme=dark] {
-    background-color: light-dark(oklch(100% 0 0deg), oklch(14% 0.01 240deg));
+    background-color: light-dark(oklch(100% 0 none), oklch(14% 0.01 240deg));
     background-color: var(--background-color);
     color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
     color: var(--color);
@@ -350,7 +368,7 @@
    */
   :where(body) {
     margin: 0;
-    background-color: light-dark(oklch(100% 0 0deg), oklch(14% 0.01 240deg));
+    background-color: light-dark(oklch(100% 0 none), oklch(14% 0.01 240deg));
     background-color: var(--background-color);
     color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
     color: var(--color);
@@ -674,7 +692,7 @@
     width: 100%;
     margin-right: auto;
     margin-left: auto;
-    padding: 0.5rem calc(0.5rem * 2);
+    padding: 0.5rem calc(0.5rem * 2.5);
     padding: var(--block-spacing-vertical) var(--block-spacing-horizontal);
   }
   @media (min-width: 576px) {
@@ -712,24 +730,28 @@
     .page > :where(header, main, footer),
     section {
       --block-spacing-vertical: calc(var(--spacing) * 1.5);
+      --block-spacing-horizontal: calc(var(--spacing) * 2.5);
     }
   }
   @media (min-width: 768px) {
     .page > :where(header, main, footer),
     section {
       --block-spacing-vertical: calc(var(--spacing) * 1.8);
+      --block-spacing-horizontal: calc(var(--spacing) * 3);
     }
   }
   @media (min-width: 992px) {
     .page > :where(header, main, footer),
     section {
       --block-spacing-vertical: calc(var(--spacing) * 2);
+      --block-spacing-horizontal: calc(var(--spacing) * 3.5);
     }
   }
   @media (min-width: 1200px) {
     .page > :where(header, main, footer),
     section {
       --block-spacing-vertical: calc(var(--spacing) * 2.4);
+      --block-spacing-horizontal: calc(var(--spacing) * 4);
     }
   }
   .container,
@@ -738,10 +760,10 @@
     max-width: 100%;
     margin-right: auto;
     margin-left: auto;
-    padding-right: 0.5rem;
-    padding-right: var(--spacing);
-    padding-left: 0.5rem;
-    padding-left: var(--spacing);
+    padding-right: calc(0.5rem * 2.5);
+    padding-right: var(--block-spacing-horizontal);
+    padding-left: calc(0.5rem * 2.5);
+    padding-left: var(--block-spacing-horizontal);
   }
   @media (min-width: 576px) {
     .container {
@@ -768,7 +790,7 @@
   .content-grid {
     --content-padding: var(--block-spacing-horizontal);
     display: grid;
-    grid-template-columns: [full-start] minmax(calc(0.5rem * 2), 1fr) [breakout-start] minmax(0, calc((calc(1130px + 12rem) - 1130px) / 2)) [content-start] min(100% - calc(0.5rem * 2) * 2, 1130px) [content-end] minmax(0, calc((calc(1130px + 12rem) - 1130px) / 2)) [breakout-end] minmax(calc(0.5rem * 2), 1fr) [full-end];
+    grid-template-columns: [full-start] minmax(calc(0.5rem * 2.5), 1fr) [breakout-start] minmax(0, calc((calc(1130px + 12rem) - 1130px) / 2)) [content-start] min(100% - calc(0.5rem * 2.5) * 2, 1130px) [content-end] minmax(0, calc((calc(1130px + 12rem) - 1130px) / 2)) [breakout-end] minmax(calc(0.5rem * 2.5), 1fr) [full-end];
     grid-template-columns: [full-start] minmax(var(--content-padding), 1fr) [breakout-start] minmax(0, calc((var(--breakout-max-width) - var(--content-max-width)) / 2)) [content-start] min(100% - var(--content-padding) * 2, var(--content-max-width)) [content-end] minmax(0, calc((var(--breakout-max-width) - var(--content-max-width)) / 2)) [breakout-end] minmax(var(--content-padding), 1fr) [full-end];
   }
   .content-grid > :not(.breakout):not(.full) {
@@ -1274,7 +1296,7 @@
     direction: rtl;
   }
   :focus-visible {
-    outline: 3px solid light-dark(oklch(14% 0.01 240deg), oklch(100% 0 0deg));
+    outline: 3px solid light-dark(oklch(14% 0.01 240deg), oklch(100% 0 none));
     outline: 3px solid var(--focus-ring-outer);
     outline-offset: 2px;
     box-shadow: 0 0 0 2px oklch(84% 0.17 85deg);
@@ -1650,8 +1672,8 @@
     --border-color: var(--primary);
     --color: var(--primary-inverse);
     --box-shadow: var(--button-box-shadow, 0 0 0 rgba(0, 0, 0, 0));
-    padding: 0.4rem 0.5rem;
-    padding: var(--form-element-spacing-vertical) var(--form-element-spacing-horizontal);
+    padding: 0.5rem calc(1rem * 1.15);
+    padding: var(--form-element-spacing-vertical) calc(var(--form-element-spacing-horizontal) * 1.15);
     border: 1px solid light-dark(oklch(41% 0.12 215deg), oklch(83% 0.085 215deg));
     border: var(--border-width) solid var(--border-color);
     border-radius: 0.25rem;
@@ -1660,13 +1682,12 @@
     background-color: var(--background-color);
     box-shadow: 0 0 0 rgba(0, 0, 0, 0);
     box-shadow: var(--box-shadow);
-    color: light-dark(oklch(100% 0 0deg), oklch(18% 0.05 215deg));
+    color: light-dark(oklch(100% 0 none), oklch(18% 0.05 215deg));
     color: var(--color);
     font-weight: 400;
     font-weight: var(--font-weight);
     font-size: 1rem;
-    line-height: 1.5;
-    line-height: var(--line-height);
+    line-height: 1.4;
     text-align: center;
     cursor: pointer;
   }
@@ -1974,18 +1995,18 @@
     pointer-events: none;
   }
   .btn-xs {
-    padding: calc(0.4rem * 0.4) calc(0.5rem * 0.75);
-    padding: calc(var(--form-element-spacing-vertical) * 0.4) calc(var(--form-element-spacing-horizontal) * 0.75);
+    padding: calc(0.5rem * 0.45) calc(1rem * 0.75);
+    padding: calc(var(--form-element-spacing-vertical) * 0.45) calc(var(--form-element-spacing-horizontal) * 0.75);
     font-size: 0.75rem;
   }
   .btn-sm {
-    padding: calc(0.4rem * 0.65) 0.5rem;
-    padding: calc(var(--form-element-spacing-vertical) * 0.65) var(--form-element-spacing-horizontal);
+    padding: calc(0.5rem * 0.65) calc(1rem * 0.9);
+    padding: calc(var(--form-element-spacing-vertical) * 0.65) calc(var(--form-element-spacing-horizontal) * 0.9);
     font-size: 0.875rem;
   }
   .btn-lg {
-    padding: calc(0.4rem * 1.4) calc(0.5rem * 1.8);
-    padding: calc(var(--form-element-spacing-vertical) * 1.4) calc(var(--form-element-spacing-horizontal) * 1.8);
+    padding: calc(0.5rem * 1.3) calc(1rem * 1.5);
+    padding: calc(var(--form-element-spacing-vertical) * 1.3) calc(var(--form-element-spacing-horizontal) * 1.5);
     font-size: 1.125rem;
   }
   .btn-inline {
@@ -2173,7 +2194,7 @@
     align-items: center;
     justify-content: center;
     width: auto;
-    padding: 0.45rem 0.75rem;
+    padding: 0.45rem 1rem;
     gap: 0.45rem;
   }
   .scroll-top-btn {
@@ -2263,7 +2284,7 @@
     border-width: 0;
   }
   input:not([type=checkbox]):not([type=radio]):not([type=range]) {
-    height: calc(1rem * 1.5 + 0.4rem * 2 + 1px * 2);
+    height: calc(1rem * 1.5 + 0.5rem * 2 + 1px * 2);
     height: calc(1rem * var(--line-height) + var(--form-element-spacing-vertical) * 2 + var(--border-width) * 2);
   }
   fieldset {
@@ -2289,7 +2310,7 @@
   input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),
   select,
   textarea {
-    padding: 0.4rem 0.5rem;
+    padding: 0.5rem 1rem;
     padding: var(--form-element-spacing-vertical) var(--form-element-spacing-horizontal);
     -webkit-appearance: none;
        -moz-appearance: none;
@@ -2375,11 +2396,11 @@
     pointer-events: none;
   }
   :where(input, select, textarea):not([type=checkbox]):not([type=radio]):not([type=date]):not([type=datetime-local]):not([type=month]):not([type=time]):not([type=week])[aria-invalid] {
-    padding-right: calc(0.5rem + 1.5rem) !important;
+    padding-right: calc(1rem + 1.5rem) !important;
     padding-right: calc(var(--form-element-spacing-horizontal) + 1.5rem) !important;
-    padding-left: 0.5rem;
+    padding-left: 1rem;
     padding-left: var(--form-element-spacing-horizontal);
-    padding-inline: 0.5rem calc(0.5rem + 1.5rem) !important;
+    padding-inline: 1rem calc(1rem + 1.5rem) !important;
     padding-inline: var(--form-element-spacing-horizontal) calc(var(--form-element-spacing-horizontal) + 1.5rem) !important;
     background-position: center right 0.75rem;
     background-size: 1rem auto;
@@ -2457,11 +2478,11 @@
     background-color: transparent;
   }
   select:not([multiple]):not([size]) {
-    padding-right: calc(0.5rem + 1.5rem);
+    padding-right: calc(1rem + 1.5rem);
     padding-right: calc(var(--form-element-spacing-horizontal) + 1.5rem);
-    padding-left: 0.5rem;
+    padding-left: 1rem;
     padding-left: var(--form-element-spacing-horizontal);
-    padding-inline: 0.5rem calc(0.5rem + 1.5rem);
+    padding-inline: 1rem calc(1rem + 1.5rem);
     padding-inline: var(--form-element-spacing-horizontal) calc(var(--form-element-spacing-horizontal) + 1.5rem);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(51, 60, 66)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9l6 6l6-6'/%3E%3C/svg%3E");
     background-image: var(--icon-chevron);
@@ -2533,7 +2554,7 @@
   .badge-required,
   .badge-optional {
     display: inline-block;
-    padding: 0.1rem 0.45rem;
+    padding: 0.15rem 0.55rem;
     border-radius: 0.25rem;
     border-radius: var(--border-radius);
     font-weight: 500;
@@ -2543,7 +2564,7 @@
   .badge-required {
     border: 1px solid color-mix(in oklch, light-dark(oklch(45% 0.175 25deg), oklch(73% 0.145 25deg)) 28%, transparent);
     border: 1px solid var(--danger-border);
-    background-color: color-mix(in oklch, light-dark(oklch(45% 0.175 25deg), oklch(73% 0.145 25deg)) 7%, light-dark(oklch(100% 0 0deg), oklch(14% 0.01 240deg)));
+    background-color: color-mix(in oklch, light-dark(oklch(45% 0.175 25deg), oklch(73% 0.145 25deg)) 10%, transparent);
     background-color: var(--danger-subtle);
     color: light-dark(oklch(29% 0.11 25deg), oklch(91% 0.055 25deg));
     color: var(--danger-text);
@@ -2573,12 +2594,12 @@
   .error-summary {
     margin-bottom: 1.5rem;
     margin-bottom: var(--typography-spacing-vertical);
-    padding: 0.875rem 1.125rem;
+    padding: 1rem 1.375rem;
     border: 1px solid color-mix(in oklch, light-dark(oklch(45% 0.175 25deg), oklch(73% 0.145 25deg)) 55%, transparent);
     border: 1px solid var(--emergency-border);
     border-radius: calc(0.25rem * 2);
     border-radius: calc(var(--border-radius) * 2);
-    background-color: color-mix(in oklch, light-dark(oklch(45% 0.175 25deg), oklch(73% 0.145 25deg)) 6%, light-dark(oklch(100% 0 0deg), oklch(19% 0.012 240deg)));
+    background-color: color-mix(in srgb, light-dark(oklch(45% 0.175 25deg), oklch(73% 0.145 25deg)) 6%, light-dark(oklch(100% 0 none), oklch(19% 0.012 240deg)));
     background-color: var(--emergency-bg);
     color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
     color: var(--color);
@@ -2599,7 +2620,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: calc(0.5rem * 3) calc(0.5rem * 2);
+    padding: calc(0.5rem * 3) calc(0.5rem * 2.5);
     padding: calc(var(--spacing) * 3) var(--block-spacing-horizontal);
     gap: 0.5rem;
     gap: var(--spacing);
@@ -2659,7 +2680,7 @@
     background-position: center;
     background-size: 0.75em auto;
     background-repeat: no-repeat;
-    color: light-dark(oklch(100% 0 0deg), oklch(18% 0.05 215deg));
+    color: light-dark(oklch(100% 0 none), oklch(18% 0.05 215deg));
     color: var(--primary-inverse);
     --background-color: var(--primary);
     --border-color: var(--primary);
@@ -2809,7 +2830,7 @@
   }
   [type=file] {
     --color: var(--muted-color);
-    padding: calc(0.4rem * 0.5) 0;
+    padding: calc(0.5rem * 0.5) 0;
     padding: calc(var(--form-element-spacing-vertical) * 0.5) 0;
     border: 0;
     border-radius: 0;
@@ -2824,7 +2845,7 @@
     margin-left: 0;
     margin-inline: 0 calc(0.5rem / 2);
     margin-inline: 0 calc(var(--spacing) / 2);
-    padding: calc(0.4rem * 0.5) calc(0.4rem * 2);
+    padding: calc(0.5rem * 0.5) calc(0.5rem * 2);
     padding: calc(var(--form-element-spacing-vertical) * 0.5) calc(var(--form-element-spacing-vertical) * 2);
     border: 1px solid light-dark(oklch(44% 0.016 240deg), oklch(86% 0.01 240deg));
     border: var(--border-width) solid var(--border-color);
@@ -2833,7 +2854,7 @@
     background-color: light-dark(oklch(44% 0.016 240deg), oklch(86% 0.01 240deg));
     background-color: var(--background-color);
     box-shadow: var(--box-shadow);
-    color: light-dark(oklch(100% 0 0deg), oklch(19% 0.012 240deg));
+    color: light-dark(oklch(100% 0 none), oklch(19% 0.012 240deg));
     color: var(--color);
     font-weight: 400;
     font-weight: var(--font-weight);
@@ -2864,7 +2885,7 @@
     margin-left: 0;
     margin-inline: 0 calc(0.5rem / 2);
     margin-inline: 0 calc(var(--spacing) / 2);
-    padding: calc(0.4rem * 0.5) calc(0.4rem * 2);
+    padding: calc(0.5rem * 0.5) calc(0.5rem * 2);
     padding: calc(var(--form-element-spacing-vertical) * 0.5) calc(var(--form-element-spacing-vertical) * 2);
     border: 1px solid light-dark(oklch(44% 0.016 240deg), oklch(86% 0.01 240deg));
     border: var(--border-width) solid var(--border-color);
@@ -2873,7 +2894,7 @@
     background-color: light-dark(oklch(44% 0.016 240deg), oklch(86% 0.01 240deg));
     background-color: var(--background-color);
     box-shadow: var(--box-shadow);
-    color: light-dark(oklch(100% 0 0deg), oklch(19% 0.012 240deg));
+    color: light-dark(oklch(100% 0 none), oklch(19% 0.012 240deg));
     color: var(--color);
     font-weight: 400;
     font-weight: var(--font-weight);
@@ -2904,7 +2925,7 @@
     margin-left: 0;
     margin-inline: 0 calc(0.5rem / 2);
     margin-inline: 0 calc(var(--spacing) / 2);
-    padding: calc(0.4rem * 0.5) calc(0.4rem * 2);
+    padding: calc(0.5rem * 0.5) calc(0.5rem * 2);
     padding: calc(var(--form-element-spacing-vertical) * 0.5) calc(var(--form-element-spacing-vertical) * 2);
     border: 1px solid light-dark(oklch(44% 0.016 240deg), oklch(86% 0.01 240deg));
     border: var(--border-width) solid var(--border-color);
@@ -2913,7 +2934,7 @@
     background-color: light-dark(oklch(44% 0.016 240deg), oklch(86% 0.01 240deg));
     background-color: var(--background-color);
     box-shadow: var(--box-shadow);
-    color: light-dark(oklch(100% 0 0deg), oklch(19% 0.012 240deg));
+    color: light-dark(oklch(100% 0 none), oklch(19% 0.012 240deg));
     color: var(--color);
     font-weight: 400;
     font-weight: var(--font-weight);
@@ -2973,7 +2994,7 @@
     margin-top: -0.5rem;
     -webkit-appearance: none;
             appearance: none;
-    border: 2px solid light-dark(oklch(100% 0 0deg), oklch(14% 0.01 240deg));
+    border: 2px solid light-dark(oklch(100% 0 none), oklch(14% 0.01 240deg));
     border: 2px solid var(--range-thumb-border-color);
     border-radius: 50%;
     background-color: light-dark(oklch(44% 0.016 240deg), oklch(86% 0.01 240deg));
@@ -2986,7 +3007,7 @@
     margin-top: -0.5rem;
     -moz-appearance: none;
          appearance: none;
-    border: 2px solid light-dark(oklch(100% 0 0deg), oklch(14% 0.01 240deg));
+    border: 2px solid light-dark(oklch(100% 0 none), oklch(14% 0.01 240deg));
     border: 2px solid var(--range-thumb-border-color);
     border-radius: 50%;
     background-color: light-dark(oklch(44% 0.016 240deg), oklch(86% 0.01 240deg));
@@ -2998,7 +3019,7 @@
     width: 1.25rem;
     height: 1.25rem;
     margin-top: -0.5rem;
-    border: 2px solid light-dark(oklch(100% 0 0deg), oklch(14% 0.01 240deg));
+    border: 2px solid light-dark(oklch(100% 0 none), oklch(14% 0.01 240deg));
     border: 2px solid var(--range-thumb-border-color);
     border-radius: 50%;
     background-color: light-dark(oklch(44% 0.016 240deg), oklch(86% 0.01 240deg));
@@ -3022,7 +3043,7 @@
     transform: scale(1.25);
   }
   input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file])[type=search] {
-    padding-left: calc(0.5rem + 1.75rem);
+    padding-left: calc(1rem + 1.75rem);
     padding-left: calc(var(--form-element-spacing-horizontal) + 1.75rem);
     border-radius: 5rem;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(51, 60, 66)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m17 17l4 4M3 11a8 8 0 1 0 16 0a8 8 0 0 0-16 0'/%3E%3C/svg%3E");
@@ -3032,7 +3053,7 @@
     background-repeat: no-repeat;
   }
   input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file])[type=search][aria-invalid] {
-    padding-left: calc(0.5rem + 1.75rem);
+    padding-left: calc(1rem + 1.75rem);
     padding-left: calc(var(--form-element-spacing-horizontal) + 1.75rem);
     background-position: center left 1.125rem, center right 0.75rem;
   }
@@ -3068,8 +3089,7 @@
   }
   th,
   td {
-    padding: calc(0.5rem / 2) 0.5rem;
-    padding: calc(var(--spacing) / 2) var(--spacing);
+    padding: 0.55rem 0.875rem;
     border-bottom: 1px solid light-dark(oklch(93% 0.008 240deg), oklch(26% 0.014 240deg));
     border-bottom: var(--border-width) solid var(--table-border-color);
     color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
@@ -3127,7 +3147,7 @@
   code,
   kbd {
     display: inline-block;
-    padding: 0.375rem 0.5rem;
+    padding: 0.15em 0.45em;
   }
   pre {
     display: block;
@@ -3137,8 +3157,7 @@
   }
   pre > code {
     display: block;
-    padding: 0.5rem;
-    padding: var(--spacing);
+    padding: 1rem 1.25rem;
     background: none;
     font-size: 14px;
     line-height: 1.5;
@@ -3169,7 +3188,7 @@
   kbd {
     background-color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
     background-color: var(--code-kbd-background-color);
-    color: light-dark(oklch(100% 0 0deg), oklch(14% 0.01 240deg));
+    color: light-dark(oklch(100% 0 none), oklch(14% 0.01 240deg));
     color: var(--code-kbd-color);
     vertical-align: baseline;
   }
@@ -3385,13 +3404,13 @@
     align-items: start;
     margin-bottom: 1.5rem;
     margin-bottom: var(--typography-spacing-vertical);
-    padding: 0.875rem 1.125rem;
+    padding: 1rem 1.375rem;
     gap: 0.25rem 0.75rem;
     border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
     border: var(--border-width) solid var(--banner-border);
     border-radius: calc(0.25rem * 2);
     border-radius: calc(var(--border-radius) * 2);
-    background-color: light-dark(oklch(100% 0 0deg), oklch(19% 0.012 240deg));
+    background-color: light-dark(oklch(100% 0 none), oklch(19% 0.012 240deg));
     background-color: var(--banner-bg);
     box-shadow: inset 0 0 0 1px color-mix(in oklch, light-dark(oklch(43% 0.14 245deg), oklch(83% 0.09 245deg)) 13%, transparent), 0 1px 2px light-dark(rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.22));
     color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
@@ -3486,8 +3505,8 @@
  */
 @layer component.card {
   .card-holder {
-    margin: calc((0.5rem * 2) * 2) 0;
-    margin: calc(calc(0.5rem * 2) * 2) 0;
+    margin: calc((0.5rem * 2.5) * 2) 0;
+    margin: calc(calc(0.5rem * 2.5) * 2) 0;
     margin: calc(var(--block-spacing-horizontal) * 2) 0;
   }
   article.card {
@@ -3495,11 +3514,11 @@
     grid-template-rows: auto 1fr auto;
     height: 100%;
     margin: 0;
-    padding: 0.5rem calc(0.5rem * 2);
+    padding: 0.5rem calc(0.5rem * 2.5);
     padding: var(--block-spacing-vertical) var(--block-spacing-horizontal);
     border-radius: 0.25rem;
     border-radius: var(--border-radius);
-    background: light-dark(oklch(100% 0 0deg), oklch(19% 0.012 240deg));
+    background: light-dark(oklch(100% 0 none), oklch(19% 0.012 240deg));
     background: var(--card-background-color);
     box-shadow: 0 1px 2px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.28)),
       0 8px 24px light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.36)),
@@ -3508,13 +3527,13 @@
   }
   article.card > header,
   article.card > footer {
-    margin-right: calc((0.5rem * 2) * -1);
-    margin-right: calc(calc(0.5rem * 2) * -1);
+    margin-right: calc((0.5rem * 2.5) * -1);
+    margin-right: calc(calc(0.5rem * 2.5) * -1);
     margin-right: calc(var(--block-spacing-horizontal) * -1);
-    margin-left: calc((0.5rem * 2) * -1);
-    margin-left: calc(calc(0.5rem * 2) * -1);
+    margin-left: calc((0.5rem * 2.5) * -1);
+    margin-left: calc(calc(0.5rem * 2.5) * -1);
     margin-left: calc(var(--block-spacing-horizontal) * -1);
-    padding: calc(0.5rem * 0.66) calc(0.5rem * 2);
+    padding: calc(0.5rem * 0.66) calc(0.5rem * 2.5);
     padding: calc(var(--block-spacing-vertical) * 0.66) var(--block-spacing-horizontal);
     background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
     background-color: var(--card-sectionning-background-color);
@@ -3546,10 +3565,10 @@
   .cq article.card.card-adaptive {
     display: grid;
     grid-template-columns: 1fr;
-    grid-gap: 0.5rem calc(0.5rem * 2);
+    grid-gap: 0.5rem calc(0.5rem * 2.5);
     grid-gap: var(--block-spacing-vertical) var(--block-spacing-horizontal);
     align-items: start;
-    gap: 0.5rem calc(0.5rem * 2);
+    gap: 0.5rem calc(0.5rem * 2.5);
     gap: var(--block-spacing-vertical) var(--block-spacing-horizontal);
   }
   @container (inline-size >= 34rem) {
@@ -3559,79 +3578,109 @@
   }
 }
 /**
- * Chip Label & Chip Tag (.chip / .chip-tag / .chip-dot)
+ * Chip Label (.chip) & Chip Tag (.chip-tag)
+ * 6 Semantic / Wabi-Sabi Colors x 4 Variants (Soft, Solid, Outline, Dot)
  */
 @layer component.chip {
   .chip,
   .chip-tag {
-    --chip-bg: var(--surface-subtle);
-    --chip-border: var(--border-color);
-    --chip-color: var(--color);
-    --chip-dot-color: var(--muted-color);
+    --chip-accent: var(--color-sumi);
+    --chip-solid-bg: var(--contrast);
+    --chip-solid-color: var(--contrast-inverse);
+    --chip-soft-bg: var(--sumi-subtle);
+    --chip-soft-border: var(--sumi-border);
+    --chip-soft-color: var(--sumi-text);
     display: inline-flex;
     align-items: center;
-    padding: 0.15rem 0.55rem;
-    gap: 0.4rem;
+    gap: 0.375rem;
     border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
-    border: var(--border-width) solid var(--chip-border);
-    border-radius: 9999px;
+    border: var(--border-width) solid var(--chip-soft-border);
     background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
-    background-color: var(--chip-bg);
+    background-color: var(--chip-soft-bg);
     color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
-    color: var(--chip-color);
-    font-weight: 500;
-    font-size: 0.75rem;
+    color: var(--chip-soft-color);
     line-height: 1.45;
     white-space: nowrap;
   }
-  .chip.primary,
-  .chip-tag.primary {
-    --chip-bg: var(--primary);
-    --chip-border: var(--primary);
-    --chip-color: var(--primary-inverse);
-    --chip-dot-color: var(--primary);
+  .chip.sumi,
+  .chip-tag.sumi {
+    --chip-accent: var(--color-sumi);
+    --chip-solid-bg: var(--contrast);
+    --chip-solid-color: var(--contrast-inverse);
+    --chip-soft-bg: var(--sumi-subtle);
+    --chip-soft-border: var(--sumi-border);
+    --chip-soft-color: var(--sumi-text);
   }
-  .chip.info,
-  .chip-tag.info {
-    --chip-bg: var(--info-subtle);
-    --chip-border: var(--info-border);
-    --chip-color: var(--info-text);
-    --chip-dot-color: var(--info);
+  .chip.primary, .chip.ai,
+  .chip-tag.primary,
+  .chip-tag.ai {
+    --chip-accent: var(--primary);
+    --chip-solid-bg: var(--primary);
+    --chip-solid-color: var(--primary-inverse);
+    --chip-soft-bg: var(--primary-subtle);
+    --chip-soft-border: var(--primary-border);
+    --chip-soft-color: var(--primary-text);
   }
-  .chip.success,
-  .chip-tag.success {
-    --chip-bg: var(--success-subtle);
-    --chip-border: var(--success-border);
-    --chip-color: var(--success-text);
-    --chip-dot-color: var(--success);
+  .chip.info, .chip.ruri,
+  .chip-tag.info,
+  .chip-tag.ruri {
+    --chip-accent: var(--info);
+    --chip-solid-bg: var(--info);
+    --chip-solid-color: var(--info-inverse);
+    --chip-soft-bg: var(--info-subtle);
+    --chip-soft-border: var(--info-border);
+    --chip-soft-color: var(--info-text);
   }
-  .chip.warning,
-  .chip-tag.warning {
-    --chip-bg: var(--warning-subtle);
-    --chip-border: var(--warning-border);
-    --chip-color: var(--warning-text);
-    --chip-dot-color: var(--warning);
+  .chip.success, .chip.koke,
+  .chip-tag.success,
+  .chip-tag.koke {
+    --chip-accent: var(--success);
+    --chip-solid-bg: var(--success);
+    --chip-solid-color: var(--success-inverse);
+    --chip-soft-bg: var(--success-subtle);
+    --chip-soft-border: var(--success-border);
+    --chip-soft-color: var(--success-text);
   }
-  .chip.danger,
-  .chip-tag.danger {
-    --chip-bg: var(--danger-subtle);
-    --chip-border: var(--danger-border);
-    --chip-color: var(--danger-text);
-    --chip-dot-color: var(--danger);
+  .chip.warning, .chip.kuchiba,
+  .chip-tag.warning,
+  .chip-tag.kuchiba {
+    --chip-accent: var(--warning);
+    --chip-solid-bg: var(--warning);
+    --chip-solid-color: var(--warning-inverse);
+    --chip-soft-bg: var(--warning-subtle);
+    --chip-soft-border: var(--warning-border);
+    --chip-soft-color: var(--warning-text);
+  }
+  .chip.danger, .chip.akane,
+  .chip-tag.danger,
+  .chip-tag.akane {
+    --chip-accent: var(--danger);
+    --chip-solid-bg: var(--danger);
+    --chip-solid-color: var(--danger-inverse);
+    --chip-soft-bg: var(--danger-subtle);
+    --chip-soft-border: var(--danger-border);
+    --chip-soft-color: var(--danger-text);
+  }
+  .chip.solid,
+  .chip-tag.solid {
+    border-color: var(--chip-solid-bg);
+    background-color: var(--chip-solid-bg);
+    color: var(--chip-solid-color);
   }
   .chip.outline,
   .chip-tag.outline {
-    --chip-bg: transparent;
-  }
-  .chip.outline.primary,
-  .chip-tag.outline.primary {
-    --chip-color: var(--primary);
+    border-color: color-mix(in oklch, var(--chip-accent) 45%, transparent);
+    background-color: transparent;
+    color: var(--chip-soft-color);
   }
   .chip.chip-dot,
   .chip-tag.chip-dot {
-    --chip-bg: var(--surface-elevated);
-    --chip-border: var(--border-color);
-    --chip-color: var(--color);
+    border-color: light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border-color: var(--sumi-border);
+    background-color: light-dark(oklch(100% 0 none), oklch(19% 0.012 240deg));
+    background-color: var(--surface-elevated);
+    color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
+    color: var(--sumi-text);
   }
   .chip.chip-dot::before,
   .chip-tag.chip-dot::before {
@@ -3640,15 +3689,200 @@
     width: 0.4375rem;
     height: 0.4375rem;
     border-radius: 50%;
-    background-color: var(--chip-dot-color);
+    background-color: var(--chip-accent);
     content: "";
   }
+  .chip {
+    padding: 0.1875rem 0.75rem;
+    border-radius: 9999px;
+    font-weight: 500;
+    font-size: 0.75rem;
+  }
   .chip-tag {
+    --chip-soft-bg: var(--surface-elevated);
+    min-height: 1.875rem;
+    padding: 0.25rem 0.8rem;
     border-radius: 0.25rem;
     border-radius: var(--border-radius);
+    box-shadow: 0 1px 2px light-dark(rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.2));
     font-weight: 400;
     font-weight: var(--font-weight);
+    font-size: 0.8125rem;
   }
+  button.chip-tag, a.chip-tag {
+    display: inline-flex;
+    width: auto;
+    margin-bottom: 0;
+    color: var(--chip-soft-color);
+    -webkit-text-decoration: none;
+    border-color: var(--chip-soft-border);
+    background-color: var(--chip-soft-bg);
+    box-shadow: 0 1px 2px light-dark(rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.2));
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out, color 0.2s ease-in-out;
+    transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+  }
+  button.chip-tag:active {
+    border-color: color-mix(in srgb, var(--chip-accent) 48%, light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg)));
+    background-color: color-mix(in srgb, var(--chip-accent) 9%, light-dark(oklch(100% 0 none), oklch(19% 0.012 240deg)));
+    color: var(--chip-soft-color);
+  }
+
+@supports (color: color-mix(in lch, red, blue)){
+button.chip-tag:active {
+    border-color: color-mix(in srgb, var(--chip-accent) 48%, var(--sumi-border));
+    background-color: color-mix(in srgb, var(--chip-accent) 9%, var(--surface-elevated));
+  }
+}
+  a.chip-tag:active {
+    border-color: color-mix(in srgb, var(--chip-accent) 48%, light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg)));
+    background-color: color-mix(in srgb, var(--chip-accent) 9%, light-dark(oklch(100% 0 none), oklch(19% 0.012 240deg)));
+    color: var(--chip-soft-color);
+  }
+
+@supports (color: color-mix(in lch, red, blue)){
+a.chip-tag:active {
+    border-color: color-mix(in srgb, var(--chip-accent) 48%, var(--sumi-border));
+    background-color: color-mix(in srgb, var(--chip-accent) 9%, var(--surface-elevated));
+  }
+}
+  button.chip-tag:hover, a.chip-tag:hover {
+    border-color: color-mix(in srgb, var(--chip-accent) 48%, light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg)));
+    background-color: color-mix(in srgb, var(--chip-accent) 9%, light-dark(oklch(100% 0 none), oklch(19% 0.012 240deg)));
+    color: var(--chip-soft-color);
+  }
+
+@supports (color: color-mix(in lch, red, blue)){
+button.chip-tag:hover, a.chip-tag:hover {
+    border-color: color-mix(in srgb, var(--chip-accent) 48%, var(--sumi-border));
+    background-color: color-mix(in srgb, var(--chip-accent) 9%, var(--surface-elevated));
+  }
+}
+  button.chip-tag:focus, a.chip-tag:focus {
+    border-color: var(--chip-soft-border);
+    background-color: var(--chip-soft-bg);
+    box-shadow: 0 1px 2px light-dark(rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.2));
+    color: var(--chip-soft-color);
+  }
+  button.chip-tag[aria-pressed=true]:not(.sumi):not(.primary):not(.ai):not(.info):not(.ruri):not(.success):not(.koke):not(.warning):not(.kuchiba):not(.danger):not(.akane), button.chip-tag[aria-selected=true]:not(.sumi):not(.primary):not(.ai):not(.info):not(.ruri):not(.success):not(.koke):not(.warning):not(.kuchiba):not(.danger):not(.akane), button.chip-tag[aria-current=true]:not(.sumi):not(.primary):not(.ai):not(.info):not(.ruri):not(.success):not(.koke):not(.warning):not(.kuchiba):not(.danger):not(.akane), button.chip-tag.is-selected:not(.sumi):not(.primary):not(.ai):not(.info):not(.ruri):not(.success):not(.koke):not(.warning):not(.kuchiba):not(.danger):not(.akane), a.chip-tag[aria-pressed=true]:not(.sumi):not(.primary):not(.ai):not(.info):not(.ruri):not(.success):not(.koke):not(.warning):not(.kuchiba):not(.danger):not(.akane), a.chip-tag[aria-selected=true]:not(.sumi):not(.primary):not(.ai):not(.info):not(.ruri):not(.success):not(.koke):not(.warning):not(.kuchiba):not(.danger):not(.akane), a.chip-tag[aria-current=true]:not(.sumi):not(.primary):not(.ai):not(.info):not(.ruri):not(.success):not(.koke):not(.warning):not(.kuchiba):not(.danger):not(.akane), a.chip-tag.is-selected:not(.sumi):not(.primary):not(.ai):not(.info):not(.ruri):not(.success):not(.koke):not(.warning):not(.kuchiba):not(.danger):not(.akane) {
+    --chip-solid-bg: var(--primary);
+    --chip-solid-color: var(--primary-inverse);
+  }
+  button.chip-tag[aria-pressed=true], button.chip-tag[aria-selected=true], button.chip-tag[aria-current=true], button.chip-tag.is-selected, a.chip-tag[aria-pressed=true], a.chip-tag[aria-selected=true], a.chip-tag[aria-current=true], a.chip-tag.is-selected {
+    border-color: var(--chip-solid-bg);
+    background-color: var(--chip-solid-bg);
+    color: var(--chip-solid-color);
+    font-weight: 500;
+  }
+  button.chip-tag[aria-pressed=true]:active {
+    border-color: color-mix(in srgb, var(--chip-solid-bg) 88%, light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg)));
+    background-color: color-mix(in srgb, var(--chip-solid-bg) 88%, light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg)));
+    color: var(--chip-solid-color);
+  }
+
+@supports (color: color-mix(in lch, red, blue)){
+button.chip-tag[aria-pressed=true]:active {
+    border-color: color-mix(in srgb, var(--chip-solid-bg) 88%, var(--contrast));
+    background-color: color-mix(in srgb, var(--chip-solid-bg) 88%, var(--contrast));
+  }
+}
+  button.chip-tag[aria-selected=true]:active {
+    border-color: color-mix(in srgb, var(--chip-solid-bg) 88%, light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg)));
+    background-color: color-mix(in srgb, var(--chip-solid-bg) 88%, light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg)));
+    color: var(--chip-solid-color);
+  }
+
+@supports (color: color-mix(in lch, red, blue)){
+button.chip-tag[aria-selected=true]:active {
+    border-color: color-mix(in srgb, var(--chip-solid-bg) 88%, var(--contrast));
+    background-color: color-mix(in srgb, var(--chip-solid-bg) 88%, var(--contrast));
+  }
+}
+  button.chip-tag[aria-current=true]:active {
+    border-color: color-mix(in srgb, var(--chip-solid-bg) 88%, light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg)));
+    background-color: color-mix(in srgb, var(--chip-solid-bg) 88%, light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg)));
+    color: var(--chip-solid-color);
+  }
+
+@supports (color: color-mix(in lch, red, blue)){
+button.chip-tag[aria-current=true]:active {
+    border-color: color-mix(in srgb, var(--chip-solid-bg) 88%, var(--contrast));
+    background-color: color-mix(in srgb, var(--chip-solid-bg) 88%, var(--contrast));
+  }
+}
+  button.chip-tag.is-selected:active {
+    border-color: color-mix(in srgb, var(--chip-solid-bg) 88%, light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg)));
+    background-color: color-mix(in srgb, var(--chip-solid-bg) 88%, light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg)));
+    color: var(--chip-solid-color);
+  }
+
+@supports (color: color-mix(in lch, red, blue)){
+button.chip-tag.is-selected:active {
+    border-color: color-mix(in srgb, var(--chip-solid-bg) 88%, var(--contrast));
+    background-color: color-mix(in srgb, var(--chip-solid-bg) 88%, var(--contrast));
+  }
+}
+  a.chip-tag[aria-pressed=true]:active {
+    border-color: color-mix(in srgb, var(--chip-solid-bg) 88%, light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg)));
+    background-color: color-mix(in srgb, var(--chip-solid-bg) 88%, light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg)));
+    color: var(--chip-solid-color);
+  }
+
+@supports (color: color-mix(in lch, red, blue)){
+a.chip-tag[aria-pressed=true]:active {
+    border-color: color-mix(in srgb, var(--chip-solid-bg) 88%, var(--contrast));
+    background-color: color-mix(in srgb, var(--chip-solid-bg) 88%, var(--contrast));
+  }
+}
+  a.chip-tag[aria-selected=true]:active {
+    border-color: color-mix(in srgb, var(--chip-solid-bg) 88%, light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg)));
+    background-color: color-mix(in srgb, var(--chip-solid-bg) 88%, light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg)));
+    color: var(--chip-solid-color);
+  }
+
+@supports (color: color-mix(in lch, red, blue)){
+a.chip-tag[aria-selected=true]:active {
+    border-color: color-mix(in srgb, var(--chip-solid-bg) 88%, var(--contrast));
+    background-color: color-mix(in srgb, var(--chip-solid-bg) 88%, var(--contrast));
+  }
+}
+  a.chip-tag[aria-current=true]:active {
+    border-color: color-mix(in srgb, var(--chip-solid-bg) 88%, light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg)));
+    background-color: color-mix(in srgb, var(--chip-solid-bg) 88%, light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg)));
+    color: var(--chip-solid-color);
+  }
+
+@supports (color: color-mix(in lch, red, blue)){
+a.chip-tag[aria-current=true]:active {
+    border-color: color-mix(in srgb, var(--chip-solid-bg) 88%, var(--contrast));
+    background-color: color-mix(in srgb, var(--chip-solid-bg) 88%, var(--contrast));
+  }
+}
+  a.chip-tag.is-selected:active {
+    border-color: color-mix(in srgb, var(--chip-solid-bg) 88%, light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg)));
+    background-color: color-mix(in srgb, var(--chip-solid-bg) 88%, light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg)));
+    color: var(--chip-solid-color);
+  }
+
+@supports (color: color-mix(in lch, red, blue)){
+a.chip-tag.is-selected:active {
+    border-color: color-mix(in srgb, var(--chip-solid-bg) 88%, var(--contrast));
+    background-color: color-mix(in srgb, var(--chip-solid-bg) 88%, var(--contrast));
+  }
+}
+  button.chip-tag[aria-pressed=true]:hover, button.chip-tag[aria-selected=true]:hover, button.chip-tag[aria-current=true]:hover, button.chip-tag.is-selected:hover, a.chip-tag[aria-pressed=true]:hover, a.chip-tag[aria-selected=true]:hover, a.chip-tag[aria-current=true]:hover, a.chip-tag.is-selected:hover, button.chip-tag[aria-pressed=true]:focus, button.chip-tag[aria-selected=true]:focus, button.chip-tag[aria-current=true]:focus, button.chip-tag.is-selected:focus, a.chip-tag[aria-pressed=true]:focus, a.chip-tag[aria-selected=true]:focus, a.chip-tag[aria-current=true]:focus, a.chip-tag.is-selected:focus {
+    border-color: color-mix(in srgb, var(--chip-solid-bg) 88%, light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg)));
+    background-color: color-mix(in srgb, var(--chip-solid-bg) 88%, light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg)));
+    color: var(--chip-solid-color);
+  }
+
+@supports (color: color-mix(in lch, red, blue)){
+button.chip-tag[aria-pressed=true]:hover, button.chip-tag[aria-selected=true]:hover, button.chip-tag[aria-current=true]:hover, button.chip-tag.is-selected:hover, a.chip-tag[aria-pressed=true]:hover, a.chip-tag[aria-selected=true]:hover, a.chip-tag[aria-current=true]:hover, a.chip-tag.is-selected:hover, button.chip-tag[aria-pressed=true]:focus, button.chip-tag[aria-selected=true]:focus, button.chip-tag[aria-current=true]:focus, button.chip-tag.is-selected:focus, a.chip-tag[aria-pressed=true]:focus, a.chip-tag[aria-selected=true]:focus, a.chip-tag[aria-current=true]:focus, a.chip-tag.is-selected:focus {
+    border-color: color-mix(in srgb, var(--chip-solid-bg) 88%, var(--contrast));
+    background-color: color-mix(in srgb, var(--chip-solid-bg) 88%, var(--contrast));
+  }
+}
   .chip-remove {
     display: inline-flex;
     align-items: center;
@@ -3661,13 +3895,41 @@
     border: 0;
     border-radius: 9999px;
     background-color: transparent;
+    box-shadow: none;
     color: inherit;
-    font-size: 0.85rem;
+    font-size: 0;
     line-height: 1;
     cursor: pointer;
   }
+  .chip-remove::before {
+    display: block;
+    width: 0.8125rem;
+    height: 0.8125rem;
+    background-color: currentcolor;
+    content: "";
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.758 17.243L12.001 12m5.243-5.243L12 12m0 0L6.758 6.757M12.001 12l5.243 5.243'/%3E%3C/svg%3E");
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.758 17.243L12.001 12m5.243-5.243L12 12m0 0L6.758 6.757M12.001 12l5.243 5.243'/%3E%3C/svg%3E");
+    -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+            mask-position: center;
+    -webkit-mask-size: contain;
+            mask-size: contain;
+  }
+  .chip-remove:active {
+    border: 0;
+    background-color: transparent;
+    box-shadow: none;
+    color: inherit;
+  }
+  .chip-remove:hover, .chip-remove:focus {
+    border: 0;
+    background-color: transparent;
+    box-shadow: none;
+    color: inherit;
+  }
   .chip-remove:hover, .chip-remove:focus-visible {
-    background-color: color-mix(in oklch, currentcolor 15%, transparent);
+    background-color: color-mix(in oklch, currentcolor 14%, transparent);
   }
 }
 /**
@@ -3713,12 +3975,12 @@ dialog {
   dialog article.modal {
     max-height: calc(100dvb - 0.5rem * 2);
     max-height: calc(100dvb - var(--spacing) * 2);
-    padding: 0.5rem calc(0.5rem * 2);
+    padding: 0.5rem calc(0.5rem * 2.5);
     padding: var(--block-spacing-vertical) var(--block-spacing-horizontal);
     overflow: auto;
-    border-radius: 0.25rem;
-    border-radius: var(--border-radius);
-    background: light-dark(oklch(100% 0 0deg), oklch(19% 0.012 240deg));
+    border-radius: calc(0.25rem * 2);
+    border-radius: calc(var(--border-radius) * 2);
+    background: light-dark(oklch(100% 0 none), oklch(19% 0.012 240deg));
     background: var(--card-background-color);
     box-shadow: 0 1px 2px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.28)),
       0 8px 24px light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.36)),
@@ -3751,72 +4013,103 @@ dialog article.modal {
     }
 }
   }
-  dialog article.modal > header,
-  dialog article.modal > footer {
-    margin-right: calc((0.5rem * 2) * -1);
-    margin-right: calc(calc(0.5rem * 2) * -1);
-    margin-right: calc(var(--block-spacing-horizontal) * -1);
-    margin-left: calc((0.5rem * 2) * -1);
-    margin-left: calc(calc(0.5rem * 2) * -1);
-    margin-left: calc(var(--block-spacing-horizontal) * -1);
-    padding: calc(0.5rem * 0.5) calc(0.5rem * 2);
-    padding: calc(var(--block-spacing-vertical) * 0.5) var(--block-spacing-horizontal);
-    background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
-    background-color: var(--card-sectionning-background-color);
-  }
-  dialog article.modal > header .close {
-    margin: 0;
-    margin-left: 0.5rem;
-    margin-left: var(--spacing);
-    float: right;
-  }
-  dialog article.modal > footer {
-    grid-template-columns: 1fr 1fr;
-    margin-top: 0.5rem;
-    margin-top: var(--block-spacing-vertical);
-    margin-bottom: calc(0.5rem * -1);
-    margin-bottom: calc(var(--block-spacing-vertical) * -1);
-    border-top: 1px solid light-dark(oklch(93% 0.008 240deg), oklch(26% 0.014 240deg));
-    border-top: var(--border-width) solid var(--card-border-color);
-    border-bottom-right-radius: 0.25rem;
-    border-bottom-right-radius: var(--border-radius);
-    border-bottom-left-radius: 0.25rem;
-    border-bottom-left-radius: var(--border-radius);
-    text-align: right;
-  }
-  dialog article.modal > footer button {
-    margin: 0.5rem auto;
-  }
-  dialog article.modal > footer button:not(:first-of-type) {
-    margin-left: calc(0.5rem * 0.5);
-    margin-left: calc(var(--spacing) * 0.5);
-  }
   dialog article.modal p:last-of-type {
     margin: 0;
   }
   dialog article.modal .close {
     --background-color: inherit;
     --border-color: inherit;
-    display: block;
-    width: 1rem;
-    height: 1rem;
-    margin-bottom: 0;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    margin: 0;
     margin-left: auto;
     padding: 0;
     border: 0;
+    border-radius: 0.25rem;
+    border-radius: var(--border-radius);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(75, 84, 91)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.758 17.243L12.001 12m5.243-5.243L12 12m0 0L6.758 6.757M12.001 12l5.243 5.243'/%3E%3C/svg%3E");
     background-image: var(--icon-close);
     background-position: center;
-    background-size: auto 1rem;
+    background-size: 1.125rem;
     background-repeat: no-repeat;
     background-color: transparent;
-    opacity: 0.65;
+    box-shadow: none;
+    opacity: 0.7;
   }
-  dialog article.modal .close:active {
+  dialog article.modal .close:active, dialog article.modal .close:focus {
+    border: 0;
+    background-color: transparent;
+    box-shadow: none;
+  }
+  dialog article.modal .close:hover, dialog article.modal .close:focus-visible {
+    background-color: color-mix(in oklch, light-dark(oklch(35% 0.016 240deg), oklch(86% 0.01 240deg)) 12%, transparent);
     opacity: 1;
   }
-  dialog article.modal .close[aria-current], dialog article.modal .close:hover, dialog article.modal .close:focus {
-    opacity: 1;
+
+@supports (color: color-mix(in lch, red, blue)){
+dialog article.modal .close:hover, dialog article.modal .close:focus-visible {
+    background-color: color-mix(in oklch, var(--color-sumi) 12%, transparent);
+  }
+}
+  dialog article.modal > .close {
+    margin-left: 0.5rem;
+    margin-left: var(--spacing);
+    float: right;
+  }
+  dialog article.modal > header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: calc(0.5rem * -1) calc((0.5rem * 2.5) * -1) calc(0.5rem * 1.15);
+    margin: calc(0.5rem * -1) calc(calc(0.5rem * 2.5) * -1) calc(0.5rem * 1.15);
+    margin: calc(var(--block-spacing-vertical) * -1) calc(var(--block-spacing-horizontal) * -1) calc(var(--block-spacing-vertical) * 1.15);
+    padding: calc(0.5rem * 0.85) calc(0.5rem * 2.5);
+    padding: calc(var(--block-spacing-vertical) * 0.85) var(--block-spacing-horizontal);
+    gap: 0.5rem;
+    gap: var(--spacing);
+    border-bottom: 1px solid light-dark(oklch(93% 0.008 240deg), oklch(26% 0.014 240deg));
+    border-bottom: var(--border-width) solid var(--card-border-color);
+    border-radius: calc(0.25rem * 2) calc(0.25rem * 2) 0 0;
+    border-radius: calc(var(--border-radius) * 2) calc(var(--border-radius) * 2) 0 0;
+    background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
+    background-color: var(--card-sectionning-background-color);
+  }
+  dialog article.modal > header > h1, dialog article.modal > header > h2, dialog article.modal > header > h3, dialog article.modal > header > h4, dialog article.modal > header > h5, dialog article.modal > header > h6, dialog article.modal > header > p {
+    margin: 0;
+  }
+  dialog article.modal > header .close {
+    order: 1;
+    margin: 0;
+    margin-left: auto;
+    float: none;
+  }
+  dialog article.modal > footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    margin: calc(0.5rem * 1.25) calc((0.5rem * 2.5) * -1) calc(0.5rem * -1);
+    margin: calc(0.5rem * 1.25) calc(calc(0.5rem * 2.5) * -1) calc(0.5rem * -1);
+    margin: calc(var(--block-spacing-vertical) * 1.25) calc(var(--block-spacing-horizontal) * -1) calc(var(--block-spacing-vertical) * -1);
+    padding: calc(0.5rem * 0.85) calc(0.5rem * 2.5);
+    padding: calc(var(--block-spacing-vertical) * 0.85) var(--block-spacing-horizontal);
+    gap: 0.5rem;
+    gap: var(--spacing);
+    border-top: 1px solid light-dark(oklch(93% 0.008 240deg), oklch(26% 0.014 240deg));
+    border-top: var(--border-width) solid var(--card-border-color);
+    border-radius: 0 0 calc(0.25rem * 2) calc(0.25rem * 2);
+    border-radius: 0 0 calc(var(--border-radius) * 2) calc(var(--border-radius) * 2);
+    background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
+    background-color: var(--card-sectionning-background-color);
+  }
+  dialog article.modal > footer > button,
+  dialog article.modal > footer > [role=button] {
+    width: auto;
+    margin: 0;
   }
   dialog:not([open]), dialog[open=false] {
     display: none;
@@ -3880,7 +4173,7 @@ dialog article.modal {
     border-left: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
     border-left: var(--border-width) solid var(--border-color);
     border-radius: 0;
-    background-color: light-dark(oklch(100% 0 0deg), oklch(19% 0.012 240deg));
+    background-color: light-dark(oklch(100% 0 none), oklch(19% 0.012 240deg));
     background-color: var(--card-background-color);
     box-shadow: 0 1px 2px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.28)),
       0 8px 24px light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.36)),
@@ -3912,7 +4205,7 @@ dialog article.modal {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0.5rem calc(0.5rem * 2);
+    padding: 0.5rem calc(0.5rem * 2.5);
     padding: var(--block-spacing-vertical) var(--block-spacing-horizontal);
     gap: 0.5rem;
     gap: var(--spacing);
@@ -3926,28 +4219,51 @@ dialog article.modal {
     margin: 0;
   }
   .drawer-header .close {
-    width: 1.5rem;
-    height: 1.5rem;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
     margin: 0;
     padding: 0;
     border: 0;
+    border-radius: 0.25rem;
+    border-radius: var(--border-radius);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(75, 84, 91)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.758 17.243L12.001 12m5.243-5.243L12 12m0 0L6.758 6.757M12.001 12l5.243 5.243'/%3E%3C/svg%3E");
     background-image: var(--icon-close);
     background-position: center;
-    background-size: 1rem;
+    background-size: 1.125rem;
     background-repeat: no-repeat;
     background-color: transparent;
+    box-shadow: none;
+    opacity: 0.7;
   }
+  .drawer-header .close:active, .drawer-header .close:focus {
+    border: 0;
+    background-color: transparent;
+    box-shadow: none;
+  }
+  .drawer-header .close:hover, .drawer-header .close:focus-visible {
+    background-color: color-mix(in oklch, light-dark(oklch(35% 0.016 240deg), oklch(86% 0.01 240deg)) 12%, transparent);
+    opacity: 1;
+  }
+
+@supports (color: color-mix(in lch, red, blue)){
+.drawer-header .close:hover, .drawer-header .close:focus-visible {
+    background-color: color-mix(in oklch, var(--color-sumi) 12%, transparent);
+  }
+}
   .drawer-body {
     flex: 1 1 auto;
-    padding: 0.5rem calc(0.5rem * 2);
+    padding: 0.5rem calc(0.5rem * 2.5);
     padding: var(--block-spacing-vertical) var(--block-spacing-horizontal);
     overflow-y: auto;
   }
   .drawer-footer {
     display: flex;
     justify-content: flex-end;
-    padding: 0.5rem calc(0.5rem * 2);
+    padding: 0.5rem calc(0.5rem * 2.5);
     padding: var(--block-spacing-vertical) var(--block-spacing-horizontal);
     gap: 0.5rem;
     gap: var(--spacing);
@@ -4008,6 +4324,7 @@ dialog article.modal {
     display: flex;
   }
   nav {
+    align-items: center;
     justify-content: space-between;
   }
   nav ol,
@@ -4019,18 +4336,18 @@ dialog article.modal {
   }
   nav ol:first-of-type,
   nav ul:first-of-type {
-    margin-left: calc(0.5rem * -1);
+    margin-left: calc(1rem * -1);
     margin-left: calc(var(--nav-element-spacing-horizontal) * -1);
   }
   nav ol:last-of-type,
   nav ul:last-of-type {
-    margin-right: calc(0.5rem * -1);
+    margin-right: calc(1rem * -1);
     margin-right: calc(var(--nav-element-spacing-horizontal) * -1);
   }
   nav li {
     display: inline-block;
     margin: 0;
-    padding: 1rem 0.5rem;
+    padding: 0.5rem 1rem;
     padding: var(--nav-element-spacing-vertical) var(--nav-element-spacing-horizontal);
   }
   nav li > * {
@@ -4038,10 +4355,11 @@ dialog article.modal {
   }
   nav :where(a, [role=link]) {
     display: inline-block;
-    margin: calc(0.5rem * -1) calc(0.5rem * -1);
+    margin: calc(0.4rem * -1) calc(0.875rem * -1);
     margin: calc(var(--nav-link-spacing-vertical) * -1) calc(var(--nav-link-spacing-horizontal) * -1);
-    padding: 0.5rem 0.5rem;
+    padding: 0.4rem 0.875rem;
     padding: var(--nav-link-spacing-vertical) var(--nav-link-spacing-horizontal);
+    line-height: 1.4;
     -webkit-text-decoration: none;
     border-radius: 0.25rem;
     border-radius: var(--border-radius);
@@ -4063,24 +4381,40 @@ dialog article.modal {
     -webkit-text-decoration: none;
     text-decoration: none;
   }
+  nav [role=button],
+  nav button {
+    width: auto;
+    margin: 0;
+    padding: 0.45rem 1.15rem;
+    line-height: 1.4;
+  }
   nav[aria-label=breadcrumb] {
     align-items: center;
     justify-content: start;
   }
-  nav[aria-label=breadcrumb] ul li:not(:first-child) {
-    margin-left: 0.5rem;
-    margin-left: var(--nav-link-spacing-horizontal);
+  nav[aria-label=breadcrumb] ul {
+    flex-wrap: wrap;
+    margin-right: 0;
+    margin-left: 0;
+    gap: 0.35rem 0.5rem;
   }
-  nav[aria-label=breadcrumb] ul li:not(:last-child) ::after {
-    position: absolute;
-    width: calc(0.5rem * 2);
-    width: calc(var(--nav-link-spacing-horizontal) * 2);
-    margin-left: calc(0.5rem / 2);
-    margin-left: calc(var(--nav-link-spacing-horizontal) / 2);
+  nav[aria-label=breadcrumb] ul li {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0;
+    font-size: 0.875rem;
+  }
+  nav[aria-label=breadcrumb] ul li:not(:last-child)::after {
+    position: static;
+    width: auto;
+    margin-left: 0.5rem;
     content: "/";
     color: light-dark(oklch(35% 0.016 240deg), oklch(86% 0.01 240deg));
     color: var(--muted-color);
-    text-align: center;
+  }
+  nav[aria-label=breadcrumb] a {
+    margin: -0.2rem -0.35rem;
+    padding: 0.2rem 0.35rem;
   }
   nav[aria-label=breadcrumb] a[aria-current] {
     color: inherit;
@@ -4089,12 +4423,6 @@ dialog article.modal {
     text-decoration: none;
     pointer-events: none;
   }
-  nav [role=button] {
-    margin-right: inherit;
-    margin-left: inherit;
-    padding: 0.5rem 0.5rem;
-    padding: var(--nav-link-spacing-vertical) var(--nav-link-spacing-horizontal);
-  }
   aside nav,
   aside ol,
   aside ul,
@@ -4102,16 +4430,32 @@ dialog article.modal {
     display: block;
   }
   aside li {
-    padding: calc(1rem * 0.5) 0.5rem;
-    padding: calc(var(--nav-element-spacing-vertical) * 0.5) var(--nav-element-spacing-horizontal);
+    padding: 0.15rem 0;
   }
   aside li a {
     display: block;
+    margin: 0;
+    padding: 0.45rem 0.875rem;
+    border-radius: 0.25rem;
+    border-radius: var(--border-radius);
+    line-height: 1.4;
+  }
+  aside li a:hover, aside li a:focus-visible {
+    background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
+    background-color: var(--surface-subtle);
+  }
+  aside li a[aria-current=page] {
+    background-color: color-mix(in oklch, light-dark(oklch(41% 0.12 215deg), oklch(83% 0.085 215deg)) 11%, transparent);
+    background-color: var(--primary-subtle);
+    color: light-dark(oklch(41% 0.12 215deg), oklch(83% 0.085 215deg));
+    color: var(--primary);
+    font-weight: 600;
+    font-weight: var(--font-bold-weight);
   }
   aside li [role=button] {
     margin: inherit;
   }
-  [dir=rtl] nav[aria-label=breadcrumb] ul li:not(:last-child) ::after {
+  [dir=rtl] nav[aria-label=breadcrumb] ul li:not(:last-child)::after {
     content: "\\";
   }
 }
@@ -4144,7 +4488,7 @@ dialog article.modal {
     min-width: 2.5rem;
     min-height: 2.5rem;
     margin: 0;
-    padding: 0.25rem 0.65rem;
+    padding: 0.35rem 0.875rem;
     font-weight: 400;
     font-weight: var(--font-weight);
     line-height: 1;
@@ -4159,7 +4503,7 @@ dialog article.modal {
   nav.pagination button {
     background-color: transparent;
     color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
-    color: var(--color);
+    color: var(--sumi-text);
   }
   nav.pagination a:hover, nav.pagination a:focus-visible,
   nav.pagination button:hover,
@@ -4176,7 +4520,7 @@ dialog article.modal {
     border-color: var(--primary);
     background-color: light-dark(oklch(41% 0.12 215deg), oklch(83% 0.085 215deg));
     background-color: var(--primary);
-    color: light-dark(oklch(100% 0 0deg), oklch(18% 0.05 215deg));
+    color: light-dark(oklch(100% 0 none), oklch(18% 0.05 215deg));
     color: var(--primary-inverse);
     font-weight: 600;
     font-weight: var(--font-bold-weight);
@@ -4233,7 +4577,7 @@ dialog article.modal {
     border: 2px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
     border: 2px solid var(--border-color);
     border-radius: 50%;
-    background-color: light-dark(oklch(100% 0 0deg), oklch(14% 0.01 240deg));
+    background-color: light-dark(oklch(100% 0 none), oklch(14% 0.01 240deg));
     background-color: var(--background-color);
     content: counter(wabi-step);
     color: light-dark(oklch(35% 0.016 240deg), oklch(86% 0.01 240deg));
@@ -4263,7 +4607,7 @@ dialog article.modal {
     background-color: light-dark(oklch(43% 0.12 150deg), oklch(76% 0.13 150deg));
     background-color: var(--success);
     content: "✓";
-    color: light-dark(oklch(100% 0 0deg), oklch(18% 0.05 215deg));
+    color: light-dark(oklch(100% 0 none), oklch(18% 0.05 215deg));
     color: var(--primary-inverse);
   }
   ol.stepper > li.is-complete::after {
@@ -4281,7 +4625,7 @@ dialog article.modal {
     border-color: var(--primary);
     background-color: light-dark(oklch(41% 0.12 215deg), oklch(83% 0.085 215deg));
     background-color: var(--primary);
-    color: light-dark(oklch(100% 0 0deg), oklch(18% 0.05 215deg));
+    color: light-dark(oklch(100% 0 none), oklch(18% 0.05 215deg));
     color: var(--primary-inverse);
   }
   ol.stepper.stepper-vertical {
@@ -4329,7 +4673,7 @@ dialog article.modal {
     align-items: center;
     width: auto;
     margin: 0;
-    padding: 0.6rem 1rem;
+    padding: 0.55rem 1.25rem;
     gap: 0.4rem;
     border: 0;
     border-bottom: 2px solid transparent;
@@ -4340,6 +4684,7 @@ dialog article.modal {
     color: var(--muted-color);
     font-weight: 400;
     font-weight: var(--font-weight);
+    line-height: 1.4;
     white-space: nowrap;
     cursor: pointer;
   }
@@ -4347,7 +4692,7 @@ dialog article.modal {
     background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
     background-color: var(--surface-subtle);
     color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
-    color: var(--color);
+    color: var(--sumi-text);
   }
   .tabs [role=tab][aria-selected=true] {
     border-bottom-color: light-dark(oklch(41% 0.12 215deg), oklch(83% 0.085 215deg));
@@ -4366,6 +4711,7 @@ dialog article.modal {
     border-bottom: 0;
   }
   .tabs.tabs-pills [role=tab] {
+    padding: 0.45rem 1.125rem;
     border: 1px solid transparent;
     border: var(--border-width) solid transparent;
     border-radius: 9999px;
@@ -4375,7 +4721,7 @@ dialog article.modal {
     border-color: var(--primary);
     background-color: light-dark(oklch(41% 0.12 215deg), oklch(83% 0.085 215deg));
     background-color: var(--primary);
-    color: light-dark(oklch(100% 0 0deg), oklch(18% 0.05 215deg));
+    color: light-dark(oklch(100% 0 none), oklch(18% 0.05 215deg));
     color: var(--primary-inverse);
   }
   .tabs [role=tabpanel] {
@@ -4395,14 +4741,14 @@ dialog article.modal {
   dl.description-list {
     display: grid;
     grid-template-columns: 1fr;
-    grid-gap: 0.25rem calc(0.5rem * 2);
+    grid-gap: 0.25rem calc(0.5rem * 2.5);
     grid-gap: 0.25rem var(--block-spacing-horizontal);
     margin-top: 1.5rem;
     margin-top: var(--typography-spacing-vertical);
     margin-bottom: 1.5rem;
     margin-bottom: var(--typography-spacing-vertical);
     padding: 0;
-    gap: 0.25rem calc(0.5rem * 2);
+    gap: 0.25rem calc(0.5rem * 2.5);
     gap: 0.25rem var(--block-spacing-horizontal);
   }
   dl.description-list dt {
@@ -4452,9 +4798,9 @@ dialog article.modal {
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    padding: 0.5rem 0.5rem;
-    padding: var(--block-spacing-vertical) var(--spacing);
-    gap: 0.5rem calc(0.5rem * 2);
+    padding: 0.5rem calc(0.5rem * 2.5);
+    padding: var(--block-spacing-vertical) var(--block-spacing-horizontal);
+    gap: 0.5rem calc(0.5rem * 2.5);
     gap: var(--spacing) var(--block-spacing-horizontal);
     color: inherit;
     -webkit-text-decoration: none;
@@ -4529,7 +4875,7 @@ dialog article.modal {
     margin-top: var(--typography-spacing-vertical);
     margin-bottom: 1.5rem;
     margin-bottom: var(--typography-spacing-vertical);
-    padding: 0.5rem calc(0.5rem * 2);
+    padding: 0.5rem calc(0.5rem * 2.5);
     padding: var(--block-spacing-vertical) var(--block-spacing-horizontal);
     border-left: 0.25rem solid light-dark(oklch(41% 0.12 215deg), oklch(83% 0.085 215deg));
     border-left: 0.25rem solid var(--primary);
@@ -4618,7 +4964,7 @@ dialog article.modal {
   }
 }
 /**
- * Dropdown ([role="list"])
+ * Dropdown (details.dropdown, li.list, [popover].popover-menu)
  */
 @layer component.dropdown {
   details.dropdown,
@@ -4626,68 +4972,65 @@ dialog article.modal {
     position: relative;
   }
   details.dropdown summary + ul,
-  details.dropdown li.list > ul {
+  li.list > ul {
     display: flex;
     z-index: 99;
     position: absolute;
-    top: auto;
+    top: 100%;
     right: 0;
     left: 0;
     flex-direction: column;
-    margin: 0;
-    padding: 0;
+    align-items: stretch;
+    margin: 0.25rem 0 0;
+    padding: 0.375rem;
     border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
     border: var(--border-width) solid var(--dropdown-border-color);
     border-radius: 0.25rem;
     border-radius: var(--border-radius);
-    border-top-right-radius: 0;
-    border-top-left-radius: 0;
-    background-color: light-dark(oklch(100% 0 0deg), oklch(19% 0.012 240deg));
+    background-color: light-dark(oklch(100% 0 none), oklch(19% 0.012 240deg));
     background-color: var(--dropdown-background-color);
     box-shadow: 0 1px 2px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.28)),
       0 8px 24px light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.36)),
       0 0 0 1px light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.06));
-    box-shadow: var(--card-box-shadow);
+    box-shadow: var(--dropdown-box-shadow);
     color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
     color: var(--dropdown-color);
     white-space: nowrap;
   }
   details.dropdown summary + ul li,
-  details.dropdown li.list > ul li {
+  li.list > ul li {
+    display: block;
     width: 100%;
-    margin-bottom: 0;
-    padding: calc(0.4rem * 0.5) 0.5rem;
-    padding: calc(var(--form-element-spacing-vertical) * 0.5) var(--form-element-spacing-horizontal);
+    margin: 0;
+    padding: 0;
     list-style: none;
   }
-  details.dropdown summary + ul li:first-of-type,
-  details.dropdown li.list > ul li:first-of-type {
-    margin-top: calc(0.4rem * 0.5);
-    margin-top: calc(var(--form-element-spacing-vertical) * 0.5);
-  }
-  details.dropdown summary + ul li:last-of-type,
-  details.dropdown li.list > ul li:last-of-type {
-    margin-bottom: calc(0.4rem * 0.5);
-    margin-bottom: calc(var(--form-element-spacing-vertical) * 0.5);
+  details.dropdown summary + ul li::before,
+  li.list > ul li::before {
+    content: none;
   }
   details.dropdown summary + ul li a,
-  details.dropdown li.list > ul li a {
+  li.list > ul li a {
     display: block;
-    margin: calc(0.4rem * -0.5) calc(0.5rem * -1);
-    margin: calc(var(--form-element-spacing-vertical) * -0.5) calc(var(--form-element-spacing-horizontal) * -1);
-    padding: calc(0.4rem * 0.5) 0.5rem;
-    padding: calc(var(--form-element-spacing-vertical) * 0.5) var(--form-element-spacing-horizontal);
+    margin: 0;
+    padding: 0.5rem 0.875rem;
     overflow: hidden;
     color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
-    color: var(--dropdown-color);
+    color: var(--sumi-text);
+    line-height: 1.4;
     text-overflow: ellipsis;
     -webkit-text-decoration: none;
+    border-radius: calc(0.25rem * 0.75);
+    border-radius: calc(var(--border-radius) * 0.75);
     text-decoration: none;
   }
-  details.dropdown summary + ul li a:hover,
-  details.dropdown li.list > ul li a:hover {
+  details.dropdown summary + ul li a:hover, details.dropdown summary + ul li a:focus-visible,
+  li.list > ul li a:hover,
+  li.list > ul li a:focus-visible {
     background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
     background-color: var(--dropdown-hover-background-color);
+    color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
+    color: var(--sumi-text);
   }
   details.dropdown summary::after,
   li.list > a::after {
@@ -4698,10 +5041,14 @@ dialog article.modal {
     margin-left: 0.5rem;
     float: right;
     transform: rotate(0deg);
-    background-position: right center;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(51, 60, 66)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9l6 6l6-6'/%3E%3C/svg%3E");
+    background-image: var(--icon-chevron);
+    background-position: center;
     background-size: 1rem auto;
     background-repeat: no-repeat;
     content: "";
+    transition: transform 0.2s ease-in-out;
+    transition: transform var(--transition);
   }
   details.dropdown {
     padding: 0;
@@ -4709,12 +5056,27 @@ dialog article.modal {
   }
   details.dropdown summary {
     margin-bottom: 0;
+    list-style-type: none;
     white-space: nowrap;
   }
+  details.dropdown summary::-webkit-details-marker {
+    display: none;
+  }
+  details.dropdown summary::marker {
+    display: none;
+  }
+  details.dropdown summary[role=button]:not(.outline)::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(255, 255, 255)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9l6 6l6-6'/%3E%3C/svg%3E");
+    background-image: var(--icon-chevron-button);
+  }
+  details.dropdown summary[role=button]:not(.outline).contrast::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(255, 255, 255)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9l6 6l6-6'/%3E%3C/svg%3E");
+    background-image: var(--icon-chevron-button-inverse);
+  }
   details.dropdown summary:not([role]) {
-    height: calc(1rem * 1.5 + 0.4rem * 2 + 1px * 2);
+    height: calc(1rem * 1.5 + 0.5rem * 2 + 1px * 2);
     height: calc(1rem * var(--line-height) + var(--form-element-spacing-vertical) * 2 + var(--border-width) * 2);
-    padding: 0.4rem 0.5rem;
+    padding: 0.5rem 1rem;
     padding: var(--form-element-spacing-vertical) var(--form-element-spacing-horizontal);
     border: 1px solid light-dark(oklch(64% 0.014 240deg), oklch(35% 0.016 240deg));
     border: var(--border-width) solid var(--form-element-border-color);
@@ -4737,11 +5099,7 @@ dialog article.modal {
     box-shadow: 0 0 0 3px color-mix(in oklch, light-dark(oklch(41% 0.12 215deg), oklch(83% 0.085 215deg)) 22%, transparent);
     box-shadow: 0 0 0 var(--outline-width) var(--form-element-focus-color);
   }
-  details.dropdown[open] summary {
-    border-bottom-right-radius: 0;
-    border-bottom-left-radius: 0;
-  }
-  details.dropdown[open] summary::before {
+  details.dropdown[open] > summary::before {
     display: block;
     z-index: 1;
     position: fixed;
@@ -4753,64 +5111,55 @@ dialog article.modal {
     content: "";
     cursor: default;
   }
+  details.dropdown[open] > summary::after {
+    transform: rotate(180deg);
+  }
   nav details.dropdown summary,
-  nav li.list a {
+  nav li.list > a {
     display: flex;
+    align-items: center;
     direction: ltr;
+  }
+  nav details.dropdown summary::after,
+  nav li.list > a::after {
+    flex-shrink: 0;
+    float: none;
   }
   nav details.dropdown summary + ul,
   nav li.list > ul {
-    min-width: -moz-fit-content;
-    min-width: fit-content;
-    border-radius: 0.25rem;
-    border-radius: var(--border-radius);
+    right: auto;
+    left: 0;
+    min-width: 10rem;
+    margin-right: 0;
+    margin-left: 0;
   }
-  nav details.dropdown summary + ul li a,
-  nav li.list > ul li a {
-    border-radius: 0;
+  nav > ul:last-of-type details.dropdown summary + ul,
+  nav > ul:last-of-type li.list > ul {
+    right: 0;
+    left: auto;
   }
   nav details.dropdown summary,
   nav details.dropdown summary:not([role]) {
     height: auto;
-    padding: 0.5rem 0.5rem;
+    padding: 0.4rem 0.875rem;
     padding: var(--nav-link-spacing-vertical) var(--nav-link-spacing-horizontal);
   }
-  nav details.dropdown[open] summary {
-    border-radius: 0.25rem;
-    border-radius: var(--border-radius);
-  }
-  nav details.dropdown summary + ul {
-    margin-top: 3px;
-    margin-top: var(--outline-width);
-    margin-left: 0;
-  }
   nav details.dropdown summary[role=link] {
-    margin-bottom: calc(0.5rem * -1);
-    margin-bottom: calc(var(--nav-link-spacing-vertical) * -1);
+    margin: calc(0.4rem * -1) calc(0.875rem * -1);
+    margin: calc(var(--nav-link-spacing-vertical) * -1) calc(var(--nav-link-spacing-horizontal) * -1);
+    padding: 0.4rem 0.875rem;
+    padding: var(--nav-link-spacing-vertical) var(--nav-link-spacing-horizontal);
     line-height: 1.5;
     line-height: var(--line-height);
   }
-  nav details.dropdown summary[role=link] + ul {
-    margin-top: calc(0.5rem + 3px);
-    margin-top: calc(var(--nav-link-spacing-vertical) + var(--outline-width));
-    margin-left: calc(0.5rem * -1);
-    margin-left: calc(var(--nav-link-spacing-horizontal) * -1);
-  }
-  li.list:hover > ul,
-  li.list a:active ~ ul,
-  li.list a:focus ~ ul {
-    display: flex;
-  }
   li.list > ul {
     display: none;
-    margin-top: calc(0.5rem + 3px);
-    margin-top: calc(var(--nav-link-spacing-vertical) + var(--outline-width));
-    margin-left: calc(0.5rem - 0.5rem);
-    margin-left: calc(var(--nav-element-spacing-horizontal) - var(--nav-link-spacing-horizontal));
   }
-  li.list > a::after {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(51, 60, 66)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9l6 6l6-6'/%3E%3C/svg%3E");
-    background-image: var(--icon-chevron);
+  li.list:hover > ul, li.list:focus-within > ul {
+    display: flex;
+  }
+  li.list:hover > a::after, li.list:focus-within > a::after {
+    transform: rotate(180deg);
   }
   label > details[role=list] {
     margin-top: calc(0.5rem * 0.25);
@@ -4821,13 +5170,12 @@ dialog article.modal {
   [popover].popover-menu {
     min-width: 12rem;
     margin: 0;
-    padding: calc(0.4rem * 0.5) 0;
-    padding: calc(var(--form-element-spacing-vertical) * 0.5) 0;
+    padding: 0.375rem;
     border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
     border: var(--border-width) solid var(--dropdown-border-color);
     border-radius: 0.25rem;
     border-radius: var(--border-radius);
-    background-color: light-dark(oklch(100% 0 0deg), oklch(19% 0.012 240deg));
+    background-color: light-dark(oklch(100% 0 none), oklch(19% 0.012 240deg));
     background-color: var(--dropdown-background-color);
     box-shadow: 0 1px 2px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.28)),
       0 8px 24px light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.36)),
@@ -4853,18 +5201,22 @@ dialog article.modal {
     align-items: center;
     width: 100%;
     margin: 0;
-    padding: calc(0.4rem * 0.65) 0.5rem;
-    padding: calc(var(--form-element-spacing-vertical) * 0.65) var(--form-element-spacing-horizontal);
+    padding: 0.5rem 0.875rem;
     gap: 0.5rem;
     color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
-    color: var(--dropdown-color);
+    color: var(--sumi-text);
     font-weight: 400;
     font-weight: var(--font-weight);
+    font-size: 16px;
+    font-size: var(--font-size);
+    line-height: 1.4;
     text-align: left;
     -webkit-text-decoration: none;
     border: 0;
-    border-radius: 0;
+    border-radius: calc(0.25rem * 0.75);
+    border-radius: calc(var(--border-radius) * 0.75);
     background-color: transparent;
+    box-shadow: none;
     text-decoration: none;
   }
   [popover].popover-menu a:hover, [popover].popover-menu a:focus-visible,
@@ -4872,6 +5224,25 @@ dialog article.modal {
   [popover].popover-menu button:focus-visible {
     background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
     background-color: var(--dropdown-hover-background-color);
+    color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
+    color: var(--sumi-text);
+  }
+  [popover].popover-menu a:focus,
+  [popover].popover-menu button:focus {
+    box-shadow: none;
+  }
+  [popover].popover-menu a.danger,
+  [popover].popover-menu button.danger {
+    color: light-dark(oklch(45% 0.175 25deg), oklch(73% 0.145 25deg));
+    color: var(--danger);
+  }
+  [popover].popover-menu a.danger:hover, [popover].popover-menu a.danger:focus-visible,
+  [popover].popover-menu button.danger:hover,
+  [popover].popover-menu button.danger:focus-visible {
+    background-color: color-mix(in oklch, light-dark(oklch(45% 0.175 25deg), oklch(73% 0.145 25deg)) 10%, transparent);
+    background-color: var(--danger-subtle);
+    color: light-dark(oklch(38% 0.145 25deg), oklch(82% 0.105 25deg));
+    color: var(--danger-hover);
   }
   @supports (anchor-name: --wabi-anchor) {
     [popover].popover-menu {
@@ -4998,7 +5369,7 @@ dialog article.modal {
     max-width: min(22rem, 100vw - 2rem);
     max-width: min(22rem, 100vi - 2rem);
     margin: 0;
-    padding: 0.45rem 0.75rem;
+    padding: 0.45rem 0.875rem;
     overflow: visible;
     border: 1px solid transparent;
     border: var(--border-width) solid transparent;
@@ -5010,7 +5381,7 @@ dialog article.modal {
       0 8px 24px light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.36)),
       0 0 0 1px light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.06));
     box-shadow: var(--card-box-shadow);
-    color: light-dark(oklch(100% 0 0deg), oklch(14% 0.01 240deg));
+    color: light-dark(oklch(100% 0 none), oklch(14% 0.01 240deg));
     color: var(--tooltip-color);
     font-weight: 400;
     font-weight: var(--font-weight);

@@ -9,7 +9,7 @@ Wabi CSS v0.3.0 ではカラーシステムを **OKLCH（知覚均等色空間�
 
 ## ベースパレット（`scss/theme/_colors.scss`）
 
-### Neutral / Grey（`$grey-hue: 240deg`）
+### Neutral / Grey — 墨（Sumi / `$grey-hue: 240deg`）
 
 <ColorSwatch
   columns={4}
@@ -25,7 +25,7 @@ Wabi CSS v0.3.0 ではカラーシステムを **OKLCH（知覚均等色空間�
   ]}
 />
 
-### Primary（`$primary-hue: 215deg`）
+### Primary — 藍（Ai / `$primary-hue: 215deg`）
 
 <ColorSwatch
   columns={4}
@@ -41,15 +41,26 @@ Wabi CSS v0.3.0 ではカラーシステムを **OKLCH（知覚均等色空間�
   ]}
 />
 
-### フィードバック・セマンティックカラー（Info / Success / Warning / Danger / Emergency）
+### フィードバック・セマンティックカラー（和色対応: 墨 / 藍 / 瑠璃 / 苔 / 朽葉 / 茜）
+
+Wabi CSS では各セマンティックカラーに「侘び寂び」の和色名とエイリアストークン（`--color-*`）を対応づけています。チップなどのコンポーネントでは標準名と和色名の両方を使えます。
+
+| セマンティック役割 | 和色名 | 和色トークン | 標準トークン | 色相（OKLCH） |
+| :--- | :--- | :--- | :--- | :--- |
+| Neutral | **墨** (`sumi`) | `--color-sumi` | `--muted-color` / `--contrast` | `240deg` |
+| Primary | **藍** (`ai`) | `--color-ai` | `--primary` | `215deg` |
+| Info | **瑠璃** (`ruri`) | `--color-ruri` | `--info` | `245deg` |
+| Success | **苔** (`koke`) | `--color-koke` | `--success` | `150deg` |
+| Warning | **朽葉** (`kuchiba`) | `--color-kuchiba` | `--warning` | `80deg` |
+| Danger | **茜** (`akane`) | `--color-akane` | `--danger` | `25deg` |
 
 <ColorSwatch
   columns={5}
   items={[
-    { name: 'Info', value: 'oklch(43% 0.14 245deg)', token: '--info' },
-    { name: 'Success', value: 'oklch(43% 0.12 150deg)', token: '--success' },
-    { name: 'Warning', value: 'oklch(54% 0.13 80deg)', token: '--warning' },
-    { name: 'Danger', value: 'oklch(45% 0.175 25deg)', token: '--danger' },
+    { name: 'Info / 瑠璃', value: 'oklch(43% 0.14 245deg)', token: '--info / --color-ruri' },
+    { name: 'Success / 苔', value: 'oklch(43% 0.12 150deg)', token: '--success / --color-koke' },
+    { name: 'Warning / 朽葉', value: 'oklch(54% 0.13 80deg)', token: '--warning / --color-kuchiba' },
+    { name: 'Danger / 茜', value: 'oklch(45% 0.175 25deg)', token: '--danger / --color-akane' },
     { name: 'Focus Inner', value: 'oklch(84% 0.17 85deg)', token: '--focus-ring-inner', note: '高コントラスト枠' },
   ]}
 />

@@ -84,6 +84,7 @@ export default defineConfig({
         {
           label: 'ユーティリティ & a11y',
           items: [
+            { label: 'ユーティリティクラス', slug: 'utilities/utility-classes' },
             { label: 'ローディングとツールチップ', slug: 'utilities/loading-and-tooltip' },
             {
               label: 'アクセシビリティと国際化',

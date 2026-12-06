@@ -9,14 +9,17 @@
     // Surfaces & texts
     --background-color: light-dark(#{$white}, #{$grey-950});
     --surface-subtle: light-dark(#{$grey-50}, #{$grey-900});
+    --surface-muted: light-dark(#{$grey-100}, #{$grey-800});
     --surface-elevated: light-dark(#{$white}, #{$grey-900});
     --color: light-dark(#{$grey-900}, #{$grey-50});
     --header-color: light-dark(#{$grey-950}, #{$grey-50});
 
     // Borders
+    --border-subtle: light-dark(#{$grey-100}, #{$grey-800});
     --border-color: light-dark(#{$grey-300}, #{$grey-700});
+    --border-strong: light-dark(#{$grey-400}, #{$grey-600});
     --muted-color: light-dark(#{$grey-700}, #{$grey-200});
-    --muted-border-color: light-dark(#{$grey-100}, #{$grey-800});
+    --muted-border-color: var(--border-subtle);
 
     // Primary colors — 藍 (Ai)
     --primary: light-dark(#{$primary-700}, #{$primary-200});
@@ -66,15 +69,30 @@
     --emergency-text: var(--color);
 
     // Traditional Japanese color aliases (Wabi-Sabi palette)
+    --color-sumi: var(--muted-color);
     --sumi-subtle: var(--surface-subtle);
     --sumi-border: light-dark(#{$grey-300}, #{$grey-700});
     --sumi-text: light-dark(#{$grey-900}, #{$grey-50});
-    --color-sumi: var(--muted-color);
     --color-ai: var(--primary);
+    --ai-subtle: var(--primary-subtle);
+    --ai-border: var(--primary-border);
+    --ai-text: var(--primary-text);
     --color-ruri: var(--info);
+    --ruri-subtle: var(--info-subtle);
+    --ruri-border: var(--info-border);
+    --ruri-text: var(--info-text);
     --color-koke: var(--success);
+    --koke-subtle: var(--success-subtle);
+    --koke-border: var(--success-border);
+    --koke-text: var(--success-text);
     --color-kuchiba: var(--warning);
+    --kuchiba-subtle: var(--warning-subtle);
+    --kuchiba-border: var(--warning-border);
+    --kuchiba-text: var(--warning-text);
     --color-akane: var(--danger);
+    --akane-subtle: var(--danger-subtle);
+    --akane-border: var(--danger-border);
+    --akane-text: var(--danger-text);
 
     // Focus ring (DADS high-contrast double ring)
     --focus-ring-outer: light-dark(#{$grey-950}, #{$white});

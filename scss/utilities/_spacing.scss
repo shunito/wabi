@@ -1,0 +1,64 @@
+/**
+ * Spacing Utilities (logical properties based on --spacing)
+ */
+
+$spacing-scale: (
+  0: 0,
+  1: var(--spacing),
+  2: calc(var(--spacing) * 2),
+  3: calc(var(--spacing) * 3),
+  4: calc(var(--spacing) * 4),
+  6: calc(var(--spacing) * 6),
+);
+
+@layer utilities.spacing {
+  @each $k, $v in $spacing-scale {
+    .m-#{$k} {
+      margin: #{$v};
+    }
+
+    .mt-#{$k} {
+      margin-block-start: #{$v};
+    }
+
+    .mb-#{$k} {
+      margin-block-end: #{$v};
+    }
+
+    .my-#{$k} {
+      margin-block: #{$v};
+    }
+
+    .mx-#{$k} {
+      margin-inline: #{$v};
+    }
+
+    .p-#{$k} {
+      padding: #{$v};
+    }
+
+    .px-#{$k} {
+      padding-inline: #{$v};
+    }
+
+    .py-#{$k} {
+      padding-block: #{$v};
+    }
+
+    .gap-#{$k} {
+      gap: #{$v};
+    }
+  }
+
+  .mx-auto {
+    margin-inline: auto;
+  }
+
+  .ms-auto {
+    margin-inline-start: auto;
+  }
+
+  .me-auto {
+    margin-inline-end: auto;
+  }
+}

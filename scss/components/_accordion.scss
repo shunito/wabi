@@ -3,14 +3,17 @@
  */
 
 @layer component.accordion {
-  details.accordion {
+  details.accordion:not(.dropdown) {
     display: block;
     padding-bottom: var(--spacing);
     margin-bottom: var(--spacing);
     border-bottom: var(--border-width) solid var(--accordion-border-color);
 
-    summary {
-      line-height: 1rem;
+    > summary {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      line-height: 1.4;
       cursor: pointer;
       list-style-type: none;
 
@@ -31,19 +34,19 @@
         list-style-type: none;
       }
 
-      // Marker
-      &::after {
-        float: right;
-        display: block;
+      // Marker (leading chevron)
+      &::before {
+        display: inline-block;
+        flex-shrink: 0;
         width: 1rem;
         height: 1rem;
-        margin-inline-start: calc(var(--spacing, 1rem) * 0.5);
         content: "";
         background-image: var(--icon-chevron);
         background-repeat: no-repeat;
-        background-position: right center;
+        background-position: center;
         background-size: 1rem auto;
         transform: rotate(-90deg);
+        transition: transform 0.2s ease;
       }
 
       &:not([role="button"]):is(:hover, :focus) {
@@ -52,24 +55,24 @@
 
       // Type button
       &[role="button"] {
+        justify-content: flex-start;
         width: 100%;
         text-align: left;
 
         // Marker
-        &::after {
-          height: calc(1rem * var(--line-height, 1.5));
+        &::before {
           background-image: var(--icon-chevron-button);
         }
 
         // .outline
-        &.outline::after {
+        &.outline::before {
           background-image: var(--icon-chevron);
         }
 
         // .contrast
         &:not(.outline).contrast {
           // Marker
-          &::after {
+          &::before {
             background-image: var(--icon-chevron-button-inverse);
           }
         }
@@ -85,23 +88,27 @@
           color: var(--accordion-open-summary-color);
         }
 
-        &::after {
+        &::before {
           transform: rotate(0);
         }
       }
+    }
+
+    &:not(:has(> summary[role="button"]))::details-content {
+      padding-inline-start: 1.5rem;
     }
   }
 
   // Smooth CSS accordion & disclosure animation (::details-content + interpolate-size)
   @supports (interpolate-size: allow-keywords) {
-    details.accordion,
+    details.accordion:not(.dropdown),
     details.disclosure {
       interpolate-size: allow-keywords;
     }
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    details.accordion::details-content,
+    details.accordion:not(.dropdown)::details-content,
     details.disclosure::details-content {
       block-size: 0;
       overflow-y: clip;
@@ -112,7 +119,7 @@
         content-visibility 0.25s allow-discrete;
     }
 
-    details.accordion[open]::details-content,
+    details.accordion:not(.dropdown)[open]::details-content,
     details.disclosure[open]::details-content {
       block-size: auto;
       opacity: 1;
@@ -170,14 +177,18 @@
   }
 
   [dir="rtl"] {
-    details {
-      summary {
+    details.accordion:not(.dropdown),
+    details.disclosure {
+      > summary {
         text-align: right;
 
-        &::after {
-          float: left;
-          background-position: left center;
+        &::before {
+          transform: rotate(90deg);
         }
+      }
+
+      &[open] > summary::before {
+        transform: rotate(0);
       }
     }
   }

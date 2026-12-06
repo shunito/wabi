@@ -1,3 +1,7 @@
 @use "icon"; // .icon / .with-icon
 @use "loading"; // aria-busy=true
 @use "tooltip"; // [popover][role="tooltip"]
+@use "surface"; // .bg-* / .tone-* / .text-* / .border* / .rounded* / .shadow
+@use "typography"; // .text-* / .font-* / .tabular-nums / .truncate / .line-clamp-*
+@use "spacing"; // .m-* / .p-* / .gap-*
+@use "layout"; // .d-* / .justify-* / .items-* / .w-* / .max-w-prose

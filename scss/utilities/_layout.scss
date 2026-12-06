@@ -1,0 +1,76 @@
+/**
+ * Display, Alignment & Sizing Utilities
+ */
+
+@layer utilities.layout {
+  // Display
+  .d-none {
+    display: none;
+  }
+
+  .d-block {
+    display: block;
+  }
+
+  .d-inline-block {
+    display: inline-block;
+  }
+
+  .d-flex {
+    display: flex;
+  }
+
+  .d-inline-flex {
+    display: inline-flex;
+  }
+
+  .d-grid {
+    display: grid;
+  }
+
+  // Alignment
+  .justify-start {
+    justify-content: flex-start;
+  }
+
+  .justify-center {
+    justify-content: center;
+  }
+
+  .justify-end {
+    justify-content: flex-end;
+  }
+
+  .justify-between {
+    justify-content: space-between;
+  }
+
+  .items-start {
+    align-items: flex-start;
+  }
+
+  .items-center {
+    align-items: center;
+  }
+
+  .items-end {
+    align-items: flex-end;
+  }
+
+  .items-stretch {
+    align-items: stretch;
+  }
+
+  // Width & readable measure
+  .w-full {
+    inline-size: 100%;
+  }
+
+  .w-auto {
+    inline-size: auto;
+  }
+
+  .max-w-prose {
+    max-inline-size: 65ch;
+  }
+}

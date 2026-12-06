@@ -1,0 +1,135 @@
+/**
+ * Surface, Wabi-Sabi Tone, Text Color, Border, Radius & Shadow Utilities
+ */
+
+@layer utilities.surface {
+  // Surface backgrounds
+  .bg-base {
+    background-color: var(--background-color);
+  }
+
+  .bg-subtle {
+    background-color: var(--surface-subtle);
+  }
+
+  .bg-muted {
+    background-color: var(--surface-muted);
+  }
+
+  .bg-elevated {
+    background-color: var(--surface-elevated);
+  }
+
+  // Soft background + border + text tones (Wabi-Sabi 6-color palette)
+  .tone-sumi {
+    color: var(--sumi-text);
+    background-color: var(--sumi-subtle);
+    border: var(--border-width) solid var(--sumi-border);
+  }
+
+  .tone-ai,
+  .tone-primary {
+    color: var(--ai-text);
+    background-color: var(--ai-subtle);
+    border: var(--border-width) solid var(--ai-border);
+  }
+
+  .tone-ruri,
+  .tone-info {
+    color: var(--ruri-text);
+    background-color: var(--ruri-subtle);
+    border: var(--border-width) solid var(--ruri-border);
+  }
+
+  .tone-koke,
+  .tone-success {
+    color: var(--koke-text);
+    background-color: var(--koke-subtle);
+    border: var(--border-width) solid var(--koke-border);
+  }
+
+  .tone-kuchiba,
+  .tone-warning {
+    color: var(--kuchiba-text);
+    background-color: var(--kuchiba-subtle);
+    border: var(--border-width) solid var(--kuchiba-border);
+  }
+
+  .tone-akane,
+  .tone-danger {
+    color: var(--akane-text);
+    background-color: var(--akane-subtle);
+    border: var(--border-width) solid var(--akane-border);
+  }
+
+  // Text colors
+  .text-default {
+    color: var(--sumi-text);
+  }
+
+  .text-muted {
+    color: var(--muted-color);
+  }
+
+  .text-primary,
+  .text-ai {
+    color: var(--primary);
+  }
+
+  .text-info,
+  .text-ruri {
+    color: var(--info);
+  }
+
+  .text-success,
+  .text-koke {
+    color: var(--success);
+  }
+
+  .text-warning,
+  .text-kuchiba {
+    color: var(--warning);
+  }
+
+  .text-danger,
+  .text-akane {
+    color: var(--danger);
+  }
+
+  // Borders, radius & shadow
+  .border {
+    border: var(--border-width) solid var(--border-color);
+  }
+
+  .border-subtle {
+    border: var(--border-width) solid var(--border-subtle);
+  }
+
+  .border-strong {
+    border: var(--border-width) solid var(--border-strong);
+  }
+
+  .border-none {
+    border: 0;
+  }
+
+  .rounded {
+    border-radius: var(--border-radius);
+  }
+
+  .rounded-lg {
+    border-radius: calc(var(--border-radius) * 2);
+  }
+
+  .rounded-pill {
+    border-radius: 9999px;
+  }
+
+  .rounded-none {
+    border-radius: 0;
+  }
+
+  .shadow {
+    box-shadow: var(--card-box-shadow);
+  }
+}

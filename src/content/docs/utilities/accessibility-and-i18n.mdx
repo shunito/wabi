@@ -10,12 +10,24 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
 `@layer a11y` では以下のアクセシビリティ補助スタイルを標準提供しています。
 
 - **高コントラスト二重フォーカスリング（`:focus-visible`）**: DADS / WCAG 2.2 Focus Appearance 準拠。外枠 `--focus-ring-outer`（ライト: 黒系 / ダーク: 白）と内側の明るいリング `--focus-ring-inner`（黄色系 OKLCH）を組み合わせ、どんな背景色の上でもキーボードフォーカスを視認しやすくします。
-- **`.visually-hidden`**: スクリーンリーダーには読み上げさせつつ視覚的に隠すユーティリティクラス。
+- **`.visually-hidden` / `.sr-only`**: スクリーンリーダーには読み上げさせつつ視覚的に隠すユーティリティクラス。
+- **`.skip-link`**: 通常時は画面から隠し、キーボードでフォーカスしたときのみ左上に高コントラストで現れる「本文へスキップ」用リンクスタイル。
 - **`[aria-controls]`**: 操作対象を持つ要素に `cursor: pointer` を設定。
 - **`[aria-disabled="true"]` / `[disabled]`**: `cursor: not-allowed` を設定。
 - **`[aria-hidden="false"][hidden]`**: フォーカス時のみ表示されるスキップリンク等のパターンに対応。
 - **`touch-action: manipulation`**: タップ遅延の抑制。
 - **`prefers-reduced-motion`**: `scss/foundation/reduce-motion.css` により、OS で視差効果・モーションを減らす設定が有効な場合はアニメーションとスクロール動作を抑制します。
+
+<WabiPreview
+  title="スキップリンク（.skip-link）のフォーカス時表示（プレビュー内をクリックして Tab キーで確認）"
+  height="120px"
+  html={`
+<a href="#main-content" class="skip-link">本文へスキップ</a>
+<p id="main-content" class="text-sm text-muted">
+  通常時は視覚的に隠れています。プレビュー領域内を選択して <kbd>Tab</kbd> キーを押すと、左上にスキップリンクが表示されます。
+</p>
+  `}
+/>
 
 ## 2. 国際化（`scss/_i18n.scss`）と RTL
 

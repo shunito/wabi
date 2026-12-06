@@ -1,9 +1,10 @@
 ---
 title: カラーパレット
-description: OKLCH ベースパレット、light-dark() による自動ライト/ダーク切替、および DADS 準拠のセマンティックカラー（Info / Success / Warning / Danger / Emergency）一覧です。
+description: OKLCH ベースパレット、light-dark() による自動ライト/ダーク切替、サーフェス・ボーダー階層、および DADS 準拠のセマンティックカラーと薄い色パターン一覧です。
 ---
 
 import ColorSwatch from '../../../components/docs/ColorSwatch.astro';
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
 
 Wabi CSS v0.3.0 ではカラーシステムを **OKLCH（知覚均等色空間）** と CSS 標準の **`light-dark()`** + **`color-mix(in oklch, ...)`** に刷新しました。同一明度（`L`）ステップで視覚的な明るさとコントラストが揃うため、ライト／ダーク両テーマで一貫した視認性を維持できます。
 
@@ -63,6 +64,183 @@ Wabi CSS では各セマンティックカラーに「侘び寂び」の和色�
     { name: 'Danger / 茜', value: 'oklch(45% 0.175 25deg)', token: '--danger / --color-akane' },
     { name: 'Focus Inner', value: 'oklch(84% 0.17 85deg)', token: '--focus-ring-inner', note: '高コントラスト枠' },
   ]}
+/>
+
+## サーフェス（背景色）とボーダー階層
+
+ページベースから補助面・浮かび上がるサーフェスまでの背景 4 段階と、区切り線から強調枠までのボーダー 3 段階を用意しています。すべてのトークンが `light-dark()` によりライト／ダーク両テーマへ自動適応します。
+
+| 種別 | トークン | 主な用途 |
+| :--- | :--- | :--- |
+| 背景 | `--background-color` | ページ全体のベース背景 |
+| 背景 | `--surface-subtle` | 淡い補助背景（セクション背景・カードヘッダ等） |
+| 背景 | `--surface-muted` | もう一段落ち着いた背景（入れ子パネル・ホバー面） |
+| 背景 | `--surface-elevated` | カード・モーダル・ドロップダウン等の浮き上がり面 |
+| ボーダー | `--border-subtle`（別名 `--muted-border-color`） | 控えめな区切り線・テーブル行・アコーディオン下線 |
+| ボーダー | `--border-color` | 標準の枠線・パネル・ナビゲーション区切り |
+| ボーダー | `--border-strong` | 入力欄や強調カード用の視認性の高い枠線 |
+
+<WabiPreview
+  title="サーフェス（背景色）とボーダーの階層"
+  codeOpen={false}
+  extraCss={`
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .surface-tile {
+      padding: 0.875rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+    }
+    .border-tile {
+      padding: 0.875rem;
+      background-color: var(--surface-elevated);
+      border-style: solid;
+      border-width: 2px;
+      border-radius: var(--border-radius);
+    }
+    .tile-title {
+      font-weight: 700;
+      font-size: 0.875rem;
+      margin-bottom: 0.25rem;
+    }
+    .tile-token {
+      font-size: 0.75rem;
+      color: var(--muted-color);
+    }
+  `}
+  html={`
+<div class="palette-grid">
+  <div class="surface-tile" style="background-color: var(--background-color);">
+    <div class="tile-title">Base Background</div>
+    <code class="tile-token">--background-color</code>
+  </div>
+  <div class="surface-tile" style="background-color: var(--surface-subtle);">
+    <div class="tile-title">Surface Subtle</div>
+    <code class="tile-token">--surface-subtle</code>
+  </div>
+  <div class="surface-tile" style="background-color: var(--surface-muted);">
+    <div class="tile-title">Surface Muted</div>
+    <code class="tile-token">--surface-muted</code>
+  </div>
+  <div class="surface-tile" style="background-color: var(--surface-elevated); box-shadow: var(--card-box-shadow);">
+    <div class="tile-title">Surface Elevated</div>
+    <code class="tile-token">--surface-elevated</code>
+  </div>
+</div>
+<div class="palette-grid" style="margin-bottom: 0;">
+  <div class="border-tile" style="border-color: var(--border-subtle);">
+    <div class="tile-title">Border Subtle</div>
+    <code class="tile-token">--border-subtle</code>
+  </div>
+  <div class="border-tile" style="border-color: var(--border-color);">
+    <div class="tile-title">Border Default</div>
+    <code class="tile-token">--border-color</code>
+  </div>
+  <div class="border-tile" style="border-color: var(--border-strong);">
+    <div class="tile-title">Border Strong</div>
+    <code class="tile-token">--border-strong</code>
+  </div>
+</div>
+  `}
+/>
+
+## 薄い背景色・ボーダー・文字色パターン（和色 6 色）
+
+和色 6 色（墨・藍・瑠璃・苔・朽葉・茜）のそれぞれについて、バナーや注釈パネル・カード・チップで安全に使える **薄い背景（`--*-subtle`）＋薄いボーダー（`--*-border`）＋濃い文字色（`--*-text`）** のセットを標準定義しています。
+
+| 役割 | 和色名 | 薄い背景 | 薄いボーダー | 文字色 |
+| :--- | :--- | :--- | :--- | :--- |
+| Neutral | **墨** (`sumi`) | `--sumi-subtle` / `--surface-subtle` | `--sumi-border` | `--sumi-text` |
+| Primary | **藍** (`ai`) | `--ai-subtle` / `--primary-subtle` | `--ai-border` / `--primary-border` | `--ai-text` / `--primary-text` |
+| Info | **瑠璃** (`ruri`) | `--ruri-subtle` / `--info-subtle` | `--ruri-border` / `--info-border` | `--ruri-text` / `--info-text` |
+| Success | **苔** (`koke`) | `--koke-subtle` / `--success-subtle` | `--koke-border` / `--success-border` | `--koke-text` / `--success-text` |
+| Warning | **朽葉** (`kuchiba`) | `--kuchiba-subtle` / `--warning-subtle` | `--kuchiba-border` / `--warning-border` | `--kuchiba-text` / `--warning-text` |
+| Danger | **茜** (`akane`) | `--akane-subtle` / `--danger-subtle` | `--akane-border` / `--danger-border` | `--akane-text` / `--danger-text` |
+
+<WabiPreview
+  title="薄い背景・ボーダー・文字色の組み合わせ（6色）"
+  codeOpen={false}
+  extraCss={`
+    .tone-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+      gap: 0.75rem;
+    }
+    .tone-card {
+      padding: 0.875rem 1rem;
+      border-style: solid;
+      border-width: 1px;
+      border-radius: var(--border-radius);
+    }
+    .tone-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+    .tone-dot {
+      width: 0.75rem;
+      height: 0.75rem;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .tone-meta {
+      font-size: 0.75rem;
+      opacity: 0.9;
+      margin: 0;
+    }
+  `}
+  html={`
+<div class="tone-grid">
+  <div class="tone-card" style="background-color: var(--sumi-subtle); border-color: var(--sumi-border); color: var(--sumi-text);">
+    <div class="tone-header">
+      <span>墨 (Sumi / Neutral)</span>
+      <span class="tone-dot" style="background-color: var(--color-sumi);"></span>
+    </div>
+    <p class="tone-meta">--sumi-subtle / --sumi-border / --sumi-text</p>
+  </div>
+  <div class="tone-card" style="background-color: var(--ai-subtle); border-color: var(--ai-border); color: var(--ai-text);">
+    <div class="tone-header">
+      <span>藍 (Ai / Primary)</span>
+      <span class="tone-dot" style="background-color: var(--color-ai);"></span>
+    </div>
+    <p class="tone-meta">--ai-subtle / --ai-border / --ai-text</p>
+  </div>
+  <div class="tone-card" style="background-color: var(--ruri-subtle); border-color: var(--ruri-border); color: var(--ruri-text);">
+    <div class="tone-header">
+      <span>瑠璃 (Ruri / Info)</span>
+      <span class="tone-dot" style="background-color: var(--color-ruri);"></span>
+    </div>
+    <p class="tone-meta">--ruri-subtle / --ruri-border / --ruri-text</p>
+  </div>
+  <div class="tone-card" style="background-color: var(--koke-subtle); border-color: var(--koke-border); color: var(--koke-text);">
+    <div class="tone-header">
+      <span>苔 (Koke / Success)</span>
+      <span class="tone-dot" style="background-color: var(--color-koke);"></span>
+    </div>
+    <p class="tone-meta">--koke-subtle / --koke-border / --koke-text</p>
+  </div>
+  <div class="tone-card" style="background-color: var(--kuchiba-subtle); border-color: var(--kuchiba-border); color: var(--kuchiba-text);">
+    <div class="tone-header">
+      <span>朽葉 (Kuchiba / Warning)</span>
+      <span class="tone-dot" style="background-color: var(--color-kuchiba);"></span>
+    </div>
+    <p class="tone-meta">--kuchiba-subtle / --kuchiba-border / --kuchiba-text</p>
+  </div>
+  <div class="tone-card" style="background-color: var(--akane-subtle); border-color: var(--akane-border); color: var(--akane-text);">
+    <div class="tone-header">
+      <span>茜 (Akane / Danger)</span>
+      <span class="tone-dot" style="background-color: var(--color-akane);"></span>
+    </div>
+    <p class="tone-meta">--akane-subtle / --akane-border / --akane-text</p>
+  </div>
+</div>
+  `}
 />
 
 ## `light-dark()` による自動テーマ切替

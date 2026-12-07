@@ -84,7 +84,10 @@
       }
     }
 
-    // Compact density
+    // The table's own compact size: tighter than the compact density, with
+    // smaller text. The tokens are set on the table, which is closer to the
+    // cells than any density region around it, so it looks the same in all of
+    // them.
     &.compact {
       --table-cell-padding-y: 0.35rem;
       --table-cell-padding-x: 0.625rem;

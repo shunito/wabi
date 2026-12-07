@@ -33,6 +33,8 @@
     --nav-element-spacing-horizontal: 1rem;
     --nav-link-spacing-vertical: 0.4rem;
     --nav-link-spacing-horizontal: 0.875rem;
+    --table-cell-padding-y: 0.625rem;
+    --table-cell-padding-x: 0.875rem;
     --form-label-font-weight: var(--font-weight);
     --transition: 0.2s ease-in-out;
     --modal-overlay-backdrop-filter: blur(0.25rem);
@@ -5728,6 +5730,8 @@
       --form-element-spacing-horizontal: 0.75rem;
       --stack-gap: 0.625rem;
       --grid-gap: 0.75rem;
+      --table-cell-padding-y: 0.4375rem;
+      --table-cell-padding-x: 0.625rem;
     }
   }
   @container style(--density: comfortable) and (not style(--density-applied: comfortable)) {
@@ -5751,6 +5755,10 @@
       :where(*) {
         --grid-gap: calc(var(--spacing) * 4);
       }
+    }
+    :where(*) {
+      --table-cell-padding-y: 0.625rem;
+      --table-cell-padding-x: 0.875rem;
     }
     @media (min-width: 576px) {
       :where(.page > :where(header, main, footer), section) :where(*) {
@@ -5788,6 +5796,8 @@
       --form-element-spacing-horizontal: 1.25rem;
       --stack-gap: 1.5rem;
       --grid-gap: 1.75rem;
+      --table-cell-padding-y: 0.8125rem;
+      --table-cell-padding-x: 1.125rem;
     }
   }
 }
@@ -5814,6 +5824,8 @@
     --form-element-spacing-horizontal: 0.75rem;
     --stack-gap: 0.625rem;
     --grid-gap: 0.75rem;
+    --table-cell-padding-y: 0.4375rem;
+    --table-cell-padding-x: 0.625rem;
   }
   :where(.density-comfortable, [data-density=comfortable]) {
     --density-applied: comfortable;
@@ -5836,6 +5848,10 @@
       --grid-gap: calc(var(--spacing) * 4);
     }
   }
+  :where(.density-comfortable, [data-density=comfortable]) {
+    --table-cell-padding-y: 0.625rem;
+    --table-cell-padding-x: 0.875rem;
+  }
   :where(.density-spacious, [data-density=spacious]) {
     --density-applied: spacious;
     --spacing: 0.625rem;
@@ -5846,6 +5862,8 @@
     --form-element-spacing-horizontal: 1.25rem;
     --stack-gap: 1.5rem;
     --grid-gap: 1.75rem;
+    --table-cell-padding-y: 0.8125rem;
+    --table-cell-padding-x: 1.125rem;
   }
   @media (min-width: 576px) {
     :where(.page > :where(header, main, footer), section):where(.density-comfortable, [data-density=comfortable]),

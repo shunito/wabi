@@ -102,6 +102,8 @@ $block-spacing-scopes: ".page > :where(header, main, footer), section";
     --nav-element-spacing-horizontal: 1rem;
     --nav-link-spacing-vertical: 0.4rem;
     --nav-link-spacing-horizontal: 0.875rem;
+    --table-cell-padding-y: 0.625rem;
+    --table-cell-padding-x: 0.875rem;
     --form-label-font-weight: var(--font-weight);
     --transition: 0.2s ease-in-out;
     --modal-overlay-backdrop-filter: blur(0.25rem);

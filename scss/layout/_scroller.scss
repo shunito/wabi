@@ -25,7 +25,6 @@
 
     &.scroller {
       overflow: auto;
-      scrollbar-gutter: stable;
     }
 
     figcaption {
@@ -34,9 +33,11 @@
     }
   }
 
+  // No `scrollbar-gutter: stable`: it reserves the vertical scrollbar's width
+  // even when nothing scrolls, so wide tables stopped short of the edge. Opt in
+  // per element for fixed-height boxes whose content grows into scrolling.
   .scroller {
     overflow: auto;
-    scrollbar-gutter: stable;
   }
 
   @supports (animation-timeline: scroll()) {

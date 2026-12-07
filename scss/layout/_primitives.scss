@@ -8,10 +8,6 @@
     display: flex;
     flex-direction: column;
     gap: var(--stack-gap, var(--spacing));
-
-    > * {
-      margin-block: 0;
-    }
   }
 
   .cluster {
@@ -37,5 +33,17 @@
 
   .cq {
     container-type: inline-size;
+  }
+}
+
+// The stack's gap is the only vertical spacing between its children. Flex items
+// never collapse margins, so the paragraph, heading and component margins from
+// the later contents/component layers would add to the gap. Resetting them in
+// the layout layer cannot win, so the reset lives in the first utilities
+// sub-layer: it beats contents and component, while the spacing utilities
+// (.mt-* / .mb-*) declared later still override it.
+@layer utilities.stack-flow {
+  .stack > * {
+    margin-block: 0;
   }
 }

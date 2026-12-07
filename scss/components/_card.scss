@@ -3,8 +3,10 @@
  */
 
 @layer component.card {
+  // Vertical rhythm comes from the typography token like every other block;
+  // the old doubled inline token (up to 76px) towered over neighbouring blocks.
   .card-holder {
-    margin: calc(var(--block-spacing-horizontal) * 2) 0;
+    margin-block: var(--typography-spacing-vertical);
   }
 
   article.card {

@@ -123,31 +123,34 @@ import Layout from "../../layouts/Layout.astro";
         </article>
       </div>
 
-      <article class="card stack gap-2" dir="rtl" lang="ar">
+      <article class="card stack gap-2" lang="ja">
         <h3>RTL ＆ BiDi 保護確認（<code>dir="rtl"</code> + <code>.ltr-inline</code>）</h3>
-        <nav aria-label="breadcrumb">
-          <ul>
-            <li><a href="#rtl-home">الرئيسية</a></li>
-            <li><a href="#rtl-docs">المكونات</a></li>
-            <li><a href="#rtl-cur" aria-current="page">التفاصيل</a></li>
-          </ul>
-        </nav>
-        <p class="mb-0">
-          رقم الدعم الفني: <span class="ltr-inline">+81-3-1234-5678</span> / الإصدار <code class="ltr-inline">v0.3.0</code>
-        </p>
-        <details class="accordion">
-          <summary>عنوان الأكورديون (RTL)</summary>
-          <p>تتكيف الأسهم والمسافات تلقائياً مع اتجاه الكتابة من اليمين إلى اليسار.</p>
-        </details>
-        <div>
-          <label for="rtl-prog" class="text-sm">تقدّم غير محدد (RTL animation)</label>
-          <progress id="rtl-prog" aria-label="تقدّم غير محدد"></progress>
+        <!-- Only the sample is RTL: a Japanese heading inside dir="rtl" reorders its Latin runs and reads scrambled -->
+        <div class="stack gap-2" dir="rtl" lang="ar">
+          <nav aria-label="breadcrumb">
+            <ul>
+              <li><a href="#rtl-home">الرئيسية</a></li>
+              <li><a href="#rtl-docs">المكونات</a></li>
+              <li><a href="#rtl-cur" aria-current="page">التفاصيل</a></li>
+            </ul>
+          </nav>
+          <p class="mb-0">
+            رقم الدعم الفني: <span class="ltr-inline">+81-3-1234-5678</span> / الإصدار <code class="ltr-inline">v0.3.0</code>
+          </p>
+          <details class="accordion">
+            <summary>عنوان الأكورديون (RTL)</summary>
+            <p>تتكيف الأسهم والمسافات تلقائياً مع اتجاه الكتابة من اليمين إلى اليسار.</p>
+          </details>
+          <div>
+            <label for="rtl-prog" class="text-sm">تقدّم غير محدد (RTL animation)</label>
+            <progress id="rtl-prog" aria-label="تقدّم غير محدد"></progress>
+          </div>
+          <form class="search-box" role="search">
+            <label for="rtl-search" class="sr-only">بحث RTL</label>
+            <input id="rtl-search" type="search" placeholder="ابحث هنا..." />
+            <button type="submit">بحث</button>
+          </form>
         </div>
-        <form class="search-box" role="search">
-          <label for="rtl-search" class="sr-only">بحث RTL</label>
-          <input id="rtl-search" type="search" placeholder="ابحث هنا..." />
-          <button type="submit">بحث</button>
-        </form>
       </article>
     </section>
   </main>

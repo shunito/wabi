@@ -12,19 +12,19 @@ import Layout from "../../layouts/Layout.astro";
       </p>
 
       <div class="auto-grid gap-2" style="--grid-min: 11rem;">
-        <div class="p-2 rounded border" style="background-color: var(--background-color);">
+        <div class="p-2 rounded border bg-base">
           <strong>--background-color</strong>
           <p class="text-xs text-muted mb-0">Base Surface</p>
         </div>
-        <div class="p-2 rounded border" style="background-color: var(--surface-subtle);">
+        <div class="p-2 rounded border bg-subtle">
           <strong>--surface-subtle</strong>
           <p class="text-xs text-muted mb-0">Subtle Surface</p>
         </div>
-        <div class="p-2 rounded border" style="background-color: var(--surface-muted);">
+        <div class="p-2 rounded border bg-muted">
           <strong>--surface-muted</strong>
           <p class="text-xs text-muted mb-0">Muted Surface</p>
         </div>
-        <div class="p-2 rounded border shadow" style="background-color: var(--surface-elevated);">
+        <div class="p-2 rounded border shadow bg-elevated">
           <strong>--surface-elevated</strong>
           <p class="text-xs text-muted mb-0">Elevated Card</p>
         </div>
@@ -32,15 +32,15 @@ import Layout from "../../layouts/Layout.astro";
 
       <h3>ボーダー 3 段階階層</h3>
       <div class="auto-grid gap-2" style="--grid-min: 13rem;">
-        <div class="p-2 rounded" style="border: 1px solid var(--border-subtle);">
+        <div class="p-2 rounded border-subtle">
           <strong>--border-subtle</strong>
           <p class="text-xs text-muted mb-0">テーブル行・補助区切り</p>
         </div>
-        <div class="p-2 rounded" style="border: 1px solid var(--border-color);">
+        <div class="p-2 rounded border">
           <strong>--border-color</strong>
           <p class="text-xs text-muted mb-0">入力枠・カード・通常枠線</p>
         </div>
-        <div class="p-2 rounded" style="border: 1px solid var(--border-strong);">
+        <div class="p-2 rounded border-strong">
           <strong>--border-strong</strong>
           <p class="text-xs text-muted mb-0">強調枠・フォーカス隣接</p>
         </div>
@@ -48,12 +48,12 @@ import Layout from "../../layouts/Layout.astro";
 
       <h3>和色 6 色セマンティックトークン</h3>
       <div class="auto-grid gap-2" style="--grid-min: 12rem;">
-        <div class="p-2 rounded" style="background-color: var(--sumi-subtle); border: 1px solid var(--sumi-border); color: var(--sumi-text);">墨 (sumi)</div>
-        <div class="p-2 rounded" style="background-color: var(--ai-subtle); border: 1px solid var(--ai-border); color: var(--ai-text);">藍 (ai / primary)</div>
-        <div class="p-2 rounded" style="background-color: var(--ruri-subtle); border: 1px solid var(--ruri-border); color: var(--ruri-text);">瑠璃 (ruri / info)</div>
-        <div class="p-2 rounded" style="background-color: var(--koke-subtle); border: 1px solid var(--koke-border); color: var(--koke-text);">苔 (koke / success)</div>
-        <div class="p-2 rounded" style="background-color: var(--kuchiba-subtle); border: 1px solid var(--kuchiba-border); color: var(--kuchiba-text);">朽葉 (kuchiba / warning)</div>
-        <div class="p-2 rounded" style="background-color: var(--akane-subtle); border: 1px solid var(--akane-border); color: var(--akane-text);">茜 (akane / danger)</div>
+        <div class="p-2 rounded tone-sumi">墨 (sumi)</div>
+        <div class="p-2 rounded tone-ai">藍 (ai / primary)</div>
+        <div class="p-2 rounded tone-ruri">瑠璃 (ruri / info)</div>
+        <div class="p-2 rounded tone-koke">苔 (koke / success)</div>
+        <div class="p-2 rounded tone-kuchiba">朽葉 (kuchiba / warning)</div>
+        <div class="p-2 rounded tone-akane">茜 (akane / danger)</div>
       </div>
 
       <h3>アイコンサイズ（Iconoir 1.5px / .icon-sm・.icon・.icon-lg・.with-icon）</h3>
@@ -175,6 +175,10 @@ import Layout from "../../layouts/Layout.astro";
             <span class="chip koke">Tag C</span>
           </div>
         </div>
+        <div class="bg-subtle border p-3 rounded stack gap-1">
+          <strong>.switcher</strong>
+          <p class="text-sm text-muted mb-0">この 3 枚を包む親要素です。親幅が <code>--switcher-threshold</code>（既定 36rem）を下回ると、全要素が一斉に縦積みへ切り替わります。</p>
+        </div>
       </div>
 
       <h3>横スクロール（figure.scroller）</h3>
@@ -219,7 +223,7 @@ import Layout from "../../layouts/Layout.astro";
   </main>
 
   <!-- Kept outside the fixed-width main so the tracks can reach the viewport edges -->
-  <div class="content-grid stack gap-2 mt-4" role="region" aria-label=".content-grid のトラック">
+  <div class="content-grid content-grid-demo mt-4" role="region" aria-label=".content-grid のトラック">
     <div class="p-3 border rounded bg-subtle">
       <strong>.content-grid 既定トラック（content）</strong> — 本文基準幅に収まります。
     </div>
@@ -239,6 +243,14 @@ import Layout from "../../layouts/Layout.astro";
 </Layout>
 
 <style>
+  /*
+   * .stack would turn the grid into a flex column and erase the tracks. No row-gap-only
+   * utility exists, and .gap-* would also add column gaps that push the tracks past the viewport.
+   */
+  .content-grid-demo {
+    row-gap: calc(var(--spacing) * 2);
+  }
+
   #layer-layout .layout-sample > div {
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius);

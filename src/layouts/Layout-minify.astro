@@ -21,11 +21,13 @@ import Modal from '../components/Modal.astro';
 		<link rel="stylesheet" type="text/css" href="/wabi.min.css"/>
 	</head>
 	<body>
-		<Header />
+		<Header title={title} />
 		<slot />
 		<Footer />
 		<Modal />
 		<script src="/js/minimal-theme-switcher.js" defer is:inline></script>
+		<!-- The header's texture/theme menus rely on this for keyboard support. -->
+		<script src="/js/wabi-apg.js" defer is:inline></script>
 	</body>
 </html>
 <style>

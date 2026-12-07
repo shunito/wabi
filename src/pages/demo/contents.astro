@@ -4,9 +4,19 @@ import Layout from "../../layouts/Layout.astro";
 
 <Layout title="5. contents デモ — Wabi CSS" pageLang="ja">
   <main id="demo-main" class="container stack gap-4">
+    <nav class="toc" aria-labelledby="contents-toc-title">
+      <p id="contents-toc-title" class="toc-title">このページの目次</p>
+      <ol>
+        <li><a href="#layer-contents-typography">1. タイポグラフィ・リンク・メディア</a></li>
+        <li><a href="#layer-contents-buttons">2. ボタン</a></li>
+        <li><a href="#layer-contents-forms">3. フォーム要素・DADS パターン・APG 操作部品</a></li>
+        <li><a href="#layer-contents-tables">4. テーブルとコード・キーボード入力</a></li>
+      </ol>
+    </nav>
+
     <!-- Typography & Media -->
     <section id="layer-contents-typography" class="stack gap-3">
-      <h2>Layer 5: contents — タイポグラフィ・リンク・メディア</h2>
+      <h2>タイポグラフィ・リンク・メディア</h2>
 
       <hgroup>
         <h3>見出しグループ（hgroup）と文章修飾クラス</h3>

@@ -4,9 +4,23 @@ import Layout from "../../layouts/Layout.astro";
 
 <Layout title="6. component デモ — Wabi CSS" pageLang="ja" showModal={true}>
   <main id="demo-main" class="container stack gap-4">
+    <nav class="toc" aria-labelledby="components-toc-title">
+      <p id="components-toc-title" class="toc-title">このページの目次</p>
+      <ol>
+        <li><a href="#layer-component-cards">1. カード</a></li>
+        <li><a href="#layer-component-feedback">2. バナー・チップラベル・チップタグ</a></li>
+        <li><a href="#layer-component-accordion">3. アコーディオン・リスト・注釈</a></li>
+        <li><a href="#layer-component-nav">4. ナビゲーション・パンくず・目次・ステッパー</a></li>
+        <li><a href="#layer-component-landmarks">5. サイトヘッダー＆サイトフッター</a></li>
+        <li><a href="#layer-component-overlays">6. モーダル・ドロワー・ドロップダウン</a></li>
+        <li><a href="#layer-component-apg">7. APG ウィジェット</a></li>
+        <li><a href="#layer-component-progress">8. カルーセル・プログレスバー・メーター</a></li>
+      </ol>
+    </nav>
+
     <!-- Cards -->
     <section id="layer-component-cards" class="stack gap-3">
-      <h2>Layer 6: component — カード（Subgrid・Container Query）</h2>
+      <h2>カード（Subgrid・Container Query）</h2>
 
       <h3>.auto-grid.card-holder + .subgrid-rows</h3>
       <div class="auto-grid card-holder" style="--grid-min: 14rem;">
@@ -618,11 +632,17 @@ import Layout from "../../layouts/Layout.astro";
       </div>
 
       <h3>プログレスバー（確定／不確定）</h3>
-      <label for="comp-prog-1" class="text-sm">プログレス (確定: 45%)</label>
-      <progress id="comp-prog-1" value="45" max="100" aria-label="進捗状況"></progress>
-
-      <label for="comp-prog-ind" class="text-sm">プログレス (不確定: value なし)</label>
-      <progress id="comp-prog-ind" aria-label="読み込み中"></progress>
+      <!-- The visible label is the accessible name; an aria-label here would override it with different text -->
+      <div class="stack gap-3">
+        <div class="stack gap-1">
+          <label for="comp-prog-1" class="text-sm">プログレス (確定: 45%)</label>
+          <progress id="comp-prog-1" value="45" max="100"></progress>
+        </div>
+        <div class="stack gap-1">
+          <label for="comp-prog-ind" class="text-sm">プログレス (不確定: value なし)</label>
+          <progress id="comp-prog-ind"></progress>
+        </div>
+      </div>
 
       <h3>円形プログレスリング（progress.progress-ring）＆読了バー（.reading-progress-local）</h3>
       <div class="stack gap-2">

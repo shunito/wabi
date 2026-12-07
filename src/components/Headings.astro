@@ -1,6 +1,13 @@
 ---
-const { level, lebel = 'h1' } = Astro.props;
-const Element = level ?? lebel;
+type HeadingLevel = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+
+export interface Props {
+  level?: HeadingLevel;
+  /** @deprecated Misspelling of `level`; still read so older callers keep working. */
+  lebel?: HeadingLevel;
+}
+const { level, lebel } = Astro.props;
+const Element = level ?? lebel ?? 'h1';
 ---
 
 <Element>

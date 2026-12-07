@@ -1,36 +1,199 @@
+---
+export interface Props {
+  /** Document title; the page h1 is derived from it unless `heading` is given. */
+  title?: string;
+  /** Explicit text for the page h1. */
+  heading?: string;
+}
+const { title, heading: explicitHeading } = Astro.props;
+// Pages pass "<page> — Wabi CSS" as the document title. The site name is
+// already in the header, so the h1 keeps only the page part.
+const heading =
+  explicitHeading ?? title?.replace(/\s*—\s*Wabi CSS\s*$/, '');
+
+const textureOptions = [
+  { value: 'none', label: 'なし' },
+  { value: 'paper', label: '紙（墨）' },
+  { value: 'washi', label: '和紙' },
+];
+
+const themeOptions = [
+  { value: 'auto', label: '自動（OS 設定）' },
+  { value: 'light', label: 'ライト' },
+  { value: 'dark', label: 'ダーク' },
+];
+---
+
 <!-- Header -->
-<header class="container">
-  <div class="headings">
-    <h1>Wabi</h1>
-    <h2>
-      Layer-based CSS framework for building responsive, accessible and customisable;
-    </h2>
-  </div>
-  <nav>
-    <ul>
-      <li>
-        <details class="dropdown" id="texture-switcher">
-          <summary class="secondary">Texture</summary>
-          <ul>
-            <li><a href="#" data-texture-switcher="none">None</a></li>
-            <li><a href="#" data-texture-switcher="paper">Paper（墨）</a></li>
-            <li><a href="#" data-texture-switcher="washi">Washi（和紙）</a></li>
-          </ul>
-        </details>
-      </li>
-      <li>
-        <details class="dropdown" id="theme-switcher">
-          <summary class="secondary"
-            >Theme</summary
+<header class="container demo-header">
+  <div class="demo-header-bar">
+    <!-- The site name is branding repeated on every page, so it is a link,
+         not a heading; the page's own title is the h1 below. -->
+    <div class="headings">
+      <p class="demo-site-name"><a href="/demo/">Wabi</a></p>
+      <p lang="en">
+        Layer-based CSS framework for building responsive, accessible and customisable websites.
+      </p>
+    </div>
+    <nav aria-label="表示設定">
+      <ul>
+        <li>
+          <!-- Picking a texture or theme is a command, not navigation, so this
+               follows the framework's APG Menu Button (popover-menu) pattern;
+               /js/wabi-apg.js supplies the arrow-key and Esc handling. -->
+          <button
+            type="button"
+            id="texture-switcher-button"
+            class="btn-inline secondary outline"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="texture-switcher"
           >
-          <ul>
-            <li><a href="#" data-theme-switcher="auto">Auto</a></li>
-            <li><a href="#" data-theme-switcher="light">Light</a></li>
-            <li><a href="#" data-theme-switcher="dark">Dark</a></li>
+            <span data-switcher-label>質感：なし</span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9l6 6l6-6"></path>
+            </svg>
+          </button>
+          <ul
+            id="texture-switcher"
+            role="menu"
+            aria-labelledby="texture-switcher-button"
+            popover="manual"
+            class="popover-menu demo-switcher-menu"
+          >
+            {
+              textureOptions.map((option) => (
+                <li role="none">
+                  <button
+                    type="button"
+                    role="menuitemradio"
+                    tabindex="-1"
+                    aria-checked={option.value === 'none' ? 'true' : 'false'}
+                    data-texture-switcher={option.value}
+                  >
+                    {option.label}
+                  </button>
+                </li>
+              ))
+            }
           </ul>
-        </details>
-      </li>
-    </ul>
-  </nav>
+        </li>
+        <li>
+          <button
+            type="button"
+            id="theme-switcher-button"
+            class="btn-inline secondary outline"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="theme-switcher"
+          >
+            <span data-switcher-label>テーマ：自動</span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9l6 6l6-6"></path>
+            </svg>
+          </button>
+          <ul
+            id="theme-switcher"
+            role="menu"
+            aria-labelledby="theme-switcher-button"
+            popover="manual"
+            class="popover-menu demo-switcher-menu"
+          >
+            {
+              themeOptions.map((option) => (
+                <li role="none">
+                  <button
+                    type="button"
+                    role="menuitemradio"
+                    tabindex="-1"
+                    aria-checked={option.value === 'auto' ? 'true' : 'false'}
+                    data-theme-switcher={option.value}
+                  >
+                    {option.label}
+                  </button>
+                </li>
+              ))
+            }
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </div>
+  {heading && <h1 id="page-title" tabindex="-1">{heading}</h1>}
 </header>
 <!-- ./ Header -->
+
+<style>
+  .demo-header-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .demo-header-bar .headings {
+    margin-bottom: 0;
+  }
+
+  .demo-site-name {
+    font-size: 1.5rem;
+    font-weight: var(--font-bold-weight);
+    line-height: 1.2;
+  }
+
+  .demo-site-name a {
+    color: var(--sumi-text);
+    text-decoration: none;
+  }
+
+  .demo-header h1 {
+    margin-block: 1.5rem 0;
+  }
+
+  /* The back-to-top button moves focus here; the heading is not interactive,
+     so the focus ring would only be noise. */
+  .demo-header h1:focus {
+    outline: none;
+    box-shadow: none;
+  }
+
+  /* A wrapped "テーマ：ダー / ク" reads as two words; keep the label whole. */
+  .demo-header nav button[aria-haspopup="menu"] {
+    white-space: nowrap;
+  }
+
+  /* The menus sit inside <nav> so they stay next to their triggers in the
+     DOM, but Wabi's nav lays out every ul as a row and pads every li; undo
+     both so the popover keeps the framework's vertical menu look. */
+  .demo-switcher-menu {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .demo-switcher-menu li {
+    padding: 0;
+  }
+
+  /* popover-menu styles menuitemradio but has no checked indicator, so mark
+     the current choice with a check in the inline-end slot. */
+  .demo-switcher-menu [role="menuitemradio"] {
+    justify-content: space-between;
+  }
+
+  .demo-switcher-menu [role="menuitemradio"]::after {
+    inline-size: 1rem;
+    block-size: 1rem;
+    content: "";
+  }
+
+  .demo-switcher-menu [role="menuitemradio"][aria-checked="true"] {
+    font-weight: var(--font-bold-weight);
+  }
+
+  .demo-switcher-menu [role="menuitemradio"][aria-checked="true"]::after {
+    /* Empty alt text: aria-checked already announces the state. */
+    content: "✓" / "";
+    line-height: 1;
+  }
+</style>

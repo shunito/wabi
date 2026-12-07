@@ -6,7 +6,7 @@ import Layout from "../../layouts/Layout.astro";
   <main id="demo-main" class="container stack gap-4">
     <!-- Surface, Tones, Text Color, Border & Shadow -->
     <section id="layer-util-surface" class="stack gap-3">
-      <h2>Layer 7: utilities — 背景・和色トーン・文字色・枠線・角丸・影</h2>
+      <h2>背景・和色トーン・文字色・枠線・角丸・影</h2>
 
       <h3>背景・サーフェス（.bg-*）と和色 6 色トーン（.tone-*）</h3>
       <div class="auto-grid gap-2" style="--grid-min: 11rem;">
@@ -54,7 +54,7 @@ import Layout from "../../layouts/Layout.astro";
         <div class="tone-ai bg-washi p-3 rounded">.tone-ai.bg-washi（藍 × 和紙）</div>
       </div>
 
-      <aside class="callout bg-washi" style="margin-block: 0;">
+      <aside class="callout bg-washi my-0">
         <p class="callout-title">注釈ブロック × 和紙質感（aside.callout.bg-washi）</p>
         <p>右上の <strong>Texture</strong> メニューからページ全体（<code>body</code>）にも <code>.bg-paper</code> / <code>.bg-washi</code> を切り替えて確認できます。</p>
       </aside>
@@ -235,7 +235,7 @@ import Layout from "../../layouts/Layout.astro";
         <button type="button" class="btn-inline outline secondary" aria-busy="true">読み込み中…</button>
       </div>
 
-      <div class="cluster border rounded p-3" style="justify-content: center; padding-block: 3rem;">
+      <div class="cluster justify-center border rounded p-3 py-6">
         <button type="button" class="btn-inline outline" data-tooltip-target="util-tip-top" aria-describedby="util-tip-top">
           Top (Default)
         </button>

@@ -8,6 +8,17 @@
     border-spacing: 0;
   }
 
+  // A scroller is its own block formatting context, so the table's bottom
+  // margin cannot collapse through it and shows up as empty space inside the
+  // scroll box. The scroller carries that margin outside instead.
+  :where(.scroller):has(> table:last-child) {
+    margin-block-end: var(--typography-spacing-vertical);
+
+    > table {
+      margin-block-end: 0;
+    }
+  }
+
   // Base table
   table {
     caption {

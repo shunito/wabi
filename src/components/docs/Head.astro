@@ -1,0 +1,52 @@
+---
+// Wraps Starlight's <Head> so the docs can ship a small accessibility script on every page
+// without forking Starlight components.
+import StarlightHead from '@astrojs/starlight/components/Head.astro';
+---
+
+<StarlightHead />
+
+<script>
+  // Starlight's code blocks and Markdown tables scroll sideways on narrow screens but are not
+  // focusable, so keyboard users cannot scroll them (axe: scrollable-region-focusable).
+  // Only blocks that actually overflow get a tab stop, so short blocks do not add noise.
+  const managedAttribute = 'data-docs-scroll-focus';
+  const scrollableCandidates = 'main pre, main table';
+
+  const updateFocusability = (element: HTMLElement) => {
+    const overflowX = getComputedStyle(element).overflowX;
+    const scrolls =
+      (overflowX === 'auto' || overflowX === 'scroll') && element.scrollWidth > element.clientWidth;
+    if (scrolls && !element.hasAttribute('tabindex')) {
+      element.setAttribute('tabindex', '0');
+      element.setAttribute(managedAttribute, '');
+    } else if (!scrolls && element.hasAttribute(managedAttribute)) {
+      element.removeAttribute('tabindex');
+      element.removeAttribute(managedAttribute);
+    }
+  };
+
+  // Re-check on resize, including blocks inside collapsed previews that only get a size once opened.
+  const resizeObserver = new ResizeObserver((entries) => {
+    for (const entry of entries) updateFocusability(entry.target as HTMLElement);
+  });
+  document.querySelectorAll<HTMLElement>(scrollableCandidates).forEach((element) => {
+    resizeObserver.observe(element);
+  });
+
+  // The search button shows "検索 ⌘K" (or "Ctrl K") but is named only "検索", so voice control users
+  // who say what they see may not reach it (WCAG 2.5.3, axe: label-content-name-mismatch).
+  // Starlight fills in the platform's shortcut from its own module script, so read it once every
+  // module has run, i.e. on DOMContentLoaded.
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll<HTMLButtonElement>('button[data-open-modal]').forEach((button) => {
+      const shortcutHint = button.querySelector(':scope > kbd');
+      const label = button.getAttribute('aria-label');
+      const shortcutText = shortcutHint?.textContent?.trim();
+      if (!label || !shortcutText || getComputedStyle(shortcutHint as Element).display === 'none') {
+        return;
+      }
+      button.setAttribute('aria-label', `${label} ${shortcutText}`);
+    });
+  });
+</script>

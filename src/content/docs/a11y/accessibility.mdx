@@ -37,4 +37,4 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
 
 ## 2. `axe-core` による自動検証（デモページ）
 
-本リポジトリのレイヤー別デモ（`src/layouts/Layout.astro` / [デモ一覧](/demo/)）では開発・プレビュー時に `axe-core` を自動実行し、ブラウザコンソールにアクセシビリティ違反の有無を出力する仕組みを備えています。
+本リポジトリのレイヤー別デモ（`src/layouts/Layout.astro` / [デモ一覧](/demo/)）では、開発サーバー（`npm run dev`）で開いたときに `axe-core` を自動実行し、ブラウザコンソールにアクセシビリティ違反の有無を出力します。公開サイトのビルドにはこの検査は含まれません。ビルド済みサイト全体の検査は `npm run test:a11y` で行います。

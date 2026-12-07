@@ -358,6 +358,108 @@ Wabi CSS のテーブルはセマンティック HTML（`<table>` / `<thead>` / 
   `}
 />
 
+## 7. UI 密度に合わせたセル余白（`.density-*` / `data-density` / `--density`）
+
+セルの余白は [UI 密度モード](/tokens/spacing/#ui-密度モード--density--container-style)に合わせて変わります。密度の指定は、表を含む範囲・`figure.scroller` などのラッパー・`<table>` 自身のどこに書いても効きます。文字サイズは変わりません。
+
+| 密度 | `--table-cell-padding-y`（上下） | `--table-cell-padding-x`（左右） |
+| --- | --- | --- |
+| `compact` | `0.4375rem` | `0.625rem` |
+| `comfortable`（既定） | `0.625rem` | `0.875rem` |
+| `spacious` | `0.8125rem` | `1.125rem` |
+
+<WabiPreview
+  title="密度ごとのセル余白（compact / 標準 / spacious）"
+  showViewportToggle={true}
+  html={`
+<div class="stack">
+  <div class="density-compact">
+    <figure class="scroller" tabindex="0" role="region" aria-labelledby="density-table-compact">
+      <table class="striped">
+        <caption id="density-table-compact">compact（範囲に .density-compact）</caption>
+        <thead>
+          <tr>
+            <th scope="col">窓口</th>
+            <th scope="col">手続き</th>
+            <th scope="col" class="text-end">件数</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">市民課</th>
+            <td>転入届</td>
+            <td class="text-end tabular-nums">128</td>
+          </tr>
+          <tr>
+            <th scope="row">税務課</th>
+            <td>納税証明書の交付</td>
+            <td class="text-end tabular-nums">64</td>
+          </tr>
+        </tbody>
+      </table>
+    </figure>
+  </div>
+
+  <figure class="scroller" tabindex="0" role="region" aria-labelledby="density-table-default">
+    <table class="striped">
+      <caption id="density-table-default">標準（指定なし）</caption>
+      <thead>
+        <tr>
+          <th scope="col">窓口</th>
+          <th scope="col">手続き</th>
+          <th scope="col" class="text-end">件数</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">市民課</th>
+          <td>転入届</td>
+          <td class="text-end tabular-nums">128</td>
+        </tr>
+        <tr>
+          <th scope="row">税務課</th>
+          <td>納税証明書の交付</td>
+          <td class="text-end tabular-nums">64</td>
+        </tr>
+      </tbody>
+    </table>
+  </figure>
+
+  <figure class="scroller" tabindex="0" role="region" aria-labelledby="density-table-spacious">
+    <table class="striped" data-density="spacious">
+      <caption id="density-table-spacious">spacious（table に data-density="spacious"）</caption>
+      <thead>
+        <tr>
+          <th scope="col">窓口</th>
+          <th scope="col">手続き</th>
+          <th scope="col" class="text-end">件数</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">市民課</th>
+          <td>転入届</td>
+          <td class="text-end tabular-nums">128</td>
+        </tr>
+        <tr>
+          <th scope="row">税務課</th>
+          <td>納税証明書の交付</td>
+          <td class="text-end tabular-nums">64</td>
+        </tr>
+      </tbody>
+    </table>
+  </figure>
+</div>
+  `}
+/>
+
+`.compact` との違いと組み合わせは次のとおりです。
+
+- `.compact` は表そのものの設定です。セル余白を `0.35rem` / `0.625rem` にし、文字サイズも `0.875rem` に小さくします。compact の密度よりも詰まった表示で、どの密度の範囲に置いても同じ見た目になります。
+- 同じ `<table>` に `.compact` と密度の指定を両方書くと、セル余白は密度の値になり、文字サイズだけが `.compact` のままになります。どちらか一方を使ってください。
+- 密度の範囲の内側で `--table-cell-padding-y` / `--table-cell-padding-x` を独自の値にした場合は、その値が使われます。
+- 表の密度が変えるのはセルの余白だけです。セルの中のボタンや入力欄の大きさは、ほかの場所と同じく範囲の密度（`--form-element-spacing-*`）に従います。compact の範囲に操作部品を置くときは、押しやすい大きさが保たれているかを確認してください。
+
 ## クラス・カスタムプロパティ一覧
 
 | クラス / 属性 | 対象 | 役割 |
@@ -371,5 +473,6 @@ Wabi CSS のテーブルはセマンティック HTML（`<table>` / `<thead>` / 
 | `.responsive-stack` | `<table>`（親に `.cq`） | `inline-size < 36rem` で `td[data-label]` 付きカードへ変形 |
 | `aria-selected="true"` / `.is-*` | `<tbody> <tr>` | 選択行・情報(`.is-info`)・成功(`.is-success`)・警告(`.is-warning`)・危険(`.is-danger`) ハイライト |
 | `figure.scroller` | `<figure>` | 縦横スクロールラッパー（`overflow: auto; scrollbar-gutter: stable;`） |
+| `.density-*` / `data-density` / `--density` | 表を含む範囲・ラッパー・`<table>` | UI 密度に合わせてセル余白を切り替え（文字サイズは変えない） |
 
-主な CSS カスタムプロパティ: `--table-border-color`、`--table-header-background-color`、`--table-row-stripped-background-color`、`--table-row-hover-background-color`、`--table-cell-padding-y`、`--table-cell-padding-x`。
+主な CSS カスタムプロパティ: `--table-border-color`、`--table-header-background-color`、`--table-row-stripped-background-color`、`--table-row-hover-background-color`、`--table-cell-padding-y`（既定 `0.625rem`）、`--table-cell-padding-x`（既定 `0.875rem`）。

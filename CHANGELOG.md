@@ -17,7 +17,7 @@ Wabi CSS の主な変更を記録します。書式は [Keep a Changelog](https:
 
 - **デザイントークン**
   - OKLCH と `light-dark()` による和色パレット：墨・藍・瑠璃・苔・朽葉・茜。それぞれ subtle・border・text のトークンがあります。
-  - サーフェス4段階とボーダー3段階、密度（`--density`）の切り替え。
+  - サーフェス4段階とボーダー3段階、密度（`--density`）の切り替え。表のセル余白も密度に合わせて変わります。
   - Iconoir のアイコン。`mask-image` で描くので、`currentcolor` または `--icon-color` で色が付きます。
 - **レイアウト**
   - 16分割グリッド、`.auto-grid`、Subgrid、コンテナクエリ（`.cq`）、`.content-grid`。

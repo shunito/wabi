@@ -41,7 +41,7 @@
     }
   }
 
-  :is(button, [role="button"]).with-icon {
+  :is(button, [role="button"], :where(summary):is(.accordion-button, .dropdown-button)).with-icon {
     justify-content: center;
   }
 }

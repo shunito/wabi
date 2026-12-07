@@ -63,7 +63,7 @@
     "utilities.layout"
   ],
   "counts": {
-    "classes": 456,
+    "classes": 458,
     "customProperties": 201,
     "attributes": 34
   },
@@ -74,6 +74,19 @@
       ],
       "on": [
         "details"
+      ]
+    },
+    "accordion-button": {
+      "layers": [
+        "component.accordion",
+        "component.nav",
+        "component.toolbar",
+        "contents.button",
+        "utilities.focus",
+        "utilities.icon"
+      ],
+      "on": [
+        "summary"
       ]
     },
     "ai": {
@@ -741,6 +754,19 @@
       ],
       "on": [
         "details"
+      ]
+    },
+    "dropdown-button": {
+      "layers": [
+        "component.dropdown",
+        "component.nav",
+        "component.toolbar",
+        "contents.button",
+        "utilities.focus",
+        "utilities.icon"
+      ],
+      "on": [
+        "summary"
       ]
     },
     "ellipsis": {
@@ -4209,7 +4235,6 @@
     },
     "role": {
       "layers": [
-        "component.accordion",
         "component.banner",
         "component.dialog",
         "component.drawer",

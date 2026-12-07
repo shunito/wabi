@@ -47,16 +47,6 @@
       }
     },
     {
-      // summary[role="button"] is the documented switch for the button-styled accordion
-      // (scss/components/_accordion.scss). The role equals summary's implicit role, so the
-      // accessibility tree is unchanged; renaming the hook would be a breaking framework change.
-      "selector": "details.accordion > summary[role=\"button\"]",
-      "rules": {
-        "permitted-roles": false,
-        "no-redundant-role": false
-      }
-    },
-    {
       // aria-invalid="false" is the styling hook for the "valid" state of a field
       // (scss/content/_form.scss); removing it removes the green validation style.
       "selector": "[aria-invalid=\"false\"]",

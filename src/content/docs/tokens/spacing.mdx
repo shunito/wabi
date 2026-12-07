@@ -48,6 +48,8 @@ Wabi CSS は `@layer foundation.variables` 内の `:root` にスペーシング�
 <section class="density-spacious">...</section>
 ```
 
+`.density-comfortable`（`data-density="comfortable"`）は `--density: comfortable` を設定するだけで、余白トークン自体は変更しません。`style="--density: compact"` のようにカスタムプロパティで切り替えた範囲の内側で、一部を標準の密度に戻すために使います。親を `.density-compact` / `.density-spacious` クラスや `data-density` 属性で切り替えている場合は、余白トークンが親から継承されるため標準には戻りません。
+
 <WabiPreview
   title="UI 密度モード比較（compact / 標準 / spacious）"
   html={`

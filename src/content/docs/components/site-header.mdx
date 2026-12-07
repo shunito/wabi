@@ -7,6 +7,8 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
 
 `scss/components/_landmark.scss` の **`.site-header`** は、ユーティリティリンク・言語切替バー（`.site-header-utility`）と、ブランドロゴ・メインナビ・アクション群（`.site-header-main`）の 2 段構造を持つサイト共通ヘッダーです。
 
+`.site-header-main` の中にボタンなどのアクション群をまとめて置くときは、`.site-header-actions`（折り返し可能な横並び。間隔 0.5rem、上下中央揃え）で囲みます。
+
 <WabiPreview
   title="サイトヘッダー（.site-header）"
   noPadding={true}

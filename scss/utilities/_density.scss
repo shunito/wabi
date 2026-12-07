@@ -1,6 +1,21 @@
 /**
- * UI Density Modes (Container Style Queries + attribute/class fallback)
+ * UI Density Modes (class / attribute hooks + Container Style Queries)
+ *
+ * A density can be declared in three ways and all three resolve the same tokens:
+ *   .density-compact | [data-density="compact"] | style="--density: compact"
+ * (likewise comfortable and spacious). The class and the attribute put the
+ * tokens on the element itself. A bare `--density` cannot be selected, so a
+ * style query puts the tokens on that element's children instead.
  */
+
+@use "../variables" as *;
+
+$densities: compact, comfortable, spacious;
+
+// Components that take the density's exact tokens wherever they sit inside a
+// region, even below an element that changed a token on the way down (a
+// section's responsive block spacing, for instance).
+$density-components: "article.card, table, form, .form-field, .stack, .cluster, .grid, .auto-grid, aside.callout, ul.resource-list, dl.description-list, .banner";
 
 @mixin density-compact-vars {
   --spacing: 0.375rem;
@@ -11,6 +26,28 @@
   --form-element-spacing-horizontal: 0.75rem;
   --stack-gap: 0.625rem;
   --grid-gap: 0.75rem;
+}
+
+// The values :root declares in _variables.scss, breakpoints included. Custom
+// properties inherit as resolved values, so the only way to leave a compact or
+// spacious ancestor is to declare the defaults again. Keep the two in step.
+@mixin density-comfortable-vars {
+  --spacing: 0.5rem;
+  --typography-spacing-vertical: 1.5rem;
+  --block-spacing-vertical: var(--spacing);
+  --block-spacing-horizontal: calc(var(--spacing) * 2.5);
+  --form-element-spacing-vertical: 0.5rem;
+  --form-element-spacing-horizontal: 1rem;
+  --stack-gap: calc(var(--spacing) * 2);
+  --grid-gap: calc(var(--spacing) * 2);
+
+  @include breakpoint-up(md) {
+    --grid-gap: calc(var(--spacing) * 3);
+  }
+
+  @include breakpoint-up(lg) {
+    --grid-gap: calc(var(--spacing) * 4);
+  }
 }
 
 @mixin density-spacious-vars {
@@ -24,67 +61,79 @@
   --grid-gap: 1.75rem;
 }
 
-@layer utilities.density {
-  .density-compact,
-  [data-density="compact"] {
-    --density: compact;
-  }
+@mixin density-vars($density) {
+  // Records which density the tokens in effect belong to. The style queries
+  // below compare it with --density to find the elements where the density
+  // changes, so the tokens are declared once per region, not on every
+  // descendant (which would undo token overrides made inside the region).
+  --density-applied: #{$density};
 
-  .density-comfortable,
-  [data-density="comfortable"] {
-    --density: comfortable;
-  }
-
-  .density-spacious,
-  [data-density="spacious"] {
-    --density: spacious;
-  }
-
-  // Class / attribute fallback for environments without style query support
-  :where([data-density="compact"], .density-compact) {
+  @if $density == compact {
     @include density-compact-vars;
-  }
-
-  :where([data-density="spacious"], .density-spacious) {
+  } @else if $density == spacious {
     @include density-spacious-vars;
+  } @else {
+    @include density-comfortable-vars;
   }
+}
 
-  // Container Style Queries (supports nested density changes via --density)
-  @container style(--density: compact) {
-    :where(
-      article.card,
-      table,
-      form,
-      .form-field,
-      .stack,
-      .cluster,
-      .grid,
-      .auto-grid,
-      aside.callout,
-      ul.resource-list,
-      dl.description-list,
-      .banner
-    ) {
-      @include density-compact-vars;
+// Children of an element whose --density differs from the density applied so
+// far, i.e. the contents of `style="--density: …"`. This sits in the foundation
+// layer on purpose: a child then behaves as if it had inherited the tokens, so
+// rules in later layers that set a token on it (section's responsive block
+// spacing, nav's --spacing: 0) still win, exactly as they do under the class.
+@layer foundation.density {
+  @each $density in $densities {
+    @container style(--density: #{$density}) and (not style(--density-applied: #{$density})) {
+      :where(*) {
+        @include density-vars($density);
+      }
+
+      @if $density == comfortable {
+        // Inside a section the default block spacing is the responsive one.
+        :where(#{$block-spacing-scopes}) :where(*) {
+          @include responsive-block-spacing;
+        }
+      }
+    }
+  }
+}
+
+@layer utilities.density {
+  @each $density in $densities {
+    .density-#{$density},
+    [data-density="#{$density}"] {
+      --density: #{$density};
     }
   }
 
-  @container style(--density: spacious) {
-    :where(
-      article.card,
-      table,
-      form,
-      .form-field,
-      .stack,
-      .cluster,
-      .grid,
-      .auto-grid,
-      aside.callout,
-      ul.resource-list,
-      dl.description-list,
-      .banner
-    ) {
-      @include density-spacious-vars;
+  // The element carrying the class or attribute. This also is the whole
+  // mechanism in browsers without style queries.
+  @each $density in $densities {
+    :where(.density-#{$density}, [data-density="#{$density}"]) {
+      @include density-vars($density);
+    }
+  }
+
+  // A comfortable region that is, or sits inside, a section gets the section's
+  // responsive block spacing back instead of the :root default.
+  :where(#{$block-spacing-scopes}):where(.density-comfortable, [data-density="comfortable"]),
+  :where(#{$block-spacing-scopes}) :where(.density-comfortable, [data-density="comfortable"]) {
+    @include responsive-block-spacing;
+  }
+
+  // Container Style Queries: the components of a region, at any depth
+  @each $density in $densities {
+    @container style(--density: #{$density}) {
+      :where(#{$density-components}) {
+        @include density-vars($density);
+      }
+
+      @if $density == comfortable {
+        :where(#{$block-spacing-scopes}) :where(#{$density-components}) {
+          @include responsive-block-spacing;
+        }
+      }
     }
   }
 }

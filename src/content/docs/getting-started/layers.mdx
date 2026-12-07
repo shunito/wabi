@@ -17,7 +17,7 @@ Wabi CSS のエントリーポイント（`scss/wabi.scss`）では、最初に 
 
 | 優先順 | レイヤー名 | 主なサブレイヤー・対象 | 含まれるファイル | レイヤー別デモ |
 | :---: | :--- | :--- | :--- | :--- |
-| 1（最弱） | `foundation` | `foundation.variables`, `foundation.reset`, `foundation.reduce-motion` | `_variables.scss`, `theme/*`, `foundation/*` | [foundation / layout](/demo/foundation-layout/) |
+| 1（最弱） | `foundation` | `foundation.variables`, `foundation.reset`, `foundation.reduce-motion`, `foundation.density` | `_variables.scss`, `theme/*`, `foundation/*`、`utilities/_density.scss`（`foundation.density`） | [foundation / layout](/demo/foundation-layout/) |
 | 2 | `layout` | `layout.sectionings`, `layout.container`, `layout.section`, `layout.grid`, `layout.primitives`, `layout.scroller` | `layout/*`（16 分割 Grid・Subgrid・プリミティブ） | [foundation / layout](/demo/foundation-layout/) |
 | 3 | `a11y` | サブレイヤーなし。`.visually-hidden`, `.sr-only`, `.skip-link`, `[aria-controls]`, `[aria-disabled="true"]`, `[disabled]`, `[dir="rtl"]` | `_a11y.scss` | [a11y / i18n](/demo/a11y-i18n/) |
 | 4 | `i18n` | サブレイヤーなし。`:lang(ja)` / `:lang(en)` / `:lang(zh-Hans)` / `:lang(zh-Hant)` / `:lang(ko)` ごとの組版、ルビ、圏点、縦書き（`.vertical-rl`, `.tcy` など） | `_i18n.scss` | [a11y / i18n](/demo/a11y-i18n/) |
@@ -31,6 +31,8 @@ Wabi CSS のエントリーポイント（`scss/wabi.scss`）では、最初に 
 
 - **`utilities.stack-flow`**（`layout/_primitives.scss`）: `.stack` の直下の要素の上下マージンを 0 にします。`utilities` の最初のサブレイヤーなので、後ろにある `utilities.spacing` の `.mt-*` / `.mb-*` で上書きできます。
 - **`utilities.focus`**（`_a11y.scss`）: `:focus-visible` の二重フォーカスリングです。
+
+逆に、`utilities/_density.scss` は `utilities.density` に加えて **`foundation.density`** にもルールを置いています。`style="--density: compact"` のようにカスタムプロパティで密度を指定した要素の子に余白トークンを渡すルールで、親から継承した場合と同じ弱さにするために `foundation` に入れています（`section` のレスポンシブな余白など、後ろのレイヤーが要素ごとに決めるトークンを上書きしません）。
 
 ## 別サイトで安全にカスタマイズ・上書きする方法
 

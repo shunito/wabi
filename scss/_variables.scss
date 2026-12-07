@@ -48,6 +48,34 @@ $date-time-types: '[type="date"], [type="datetime-local"], [type="month"], [type
   }
 }
 
+// Block spacing that grows with the viewport. layout/_container.scss applies it
+// to the elements matched by $block-spacing-scopes; utilities/_density.scss
+// applies it again where a comfortable region inside one of them has to undo
+// the compact or spacious values it would otherwise inherit.
+$block-spacing-scopes: ".page > :where(header, main, footer), section";
+
+@mixin responsive-block-spacing {
+  @include breakpoint-up(sm) {
+    --block-spacing-vertical: calc(var(--spacing) * 1.5);
+    --block-spacing-horizontal: calc(var(--spacing) * 2.5);
+  }
+
+  @include breakpoint-up(md) {
+    --block-spacing-vertical: calc(var(--spacing) * 1.8);
+    --block-spacing-horizontal: calc(var(--spacing) * 3);
+  }
+
+  @include breakpoint-up(lg) {
+    --block-spacing-vertical: calc(var(--spacing) * 2);
+    --block-spacing-horizontal: calc(var(--spacing) * 3.5);
+  }
+
+  @include breakpoint-up(xl) {
+    --block-spacing-vertical: calc(var(--spacing) * 2.4);
+    --block-spacing-horizontal: calc(var(--spacing) * 4);
+  }
+}
+
 @layer foundation.variables {
   :root {
     --font-family: system-ui, -apple-system, "Segoe UI", "Roboto", "Ubuntu",

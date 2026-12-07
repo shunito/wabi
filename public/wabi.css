@@ -468,29 +468,25 @@
     overflow-x: clip;
   }
   @media (min-width: 576px) {
-    .page > :where(header, main, footer),
-    section {
+    .page > :where(header, main, footer), section {
       --block-spacing-vertical: calc(var(--spacing) * 1.5);
       --block-spacing-horizontal: calc(var(--spacing) * 2.5);
     }
   }
   @media (min-width: 768px) {
-    .page > :where(header, main, footer),
-    section {
+    .page > :where(header, main, footer), section {
       --block-spacing-vertical: calc(var(--spacing) * 1.8);
       --block-spacing-horizontal: calc(var(--spacing) * 3);
     }
   }
   @media (min-width: 992px) {
-    .page > :where(header, main, footer),
-    section {
+    .page > :where(header, main, footer), section {
       --block-spacing-vertical: calc(var(--spacing) * 2);
       --block-spacing-horizontal: calc(var(--spacing) * 3.5);
     }
   }
   @media (min-width: 1200px) {
-    .page > :where(header, main, footer),
-    section {
+    .page > :where(header, main, footer), section {
       --block-spacing-vertical: calc(var(--spacing) * 2.4);
       --block-spacing-horizontal: calc(var(--spacing) * 4);
     }
@@ -5730,8 +5726,89 @@
   }
 }
 /**
- * UI Density Modes (Container Style Queries + attribute/class fallback)
+ * UI Density Modes (class / attribute hooks + Container Style Queries)
+ *
+ * A density can be declared in three ways and all three resolve the same tokens:
+ *   .density-compact | [data-density="compact"] | style="--density: compact"
+ * (likewise comfortable and spacious). The class and the attribute put the
+ * tokens on the element itself. A bare `--density` cannot be selected, so a
+ * style query puts the tokens on that element's children instead.
  */
+@layer foundation.density {
+  @container style(--density: compact) and (not style(--density-applied: compact)) {
+    :where(*) {
+      --density-applied: compact;
+      --spacing: 0.375rem;
+      --typography-spacing-vertical: 1rem;
+      --block-spacing-vertical: 0.625rem;
+      --block-spacing-horizontal: 1rem;
+      --form-element-spacing-vertical: 0.35rem;
+      --form-element-spacing-horizontal: 0.75rem;
+      --stack-gap: 0.625rem;
+      --grid-gap: 0.75rem;
+    }
+  }
+  @container style(--density: comfortable) and (not style(--density-applied: comfortable)) {
+    :where(*) {
+      --density-applied: comfortable;
+      --spacing: 0.5rem;
+      --typography-spacing-vertical: 1.5rem;
+      --block-spacing-vertical: var(--spacing);
+      --block-spacing-horizontal: calc(var(--spacing) * 2.5);
+      --form-element-spacing-vertical: 0.5rem;
+      --form-element-spacing-horizontal: 1rem;
+      --stack-gap: calc(var(--spacing) * 2);
+      --grid-gap: calc(var(--spacing) * 2);
+    }
+    @media (min-width: 768px) {
+      :where(*) {
+        --grid-gap: calc(var(--spacing) * 3);
+      }
+    }
+    @media (min-width: 992px) {
+      :where(*) {
+        --grid-gap: calc(var(--spacing) * 4);
+      }
+    }
+    @media (min-width: 576px) {
+      :where(.page > :where(header, main, footer), section) :where(*) {
+        --block-spacing-vertical: calc(var(--spacing) * 1.5);
+        --block-spacing-horizontal: calc(var(--spacing) * 2.5);
+      }
+    }
+    @media (min-width: 768px) {
+      :where(.page > :where(header, main, footer), section) :where(*) {
+        --block-spacing-vertical: calc(var(--spacing) * 1.8);
+        --block-spacing-horizontal: calc(var(--spacing) * 3);
+      }
+    }
+    @media (min-width: 992px) {
+      :where(.page > :where(header, main, footer), section) :where(*) {
+        --block-spacing-vertical: calc(var(--spacing) * 2);
+        --block-spacing-horizontal: calc(var(--spacing) * 3.5);
+      }
+    }
+    @media (min-width: 1200px) {
+      :where(.page > :where(header, main, footer), section) :where(*) {
+        --block-spacing-vertical: calc(var(--spacing) * 2.4);
+        --block-spacing-horizontal: calc(var(--spacing) * 4);
+      }
+    }
+  }
+  @container style(--density: spacious) and (not style(--density-applied: spacious)) {
+    :where(*) {
+      --density-applied: spacious;
+      --spacing: 0.625rem;
+      --typography-spacing-vertical: 1.75rem;
+      --block-spacing-vertical: 1.5rem;
+      --block-spacing-horizontal: 2rem;
+      --form-element-spacing-vertical: 0.75rem;
+      --form-element-spacing-horizontal: 1.25rem;
+      --stack-gap: 1.5rem;
+      --grid-gap: 1.75rem;
+    }
+  }
+}
 @layer utilities.density {
   .density-compact,
   [data-density=compact] {
@@ -5745,7 +5822,8 @@
   [data-density=spacious] {
     --density: spacious;
   }
-  :where([data-density=compact], .density-compact) {
+  :where(.density-compact, [data-density=compact]) {
+    --density-applied: compact;
     --spacing: 0.375rem;
     --typography-spacing-vertical: 1rem;
     --block-spacing-vertical: 0.625rem;
@@ -5755,7 +5833,29 @@
     --stack-gap: 0.625rem;
     --grid-gap: 0.75rem;
   }
-  :where([data-density=spacious], .density-spacious) {
+  :where(.density-comfortable, [data-density=comfortable]) {
+    --density-applied: comfortable;
+    --spacing: 0.5rem;
+    --typography-spacing-vertical: 1.5rem;
+    --block-spacing-vertical: var(--spacing);
+    --block-spacing-horizontal: calc(var(--spacing) * 2.5);
+    --form-element-spacing-vertical: 0.5rem;
+    --form-element-spacing-horizontal: 1rem;
+    --stack-gap: calc(var(--spacing) * 2);
+    --grid-gap: calc(var(--spacing) * 2);
+  }
+  @media (min-width: 768px) {
+    :where(.density-comfortable, [data-density=comfortable]) {
+      --grid-gap: calc(var(--spacing) * 3);
+    }
+  }
+  @media (min-width: 992px) {
+    :where(.density-comfortable, [data-density=comfortable]) {
+      --grid-gap: calc(var(--spacing) * 4);
+    }
+  }
+  :where(.density-spacious, [data-density=spacious]) {
+    --density-applied: spacious;
     --spacing: 0.625rem;
     --typography-spacing-vertical: 1.75rem;
     --block-spacing-vertical: 1.5rem;
@@ -5765,19 +5865,37 @@
     --stack-gap: 1.5rem;
     --grid-gap: 1.75rem;
   }
+  @media (min-width: 576px) {
+    :where(.page > :where(header, main, footer), section):where(.density-comfortable, [data-density=comfortable]),
+    :where(.page > :where(header, main, footer), section) :where(.density-comfortable, [data-density=comfortable]) {
+      --block-spacing-vertical: calc(var(--spacing) * 1.5);
+      --block-spacing-horizontal: calc(var(--spacing) * 2.5);
+    }
+  }
+  @media (min-width: 768px) {
+    :where(.page > :where(header, main, footer), section):where(.density-comfortable, [data-density=comfortable]),
+    :where(.page > :where(header, main, footer), section) :where(.density-comfortable, [data-density=comfortable]) {
+      --block-spacing-vertical: calc(var(--spacing) * 1.8);
+      --block-spacing-horizontal: calc(var(--spacing) * 3);
+    }
+  }
+  @media (min-width: 992px) {
+    :where(.page > :where(header, main, footer), section):where(.density-comfortable, [data-density=comfortable]),
+    :where(.page > :where(header, main, footer), section) :where(.density-comfortable, [data-density=comfortable]) {
+      --block-spacing-vertical: calc(var(--spacing) * 2);
+      --block-spacing-horizontal: calc(var(--spacing) * 3.5);
+    }
+  }
+  @media (min-width: 1200px) {
+    :where(.page > :where(header, main, footer), section):where(.density-comfortable, [data-density=comfortable]),
+    :where(.page > :where(header, main, footer), section) :where(.density-comfortable, [data-density=comfortable]) {
+      --block-spacing-vertical: calc(var(--spacing) * 2.4);
+      --block-spacing-horizontal: calc(var(--spacing) * 4);
+    }
+  }
   @container style(--density: compact) {
-    :where(article.card,
-    table,
-    form,
-    .form-field,
-    .stack,
-    .cluster,
-    .grid,
-    .auto-grid,
-    aside.callout,
-    ul.resource-list,
-    dl.description-list,
-    .banner) {
+    :where(article.card, table, form, .form-field, .stack, .cluster, .grid, .auto-grid, aside.callout, ul.resource-list, dl.description-list, .banner) {
+      --density-applied: compact;
       --spacing: 0.375rem;
       --typography-spacing-vertical: 1rem;
       --block-spacing-vertical: 0.625rem;
@@ -5788,19 +5906,56 @@
       --grid-gap: 0.75rem;
     }
   }
+  @container style(--density: comfortable) {
+    :where(article.card, table, form, .form-field, .stack, .cluster, .grid, .auto-grid, aside.callout, ul.resource-list, dl.description-list, .banner) {
+      --density-applied: comfortable;
+      --spacing: 0.5rem;
+      --typography-spacing-vertical: 1.5rem;
+      --block-spacing-vertical: var(--spacing);
+      --block-spacing-horizontal: calc(var(--spacing) * 2.5);
+      --form-element-spacing-vertical: 0.5rem;
+      --form-element-spacing-horizontal: 1rem;
+      --stack-gap: calc(var(--spacing) * 2);
+      --grid-gap: calc(var(--spacing) * 2);
+    }
+    @media (min-width: 768px) {
+      :where(article.card, table, form, .form-field, .stack, .cluster, .grid, .auto-grid, aside.callout, ul.resource-list, dl.description-list, .banner) {
+        --grid-gap: calc(var(--spacing) * 3);
+      }
+    }
+    @media (min-width: 992px) {
+      :where(article.card, table, form, .form-field, .stack, .cluster, .grid, .auto-grid, aside.callout, ul.resource-list, dl.description-list, .banner) {
+        --grid-gap: calc(var(--spacing) * 4);
+      }
+    }
+    @media (min-width: 576px) {
+      :where(.page > :where(header, main, footer), section) :where(article.card, table, form, .form-field, .stack, .cluster, .grid, .auto-grid, aside.callout, ul.resource-list, dl.description-list, .banner) {
+        --block-spacing-vertical: calc(var(--spacing) * 1.5);
+        --block-spacing-horizontal: calc(var(--spacing) * 2.5);
+      }
+    }
+    @media (min-width: 768px) {
+      :where(.page > :where(header, main, footer), section) :where(article.card, table, form, .form-field, .stack, .cluster, .grid, .auto-grid, aside.callout, ul.resource-list, dl.description-list, .banner) {
+        --block-spacing-vertical: calc(var(--spacing) * 1.8);
+        --block-spacing-horizontal: calc(var(--spacing) * 3);
+      }
+    }
+    @media (min-width: 992px) {
+      :where(.page > :where(header, main, footer), section) :where(article.card, table, form, .form-field, .stack, .cluster, .grid, .auto-grid, aside.callout, ul.resource-list, dl.description-list, .banner) {
+        --block-spacing-vertical: calc(var(--spacing) * 2);
+        --block-spacing-horizontal: calc(var(--spacing) * 3.5);
+      }
+    }
+    @media (min-width: 1200px) {
+      :where(.page > :where(header, main, footer), section) :where(article.card, table, form, .form-field, .stack, .cluster, .grid, .auto-grid, aside.callout, ul.resource-list, dl.description-list, .banner) {
+        --block-spacing-vertical: calc(var(--spacing) * 2.4);
+        --block-spacing-horizontal: calc(var(--spacing) * 4);
+      }
+    }
+  }
   @container style(--density: spacious) {
-    :where(article.card,
-    table,
-    form,
-    .form-field,
-    .stack,
-    .cluster,
-    .grid,
-    .auto-grid,
-    aside.callout,
-    ul.resource-list,
-    dl.description-list,
-    .banner) {
+    :where(article.card, table, form, .form-field, .stack, .cluster, .grid, .auto-grid, aside.callout, ul.resource-list, dl.description-list, .banner) {
+      --density-applied: spacious;
       --spacing: 0.625rem;
       --typography-spacing-vertical: 1.75rem;
       --block-spacing-vertical: 1.5rem;

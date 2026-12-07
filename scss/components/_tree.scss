@@ -2,6 +2,8 @@
  * APG Tree View ([role="tree"] / [role="treeitem"] / [role="group"])
  */
 
+@use "../mixins" as *;
+
 @layer component.tree {
   [role="tree"] {
     padding: 0.375rem;
@@ -65,11 +67,9 @@
         inline-size: 1rem;
         block-size: 1rem;
         content: "";
-        background-image: var(--icon-chevron);
-        background-repeat: no-repeat;
-        background-position: center;
-        background-size: 1rem auto;
         transition: transform 0.18s ease;
+
+        @include icon-mask(var(--icon-chevron));
       }
 
       &[aria-expanded="false"] > .tree-label::before {

@@ -2,6 +2,8 @@
  * Dropdown (details.dropdown, li.list, [popover].popover-menu)
  */
 
+@use "../mixins" as *;
+
 @layer component.dropdown {
   // Menu container
   details.dropdown,
@@ -9,24 +11,29 @@
     position: relative;
   }
 
+  // Menu surface shared by every dropdown flavour
   details.dropdown summary + ul,
-  li.list > ul {
-    position: absolute;
-    top: 100%;
-    right: 0;
-    left: 0;
-    z-index: 99;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
+  li.list > ul,
+  [popover].popover-menu {
     padding: 0.375rem;
-    margin: 0.25rem 0 0;
     color: var(--dropdown-color);
-    white-space: nowrap;
     background-color: var(--dropdown-background-color);
     border: var(--border-width) solid var(--dropdown-border-color);
     border-radius: var(--border-radius);
     box-shadow: var(--dropdown-box-shadow);
+  }
+
+  details.dropdown summary + ul,
+  li.list > ul {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline: 0;
+    z-index: 99;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    margin: 0.25rem 0 0;
+    white-space: nowrap;
 
     li {
       display: block;
@@ -63,18 +70,16 @@
   details.dropdown summary,
   li.list > a {
     &::after {
-      float: right;
+      float: inline-end;
       display: block;
       width: 1rem;
       height: calc(1rem * var(--line-height, 1.5));
       margin-inline-start: 0.5rem;
       content: "";
-      background-image: var(--icon-chevron);
-      background-repeat: no-repeat;
-      background-position: center;
-      background-size: 1rem auto;
       transform: rotate(0deg);
       transition: transform var(--transition);
+
+      @include icon-mask(var(--icon-chevron));
     }
   }
 
@@ -99,11 +104,11 @@
 
       &[role="button"] {
         &:not(.outline)::after {
-          background-image: var(--icon-chevron-button);
-        }
+          background-color: currentcolor;
 
-        &:not(.outline).contrast::after {
-          background-image: var(--icon-chevron-button-inverse);
+          @media (forced-colors: active) {
+            background-color: ButtonText;
+          }
         }
       }
 
@@ -158,8 +163,7 @@
 
   nav details.dropdown summary + ul,
   nav li.list > ul {
-    right: auto;
-    left: 0;
+    inset-inline: 0 auto;
     min-inline-size: 10rem;
     margin-inline: 0;
   }
@@ -167,8 +171,7 @@
   nav > ul:last-of-type {
     details.dropdown summary + ul,
     li.list > ul {
-      right: 0;
-      left: auto;
+      inset-inline: auto 0;
     }
   }
 
@@ -227,14 +230,8 @@
   // Modern Popover Menu ([popover].popover-menu)
   [popover].popover-menu {
     min-inline-size: 12rem;
-    padding: 0.375rem;
     margin: 0;
-    color: var(--dropdown-color);
     list-style: none;
-    background-color: var(--dropdown-background-color);
-    border: var(--border-width) solid var(--dropdown-border-color);
-    border-radius: var(--border-radius);
-    box-shadow: var(--dropdown-box-shadow);
 
     ul,
     menu {

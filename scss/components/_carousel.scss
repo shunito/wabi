@@ -22,8 +22,18 @@
     scroll-snap-type: x mandatory;
     scrollbar-width: thin;
 
+    // Card shadows reach past the slide box and the scroll container clips
+    // them, so the track gets room on every side. The negative margins pull it
+    // back so the cards stay in line with surrounding content, and the matching
+    // scroll-padding keeps snap points on that same line.
     &.carousel-multi {
       --carousel-item-width: min(100%, 18rem);
+      --carousel-shadow-room: 0.75rem;
+
+      padding: var(--carousel-shadow-room) var(--carousel-shadow-room) calc(var(--carousel-shadow-room) + 0.75rem);
+      margin-block-start: calc(var(--carousel-shadow-room) * -1);
+      margin-inline: calc(var(--carousel-shadow-room) * -1);
+      scroll-padding-inline: var(--carousel-shadow-room);
     }
   }
 

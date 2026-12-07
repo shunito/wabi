@@ -68,7 +68,7 @@ Wabi CSS v0.2.0 では従来の `50vw` ハック（`.container-full`）を廃止
 | `.container-fluid` | `layout.container` | 常に親幅 100%（左右に `var(--spacing)` の余白） |
 | `body > :where(header, main, footer)` | `layout.sectionings` | `.page` や `.content-grid` を使わない場合の直下コンテナ |
 | `section` | `layout.section` | 下方向に `var(--block-spacing-vertical)` の余白を付与 |
-| `figure.scroller` / `.scroller` | `layout.scroller` | `overflow: auto; scrollbar-gutter: stable;` で幅広要素や高さ制限要素をスクロール化。中にリンクなどフォーカスできる要素がない場合は `tabindex="0" role="region"` とラベル（`aria-labelledby` / `aria-label`）を付け、キーボードでもスクロールできるようにします |
+| `figure.scroller` / `.scroller` | `layout.scroller` | `overflow: auto;` で幅広要素や高さ制限要素をスクロール化（スクロールしないときにスクロールバー幅の余白が残らないよう `scrollbar-gutter` は指定しません。高さ固定の領域で内容の増減によるガタつきを防ぎたい場合は個別に `scrollbar-gutter: stable` を追加してください）。末尾が `<table>` のときは表の下マージンをスクローラーの外側に移し、スクロール領域内に空白が残らないようにします。中にリンクなどフォーカスできる要素がない場合は `tabindex="0" role="region"` とラベル（`aria-labelledby` / `aria-label`）を付け、キーボードでもスクロールできるようにします |
 
 ## 3. スクロール可能ヒント付きスクローラー（`.scroller.scroller-fade`）
 

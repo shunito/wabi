@@ -3,8 +3,9 @@ export interface Props {
   title: string;
   pageLang?: string;
   showModal?: boolean;
+  heading?: string;
 }
-const { title, pageLang = "en", showModal = false } = Astro.props;
+const { title, pageLang = "en", showModal = false, heading } = Astro.props;
 
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -48,11 +49,19 @@ const wabiApgHref = assetHref("/js/wabi-apg.js", "public/js/wabi-apg.js");
   <body>
     <a href="#demo-main" class="skip-link">メインコンテンツへスキップ</a>
     <div class="page">
-      <Header />
+      <Header title={title} heading={heading} />
       <DemoNav />
       <slot />
-      <Footer />  
+      <Footer />
     </div>
+    <!-- Hidden until the reader has scrolled a screen down, so short pages and
+         the top of long ones are not covered by it. -->
+    <button type="button" class="scroll-top-btn secondary outline demo-scroll-top" hidden>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 21V3m0 0l8.5 8.5M12 3l-8.5 8.5"></path>
+      </svg>
+      <span class="sr-only">ページトップへ戻る</span>
+    </button>
     {showModal && <Modal id="modal-example" />}
     <script src={themeSwitcherHref} defer is:inline></script>
     <script src={wabiApgHref} defer is:inline></script>
@@ -62,7 +71,48 @@ const wabiApgHref = assetHref("/js/wabi-apg.js", "public/js/wabi-apg.js");
   body {
     min-block-size: 100dvh;
   }
+
+  /* The framework's .scroll-top-btn only shapes the button; placement is
+     left to the page. */
+  .demo-scroll-top {
+    position: fixed;
+    inset-block-end: 1.5rem;
+    inset-inline-end: 1.5rem;
+    z-index: 50;
+    margin: 0;
+    /* Outline buttons are transparent, which is unreadable over content. */
+    background-color: var(--surface-elevated);
+  }
+
+  .demo-scroll-top[hidden] {
+    display: none;
+  }
 </style>
+
+<script>
+  const scrollTopButton = document.querySelector<HTMLButtonElement>(".demo-scroll-top");
+
+  if (scrollTopButton) {
+    const updateVisibility = () => {
+      scrollTopButton.hidden = window.scrollY < window.innerHeight;
+    };
+    updateVisibility();
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+
+    scrollTopButton.addEventListener("click", () => {
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      // Move focus with the view; otherwise the next Tab continues from the
+      // bottom of the page while the reader is looking at the top.
+      const pageTitle = document.getElementById("page-title");
+      if (pageTitle) {
+        pageTitle.focus({ preventScroll: true });
+      } else {
+        document.querySelector<HTMLElement>(".skip-link")?.focus({ preventScroll: true });
+      }
+    });
+  }
+</script>
 
 <script>
   import axe from "axe-core";

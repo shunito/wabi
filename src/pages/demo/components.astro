@@ -4,9 +4,23 @@ import Layout from "../../layouts/Layout.astro";
 
 <Layout title="6. component デモ — Wabi CSS" pageLang="ja" showModal={true}>
   <main id="demo-main" class="container stack gap-4">
+    <nav class="toc" aria-labelledby="components-toc-title">
+      <p id="components-toc-title" class="toc-title">このページの目次</p>
+      <ol>
+        <li><a href="#layer-component-cards">1. カード</a></li>
+        <li><a href="#layer-component-feedback">2. バナー・チップラベル・チップタグ</a></li>
+        <li><a href="#layer-component-accordion">3. アコーディオン・リスト・注釈</a></li>
+        <li><a href="#layer-component-nav">4. ナビゲーション・パンくず・目次・ステッパー</a></li>
+        <li><a href="#layer-component-landmarks">5. サイトヘッダー＆サイトフッター</a></li>
+        <li><a href="#layer-component-overlays">6. モーダル・ドロワー・ドロップダウン</a></li>
+        <li><a href="#layer-component-apg">7. APG ウィジェット</a></li>
+        <li><a href="#layer-component-progress">8. カルーセル・プログレスバー・メーター</a></li>
+      </ol>
+    </nav>
+
     <!-- Cards -->
     <section id="layer-component-cards" class="stack gap-3">
-      <h2>Layer 6: component — カード（Subgrid・Container Query）</h2>
+      <h2>カード（Subgrid・Container Query）</h2>
 
       <h3>.auto-grid.card-holder + .subgrid-rows</h3>
       <div class="auto-grid card-holder" style="--grid-min: 14rem;">
@@ -276,7 +290,7 @@ import Layout from "../../layouts/Layout.astro";
       <h3>ページネーション・水平＆垂直ステッパー</h3>
       <nav class="pagination" aria-label="ページネーション">
         <ul>
-          <li><a href="#prev" class="with-icon" aria-disabled="true"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6l-6 6l6 6" /></svg><span>前へ<span class="sr-only">（前のページ）</span></span></a></li>
+          <li><a role="link" class="with-icon" aria-disabled="true"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6l-6 6l6 6" /></svg><span>前へ<span class="sr-only">（前のページ）</span></span></a></li>
           <li><a href="#p1">1</a></li>
           <li><span class="ellipsis" aria-hidden="true">…</span></li>
           <li><a href="#p4">4</a></li>
@@ -434,7 +448,7 @@ import Layout from "../../layouts/Layout.astro";
       <dialog id="comp-drawer-start" class="drawer drawer-start" closedby="any" aria-labelledby="comp-drawer-start-title">
         <div class="drawer-header">
           <h3 id="comp-drawer-start-title">左メニュー</h3>
-          <button type="button" class="close" commandfor="comp-drawer-start" command="close">
+          <button type="button" class="close" commandfor="comp-drawer-start" command="close" autofocus>
             <span class="sr-only">閉じる</span>
           </button>
         </div>
@@ -454,7 +468,7 @@ import Layout from "../../layouts/Layout.astro";
       <dialog id="comp-drawer" class="drawer" closedby="any" aria-labelledby="comp-drawer-title">
         <div class="drawer-header">
           <h3 id="comp-drawer-title">デモドロワー</h3>
-          <button type="button" class="close" commandfor="comp-drawer" command="close">
+          <button type="button" class="close" commandfor="comp-drawer" command="close" autofocus>
             <span class="sr-only">閉じる</span>
           </button>
         </div>
@@ -611,18 +625,24 @@ import Layout from "../../layouts/Layout.astro";
             </figure>
           </div>
         </div>
-        <div class="carousel-controls" aria-label="スライド選択">
+        <div class="carousel-controls" role="group" aria-label="スライド選択">
           <a href="#comp-slide-1" class="carousel-dot"><span class="sr-only">スライド 1 へ</span></a>
           <a href="#comp-slide-2" class="carousel-dot"><span class="sr-only">スライド 2 へ</span></a>
         </div>
       </div>
 
       <h3>プログレスバー（確定／不確定）</h3>
-      <label for="comp-prog-1" class="text-sm">プログレス (確定: 45%)</label>
-      <progress id="comp-prog-1" value="45" max="100" aria-label="進捗状況"></progress>
-
-      <label for="comp-prog-ind" class="text-sm">プログレス (不確定: value なし)</label>
-      <progress id="comp-prog-ind" aria-label="読み込み中"></progress>
+      <!-- The visible label is the accessible name; an aria-label here would override it with different text -->
+      <div class="stack gap-3">
+        <div class="stack gap-1">
+          <label for="comp-prog-1" class="text-sm">プログレス (確定: 45%)</label>
+          <progress id="comp-prog-1" value="45" max="100"></progress>
+        </div>
+        <div class="stack gap-1">
+          <label for="comp-prog-ind" class="text-sm">プログレス (不確定: value なし)</label>
+          <progress id="comp-prog-ind"></progress>
+        </div>
+      </div>
 
       <h3>円形プログレスリング（progress.progress-ring）＆読了バー（.reading-progress-local）</h3>
       <div class="stack gap-2">
@@ -640,10 +660,10 @@ import Layout from "../../layouts/Layout.astro";
             <span class="progress-ring-content" aria-hidden="true">92%</span>
           </div>
         </div>
-        <div class="cluster">
-          <button type="button" class="btn-sm btn-inline outline" onclick="const p=document.getElementById('comp-ring-1');p.value=25;p.style.setProperty('--progress-value','25');p.nextElementSibling.textContent='25%';">25%</button>
-          <button type="button" class="btn-sm btn-inline outline" onclick="const p=document.getElementById('comp-ring-1');p.value=65;p.style.setProperty('--progress-value','65');p.nextElementSibling.textContent='65%';">65%</button>
-          <button type="button" class="btn-sm btn-inline outline" onclick="const p=document.getElementById('comp-ring-1');p.value=100;p.style.setProperty('--progress-value','100');p.nextElementSibling.textContent='100%';">100%</button>
+        <div class="cluster" data-ring-target="comp-ring-1">
+          <button type="button" class="btn-sm btn-inline outline" data-ring-value="25">25%</button>
+          <button type="button" class="btn-sm btn-inline outline" data-ring-value="65">65%</button>
+          <button type="button" class="btn-sm btn-inline outline" data-ring-value="100">100%</button>
         </div>
       </div>
 
@@ -692,3 +712,20 @@ import Layout from "../../layouts/Layout.astro";
     </section>
   </main>
 </Layout>
+
+<script>
+  // Inline onclick handlers would need 'unsafe-inline' under a strict CSP, so the ring demo buttons are wired here.
+  document.querySelectorAll<HTMLElement>('[data-ring-target]').forEach((group) => {
+    const ring = document.getElementById(group.dataset.ringTarget ?? '');
+    if (!(ring instanceof HTMLProgressElement)) return;
+    group.addEventListener('click', (event) => {
+      const button = (event.target as Element).closest<HTMLButtonElement>('button[data-ring-value]');
+      if (!button) return;
+      const value = Number(button.dataset.ringValue);
+      ring.value = value;
+      ring.style.setProperty('--progress-value', String(value));
+      const label = ring.nextElementSibling;
+      if (label) label.textContent = `${value}%`;
+    });
+  });
+</script>

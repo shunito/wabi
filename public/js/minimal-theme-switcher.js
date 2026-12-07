@@ -5,32 +5,54 @@
   const THEME_STORAGE_KEY = 'wabiPreferredColorScheme';
   const TEXTURE_STORAGE_KEY = 'wabiPreferredTexture';
 
+  // Japanese to match the site; the trigger shows the current choice so it
+  // is visible without opening the menu.
   const THEME_LABELS = {
-    auto: 'Theme',
-    light: 'Theme: Light',
-    dark: 'Theme: Dark',
+    auto: 'テーマ：自動',
+    light: 'テーマ：ライト',
+    dark: 'テーマ：ダーク',
   };
 
   const TEXTURE_LABELS = {
-    none: 'Texture',
-    paper: 'Texture: Paper',
-    washi: 'Texture: Washi',
+    none: '質感：なし',
+    paper: '質感：紙（墨）',
+    washi: '質感：和紙',
   };
 
+  // Supports both the menu-button markup (trigger with aria-controls, items
+  // with role="menuitemradio") and the older details.dropdown markup.
   const syncMenuUI = (selector, attr, activeValue, labels) => {
     const menu = document.querySelector(selector);
     if (!menu) return;
-    const summary = menu.querySelector('summary');
-    if (summary && labels[activeValue]) {
-      summary.textContent = labels[activeValue];
+    const trigger =
+      (menu.id &&
+        document.querySelector(`[aria-controls="${menu.id}"]`)) ||
+      menu.querySelector('summary');
+    const labelTarget =
+      trigger?.querySelector('[data-switcher-label]') || trigger;
+    if (labelTarget && labels[activeValue]) {
+      labelTarget.textContent = labels[activeValue];
     }
     menu.querySelectorAll(`[${attr}]`).forEach((el) => {
-      if (el.getAttribute(attr) === activeValue) {
+      const isActive = el.getAttribute(attr) === activeValue;
+      if (el.getAttribute('role') === 'menuitemradio') {
+        el.setAttribute('aria-checked', isActive ? 'true' : 'false');
+      } else if (isActive) {
         el.setAttribute('aria-current', 'true');
       } else {
         el.removeAttribute('aria-current');
       }
     });
+  };
+
+  // details.dropdown needs closing by hand; the menu button closes itself
+  // (wabi-apg.js) and returns focus to its trigger.
+  const closeDetailsMenu = (item, selector) => {
+    const menu = item.closest(selector);
+    if (menu instanceof HTMLDetailsElement) {
+      menu.removeAttribute('open');
+      menu.querySelector('summary')?.focus();
+    }
   };
 
   const applyTheme = (scheme, persist = true) => {
@@ -126,11 +148,7 @@
     if (themeBtn) {
       event.preventDefault();
       applyTheme(themeBtn.getAttribute('data-theme-switcher') || 'auto');
-      const menu = themeBtn.closest('#theme-switcher');
-      if (menu) {
-        menu.removeAttribute('open');
-        menu.querySelector('summary')?.focus();
-      }
+      closeDetailsMenu(themeBtn, '#theme-switcher');
       return;
     }
 
@@ -138,11 +156,7 @@
     if (textureBtn) {
       event.preventDefault();
       applyTexture(textureBtn.getAttribute('data-texture-switcher') || 'none');
-      const menu = textureBtn.closest('#texture-switcher');
-      if (menu) {
-        menu.removeAttribute('open');
-        menu.querySelector('summary')?.focus();
-      }
+      closeDetailsMenu(textureBtn, '#texture-switcher');
     }
   });
 })();

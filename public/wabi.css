@@ -994,9 +994,6 @@
     flex-direction: column;
     gap: var(--stack-gap, var(--spacing));
   }
-  .stack > * {
-    margin-block: 0;
-  }
   .cluster {
     display: flex;
     flex-wrap: wrap;
@@ -1017,6 +1014,11 @@
   }
   .cq {
     container-type: inline-size;
+  }
+}
+@layer utilities.stack-flow {
+  .stack > * {
+    margin-block: 0;
   }
 }
 /**
@@ -1042,7 +1044,6 @@
   }
   figure.scroller {
     overflow: auto;
-    scrollbar-gutter: stable;
   }
   figure figcaption {
     padding: calc(var(--spacing) * 0.5) 0;
@@ -1050,7 +1051,6 @@
   }
   .scroller {
     overflow: auto;
-    scrollbar-gutter: stable;
   }
   @supports (animation-timeline: scroll()) {
     .scroller-fade {
@@ -2633,6 +2633,12 @@
     width: 100%;
     border-spacing: 0;
   }
+  :where(.scroller):has(> table:last-child) {
+    margin-block-end: var(--typography-spacing-vertical);
+  }
+  :where(.scroller):has(> table:last-child) > table {
+    margin-block-end: 0;
+  }
   table caption {
     padding-block: 0.5rem;
     color: var(--muted-color);
@@ -3173,7 +3179,7 @@
  */
 @layer component.card {
   .card-holder {
-    margin: calc(var(--block-spacing-horizontal) * 2) 0;
+    margin-block: var(--typography-spacing-vertical);
   }
   article.card {
     display: grid;
@@ -4566,6 +4572,11 @@
   }
   .carousel-track.carousel-multi {
     --carousel-item-width: min(100%, 18rem);
+    --carousel-shadow-room: 0.75rem;
+    margin-inline: calc(var(--carousel-shadow-room) * -1);
+    margin-block-start: calc(var(--carousel-shadow-room) * -1);
+    padding: var(--carousel-shadow-room) var(--carousel-shadow-room) calc(var(--carousel-shadow-room) + 0.75rem);
+    scroll-padding-inline: var(--carousel-shadow-room);
   }
   .carousel-slide {
     margin: 0;

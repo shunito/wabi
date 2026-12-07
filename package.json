@@ -4,6 +4,15 @@
   "version": "0.4.0",
   "description": "Layer-based semantic CSS framework for building responsive, accessible, and customizable websites.",
   "license": "MIT",
+  "author": "Shunsuke Ito",
+  "homepage": "https://wabi.studio-ito.net",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shunito/wabi.git"
+  },
+  "bugs": {
+    "url": "https://github.com/shunito/wabi/issues"
+  },
   "style": "./dist/wabi.min.css",
   "main": "./dist/wabi.min.css",
   "sideEffects": [

@@ -149,13 +149,15 @@ wabi/
 │   ├── content/          # タイポグラフィ・ボタン・フォーム・テーブル・コード
 │   ├── components/       # カード・バナー・チップ・ドロワー・モーダル・タブ・ステッパー等
 │   └── utilities/        # .icon / .with-icon・ローディング・Popover ツールチップ
-├── dist/                 # 配布用ビルド済み CSS（wabi.css / wabi.min.css）
-├── public/               # ファビコン・配布同期アセット・任意テーマ切替 JS
+├── dist/                 # 配布用ビルド出力（wabi.css / wabi.min.css・js/・wabi-manifest.json）
+├── public/               # ファビコン・配布同期アセット・任意の補助 JS（テーマ切替・APG）
+├── scripts/              # ビルド・クラスマニフェスト生成・アクセシビリティテスト用スクリプト
 ├── src/
 │   ├── assets/           # Wabi 公式ロゴ SVG（ライト／ダーク）
 │   ├── content/docs/     # Astro + Starlight デザインシステムドキュメント（MDX）
 │   ├── components/       # ドキュメント用プレビュー（WabiPreview 等）・デモ用部品
-│   ├── pages/demo.astro  # 全要素一覧フルデモページ（/demo）
+│   ├── layouts/          # デモページ用レイアウト
+│   ├── pages/demo/       # レイヤー別デモページ（/demo/*）
 │   └── styles/           # Starlight カスタムテーマ
 └── docs-dist/            # ドキュメントサイト本番ビルド出力先
 ```

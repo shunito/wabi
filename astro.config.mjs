@@ -3,6 +3,9 @@ import starlight from '@astrojs/starlight';
 
 // https://astro.build/config
 export default defineConfig({
+  // Production origin (Cloudflare Pages, served at the domain root, so no `base`).
+  // Canonical links, the sitemap and the absolute URLs in llms.txt derive from it.
+  site: 'https://wabi.studio-ito.net',
   outDir: './docs-dist',
   integrations: [
     starlight({

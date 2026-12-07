@@ -97,13 +97,50 @@ Wabi CSS は **ビルド済み CSS の読み込み**、**npm パッケージと�
 | `wabi-css/css` | `dist/wabi.css` | デバッグ向け展開 CSS |
 | `wabi-css/scss` | `scss/wabi.scss` | SCSS エントリーポイント |
 | `wabi-css/scss/*` | `scss/*` | 個別モジュール（例: `wabi-css/scss/theme/colors`） |
+| `wabi-css/js/apg` | `dist/js/wabi-apg.js` | APG キーボード操作の補助スクリプト（任意） |
+| `wabi-css/js/theme-switcher` | `dist/js/minimal-theme-switcher.js` | テーマ・質感の手動切替スクリプト（任意） |
 
 ## 3. オプションの補助 JavaScript
 
-Wabi CSS のモーダル・ドロワー・ツールチップ・アコーディオンは HTML と CSS のみ（`commandfor` / `popover` / `<details>`）で完結するため、標準では JavaScript ファイルを必要としません。
+Wabi CSS のモーダル・ドロワー・アコーディオンは、対応ブラウザでは HTML と CSS のみ（`commandfor` / `<details>`）で動きます。ツールチップのホバー・フォーカス表示、タブやメニューなどのキーボード操作、`commandfor` / `closedby` に未対応のブラウザでのモーダル開閉には `wabi-apg.js` を使います（[対応ブラウザ](/getting-started/browser-support/)）。次の 2 つは必要な場合だけ読み込む任意のスクリプトで、npm パッケージの `dist/js/` に同梱しています。
 
-サイト上に「Auto / Light / Dark」の手動切替ボタンを置く場合のみ、最小限のスクリプト [public/js/minimal-theme-switcher.js](https://github.com/shunito/wabi/blob/main/public/js/minimal-theme-switcher.js)（`data-theme-switcher="auto|light|dark"` で `<html data-theme>` と `localStorage` を制御）を参考にできます。
+| スクリプト | 役割 |
+| :--- | :--- |
+| `wabi-apg.js` | タブ・リストボックス・ツールバー・ツリー・メニューボタン・3 状態チェックボックスなどのキーボード操作（[WAI-ARIA APG 対応と参考ヘルパー](/a11y/apg-guide/)） |
+| `minimal-theme-switcher.js` | 「Auto / Light / Dark」の手動切替（`data-theme-switcher="auto\|light\|dark"` で `<html data-theme>` と `localStorage` を制御） |
+
+<Tabs>
+  <TabItem label="バンドラーで読み込む">
+    Vite、Astro、Next.js などでは、ブラウザで実行されるエントリーファイルから副作用 import として読み込みます。どちらも依存のない即時実行スクリプトで、export はありません（`wabi-apg.js` は `window.WabiAPG` を公開します）。
+
+    ```ts
+    import 'wabi-css';
+    import 'wabi-css/js/apg';
+    import 'wabi-css/js/theme-switcher';
+    ```
+
+    `window` と `document` を前提とするため、サーバー側で評価されるモジュールからは import しないでください。
+  </TabItem>
+
+  <TabItem label="script タグで読み込む">
+    バンドラーを使わない場合は、`node_modules/wabi-css/dist/js/` のファイルを静的アセットディレクトリへコピーして読み込みます。
+
+    ```sh
+    cp node_modules/wabi-css/dist/js/wabi-apg.js public/js/
+    cp node_modules/wabi-css/dist/js/minimal-theme-switcher.js public/js/
+    ```
+
+    ```html
+    <script src="/js/wabi-apg.js" defer></script>
+    <script src="/js/minimal-theme-switcher.js" defer></script>
+    ```
+  </TabItem>
+</Tabs>
 
 <Aside type="note">
   ブラウザの `color-scheme` 設定だけに自動追従させる場合は、`minimal-theme-switcher.js` を読み込まなくても `prefers-color-scheme: dark` と `light-dark()` で自動的にダークテーマが適用されます。
+</Aside>
+
+<Aside type="caution">
+  `minimal-theme-switcher.js` が切替ボタンに表示するラベル（「テーマ：自動」など）は日本語で固定されています。他の言語のサイトでは、[ソース](https://github.com/shunito/wabi/blob/main/public/js/minimal-theme-switcher.js)を参考に自サイト用のスクリプトを用意してください。
 </Aside>

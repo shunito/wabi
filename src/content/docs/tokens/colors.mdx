@@ -6,7 +6,7 @@ description: OKLCH ベースパレット、light-dark() による自動ライト
 import ColorSwatch from '../../../components/docs/ColorSwatch.astro';
 import WabiPreview from '../../../components/docs/WabiPreview.astro';
 
-Wabi CSS v0.3.0 ではカラーシステムを **OKLCH（知覚均等色空間）** と CSS 標準の **`light-dark()`** + **`color-mix(in oklch, ...)`** に刷新しました。同一明度（`L`）ステップで視覚的な明るさとコントラストが揃うため、ライト／ダーク両テーマで一貫した視認性を維持できます。
+Wabi CSS のカラーシステムは、**OKLCH（知覚均等色空間）** と CSS 標準の **`light-dark()`** + **`color-mix(in oklch, ...)`** で組み立てています。同一明度（`L`）ステップで視覚的な明るさとコントラストが揃うため、ライト／ダーク両テーマで一貫した視認性を維持できます。
 
 ## ベースパレット（`scss/theme/_colors.scss`）
 
@@ -44,7 +44,9 @@ Wabi CSS v0.3.0 ではカラーシステムを **OKLCH（知覚均等色空間�
 
 ### フィードバック・セマンティックカラー（和色対応: 墨 / 藍 / 瑠璃 / 苔 / 朽葉 / 茜）
 
-Wabi CSS では各セマンティックカラーに「侘び寂び」の和色名とエイリアストークン（`--color-*`）を対応づけています。チップなどのコンポーネントでは標準名と和色名の両方を使えます。
+Wabi CSS では各セマンティックカラーに「侘び寂び」の和色名とエイリアストークン（`--color-*`）を対応づけています。
+
+**どちらの名前で書くか**：基本は役割を表す標準名（`primary` / `info` / `success` / `warning` / `danger`）で書きます。`.banner-success` / `.is-success` / `.meter-success` のように、標準名でしか用意していないクラスがあるためです。和色名（`ai` / `ruri` / `koke` / `kuchiba` / `akane`）は同じ色の別名で、単独の修飾クラス（`.ai`）、文字色（`.text-ai`）、トーン（`.tone-ai`）で使えます。墨だけは別名ではなく、`.sumi` / `.tone-sumi` がそのまま正式な名前です。
 
 | セマンティック役割 | 和色名 | 和色トークン | 標準トークン | 色相（OKLCH） |
 | :--- | :--- | :--- | :--- | :--- |

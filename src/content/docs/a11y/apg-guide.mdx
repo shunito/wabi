@@ -1,22 +1,34 @@
 ---
 title: WAI-ARIA APG 対応と参考ヘルパー
-description: "Wabi CSS 本体ゼロ JS の原則と、ARIA 属性セレクタ対応＋軽量参考ヘルパー public/js/wabi-apg.js による WAI-ARIA APG 実装ガイドです。"
+description: "Wabi CSS 本体ゼロ JS の原則と、ARIA 属性セレクタ対応＋軽量参考ヘルパー wabi-apg.js による WAI-ARIA APG 実装ガイドです。"
 ---
 
 Wabi CSS は **本体（`dist/wabi.css`）をゼロ依存の純 CSS として維持** しつつ、各コンポーネントで [WAI-ARIA Authoring Practices Guide (APG)](https://www.w3.org/WAI/ARIA/apg/) のロール・状態属性（`aria-expanded`, `aria-selected`, `aria-pressed`, `aria-checked`, `aria-disabled`, `role="menu"`, `role="listbox"`, `role="toolbar"`, `role="tree"` 等）を直接スタイリングしています。
 
-## 参考用軽量ヘルパー（`public/js/wabi-apg.js`）
+## 参考用軽量ヘルパー（`wabi-apg.js`）
 
-ドキュメント内のライブプレビューや [レイヤー別デモ（/demo/）](/demo/) でキーボード操作やフォーカス復帰まで体験できるよう、ゼロ依存 Vanilla JS の参考ヘルパー **`/js/wabi-apg.js`**（無圧縮 `26K`）を同梱しています。React / Vue / Svelte 等に組み込む際の仕様リファレンスとしても利用できます。
+ドキュメント内のライブプレビューや [レイヤー別デモ（/demo/）](/demo/) でキーボード操作やフォーカス復帰まで体験できるよう、ゼロ依存 Vanilla JS の参考ヘルパー **`wabi-apg.js`**（無圧縮 約 28 kB）を npm パッケージの `dist/js/wabi-apg.js` に同梱しています（リポジトリ上のソースは `public/js/wabi-apg.js`）。React / Vue / Svelte 等に組み込む際の仕様リファレンスとしても利用できます。
+
+バンドラーを使う場合は、ブラウザで実行されるエントリーファイルから副作用 import として読み込みます。
+
+```ts
+import 'wabi-css/js/apg';
+
+// 動的に DOM を追加した場合は再初期化できます
+window.WabiAPG?.init(document.getElementById('dynamic-container'));
+```
+
+バンドラーを使わない場合は、`node_modules/wabi-css/dist/js/wabi-apg.js` を静的アセットディレクトリへコピーして `<script>` で読み込みます。
 
 ```html
-<!-- 参考ヘルパーをそのまま試す場合 -->
 <script src="/js/wabi-apg.js" defer></script>
-<script>
-  // 動的に DOM を追加した場合は再初期化できます
+<script type="module">
+  // defer の後に実行されるよう module にしています。動的に DOM を追加した場合は再初期化できます
   window.WabiAPG?.init(document.getElementById('dynamic-container'));
 </script>
 ```
+
+読み込み方法の一覧は [導入・別サイトへの応用](/getting-started/installation/#3-オプションの補助-javascript) を参照してください。
 
 ## 対応している主要 APG パターン一覧
 

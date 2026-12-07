@@ -16,9 +16,9 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
     <div class="cluster">
       <button type="button" class="chip-tag" aria-pressed="true" onclick="this.setAttribute('aria-pressed', String(this.getAttribute('aria-pressed') !== 'true'))">すべて</button>
       <button type="button" class="chip-tag" aria-pressed="false" onclick="this.setAttribute('aria-pressed', String(this.getAttribute('aria-pressed') !== 'true'))">タイポグラフィ</button>
-      <button type="button" class="chip-tag ruri" aria-pressed="false" onclick="this.setAttribute('aria-pressed', String(this.getAttribute('aria-pressed') !== 'true'))">レイアウト (瑠璃)</button>
-      <button type="button" class="chip-tag koke" aria-pressed="true" onclick="this.setAttribute('aria-pressed', String(this.getAttribute('aria-pressed') !== 'true'))">公開済み (苔)</button>
-      <button type="button" class="chip-tag akane" aria-pressed="false" onclick="this.setAttribute('aria-pressed', String(this.getAttribute('aria-pressed') !== 'true'))">重要修正 (茜)</button>
+      <button type="button" class="chip-tag info" aria-pressed="false" onclick="this.setAttribute('aria-pressed', String(this.getAttribute('aria-pressed') !== 'true'))">レイアウト (瑠璃)</button>
+      <button type="button" class="chip-tag success" aria-pressed="true" onclick="this.setAttribute('aria-pressed', String(this.getAttribute('aria-pressed') !== 'true'))">公開済み (苔)</button>
+      <button type="button" class="chip-tag danger" aria-pressed="false" onclick="this.setAttribute('aria-pressed', String(this.getAttribute('aria-pressed') !== 'true'))">重要修正 (茜)</button>
     </div>
   </div>
 
@@ -31,19 +31,19 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
           <span class="sr-only">東京都を削除</span>
         </button>
       </span>
-      <span class="chip-tag ai">
+      <span class="chip-tag primary">
         CSS Grid
         <button type="button" class="chip-remove">
           <span class="sr-only">CSS Grid を削除</span>
         </button>
       </span>
-      <span class="chip-tag solid ai">
+      <span class="chip-tag solid primary">
         選択中の条件
         <button type="button" class="chip-remove">
           <span class="sr-only">選択中の条件を削除</span>
         </button>
       </span>
-      <span class="chip-tag kuchiba">
+      <span class="chip-tag warning">
         要確認項目
         <button type="button" class="chip-remove">
           <span class="sr-only">要確認項目を削除</span>

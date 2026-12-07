@@ -8,7 +8,9 @@
   [popover].tooltip {
     max-inline-size: min(22rem, calc(100vi - 2rem));
     padding: 0.45rem 0.875rem;
-    margin: 0;
+
+    // No margin reset here: without anchor positioning the UA's `margin: auto` keeps the
+    // popover centred instead of pinning it to the viewport corner.
     overflow: visible;
     font-size: 0.875rem;
     font-weight: var(--font-weight);

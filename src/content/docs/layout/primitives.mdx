@@ -8,7 +8,7 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
 `scss/layout/_primitives.scss` は、グリッドを組むほどでもない 1 次元の並びを簡潔に書けるプリミティブ群を提供します。（親要素の幅に応じて変形する `.cq` は [コンテナクエリ](/layout/container-queries/) を参照してください）
 
 - **`.stack`**: 縦方向の要素間隔を `--stack-gap` で統一し、子要素の上下マージンをリセットします。このリセットは `utilities.stack-flow`（utilities レイヤーの最初のサブレイヤー）に置かれているため、段落・見出し・コンポーネントが持つマージンがギャップに上乗せされることはなく、`.mt-*` / `.mb-*` などのスペーシングユーティリティは引き続き優先されます。
-- **`.cluster`**: タグ一覧やアクションボタン群などを横並びにし、幅が足りなければ自然に折り返します（対応ブラウザでは `flex-wrap: balance` も適用）。
+- **`.cluster`**: タグ一覧やアクションボタン群などを横並びにし、幅が足りなければ自然に折り返します（Chrome / Edge 150 以降では `flex-wrap: balance` も適用）。
 - **`.switcher`**: 親の幅が `--switcher-threshold`（既定 `36rem`）以上なら横並び、下回ると即座に全要素が縦積みに切り替わります。
 
 <WabiPreview

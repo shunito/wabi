@@ -64,4 +64,4 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
 ## ブラウザ互換性と補足
 
 - `commandfor` / `command` は Baseline 2025-12（Chrome 135+ / Edge 135+ / Firefox 144+ / Safari 26.2+）でネイティブ対応しています。より古いブラウザをサポートする場合は [invokers-polyfill](https://github.com/keithamus/invokers-polyfill) を条件付きロードしてください。
-- `closedby="any"` 非対応ブラウザ向けに外側クリック閉じを保証したい場合は、任意のフォールバックイベント（`dialog.addEventListener('click', ...)`）を追加できます。
+- `closedby` 非対応ブラウザ（Safari）でも外側クリックで閉じるようにするには、同梱の `wabi-apg.js` を読み込みます。読み込まない場合は、任意のフォールバックイベント（`dialog.addEventListener('click', ...)`）を追加してください。

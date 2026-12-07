@@ -16,6 +16,10 @@
     /* stylelint-disable-next-line declaration-block-no-duplicate-properties */
     flex-wrap: balance;
     gap: var(--cluster-gap, var(--spacing));
+
+    // Safari 17.5 drops the whole declaration when it sees `safe`, so give it a plain value first.
+    align-items: center;
+    /* stylelint-disable-next-line declaration-block-no-duplicate-properties */
     align-items: safe center;
   }
 

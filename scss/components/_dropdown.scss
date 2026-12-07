@@ -228,9 +228,10 @@
   }
 
   // Modern Popover Menu ([popover].popover-menu)
+  // No margin reset here: without anchor positioning the UA's `margin: auto` keeps the
+  // menu centred instead of pinning it to the viewport corner.
   [popover].popover-menu {
     min-inline-size: 12rem;
-    margin: 0;
     list-style: none;
 
     ul,

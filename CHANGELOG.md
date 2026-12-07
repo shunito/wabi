@@ -10,7 +10,7 @@ Wabi CSS の主な変更を記録します。書式は [Keep a Changelog](https:
 
 - **CSS カスケードレイヤー**で、foundation → layout → a11y → i18n → contents → component → utilities の順に詳細度を管理します。
 - **ランタイム依存ゼロ**です。`dist/wabi.min.css` の1ファイルで動きます（約 24 KB gzip）。
-- **対応ブラウザは Baseline Widely Available** です。IE や古いブラウザ向けのハックは含みません。
+- **基本のスタイルは Baseline Widely available** の機能で成り立ちます。モーダル・ドロワー（Invoker Commands / `closedby`）とツールチップ・ポップオーバーメニュー（CSS Anchor Positioning）は、より新しい機能を使います。未対応ブラウザでは、モーダルとドロワーの開閉を同梱の `wabi-apg.js` が補い、ツールチップとメニューは画面の中央に出ます。機能ごとの状況はドキュメントの「対応ブラウザ」にまとめています。IE や古いブラウザ向けのハックは含みません。
 - 余白や配置は**論理プロパティ**で指定しているので、RTL や縦書きにもそのまま対応します。
 
 ### 含まれるもの
@@ -26,7 +26,7 @@ Wabi CSS の主な変更を記録します。書式は [Keep a Changelog](https:
 - **アクセシビリティ**
   - 統一した二重フォーカスリング、`.sr-only`、`.skip-link`、動きを減らす設定への対応。
   - WAI-ARIA APG パターンのスタイル：tabs・menu button・dialog・alert dialog・disclosure・accordion・listbox・combobox・toolbar・tree・carousel・switch・3状態チェックボックス・meter。
-  - 参考実装として `public/js/wabi-apg.js` を同梱しています。
+  - キーボード操作などを担う補助スクリプト `wabi-apg.js` を同梱しています（`wabi-css/js/apg`）。`commandfor` や `closedby` に未対応のブラウザでは、モーダルとドロワーの開閉も補います。
 - **国際化**：和欧間のアキ、約物詰め、縦書き・縦中横、RTL。
 - **コンテンツ**：タイポグラフィ、リンク、ボタン、フォーム、日付入力、検索ボックス、表のバリエーション、コード、メディア。
 - **コンポーネント**
@@ -35,5 +35,10 @@ Wabi CSS の主な変更を記録します。書式は [Keep a Changelog](https:
   - 進捗バー、`progress.progress-ring`、読了バー、ツールチップ（Popover API と CSS Anchor Positioning）。
 - **ユーティリティ**：背景（紙の質感の `.bg-paper` / `.bg-washi` を含む）、和色トーン、文字色、枠線・角丸・影、余白、配置、表示、タイポグラフィ、読み込み表示。
 - **SCSS ソース**も同梱しています（`wabi-css/scss`）。`@use ... with ()` で色などの設定値を変えてビルドできます。
+- **AI・ツール向けの資料**
+  - `llms.txt` と `llms-full.txt`：書き方のルールと全ドキュメントを、ドキュメントサイトから Markdown で配信します。
+  - `wabi-manifest.json`（`wabi-css/manifest`）：全クラス・カスタムプロパティ・ARIA などの属性を、定義レイヤー付きで並べた一覧です。
+  - クラスチェッカー（`scripts/ai/check-classes.mjs`）：HTML から、Wabi に存在しないクラスを見つけます。リポジトリ内のツールで、npm パッケージには含まれません。
+- **色の名前**：役割を表す標準名（`primary` / `info` / `success` / `warning` / `danger`）が正式な名前です。和色名（`ai` / `ruri` / `koke` / `kuchiba` / `akane`）は同じ色の別名として、修飾クラス・文字色・トーンで使えます。
 
 [0.4.0]: https://github.com/shunito/wabi/releases/tag/v0.4.0

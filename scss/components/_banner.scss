@@ -56,6 +56,8 @@
     --banner-icon: #{$banner-icon-warning};
   }
 
+  // .banner-danger matches the role name used everywhere else; .banner-error is kept for the DADS term.
+  .banner-danger,
   .banner-error {
     --banner-border: var(--danger-border);
     --banner-accent: var(--danger);

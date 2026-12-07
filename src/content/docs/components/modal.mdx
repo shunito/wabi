@@ -9,7 +9,7 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
 
 ## JS ゼロの宣言的モーダル（`commandfor` + `closedby="any"`）
 
-最新の **Invoker Commands API**（`commandfor` / `command="show-modal"` / `command="close"`、Baseline 2025-12）と `closedby="any"` を組み合わせることで、カスタム JavaScript を読み込まずにモーダルの開閉・フォーカストラップ・Esc キー終了・外側クリック終了が動作します。
+最新の **Invoker Commands API**（`commandfor` / `command="show-modal"` / `command="close"`、Baseline 2025-12）と `closedby="any"` を組み合わせることで、カスタム JavaScript を読み込まずにモーダルの開閉・フォーカストラップ・Esc キー終了・外側クリック終了が動作します。`commandfor` や `closedby` に未対応のブラウザ（`closedby` は Safari が未対応）では、同梱の `wabi-apg.js` を読み込むと同じ動作になります。詳しくは[対応ブラウザ](/getting-started/browser-support/)を参照してください。
 
 <WabiPreview
   title="commandfor + closedby='any' モーダル（クリックで開閉可能）"

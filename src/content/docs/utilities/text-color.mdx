@@ -7,15 +7,15 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
 
 テキストの色をセマンティックトークン・和色トークンに沿って変更するユーティリティです。`light-dark()` によりライト／ダーク両テーマへ自動対応します。
 
-| クラス | エイリアス | CSS 変数 | 用途 |
+| クラス | 和色名（別名） | CSS 変数 | 用途 |
 | :--- | :--- | :--- | :--- |
 | `.text-default` | — | `--sumi-text` | 基本の文字色（高コントラスト） |
 | `.text-muted` | — | `--muted-color` | 補足・注釈・キャプション向け控えめ色 |
-| `.text-ai` | `.text-primary` | `--primary` | ブランド強調色 |
-| `.text-ruri` | `.text-info` | `--info` | 案内・情報 |
-| `.text-koke` | `.text-success` | `--success` | 成功・正常 |
-| `.text-kuchiba` | `.text-warning` | `--warning` | 注意・警告 |
-| `.text-akane` | `.text-danger` | `--danger` | エラー・危険 |
+| `.text-primary` | `.text-ai` | `--primary` | ブランド強調色 |
+| `.text-info` | `.text-ruri` | `--info` | 案内・情報 |
+| `.text-success` | `.text-koke` | `--success` | 成功・正常 |
+| `.text-warning` | `.text-kuchiba` | `--warning` | 注意・警告 |
+| `.text-danger` | `.text-akane` | `--danger` | エラー・危険 |
 
 <WabiPreview
   title="文字色ユーティリティ（.text-*）"
@@ -23,11 +23,11 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
 <div class="stack gap-1">
   <p class="text-default">.text-default — 通常の本文テキスト</p>
   <p class="text-muted">.text-muted — 補足やメタデータテキスト</p>
-  <p class="text-ai">.text-ai / .text-primary — 藍（Primary）</p>
-  <p class="text-ruri">.text-ruri / .text-info — 瑠璃（Info）</p>
-  <p class="text-koke">.text-koke / .text-success — 苔（Success）</p>
-  <p class="text-kuchiba">.text-kuchiba / .text-warning — 朽葉（Warning）</p>
-  <p class="text-akane">.text-akane / .text-danger — 茜（Danger）</p>
+  <p class="text-primary">.text-primary / .text-ai — 藍（Primary）</p>
+  <p class="text-info">.text-info / .text-ruri — 瑠璃（Info）</p>
+  <p class="text-success">.text-success / .text-koke — 苔（Success）</p>
+  <p class="text-warning">.text-warning / .text-kuchiba — 朽葉（Warning）</p>
+  <p class="text-danger">.text-danger / .text-akane — 茜（Danger）</p>
 </div>
   `}
 />

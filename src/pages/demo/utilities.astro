@@ -16,6 +16,49 @@ import Layout from "../../layouts/Layout.astro";
         <div class="bg-elevated border-none p-2 rounded-lg shadow">.bg-elevated .rounded-lg .shadow</div>
       </div>
 
+      <h3>紙の質感テクスチャ（.bg-paper / .bg-washi）</h3>
+      <div class="auto-grid gap-2" style="--grid-min: 12rem;">
+        <div class="bg-base border p-3 rounded demo-texture-box">
+          <strong>フラット（基準）</strong>
+          <span class="text-xs text-muted">.bg-base のみ</span>
+        </div>
+        <div class="bg-base bg-paper border p-3 rounded demo-texture-box">
+          <strong>.bg-paper（墨・上質紙）</strong>
+          <span class="text-xs text-muted">.bg-base.bg-paper</span>
+        </div>
+        <div class="bg-base bg-washi border p-3 rounded demo-texture-box">
+          <strong>.bg-washi（和紙・生成り）</strong>
+          <span class="text-xs text-muted">.bg-base.bg-washi</span>
+        </div>
+      </div>
+
+      <div class="auto-grid gap-2" style="--grid-min: 12rem;">
+        <div class="bg-subtle border p-3 rounded demo-texture-box">
+          <strong>フラット（控えめ面）</strong>
+          <span class="text-xs text-muted">.bg-subtle のみ</span>
+        </div>
+        <div class="bg-subtle bg-paper border p-3 rounded demo-texture-box">
+          <strong>.bg-paper（墨・上質紙）</strong>
+          <span class="text-xs text-muted">.bg-subtle.bg-paper</span>
+        </div>
+        <div class="bg-subtle bg-washi border p-3 rounded demo-texture-box">
+          <strong>.bg-washi（和紙・生成り）</strong>
+          <span class="text-xs text-muted">.bg-subtle.bg-washi</span>
+        </div>
+      </div>
+
+      <div class="auto-grid gap-2" style="--grid-min: 12rem;">
+        <div class="bg-muted bg-paper border p-3 rounded">.bg-muted.bg-paper</div>
+        <div class="bg-elevated bg-washi border p-3 rounded shadow">.bg-elevated.bg-washi</div>
+        <div class="tone-sumi bg-paper p-3 rounded">.tone-sumi.bg-paper（墨）</div>
+        <div class="tone-ai bg-washi p-3 rounded">.tone-ai.bg-washi（藍 × 和紙）</div>
+      </div>
+
+      <aside class="callout bg-washi" style="margin-block: 0;">
+        <p class="callout-title">注釈ブロック × 和紙質感（aside.callout.bg-washi）</p>
+        <p>右上の <strong>Texture</strong> メニューからページ全体（<code>body</code>）にも <code>.bg-paper</code> / <code>.bg-washi</code> を切り替えて確認できます。</p>
+      </aside>
+
       <div class="auto-grid gap-2" style="--grid-min: 12rem;">
         <div class="tone-sumi p-2 rounded">.tone-sumi（墨）</div>
         <div class="tone-ai p-2 rounded">.tone-ai（藍）</div>
@@ -191,3 +234,12 @@ import Layout from "../../layouts/Layout.astro";
     </section>
   </main>
 </Layout>
+
+<style>
+  .demo-texture-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-block-size: 7.5rem;
+  }
+</style>

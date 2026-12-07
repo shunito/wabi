@@ -84,15 +84,15 @@
 @layer foundation.variables {
   :root {
     color-scheme: light dark;
-    --background-color: light-dark(oklch(100% 0 none), oklch(14% 0.01 240deg));
-    --surface-subtle: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
-    --surface-muted: light-dark(oklch(93% 0.008 240deg), oklch(26% 0.014 240deg));
-    --surface-elevated: light-dark(oklch(100% 0 none), oklch(19% 0.012 240deg));
+    --background-color: light-dark(oklch(100% 0 none), oklch(17% 0.011 240deg));
+    --surface-subtle: light-dark(oklch(97% 0.006 240deg), oklch(22% 0.013 240deg));
+    --surface-muted: light-dark(oklch(93% 0.008 240deg), oklch(29% 0.015 240deg));
+    --surface-elevated: light-dark(oklch(100% 0 none), oklch(24% 0.014 240deg));
     --color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
     --header-color: light-dark(oklch(14% 0.01 240deg), oklch(97% 0.006 240deg));
-    --border-subtle: light-dark(oklch(93% 0.008 240deg), oklch(26% 0.014 240deg));
-    --border-color: light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
-    --border-strong: light-dark(oklch(64% 0.014 240deg), oklch(44% 0.016 240deg));
+    --border-subtle: light-dark(oklch(93% 0.008 240deg), oklch(30% 0.014 240deg));
+    --border-color: light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
+    --border-strong: light-dark(oklch(64% 0.014 240deg), oklch(48% 0.015 240deg));
     --muted-color: light-dark(oklch(35% 0.016 240deg), oklch(86% 0.01 240deg));
     --muted-border-color: var(--border-subtle);
     --primary: light-dark(rgb(0, 84, 99), oklch(83% 0.085 215deg));
@@ -136,7 +136,7 @@
     --emergency-text: var(--color);
     --color-sumi: var(--muted-color);
     --sumi-subtle: var(--surface-subtle);
-    --sumi-border: light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    --sumi-border: var(--border-color);
     --sumi-text: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
     --color-ai: var(--primary);
     --ai-subtle: var(--primary-subtle);
@@ -169,13 +169,13 @@
     --button-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
     --button-hover-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
     --form-element-background-color: light-dark(transparent, oklch(19% 0.012 240deg));
-    --form-element-border-color: light-dark(oklch(64% 0.014 240deg), oklch(35% 0.016 240deg));
+    --form-element-border-color: light-dark(oklch(64% 0.014 240deg), oklch(38% 0.014 240deg));
     --form-element-color: var(--color);
     --form-element-placeholder-color: var(--muted-color);
     --form-element-active-background-color: var(--form-element-background-color);
     --form-element-active-border-color: var(--primary);
     --form-element-focus-color: var(--primary-focus);
-    --form-element-disabled-background-color: light-dark(oklch(93% 0.008 240deg), oklch(26% 0.014 240deg));
+    --form-element-disabled-background-color: var(--surface-muted);
     --form-element-disabled-border-color: var(--border-color);
     --form-element-disabled-opacity: 0.5;
     --form-element-invalid-border-color: var(--danger);
@@ -184,11 +184,11 @@
     --form-element-valid-border-color: var(--success);
     --form-element-valid-active-border-color: var(--success-border);
     --form-element-valid-focus-color: color-mix(in oklch, var(--success) 20%, transparent);
-    --switch-background-color: light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    --switch-background-color: light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     --switch-color: var(--primary-inverse);
     --switch-checked-background-color: var(--primary);
-    --range-border-color: light-dark(oklch(86% 0.01 240deg), oklch(26% 0.014 240deg));
-    --range-active-border-color: light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    --range-border-color: light-dark(oklch(86% 0.01 240deg), oklch(30% 0.014 240deg));
+    --range-active-border-color: light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     --range-thumb-border-color: var(--background-color);
     --range-thumb-color: var(--secondary);
     --range-thumb-hover-color: var(--secondary-hover);
@@ -197,7 +197,7 @@
     --table-header-background-color: var(--surface-subtle);
     --table-row-stripped-background-color: light-dark(oklch(97% 0.006 240deg), rgba(255, 255, 255, 0.04));
     --table-row-hover-background-color: color-mix(in oklch, var(--primary) 6%, transparent);
-    --code-background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
+    --code-background-color: var(--surface-subtle);
     --code-color: var(--muted-color);
     --code-kbd-background-color: var(--contrast);
     --code-kbd-color: var(--contrast-inverse);
@@ -214,7 +214,7 @@
     --card-box-shadow:
       0 1px 2px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.28)),
       0 8px 24px light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.36)),
-      0 0 0 1px light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.06));
+      0 0 0 1px light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.08));
     --card-sectionning-background-color: var(--surface-subtle);
     --dropdown-background-color: var(--surface-elevated);
     --dropdown-border-color: var(--border-color);
@@ -225,11 +225,26 @@
       rgba(220, 224, 232, 0.65),
       rgba(10, 12, 18, 0.75)
     );
-    --progress-background-color: light-dark(oklch(93% 0.008 240deg), oklch(26% 0.014 240deg));
+    --progress-background-color: var(--surface-muted);
     --progress-color: var(--primary);
     --loading-spinner-opacity: 0.5;
     --tooltip-background-color: var(--contrast);
     --tooltip-color: var(--contrast-inverse);
+    --paper-gradient: linear-gradient(
+      160deg,
+      light-dark(oklch(100% 0 none / 32%), oklch(96% 0.008 240deg / 6.5%)) 0%,
+      light-dark(oklch(97% 0.004 240deg / 10%), oklch(88% 0.008 240deg / 3%)) 35%,
+      light-dark(oklch(80% 0.008 240deg / 9%), oklch(20% 0.01 240deg / 7%)) 68%,
+      light-dark(oklch(62% 0.012 240deg / 10.5%), oklch(8% 0.01 240deg / 20%)) 100%
+    );
+    --washi-gradient: linear-gradient(
+      160deg,
+      light-dark(oklch(100% 0 none / 40%), oklch(94% 0.014 82deg / 8%)) 0%,
+      light-dark(oklch(96% 0.01 82deg / 18%), oklch(84% 0.012 82deg / 3.5%)) 35%,
+      light-dark(oklch(86% 0.018 82deg / 18%), oklch(22% 0.012 82deg / 8%)) 68%,
+      light-dark(oklch(72% 0.022 82deg / 20%), oklch(8% 0.01 82deg / 24%)) 100%
+    );
+    --paper-noise-size: 180px;
   }
 
 @media (color-gamut: rec2020){
@@ -312,9 +327,10 @@
     --icon-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(51, 60, 66)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m17 17l4 4M3 11a8 8 0 1 0 16 0a8 8 0 0 0-16 0'/%3E%3C/svg%3E");
     --icon-time: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(51, 60, 66)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6v6h6'/%3E%3Cpath d='M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2S2 6.477 2 12s4.477 10 10 10'/%3E%3C/svg%3E");
     --icon-valid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(0, 97, 41)' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 13l4 4L19 7'/%3E%3C/svg%3E");
+    --paper-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n' filterUnits='userSpaceOnUse' x='0' y='0' width='180' height='180' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.08 0 0 0 0 0.1 0 0 0 0 0.14 0.13 0 0 0 -0.042'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   [data-theme=light] {
-    background-color: light-dark(oklch(100% 0 none), oklch(14% 0.01 240deg));
+    background-color: light-dark(oklch(100% 0 none), oklch(17% 0.011 240deg));
     background-color: var(--background-color);
     color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
     color: var(--color);
@@ -335,10 +351,11 @@
       --icon-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(171, 178, 184)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m17 17l4 4M3 11a8 8 0 1 0 16 0a8 8 0 0 0-16 0'/%3E%3C/svg%3E");
       --icon-time: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(171, 178, 184)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6v6h6'/%3E%3Cpath d='M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2S2 6.477 2 12s4.477 10 10 10'/%3E%3C/svg%3E");
       --icon-valid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(111, 200, 132)' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 13l4 4L19 7'/%3E%3C/svg%3E");
+      --paper-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n' filterUnits='userSpaceOnUse' x='0' y='0' width='180' height='180' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.94 0 0 0 0 0.96 0 0 0 0 1 0.14 0 0 0 -0.048'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
     }
   }
   [data-theme=dark] {
-    background-color: light-dark(oklch(100% 0 none), oklch(14% 0.01 240deg));
+    background-color: light-dark(oklch(100% 0 none), oklch(17% 0.011 240deg));
     background-color: var(--background-color);
     color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
     color: var(--color);
@@ -354,6 +371,7 @@
     --icon-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(171, 178, 184)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m17 17l4 4M3 11a8 8 0 1 0 16 0a8 8 0 0 0-16 0'/%3E%3C/svg%3E");
     --icon-time: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(171, 178, 184)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6v6h6'/%3E%3Cpath d='M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2S2 6.477 2 12s4.477 10 10 10'/%3E%3C/svg%3E");
     --icon-valid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(111, 200, 132)' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 13l4 4L19 7'/%3E%3C/svg%3E");
+    --paper-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n' filterUnits='userSpaceOnUse' x='0' y='0' width='180' height='180' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.94 0 0 0 0 0.96 0 0 0 0 1 0.14 0 0 0 -0.048'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 }
 @layer foundation.sanitize {
@@ -405,7 +423,7 @@
    */
   :where(body) {
     margin: 0;
-    background-color: light-dark(oklch(100% 0 none), oklch(14% 0.01 240deg));
+    background-color: light-dark(oklch(100% 0 none), oklch(17% 0.011 240deg));
     background-color: var(--background-color);
     color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
     color: var(--color);
@@ -1341,11 +1359,11 @@
     border: 2px solid var(--focus-ring-outer);
     border-radius: 0.25rem;
     border-radius: var(--border-radius);
-    background-color: light-dark(oklch(100% 0 none), oklch(14% 0.01 240deg));
+    background-color: light-dark(oklch(100% 0 none), oklch(17% 0.011 240deg));
     background-color: var(--background-color);
     box-shadow: 0 1px 2px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.28)),
       0 8px 24px light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.36)),
-      0 0 0 1px light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.06));
+      0 0 0 1px light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.08));
     box-shadow: var(--card-box-shadow);
     text-decoration: underline;
     /* stylelint-disable-next-line property-no-deprecated */
@@ -1789,9 +1807,9 @@
     padding: 0.5rem;
     padding: var(--spacing);
     border-right: none;
-    border-left: 0.25rem solid light-dark(oklch(93% 0.008 240deg), oklch(26% 0.014 240deg));
+    border-left: 0.25rem solid light-dark(oklch(93% 0.008 240deg), oklch(30% 0.014 240deg));
     border-left: 0.25rem solid var(--blockquote-border-color);
-    border-inline-start: 0.25rem solid light-dark(oklch(93% 0.008 240deg), oklch(26% 0.014 240deg));
+    border-inline-start: 0.25rem solid light-dark(oklch(93% 0.008 240deg), oklch(30% 0.014 240deg));
     border-inline-start: 0.25rem solid var(--blockquote-border-color);
     border-inline-end: none;
   }
@@ -2568,6 +2586,7 @@
   }
   .icon-btn {
     display: inline-flex;
+    position: relative;
     align-items: center;
     justify-content: center;
     width: 2.5rem;
@@ -2576,6 +2595,7 @@
   }
   .hamburger-btn {
     display: inline-flex;
+    position: relative;
     align-items: center;
     justify-content: center;
     width: auto;
@@ -2584,6 +2604,7 @@
   }
   .scroll-top-btn {
     display: inline-flex;
+    position: relative;
     align-items: center;
     justify-content: center;
     width: 3rem;
@@ -2704,7 +2725,7 @@
     --border-color: var(--form-element-border-color);
     --color: var(--form-element-color);
     --box-shadow: none;
-    border: 1px solid light-dark(oklch(64% 0.014 240deg), oklch(35% 0.016 240deg));
+    border: 1px solid light-dark(oklch(64% 0.014 240deg), oklch(38% 0.014 240deg));
     border: var(--border-width) solid var(--border-color);
     border-radius: 0.25rem;
     border-radius: var(--border-radius);
@@ -2916,9 +2937,9 @@
     color: var(--danger-text);
   }
   .badge-optional {
-    border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     border: 1px solid var(--border-color);
-    background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
+    background-color: light-dark(oklch(97% 0.006 240deg), oklch(22% 0.013 240deg));
     background-color: var(--surface-subtle);
     color: light-dark(oklch(35% 0.016 240deg), oklch(86% 0.01 240deg));
     color: var(--muted-color);
@@ -2945,7 +2966,7 @@
     border: 1px solid var(--emergency-border);
     border-radius: calc(0.25rem * 2);
     border-radius: calc(var(--border-radius) * 2);
-    background-color: color-mix(in srgb, light-dark(oklch(45% 0.175 25deg), oklch(73% 0.145 25deg)) 6%, light-dark(oklch(100% 0 none), oklch(19% 0.012 240deg)));
+    background-color: color-mix(in srgb, light-dark(oklch(45% 0.175 25deg), oklch(73% 0.145 25deg)) 6%, light-dark(oklch(100% 0 none), oklch(24% 0.014 240deg)));
     background-color: var(--emergency-bg);
     color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
     color: var(--color);
@@ -2963,6 +2984,7 @@
   }
   .file-dropzone {
     display: flex;
+    position: relative;
     flex-direction: column;
     align-items: center;
     justify-content: center;
@@ -2970,11 +2992,11 @@
     padding: calc(var(--spacing) * 3) var(--block-spacing-horizontal);
     gap: 0.5rem;
     gap: var(--spacing);
-    border: 2px dashed light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border: 2px dashed light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     border: 2px dashed var(--border-color);
     border-radius: 0.25rem;
     border-radius: var(--border-radius);
-    background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
+    background-color: light-dark(oklch(97% 0.006 240deg), oklch(22% 0.013 240deg));
     background-color: var(--surface-subtle);
     text-align: center;
     transition: border-color 0.2s ease-in-out, background-color 0.2s ease-in-out;
@@ -2994,6 +3016,7 @@
     --search-border-radius: var(--border-radius);
     --search-box-height: 2.75rem;
     display: flex;
+    position: relative;
     flex-wrap: wrap;
     align-items: center;
     margin-bottom: 1.5rem;
@@ -3153,15 +3176,15 @@
     padding: 0.375rem;
     overflow-y: auto;
     overscroll-behavior: contain;
-    border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     border: var(--border-width) solid var(--dropdown-border-color);
     border-radius: 0.25rem;
     border-radius: var(--border-radius);
-    background-color: light-dark(oklch(100% 0 none), oklch(19% 0.012 240deg));
+    background-color: light-dark(oklch(100% 0 none), oklch(24% 0.014 240deg));
     background-color: var(--dropdown-background-color);
     box-shadow: 0 1px 2px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.28)),
       0 8px 24px light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.36)),
-      0 0 0 1px light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.06));
+      0 0 0 1px light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.08));
     box-shadow: var(--dropdown-box-shadow);
     list-style: none;
     scrollbar-gutter: stable;
@@ -3197,7 +3220,7 @@
     cursor: pointer;
   }
   .combobox-listbox [role=option]:hover, .combobox-listbox [role=option][data-active=true] {
-    background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
+    background-color: light-dark(oklch(97% 0.006 240deg), oklch(22% 0.013 240deg));
     background-color: var(--dropdown-hover-background-color);
   }
   .combobox-listbox [role=option][aria-disabled=true] {
@@ -3309,10 +3332,10 @@
     --color: var(--switch-color);
     width: 2.25em;
     height: 1.25em;
-    border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     border: var(--border-width) solid var(--border-color);
     border-radius: 1.25em;
-    background-color: light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    background-color: light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     background-color: var(--background-color);
     line-height: 1.25em;
   }
@@ -3388,7 +3411,7 @@
     width: 2.5rem;
     height: 1.375rem;
     border-radius: 9999px;
-    background-color: light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    background-color: light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     background-color: var(--switch-background-color);
     content: "";
     transition: background-color 0.2s ease-in-out;
@@ -3655,7 +3678,7 @@
     height: 0.25rem;
     border-radius: 0.25rem;
     border-radius: var(--border-radius);
-    background-color: light-dark(oklch(86% 0.01 240deg), oklch(26% 0.014 240deg));
+    background-color: light-dark(oklch(86% 0.01 240deg), oklch(30% 0.014 240deg));
     background-color: var(--range-border-color);
   }
   [type=range]::-moz-range-track {
@@ -3663,7 +3686,7 @@
     height: 0.25rem;
     border-radius: 0.25rem;
     border-radius: var(--border-radius);
-    background-color: light-dark(oklch(86% 0.01 240deg), oklch(26% 0.014 240deg));
+    background-color: light-dark(oklch(86% 0.01 240deg), oklch(30% 0.014 240deg));
     background-color: var(--range-border-color);
   }
   [type=range]::-ms-track {
@@ -3671,7 +3694,7 @@
     height: 0.25rem;
     border-radius: 0.25rem;
     border-radius: var(--border-radius);
-    background-color: light-dark(oklch(86% 0.01 240deg), oklch(26% 0.014 240deg));
+    background-color: light-dark(oklch(86% 0.01 240deg), oklch(30% 0.014 240deg));
     background-color: var(--range-border-color);
   }
   [type=range]::-webkit-slider-thumb {
@@ -3680,7 +3703,7 @@
     margin-top: -0.5rem;
     -webkit-appearance: none;
             appearance: none;
-    border: 2px solid light-dark(oklch(100% 0 none), oklch(14% 0.01 240deg));
+    border: 2px solid light-dark(oklch(100% 0 none), oklch(17% 0.011 240deg));
     border: 2px solid var(--range-thumb-border-color);
     border-radius: 50%;
     background-color: light-dark(oklch(44% 0.016 240deg), oklch(86% 0.01 240deg));
@@ -3693,7 +3716,7 @@
     margin-top: -0.5rem;
     -moz-appearance: none;
          appearance: none;
-    border: 2px solid light-dark(oklch(100% 0 none), oklch(14% 0.01 240deg));
+    border: 2px solid light-dark(oklch(100% 0 none), oklch(17% 0.011 240deg));
     border: 2px solid var(--range-thumb-border-color);
     border-radius: 50%;
     background-color: light-dark(oklch(44% 0.016 240deg), oklch(86% 0.01 240deg));
@@ -3705,7 +3728,7 @@
     width: 1.25rem;
     height: 1.25rem;
     margin-top: -0.5rem;
-    border: 2px solid light-dark(oklch(100% 0 none), oklch(14% 0.01 240deg));
+    border: 2px solid light-dark(oklch(100% 0 none), oklch(17% 0.011 240deg));
     border: 2px solid var(--range-thumb-border-color);
     border-radius: 50%;
     background-color: light-dark(oklch(44% 0.016 240deg), oklch(86% 0.01 240deg));
@@ -3810,7 +3833,7 @@
   table td {
     padding: 0.625rem 0.875rem;
     padding: var(--table-cell-padding-y, 0.625rem) var(--table-cell-padding-x, 0.875rem);
-    border-bottom: 1px solid light-dark(oklch(93% 0.008 240deg), oklch(26% 0.014 240deg));
+    border-bottom: 1px solid light-dark(oklch(93% 0.008 240deg), oklch(30% 0.014 240deg));
     border-bottom: var(--border-width) solid var(--table-border-color);
     color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
     color: var(--color);
@@ -3822,7 +3845,7 @@
     vertical-align: middle;
   }
   table thead th {
-    border-bottom: 2px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border-bottom: 2px solid light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     border-bottom: 2px solid var(--border-color);
     color: light-dark(oklch(14% 0.01 240deg), oklch(97% 0.006 240deg));
     color: var(--header-color);
@@ -3836,7 +3859,7 @@
   }
   table tfoot th,
   table tfoot td {
-    border-top: 2px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border-top: 2px solid light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     border-top: 2px solid var(--border-color);
     border-bottom: 0;
     font-weight: 600;
@@ -3884,11 +3907,11 @@
   }
   table.bordered th,
   table.bordered td {
-    border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     border: var(--border-width) solid var(--border-color);
   }
   table.bordered thead th {
-    background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
+    background-color: light-dark(oklch(97% 0.006 240deg), oklch(22% 0.013 240deg));
     background-color: var(--table-header-background-color);
   }
   table.bordered tfoot th,
@@ -3903,16 +3926,16 @@
     z-index: 2;
     position: sticky;
     top: 0;
-    background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
+    background-color: light-dark(oklch(97% 0.006 240deg), oklch(22% 0.013 240deg));
     background-color: var(--table-header-background-color);
   }
   table.sticky-col thead th:first-child {
     z-index: 3;
     position: sticky;
     left: 0;
-    border-right: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border-right: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     border-right: var(--border-width) solid var(--border-color);
-    background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
+    background-color: light-dark(oklch(97% 0.006 240deg), oklch(22% 0.013 240deg));
     background-color: var(--table-header-background-color);
   }
   table.sticky-col tbody > tr > :first-child,
@@ -3920,17 +3943,17 @@
     z-index: 1;
     position: sticky;
     left: 0;
-    border-right: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border-right: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     border-right: var(--border-width) solid var(--border-color);
-    background-color: light-dark(oklch(100% 0 none), oklch(14% 0.01 240deg));
+    background-color: light-dark(oklch(100% 0 none), oklch(17% 0.011 240deg));
     background-color: var(--background-color);
   }
   table.sticky-col:where(.striped, [role=grid]) tbody tr:where(:nth-child(odd)) > :first-child {
-    background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
+    background-color: light-dark(oklch(97% 0.006 240deg), oklch(22% 0.013 240deg));
     background-color: var(--surface-subtle);
   }
   table.sticky-col:where(.hoverable) tbody tr:hover > :first-child {
-    background-color: color-mix(in srgb, light-dark(oklch(41% 0.12 215deg), oklch(83% 0.085 215deg)) 6%, light-dark(oklch(100% 0 none), oklch(14% 0.01 240deg)));
+    background-color: color-mix(in srgb, light-dark(oklch(41% 0.12 215deg), oklch(83% 0.085 215deg)) 6%, light-dark(oklch(100% 0 none), oklch(17% 0.011 240deg)));
   }
 
 @supports (color: color-mix(in lch, red, blue)){
@@ -3939,7 +3962,7 @@ table.sticky-col:where(.hoverable) tbody tr:hover > :first-child {
   }
 }
   table.sticky-col tbody tr[aria-selected=true] > :first-child {
-    background-color: color-mix(in srgb, light-dark(oklch(41% 0.12 215deg), oklch(83% 0.085 215deg)) 11%, light-dark(oklch(100% 0 none), oklch(14% 0.01 240deg)));
+    background-color: color-mix(in srgb, light-dark(oklch(41% 0.12 215deg), oklch(83% 0.085 215deg)) 11%, light-dark(oklch(100% 0 none), oklch(17% 0.011 240deg)));
   }
 
 @supports (color: color-mix(in lch, red, blue)){
@@ -3948,7 +3971,7 @@ table.sticky-col tbody tr[aria-selected=true] > :first-child {
   }
 }
   table.sticky-col tbody tr.is-info > :first-child {
-    background-color: color-mix(in srgb, light-dark(oklch(43% 0.14 245deg), oklch(83% 0.09 245deg)) 11%, light-dark(oklch(100% 0 none), oklch(14% 0.01 240deg)));
+    background-color: color-mix(in srgb, light-dark(oklch(43% 0.14 245deg), oklch(83% 0.09 245deg)) 11%, light-dark(oklch(100% 0 none), oklch(17% 0.011 240deg)));
   }
 
 @supports (color: color-mix(in lch, red, blue)){
@@ -3957,7 +3980,7 @@ table.sticky-col tbody tr.is-info > :first-child {
   }
 }
   table.sticky-col tbody tr.is-success > :first-child {
-    background-color: color-mix(in srgb, light-dark(oklch(43% 0.12 150deg), oklch(76% 0.13 150deg)) 11%, light-dark(oklch(100% 0 none), oklch(14% 0.01 240deg)));
+    background-color: color-mix(in srgb, light-dark(oklch(43% 0.12 150deg), oklch(76% 0.13 150deg)) 11%, light-dark(oklch(100% 0 none), oklch(17% 0.011 240deg)));
   }
 
 @supports (color: color-mix(in lch, red, blue)){
@@ -3966,7 +3989,7 @@ table.sticky-col tbody tr.is-success > :first-child {
   }
 }
   table.sticky-col tbody tr.is-warning > :first-child {
-    background-color: color-mix(in srgb, light-dark(oklch(54% 0.13 80deg), oklch(83% 0.145 80deg)) 13%, light-dark(oklch(100% 0 none), oklch(14% 0.01 240deg)));
+    background-color: color-mix(in srgb, light-dark(oklch(54% 0.13 80deg), oklch(83% 0.145 80deg)) 13%, light-dark(oklch(100% 0 none), oklch(17% 0.011 240deg)));
   }
 
 @supports (color: color-mix(in lch, red, blue)){
@@ -3975,7 +3998,7 @@ table.sticky-col tbody tr.is-warning > :first-child {
   }
 }
   table.sticky-col tbody tr.is-danger > :first-child {
-    background-color: color-mix(in srgb, light-dark(oklch(45% 0.175 25deg), oklch(73% 0.145 25deg)) 10%, light-dark(oklch(100% 0 none), oklch(14% 0.01 240deg)));
+    background-color: color-mix(in srgb, light-dark(oklch(45% 0.175 25deg), oklch(73% 0.145 25deg)) 10%, light-dark(oklch(100% 0 none), oklch(17% 0.011 240deg)));
   }
 
 @supports (color: color-mix(in lch, red, blue)){
@@ -3987,17 +4010,17 @@ table.sticky-col tbody tr.is-danger > :first-child {
   table.bordered.sticky-header td, table.bordered.sticky-col th,
   table.bordered.sticky-col td {
     border: 0;
-    border-right: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border-right: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     border-right: var(--border-width) solid var(--border-color);
-    border-bottom: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border-bottom: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     border-bottom: var(--border-width) solid var(--border-color);
   }
   table.bordered.sticky-header tr > :first-child, table.bordered.sticky-col tr > :first-child {
-    border-left: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border-left: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     border-left: var(--border-width) solid var(--border-color);
   }
   table.bordered.sticky-header thead tr:first-child th, table.bordered.sticky-col thead tr:first-child th {
-    border-top: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border-top: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     border-top: var(--border-width) solid var(--border-color);
   }
   @container (inline-size < 36rem) {
@@ -4017,17 +4040,17 @@ table.sticky-col tbody tr.is-danger > :first-child {
     table.responsive-stack tbody tr {
       margin-bottom: 0.875rem;
       overflow: hidden;
-      border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+      border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
       border: var(--border-width) solid var(--border-color);
       border-radius: 0.25rem;
       border-radius: var(--border-radius);
-      background-color: light-dark(oklch(100% 0 none), oklch(19% 0.012 240deg));
+      background-color: light-dark(oklch(100% 0 none), oklch(24% 0.014 240deg));
       background-color: var(--surface-elevated);
     }
     table.responsive-stack tbody th {
-      border-bottom: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+      border-bottom: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
       border-bottom: var(--border-width) solid var(--border-color);
-      background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
+      background-color: light-dark(oklch(97% 0.006 240deg), oklch(22% 0.013 240deg));
       background-color: var(--table-header-background-color);
     }
     table.responsive-stack tbody td {
@@ -4053,11 +4076,11 @@ table.sticky-col tbody tr.is-danger > :first-child {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+      border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
       border: var(--border-width) solid var(--border-color);
       border-radius: 0.25rem;
       border-radius: var(--border-radius);
-      background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
+      background-color: light-dark(oklch(97% 0.006 240deg), oklch(22% 0.013 240deg));
       background-color: var(--surface-subtle);
     }
     table.responsive-stack tfoot th,
@@ -4089,7 +4112,7 @@ table.sticky-col tbody tr.is-danger > :first-child {
   kbd {
     border-radius: 0.25rem;
     border-radius: var(--border-radius);
-    background: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
+    background: light-dark(oklch(97% 0.006 240deg), oklch(22% 0.013 240deg));
     background: var(--code-background-color);
     color: light-dark(oklch(35% 0.016 240deg), oklch(86% 0.01 240deg));
     color: var(--code-color);
@@ -4154,7 +4177,7 @@ table.sticky-col tbody tr.is-danger > :first-child {
   hr {
     height: 0;
     border: 0;
-    border-top: 1px solid light-dark(oklch(93% 0.008 240deg), oklch(26% 0.014 240deg));
+    border-top: 1px solid light-dark(oklch(93% 0.008 240deg), oklch(30% 0.014 240deg));
     border-top: 1px solid var(--muted-border-color);
     color: inherit;
   }
@@ -4196,7 +4219,7 @@ table.sticky-col tbody tr.is-danger > :first-child {
     margin-bottom: var(--spacing);
     padding-bottom: 0.5rem;
     padding-bottom: var(--spacing);
-    border-bottom: 1px solid light-dark(oklch(93% 0.008 240deg), oklch(26% 0.014 240deg));
+    border-bottom: 1px solid light-dark(oklch(93% 0.008 240deg), oklch(30% 0.014 240deg));
     border-bottom: var(--border-width) solid var(--accordion-border-color);
   }
   details.accordion:not(.dropdown) > summary {
@@ -4369,11 +4392,11 @@ table.sticky-col tbody tr.is-danger > :first-child {
     margin-bottom: var(--typography-spacing-vertical);
     padding: 1rem 1.375rem;
     gap: 0.25rem 0.75rem;
-    border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     border: var(--border-width) solid var(--banner-border);
     border-radius: calc(0.25rem * 2);
     border-radius: calc(var(--border-radius) * 2);
-    background-color: light-dark(oklch(100% 0 none), oklch(19% 0.012 240deg));
+    background-color: light-dark(oklch(100% 0 none), oklch(24% 0.014 240deg));
     background-color: var(--banner-bg);
     box-shadow: inset 0 0 0 1px color-mix(in oklch, light-dark(oklch(43% 0.14 245deg), oklch(83% 0.09 245deg)) 13%, transparent), 0 1px 2px light-dark(rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.22));
     color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
@@ -4481,11 +4504,11 @@ table.sticky-col tbody tr.is-danger > :first-child {
     padding: var(--block-spacing-vertical) var(--block-spacing-horizontal);
     border-radius: 0.25rem;
     border-radius: var(--border-radius);
-    background: light-dark(oklch(100% 0 none), oklch(19% 0.012 240deg));
+    background: light-dark(oklch(100% 0 none), oklch(24% 0.014 240deg));
     background: var(--card-background-color);
     box-shadow: 0 1px 2px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.28)),
       0 8px 24px light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.36)),
-      0 0 0 1px light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.06));
+      0 0 0 1px light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.08));
     box-shadow: var(--card-box-shadow);
   }
   article.card > header,
@@ -4504,13 +4527,13 @@ table.sticky-col tbody tr.is-danger > :first-child {
     margin-top: calc(var(--block-spacing-vertical) * -1);
     margin-bottom: 0.5rem;
     margin-bottom: var(--block-spacing-vertical);
-    border-bottom: 1px solid light-dark(oklch(93% 0.008 240deg), oklch(26% 0.014 240deg));
+    border-bottom: 1px solid light-dark(oklch(93% 0.008 240deg), oklch(30% 0.014 240deg));
     border-bottom: var(--border-width) solid var(--card-border-color);
     border-top-right-radius: 0.25rem;
     border-top-right-radius: var(--border-radius);
     border-top-left-radius: 0.25rem;
     border-top-left-radius: var(--border-radius);
-    background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
+    background-color: light-dark(oklch(97% 0.006 240deg), oklch(22% 0.013 240deg));
     background-color: var(--card-sectionning-background-color);
   }
   article.card > footer {
@@ -4518,13 +4541,13 @@ table.sticky-col tbody tr.is-danger > :first-child {
     margin-top: var(--block-spacing-vertical);
     margin-bottom: calc(0.5rem * -1);
     margin-bottom: calc(var(--block-spacing-vertical) * -1);
-    border-top: 1px solid light-dark(oklch(93% 0.008 240deg), oklch(26% 0.014 240deg));
+    border-top: 1px solid light-dark(oklch(93% 0.008 240deg), oklch(30% 0.014 240deg));
     border-top: var(--border-width) solid var(--card-border-color);
     border-bottom-right-radius: 0.25rem;
     border-bottom-right-radius: var(--border-radius);
     border-bottom-left-radius: 0.25rem;
     border-bottom-left-radius: var(--border-radius);
-    background-color: light-dark(oklch(100% 0 none), oklch(19% 0.012 240deg));
+    background-color: light-dark(oklch(100% 0 none), oklch(24% 0.014 240deg));
     background-color: var(--card-background-color);
   }
   .cq article.card.card-adaptive {
@@ -4561,9 +4584,9 @@ table.sticky-col tbody tr.is-danger > :first-child {
     align-self: start;
     justify-self: start;
     gap: 0.375rem;
-    border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     border: var(--border-width) solid var(--chip-soft-border);
-    background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
+    background-color: light-dark(oklch(97% 0.006 240deg), oklch(22% 0.013 240deg));
     background-color: var(--chip-soft-bg);
     color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
     color: var(--chip-soft-color);
@@ -4643,9 +4666,9 @@ table.sticky-col tbody tr.is-danger > :first-child {
   }
   .chip.chip-dot,
   .chip-tag.chip-dot {
-    border-color: light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border-color: light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     border-color: var(--sumi-border);
-    background-color: light-dark(oklch(100% 0 none), oklch(19% 0.012 240deg));
+    background-color: light-dark(oklch(100% 0 none), oklch(24% 0.014 240deg));
     background-color: var(--surface-elevated);
     color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
     color: var(--sumi-text);
@@ -4692,8 +4715,8 @@ table.sticky-col tbody tr.is-danger > :first-child {
     transition: background-color var(--transition), border-color var(--transition), color var(--transition);
   }
   button.chip-tag:active {
-    border-color: color-mix(in srgb, var(--chip-accent) 48%, light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg)));
-    background-color: color-mix(in srgb, var(--chip-accent) 9%, light-dark(oklch(100% 0 none), oklch(19% 0.012 240deg)));
+    border-color: color-mix(in srgb, var(--chip-accent) 48%, light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg)));
+    background-color: color-mix(in srgb, var(--chip-accent) 9%, light-dark(oklch(100% 0 none), oklch(24% 0.014 240deg)));
     color: var(--chip-soft-color);
   }
 
@@ -4704,8 +4727,8 @@ button.chip-tag:active {
   }
 }
   a.chip-tag:active {
-    border-color: color-mix(in srgb, var(--chip-accent) 48%, light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg)));
-    background-color: color-mix(in srgb, var(--chip-accent) 9%, light-dark(oklch(100% 0 none), oklch(19% 0.012 240deg)));
+    border-color: color-mix(in srgb, var(--chip-accent) 48%, light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg)));
+    background-color: color-mix(in srgb, var(--chip-accent) 9%, light-dark(oklch(100% 0 none), oklch(24% 0.014 240deg)));
     color: var(--chip-soft-color);
   }
 
@@ -4716,8 +4739,8 @@ a.chip-tag:active {
   }
 }
   button.chip-tag:hover, a.chip-tag:hover {
-    border-color: color-mix(in srgb, var(--chip-accent) 48%, light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg)));
-    background-color: color-mix(in srgb, var(--chip-accent) 9%, light-dark(oklch(100% 0 none), oklch(19% 0.012 240deg)));
+    border-color: color-mix(in srgb, var(--chip-accent) 48%, light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg)));
+    background-color: color-mix(in srgb, var(--chip-accent) 9%, light-dark(oklch(100% 0 none), oklch(24% 0.014 240deg)));
     color: var(--chip-soft-color);
   }
 
@@ -4853,6 +4876,7 @@ button.chip-tag[aria-pressed=true]:hover, button.chip-tag[aria-selected=true]:ho
 }
   .chip-remove {
     display: inline-flex;
+    position: relative;
     align-items: center;
     justify-content: center;
     width: 1.125rem;
@@ -4865,7 +4889,6 @@ button.chip-tag[aria-pressed=true]:hover, button.chip-tag[aria-selected=true]:ho
     background-color: transparent;
     box-shadow: none;
     color: inherit;
-    font-size: 0;
     line-height: 1;
     cursor: pointer;
   }
@@ -4948,11 +4971,11 @@ dialog {
     overflow: auto;
     border-radius: calc(0.25rem * 2);
     border-radius: calc(var(--border-radius) * 2);
-    background: light-dark(oklch(100% 0 none), oklch(19% 0.012 240deg));
+    background: light-dark(oklch(100% 0 none), oklch(24% 0.014 240deg));
     background: var(--card-background-color);
     box-shadow: 0 1px 2px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.28)),
       0 8px 24px light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.36)),
-      0 0 0 1px light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.06));
+      0 0 0 1px light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.08));
     box-shadow: var(--card-box-shadow);
   }
   @media (min-width: 576px) {
@@ -4988,6 +5011,7 @@ dialog article.modal {
     --background-color: inherit;
     --border-color: inherit;
     display: inline-flex;
+    position: relative;
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
@@ -5039,11 +5063,11 @@ dialog article.modal .close:hover, dialog article.modal .close:focus-visible {
     padding: calc(var(--block-spacing-vertical) * 0.85) var(--block-spacing-horizontal);
     gap: 0.5rem;
     gap: var(--spacing);
-    border-bottom: 1px solid light-dark(oklch(93% 0.008 240deg), oklch(26% 0.014 240deg));
+    border-bottom: 1px solid light-dark(oklch(93% 0.008 240deg), oklch(30% 0.014 240deg));
     border-bottom: var(--border-width) solid var(--card-border-color);
     border-radius: calc(0.25rem * 2) calc(0.25rem * 2) 0 0;
     border-radius: calc(var(--border-radius) * 2) calc(var(--border-radius) * 2) 0 0;
-    background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
+    background-color: light-dark(oklch(97% 0.006 240deg), oklch(22% 0.013 240deg));
     background-color: var(--card-sectionning-background-color);
   }
   dialog article.modal > header > h1, dialog article.modal > header > h2, dialog article.modal > header > h3, dialog article.modal > header > h4, dialog article.modal > header > h5, dialog article.modal > header > h6, dialog article.modal > header > p {
@@ -5067,11 +5091,11 @@ dialog article.modal .close:hover, dialog article.modal .close:focus-visible {
     padding: calc(var(--block-spacing-vertical) * 0.85) var(--block-spacing-horizontal);
     gap: 0.5rem;
     gap: var(--spacing);
-    border-top: 1px solid light-dark(oklch(93% 0.008 240deg), oklch(26% 0.014 240deg));
+    border-top: 1px solid light-dark(oklch(93% 0.008 240deg), oklch(30% 0.014 240deg));
     border-top: var(--border-width) solid var(--card-border-color);
     border-radius: 0 0 calc(0.25rem * 2) calc(0.25rem * 2);
     border-radius: 0 0 calc(var(--border-radius) * 2) calc(var(--border-radius) * 2);
-    background-color: light-dark(oklch(100% 0 none), oklch(19% 0.012 240deg));
+    background-color: light-dark(oklch(100% 0 none), oklch(24% 0.014 240deg));
     background-color: var(--card-background-color);
   }
   dialog article.modal > footer > button,
@@ -5150,14 +5174,14 @@ dialog article.modal .close:hover, dialog article.modal .close:focus-visible {
     padding: 0;
     overflow: hidden;
     border: 0;
-    border-left: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border-left: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     border-left: var(--border-width) solid var(--border-color);
     border-radius: 0;
-    background-color: light-dark(oklch(100% 0 none), oklch(19% 0.012 240deg));
+    background-color: light-dark(oklch(100% 0 none), oklch(24% 0.014 240deg));
     background-color: var(--card-background-color);
     box-shadow: 0 1px 2px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.28)),
       0 8px 24px light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.36)),
-      0 0 0 1px light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.06));
+      0 0 0 1px light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.08));
     box-shadow: var(--card-box-shadow);
     color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
     color: var(--color);
@@ -5165,7 +5189,7 @@ dialog article.modal .close:hover, dialog article.modal .close:focus-visible {
   dialog.drawer.drawer-start {
     margin-right: auto;
     margin-left: 0;
-    border-right: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border-right: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     border-right: var(--border-width) solid var(--border-color);
     border-left: 0;
   }
@@ -5189,9 +5213,9 @@ dialog article.modal .close:hover, dialog article.modal .close:focus-visible {
     padding: var(--block-spacing-vertical) var(--block-spacing-horizontal);
     gap: 0.5rem;
     gap: var(--spacing);
-    border-bottom: 1px solid light-dark(oklch(93% 0.008 240deg), oklch(26% 0.014 240deg));
+    border-bottom: 1px solid light-dark(oklch(93% 0.008 240deg), oklch(30% 0.014 240deg));
     border-bottom: var(--border-width) solid var(--card-border-color);
-    background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
+    background-color: light-dark(oklch(97% 0.006 240deg), oklch(22% 0.013 240deg));
     background-color: var(--card-sectionning-background-color);
   }
   .drawer-header > h2,
@@ -5200,6 +5224,7 @@ dialog article.modal .close:hover, dialog article.modal .close:focus-visible {
   }
   .drawer-header .close {
     display: inline-flex;
+    position: relative;
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
@@ -5247,9 +5272,9 @@ dialog article.modal .close:hover, dialog article.modal .close:focus-visible {
     padding: var(--block-spacing-vertical) var(--block-spacing-horizontal);
     gap: 0.5rem;
     gap: var(--spacing);
-    border-top: 1px solid light-dark(oklch(93% 0.008 240deg), oklch(26% 0.014 240deg));
+    border-top: 1px solid light-dark(oklch(93% 0.008 240deg), oklch(30% 0.014 240deg));
     border-top: var(--border-width) solid var(--card-border-color);
-    background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
+    background-color: light-dark(oklch(97% 0.006 240deg), oklch(22% 0.013 240deg));
     background-color: var(--card-sectionning-background-color);
   }
   .drawer-footer > button,
@@ -5443,7 +5468,7 @@ dialog article.modal .close:hover, dialog article.modal .close:focus-visible {
   }
   aside li a:hover, aside li a:focus-visible {
     -webkit-text-decoration: none;
-    background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
+    background-color: light-dark(oklch(97% 0.006 240deg), oklch(22% 0.013 240deg));
     background-color: var(--surface-subtle);
     text-decoration: none;
   }
@@ -5532,11 +5557,11 @@ dialog article.modal .close:hover, dialog article.modal .close:focus-visible {
     width: auto;
     margin: 0;
     padding: 0.35rem 0.75rem;
-    border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     border: var(--border-width) solid var(--sumi-border);
     border-radius: 0.25rem;
     border-radius: var(--border-radius);
-    background-color: light-dark(oklch(100% 0 none), oklch(19% 0.012 240deg));
+    background-color: light-dark(oklch(100% 0 none), oklch(24% 0.014 240deg));
     background-color: var(--surface-elevated);
     box-shadow: none;
     color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
@@ -5546,17 +5571,17 @@ dialog article.modal .close:hover, dialog article.modal .close:focus-visible {
     line-height: 1.4;
   }
   .lang-selector-trigger:active, .lang-selector-trigger:focus {
-    border-color: light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border-color: light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     border-color: var(--sumi-border);
-    background-color: light-dark(oklch(100% 0 none), oklch(19% 0.012 240deg));
+    background-color: light-dark(oklch(100% 0 none), oklch(24% 0.014 240deg));
     background-color: var(--surface-elevated);
     box-shadow: none;
     color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
     color: var(--sumi-text);
   }
   .lang-selector-trigger:hover, .lang-selector-trigger:focus-visible {
-    border-color: color-mix(in srgb, light-dark(oklch(41% 0.12 215deg), oklch(83% 0.085 215deg)) 45%, light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg)));
-    background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
+    border-color: color-mix(in srgb, light-dark(oklch(41% 0.12 215deg), oklch(83% 0.085 215deg)) 45%, light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg)));
+    background-color: light-dark(oklch(97% 0.006 240deg), oklch(22% 0.013 240deg));
     background-color: var(--surface-subtle);
     color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
     color: var(--sumi-text);
@@ -5579,11 +5604,11 @@ dialog article.modal .close:hover, dialog article.modal .close:focus-visible {
     margin-bottom: var(--typography-spacing-vertical);
     padding: 0.5rem calc(0.5rem * 2.5);
     padding: var(--block-spacing-vertical) var(--block-spacing-horizontal);
-    border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     border: var(--border-width) solid var(--border-color);
     border-radius: calc(0.25rem * 2);
     border-radius: calc(var(--border-radius) * 2);
-    background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
+    background-color: light-dark(oklch(97% 0.006 240deg), oklch(22% 0.013 240deg));
     background-color: var(--surface-subtle);
   }
   nav.toc.toc-sticky {
@@ -5620,7 +5645,7 @@ dialog article.modal .close:hover, dialog article.modal .close:focus-visible {
   nav.toc ul ul {
     margin-top: 0.15rem;
     padding-left: 0.875rem;
-    border-left: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border-left: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     border-left: 1px solid var(--border-color);
   }
   nav.toc li {
@@ -5678,9 +5703,9 @@ nav.toc a:hover, nav.toc a:focus-visible {
     padding-bottom: 0;
     padding-left: max(calc(0.5rem * 2.5), 1.5rem);
     padding-left: max(var(--block-spacing-horizontal), 1.5rem);
-    border-bottom: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border-bottom: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     border-bottom: var(--border-width) solid var(--border-color);
-    background-color: light-dark(oklch(100% 0 none), oklch(14% 0.01 240deg));
+    background-color: light-dark(oklch(100% 0 none), oklch(17% 0.011 240deg));
     background-color: var(--background-color);
   }
   .site-header-utility {
@@ -5691,7 +5716,7 @@ nav.toc a:hover, nav.toc a:focus-visible {
     padding-top: 0.45rem;
     padding-bottom: 0.45rem;
     gap: 0.5rem 1.25rem;
-    border-bottom: 1px solid light-dark(oklch(93% 0.008 240deg), oklch(26% 0.014 240deg));
+    border-bottom: 1px solid light-dark(oklch(93% 0.008 240deg), oklch(30% 0.014 240deg));
     border-bottom: var(--border-width) solid var(--muted-border-color);
   }
   .site-header-main {
@@ -5739,9 +5764,9 @@ nav.toc a:hover, nav.toc a:focus-visible {
     padding-bottom: max(var(--block-spacing-vertical) * 2.5, 1.75rem);
     padding-left: max(calc(0.5rem * 2.5), 1.5rem);
     padding-left: max(var(--block-spacing-horizontal), 1.5rem);
-    border-top: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border-top: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     border-top: var(--border-width) solid var(--border-color);
-    background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
+    background-color: light-dark(oklch(97% 0.006 240deg), oklch(22% 0.013 240deg));
     background-color: var(--surface-subtle);
     color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
     color: var(--color);
@@ -5807,7 +5832,7 @@ nav.toc a:hover, nav.toc a:focus-visible {
     margin-top: 1.75rem;
     padding-top: 1.25rem;
     gap: 0.75rem 1.5rem;
-    border-top: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border-top: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     border-top: var(--border-width) solid var(--border-color);
     color: light-dark(oklch(35% 0.016 240deg), oklch(86% 0.01 240deg));
     color: var(--muted-color);
@@ -5848,7 +5873,7 @@ nav.toc a:hover, nav.toc a:focus-visible {
     font-weight: var(--font-weight);
     line-height: 1;
     -webkit-text-decoration: none;
-    border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     border: var(--border-width) solid var(--border-color);
     border-radius: 0.25rem;
     border-radius: var(--border-radius);
@@ -5929,10 +5954,10 @@ nav.toc a:hover, nav.toc a:focus-visible {
     justify-content: center;
     width: 2rem;
     height: 2rem;
-    border: 2px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border: 2px solid light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     border: 2px solid var(--border-color);
     border-radius: 50%;
-    background-color: light-dark(oklch(100% 0 none), oklch(14% 0.01 240deg));
+    background-color: light-dark(oklch(100% 0 none), oklch(17% 0.011 240deg));
     background-color: var(--background-color);
     content: counter(wabi-step);
     color: light-dark(oklch(35% 0.016 240deg), oklch(86% 0.01 240deg));
@@ -5948,7 +5973,7 @@ nav.toc a:hover, nav.toc a:focus-visible {
     width: calc(100% - 2.5rem + 0.5rem);
     width: calc(100% - 2.5rem + var(--spacing));
     height: 2px;
-    background-color: light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    background-color: light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     background-color: var(--border-color);
     content: "";
   }
@@ -6030,7 +6055,7 @@ ol.stepper > li.is-complete::after {
     padding: 0;
     overflow-x: auto;
     gap: 0.25rem;
-    border-bottom: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border-bottom: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     border-bottom: var(--border-width) solid var(--border-color);
     scrollbar-width: thin;
   }
@@ -6056,7 +6081,7 @@ ol.stepper > li.is-complete::after {
     cursor: pointer;
   }
   .tabs [role=tab]:hover {
-    background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
+    background-color: light-dark(oklch(97% 0.006 240deg), oklch(22% 0.013 240deg));
     background-color: var(--surface-subtle);
     color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
     color: var(--sumi-text);
@@ -6102,7 +6127,7 @@ ol.stepper > li.is-complete::after {
   }
   .tabs [role=tablist][aria-orientation=vertical] {
     flex-direction: column;
-    border-right: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border-right: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     border-right: var(--border-width) solid var(--border-color);
     border-bottom: 0;
   }
@@ -6188,7 +6213,7 @@ ol.stepper > li.is-complete::after {
   dl.description-list.bordered dd {
     padding-top: 0.65rem;
     padding-bottom: 0.65rem;
-    border-bottom: 1px solid light-dark(oklch(93% 0.008 240deg), oklch(26% 0.014 240deg));
+    border-bottom: 1px solid light-dark(oklch(93% 0.008 240deg), oklch(30% 0.014 240deg));
     border-bottom: var(--border-width) solid var(--muted-border-color);
   }
   ul.resource-list {
@@ -6197,13 +6222,13 @@ ol.stepper > li.is-complete::after {
     margin-bottom: 1.5rem;
     margin-bottom: var(--typography-spacing-vertical);
     padding: 0;
-    border-top: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border-top: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     border-top: var(--border-width) solid var(--border-color);
     list-style: none;
   }
   ul.resource-list > li {
     margin: 0;
-    border-bottom: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border-bottom: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     border-bottom: var(--border-width) solid var(--border-color);
     list-style: none;
   }
@@ -6223,7 +6248,7 @@ ol.stepper > li.is-complete::after {
     transition: background-color var(--transition);
   }
   a.resource-item:hover {
-    background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
+    background-color: light-dark(oklch(97% 0.006 240deg), oklch(22% 0.013 240deg));
     background-color: var(--surface-subtle);
   }
   .resource-main {
@@ -6260,7 +6285,7 @@ ol.stepper > li.is-complete::after {
   }
   hr.divider-thick {
     border-top-width: 3px;
-    border-top-color: light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border-top-color: light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     border-top-color: var(--border-color);
   }
   .divider-label {
@@ -6280,7 +6305,7 @@ ol.stepper > li.is-complete::after {
     flex: 1 1 auto;
     height: 1px;
     height: var(--border-width);
-    background-color: light-dark(oklch(93% 0.008 240deg), oklch(26% 0.014 240deg));
+    background-color: light-dark(oklch(93% 0.008 240deg), oklch(30% 0.014 240deg));
     background-color: var(--muted-border-color);
     content: "";
   }
@@ -6291,11 +6316,13 @@ ol.stepper > li.is-complete::after {
     margin-bottom: var(--typography-spacing-vertical);
     padding: 0.5rem calc(0.5rem * 2.5);
     padding: var(--block-spacing-vertical) var(--block-spacing-horizontal);
+    border: 1px solid light-dark(oklch(93% 0.008 240deg), oklch(30% 0.014 240deg));
+    border: var(--border-width) solid var(--border-subtle);
     border-left: 0.25rem solid light-dark(oklch(41% 0.12 215deg), oklch(83% 0.085 215deg));
     border-left: 0.25rem solid var(--primary);
     border-radius: 0 0.25rem 0.25rem 0;
     border-radius: 0 var(--border-radius) var(--border-radius) 0;
-    background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
+    background-color: light-dark(oklch(97% 0.006 240deg), oklch(22% 0.013 240deg));
     background-color: var(--surface-subtle);
   }
   aside.callout .callout-title {
@@ -6363,13 +6390,14 @@ ol.stepper > li.is-complete::after {
   }
   .carousel-dot {
     display: inline-block;
+    position: relative;
     width: 0.55rem;
     height: 0.55rem;
     margin: 0;
     padding: 0;
     border: 0;
     border-radius: 50%;
-    background-color: light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    background-color: light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     background-color: var(--sumi-border);
     transition: background-color 0.2s ease-in-out, transform 0.2s ease-in-out;
     transition: background-color var(--transition), transform var(--transition);
@@ -6398,14 +6426,14 @@ ol.stepper > li.is-complete::after {
       height: 2.25rem;
       padding: 0;
       position-anchor: --wabi-carousel;
-      border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+      border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
       border: var(--border-width) solid var(--sumi-border);
       border-radius: 50%;
-      background-color: light-dark(oklch(100% 0 none), oklch(19% 0.012 240deg));
+      background-color: light-dark(oklch(100% 0 none), oklch(24% 0.014 240deg));
       background-color: var(--surface-elevated);
       box-shadow: 0 1px 2px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.28)),
       0 8px 24px light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.36)),
-      0 0 0 1px light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.06));
+      0 0 0 1px light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.08));
       box-shadow: var(--card-box-shadow);
       color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
       color: var(--sumi-text);
@@ -6441,7 +6469,7 @@ ol.stepper > li.is-complete::after {
       width: 0.55rem;
       height: 0.55rem;
       border-radius: 50%;
-      background-color: light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+      background-color: light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
       background-color: var(--sumi-border);
       content: "";
       cursor: pointer;
@@ -6479,7 +6507,7 @@ ol.stepper > li.is-complete::after {
     border: 0;
     border-radius: 0.25rem;
     border-radius: var(--border-radius);
-    background-color: light-dark(oklch(93% 0.008 240deg), oklch(26% 0.014 240deg));
+    background-color: light-dark(oklch(93% 0.008 240deg), oklch(29% 0.015 240deg));
     background-color: var(--progress-background-color);
   }
   progress::-webkit-progress-bar {
@@ -6497,7 +6525,7 @@ ol.stepper > li.is-complete::after {
   }
   @media (prefers-reduced-motion: no-preference) {
     progress:indeterminate {
-      background: light-dark(oklch(93% 0.008 240deg), oklch(26% 0.014 240deg)) linear-gradient(to right, light-dark(oklch(41% 0.12 215deg), oklch(83% 0.085 215deg)) 30%, light-dark(oklch(93% 0.008 240deg), oklch(26% 0.014 240deg)) 30%) top left/150% 150% no-repeat;
+      background: light-dark(oklch(93% 0.008 240deg), oklch(29% 0.015 240deg)) linear-gradient(to right, light-dark(oklch(41% 0.12 215deg), oklch(83% 0.085 215deg)) 30%, light-dark(oklch(93% 0.008 240deg), oklch(29% 0.015 240deg)) 30%) top left/150% 150% no-repeat;
       background: var(--progress-background-color) linear-gradient(to right, var(--progress-color) 30%, var(--progress-background-color) 30%) top left/150% 150% no-repeat;
       animation: progress-indeterminate 1s linear infinite;
     }
@@ -6529,7 +6557,7 @@ ol.stepper > li.is-complete::after {
     margin-bottom: calc(var(--spacing) * 0.5);
     overflow: hidden;
     border-radius: 9999px;
-    background-color: light-dark(oklch(93% 0.008 240deg), oklch(26% 0.014 240deg));
+    background-color: light-dark(oklch(93% 0.008 240deg), oklch(29% 0.015 240deg));
     background-color: var(--progress-background-color);
   }
   [role=meter] .meter-bar {
@@ -6579,15 +6607,15 @@ ol.stepper > li.is-complete::after {
     align-items: stretch;
     margin: 0.25rem 0 0;
     padding: 0.375rem;
-    border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     border: var(--border-width) solid var(--dropdown-border-color);
     border-radius: 0.25rem;
     border-radius: var(--border-radius);
-    background-color: light-dark(oklch(100% 0 none), oklch(19% 0.012 240deg));
+    background-color: light-dark(oklch(100% 0 none), oklch(24% 0.014 240deg));
     background-color: var(--dropdown-background-color);
     box-shadow: 0 1px 2px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.28)),
       0 8px 24px light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.36)),
-      0 0 0 1px light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.06));
+      0 0 0 1px light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.08));
     box-shadow: var(--dropdown-box-shadow);
     color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
     color: var(--dropdown-color);
@@ -6623,7 +6651,7 @@ ol.stepper > li.is-complete::after {
   details.dropdown summary + ul li a:hover, details.dropdown summary + ul li a:focus-visible,
   li.list > ul li a:hover,
   li.list > ul li a:focus-visible {
-    background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
+    background-color: light-dark(oklch(97% 0.006 240deg), oklch(22% 0.013 240deg));
     background-color: var(--dropdown-hover-background-color);
     color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
     color: var(--sumi-text);
@@ -6674,7 +6702,7 @@ ol.stepper > li.is-complete::after {
     height: calc(1rem * var(--line-height) + var(--form-element-spacing-vertical) * 2 + var(--border-width) * 2);
     padding: 0.5rem 1rem;
     padding: var(--form-element-spacing-vertical) var(--form-element-spacing-horizontal);
-    border: 1px solid light-dark(oklch(64% 0.014 240deg), oklch(35% 0.016 240deg));
+    border: 1px solid light-dark(oklch(64% 0.014 240deg), oklch(38% 0.014 240deg));
     border: var(--border-width) solid var(--form-element-border-color);
     border-radius: 0.25rem;
     border-radius: var(--border-radius);
@@ -6770,15 +6798,15 @@ ol.stepper > li.is-complete::after {
     min-width: 12rem;
     margin: 0;
     padding: 0.375rem;
-    border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     border: var(--border-width) solid var(--dropdown-border-color);
     border-radius: 0.25rem;
     border-radius: var(--border-radius);
-    background-color: light-dark(oklch(100% 0 none), oklch(19% 0.012 240deg));
+    background-color: light-dark(oklch(100% 0 none), oklch(24% 0.014 240deg));
     background-color: var(--dropdown-background-color);
     box-shadow: 0 1px 2px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.28)),
       0 8px 24px light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.36)),
-      0 0 0 1px light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.06));
+      0 0 0 1px light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.08));
     box-shadow: var(--dropdown-box-shadow);
     color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
     color: var(--dropdown-color);
@@ -6800,7 +6828,7 @@ ol.stepper > li.is-complete::after {
     height: 0;
     margin: 0.3rem 0.25rem;
     border: 0;
-    border-top: 1px solid light-dark(oklch(93% 0.008 240deg), oklch(26% 0.014 240deg));
+    border-top: 1px solid light-dark(oklch(93% 0.008 240deg), oklch(30% 0.014 240deg));
     border-top: var(--border-width) solid var(--border-subtle);
   }
   [popover].popover-menu a,
@@ -6839,7 +6867,7 @@ ol.stepper > li.is-complete::after {
   [popover].popover-menu [role=menuitemcheckbox]:focus-visible,
   [popover].popover-menu [role=menuitemradio]:hover,
   [popover].popover-menu [role=menuitemradio]:focus-visible {
-    background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
+    background-color: light-dark(oklch(97% 0.006 240deg), oklch(22% 0.013 240deg));
     background-color: var(--dropdown-hover-background-color);
     color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
     color: var(--sumi-text);
@@ -6941,11 +6969,11 @@ ol.stepper > li.is-complete::after {
     padding: 0.375rem;
     overflow-y: auto;
     gap: 0.125rem;
-    border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     border: var(--border-width) solid var(--border-color);
     border-radius: 0.25rem;
     border-radius: var(--border-radius);
-    background-color: light-dark(oklch(100% 0 none), oklch(19% 0.012 240deg));
+    background-color: light-dark(oklch(100% 0 none), oklch(24% 0.014 240deg));
     background-color: var(--surface-elevated);
     list-style: none;
   }
@@ -6983,7 +7011,7 @@ ol.stepper > li.is-complete::after {
     cursor: pointer;
   }
   [role=listbox]:not(.combobox-listbox) [role=option]:hover, [role=listbox]:not(.combobox-listbox) [role=option][data-active=true] {
-    background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
+    background-color: light-dark(oklch(97% 0.006 240deg), oklch(22% 0.013 240deg));
     background-color: var(--surface-subtle);
   }
   [role=listbox]:not(.combobox-listbox) [role=option][aria-selected=true] {
@@ -7033,11 +7061,11 @@ ol.stepper > li.is-complete::after {
     margin-bottom: var(--typography-spacing-vertical);
     padding: 0.375rem;
     gap: 0.25rem;
-    border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     border: var(--border-width) solid var(--border-color);
     border-radius: 0.25rem;
     border-radius: var(--border-radius);
-    background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
+    background-color: light-dark(oklch(97% 0.006 240deg), oklch(22% 0.013 240deg));
     background-color: var(--surface-subtle);
   }
   [role=toolbar] button,
@@ -7057,7 +7085,7 @@ ol.stepper > li.is-complete::after {
     height: 1.5rem;
     margin-right: 0.25rem;
     margin-left: 0.25rem;
-    background-color: light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    background-color: light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     background-color: var(--border-color);
   }
 }
@@ -7069,11 +7097,11 @@ ol.stepper > li.is-complete::after {
     margin: 0 0 1.5rem;
     margin: 0 0 var(--typography-spacing-vertical);
     padding: 0.375rem;
-    border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     border: var(--border-width) solid var(--border-color);
     border-radius: 0.25rem;
     border-radius: var(--border-radius);
-    background-color: light-dark(oklch(100% 0 none), oklch(19% 0.012 240deg));
+    background-color: light-dark(oklch(100% 0 none), oklch(24% 0.014 240deg));
     background-color: var(--surface-elevated);
     list-style: none;
   }
@@ -7083,7 +7111,7 @@ ol.stepper > li.is-complete::after {
     margin-bottom: 0;
     margin-left: 0.65rem;
     padding-left: 1.25rem;
-    border-left: 1px solid light-dark(oklch(93% 0.008 240deg), oklch(26% 0.014 240deg));
+    border-left: 1px solid light-dark(oklch(93% 0.008 240deg), oklch(30% 0.014 240deg));
     border-left: var(--border-width) solid var(--border-subtle);
     list-style: none;
   }
@@ -7111,7 +7139,7 @@ ol.stepper > li.is-complete::after {
     cursor: pointer;
   }
   [role=tree] [role=treeitem] > .tree-label:hover {
-    background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
+    background-color: light-dark(oklch(97% 0.006 240deg), oklch(22% 0.013 240deg));
     background-color: var(--surface-subtle);
   }
   [role=tree] [role=treeitem]:focus-visible > .tree-label {
@@ -7252,7 +7280,7 @@ ol.stepper > li.is-complete::after {
     background-color: var(--tooltip-background-color);
     box-shadow: 0 1px 2px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.28)),
       0 8px 24px light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.36)),
-      0 0 0 1px light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.06));
+      0 0 0 1px light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.08));
     box-shadow: var(--card-box-shadow);
     color: light-dark(oklch(100% 0 none), oklch(14% 0.01 240deg));
     color: var(--tooltip-color);
@@ -7380,7 +7408,7 @@ ol.stepper > li.is-complete::after {
     background-color: var(--tooltip-background-color);
     box-shadow: 0 1px 2px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.28)),
       0 8px 24px light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.36)),
-      0 0 0 1px light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.06));
+      0 0 0 1px light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.08));
     box-shadow: var(--card-box-shadow);
     color: light-dark(oklch(100% 0 none), oklch(14% 0.01 240deg));
     color: var(--tooltip-color);
@@ -7433,25 +7461,61 @@ ol.stepper > li.is-complete::after {
  */
 @layer utilities.surface {
   .bg-base {
-    background-color: light-dark(oklch(100% 0 none), oklch(14% 0.01 240deg));
+    background-color: light-dark(oklch(100% 0 none), oklch(17% 0.011 240deg));
     background-color: var(--background-color);
   }
   .bg-subtle {
-    background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
+    background-color: light-dark(oklch(97% 0.006 240deg), oklch(22% 0.013 240deg));
     background-color: var(--surface-subtle);
   }
   .bg-muted {
-    background-color: light-dark(oklch(93% 0.008 240deg), oklch(26% 0.014 240deg));
+    background-color: light-dark(oklch(93% 0.008 240deg), oklch(29% 0.015 240deg));
     background-color: var(--surface-muted);
   }
   .bg-elevated {
-    background-color: light-dark(oklch(100% 0 none), oklch(19% 0.012 240deg));
+    background-color: light-dark(oklch(100% 0 none), oklch(24% 0.014 240deg));
     background-color: var(--surface-elevated);
   }
+  .bg-paper,
+  .bg-washi {
+    background-size: 180px 180px, 100% 100%;
+    background-size: var(--paper-noise-size) var(--paper-noise-size), 100% 100%;
+    background-repeat: repeat, no-repeat;
+  }
+  body.bg-paper,
+  body.bg-washi {
+    background-attachment: scroll, fixed;
+  }
+  .bg-paper {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n' filterUnits='userSpaceOnUse' x='0' y='0' width='180' height='180' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.08 0 0 0 0 0.1 0 0 0 0 0.14 0.13 0 0 0 -0.042'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"), linear-gradient(
+      160deg,
+      light-dark(oklch(100% 0 none / 32%), oklch(96% 0.008 240deg / 6.5%)) 0%,
+      light-dark(oklch(97% 0.004 240deg / 10%), oklch(88% 0.008 240deg / 3%)) 35%,
+      light-dark(oklch(80% 0.008 240deg / 9%), oklch(20% 0.01 240deg / 7%)) 68%,
+      light-dark(oklch(62% 0.012 240deg / 10.5%), oklch(8% 0.01 240deg / 20%)) 100%
+    );
+    background-image: var(--paper-noise), var(--paper-gradient);
+  }
+  .bg-washi {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n' filterUnits='userSpaceOnUse' x='0' y='0' width='180' height='180' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.08 0 0 0 0 0.1 0 0 0 0 0.14 0.13 0 0 0 -0.042'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"), linear-gradient(
+      160deg,
+      light-dark(oklch(100% 0 none / 40%), oklch(94% 0.014 82deg / 8%)) 0%,
+      light-dark(oklch(96% 0.01 82deg / 18%), oklch(84% 0.012 82deg / 3.5%)) 35%,
+      light-dark(oklch(86% 0.018 82deg / 18%), oklch(22% 0.012 82deg / 8%)) 68%,
+      light-dark(oklch(72% 0.022 82deg / 20%), oklch(8% 0.01 82deg / 24%)) 100%
+    );
+    background-image: var(--paper-noise), var(--washi-gradient);
+  }
+  @media (prefers-contrast: more), (forced-colors: active), print {
+    .bg-paper,
+    .bg-washi {
+      background-image: none;
+    }
+  }
   .tone-sumi {
-    border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     border: var(--border-width) solid var(--sumi-border);
-    background-color: light-dark(oklch(97% 0.006 240deg), oklch(19% 0.012 240deg));
+    background-color: light-dark(oklch(97% 0.006 240deg), oklch(22% 0.013 240deg));
     background-color: var(--sumi-subtle);
     color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
     color: var(--sumi-text);
@@ -7535,15 +7599,15 @@ ol.stepper > li.is-complete::after {
     color: var(--danger);
   }
   .border {
-    border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(35% 0.016 240deg));
+    border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     border: var(--border-width) solid var(--border-color);
   }
   .border-subtle {
-    border: 1px solid light-dark(oklch(93% 0.008 240deg), oklch(26% 0.014 240deg));
+    border: 1px solid light-dark(oklch(93% 0.008 240deg), oklch(30% 0.014 240deg));
     border: var(--border-width) solid var(--border-subtle);
   }
   .border-strong {
-    border: 1px solid light-dark(oklch(64% 0.014 240deg), oklch(44% 0.016 240deg));
+    border: 1px solid light-dark(oklch(64% 0.014 240deg), oklch(48% 0.015 240deg));
     border: var(--border-width) solid var(--border-strong);
   }
   .border-none {
@@ -7566,7 +7630,7 @@ ol.stepper > li.is-complete::after {
   .shadow {
     box-shadow: 0 1px 2px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.28)),
       0 8px 24px light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.36)),
-      0 0 0 1px light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.06));
+      0 0 0 1px light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.08));
     box-shadow: var(--card-box-shadow);
   }
 }

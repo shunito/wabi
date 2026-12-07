@@ -1,6 +1,6 @@
 ---
 title: 背景・サーフェス (.bg-*)
-description: "@layer utilities.surface が提供する 4 段階のサーフェス背景ユーティリティ（.bg-base / .bg-subtle / .bg-muted / .bg-elevated）を解説します。"
+description: "@layer utilities.surface が提供する 4 段階のサーフェス背景ユーティリティ（.bg-base / .bg-subtle / .bg-muted / .bg-elevated）と、紙の質感テクスチャ（.bg-paper / .bg-washi）を解説します。"
 ---
 
 import WabiPreview from '../../../components/docs/WabiPreview.astro';
@@ -22,6 +22,92 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
   <div class="bg-subtle border p-3 rounded">.bg-subtle（控えめ）</div>
   <div class="bg-muted border p-3 rounded">.bg-muted（補助面）</div>
   <div class="bg-elevated border p-3 rounded shadow">.bg-elevated（浮き上がり）</div>
+</div>
+  `}
+/>
+
+## 紙の質感テクスチャ（`.bg-paper` / `.bg-washi`）
+
+薄いグラデーション（`--paper-gradient` / `--washi-gradient`）の上にインライン SVG の `feTurbulence` ノイズ（`--paper-noise`）をタイルリピートで重ね、上質紙や和紙のような繊細なザラつきを加える背景テクスチャユーティリティです。
+
+- **組み合わせ自在**: `background-color` は変更せず `background-image` のみを重ねるため、`.bg-base` / `.bg-subtle` / `.bg-muted` / `.bg-elevated` / `.tone-*` やカード、`aside.callout`、`<body>` 等と自由に併用できます。
+- **ライト／ダーク自動適応**: Light では極細の墨粒と自然な明暗、Dark では落ち着いた陰影とわずかな明粒へ自動で切り替わります。
+- **アクセシビリティ配慮**: `@media (prefers-contrast: more)`、`forced-colors: active`、および印刷（`print`）時はテクスチャを自動的に無効化します。
+
+| クラス | グラデーション色調 | 特徴 |
+| :--- | :--- | :--- |
+| `.bg-paper` | `--paper-gradient`（墨 `240deg`） | 無彩色寄りでシャープな上質紙・印刷物調 |
+| `.bg-washi` | `--washi-gradient`（生成り `82deg`） | わずかに温かみを帯びた和紙・生成り調 |
+
+| トークン | 役割 | デフォルト値（目安） |
+| :--- | :--- | :--- |
+| `--paper-noise` | インライン SVG ノイズタイル | `180px × 180px`（`baseFrequency: 0.95`・極繊細） |
+| `--paper-gradient` | 墨調の淡い明暗グラデーション | `160deg` 4 点補間（`240deg`） |
+| `--washi-gradient` | 和紙調の淡い生成りグラデーション | `160deg` 4 点補間（`82deg`） |
+| `--paper-noise-size` | ノイズタイルの繰り返しサイズ | `180px` |
+
+<WabiPreview
+  title=".bg-paper（墨・上質紙）と .bg-washi（和紙・生成り）の比較"
+  extraCss={`
+    .texture-compare {
+      min-block-size: 7.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+  `}
+  html={`
+<div class="stack gap-2">
+  <div class="auto-grid gap-2" style="--grid-min: 12rem;">
+    <div class="bg-base border p-3 rounded texture-compare">
+      <strong>フラット（基準）</strong>
+      <span class="text-xs text-muted">.bg-base のみ</span>
+    </div>
+    <div class="bg-base bg-paper border p-3 rounded texture-compare">
+      <strong>.bg-paper（墨・上質紙）</strong>
+      <span class="text-xs text-muted">.bg-base.bg-paper</span>
+    </div>
+    <div class="bg-base bg-washi border p-3 rounded texture-compare">
+      <strong>.bg-washi（和紙・生成り）</strong>
+      <span class="text-xs text-muted">.bg-base.bg-washi</span>
+    </div>
+  </div>
+  <div class="auto-grid gap-2" style="--grid-min: 12rem;">
+    <div class="bg-subtle border p-3 rounded texture-compare">
+      <strong>フラット（控えめ面）</strong>
+      <span class="text-xs text-muted">.bg-subtle のみ</span>
+    </div>
+    <div class="bg-subtle bg-paper border p-3 rounded texture-compare">
+      <strong>.bg-paper（墨・上質紙）</strong>
+      <span class="text-xs text-muted">.bg-subtle.bg-paper</span>
+    </div>
+    <div class="bg-subtle bg-washi border p-3 rounded texture-compare">
+      <strong>.bg-washi（和紙・生成り）</strong>
+      <span class="text-xs text-muted">.bg-subtle.bg-washi</span>
+    </div>
+  </div>
+</div>
+  `}
+/>
+
+<WabiPreview
+  title="サーフェス・和色トーン・注釈ブロックとの組み合わせ例"
+  html={`
+<div class="stack gap-3">
+  <div class="auto-grid gap-2" style="--grid-min: 11rem;">
+    <div class="bg-base bg-paper border p-3 rounded">.bg-base.bg-paper</div>
+    <div class="bg-subtle bg-washi border p-3 rounded">.bg-subtle.bg-washi</div>
+    <div class="bg-muted bg-paper border p-3 rounded">.bg-muted.bg-paper</div>
+    <div class="bg-elevated bg-washi border p-3 rounded shadow">.bg-elevated.bg-washi</div>
+  </div>
+  <div class="auto-grid gap-2" style="--grid-min: 14rem;">
+    <div class="tone-sumi bg-paper p-3 rounded">.tone-sumi.bg-paper（墨）</div>
+    <div class="tone-ai bg-washi p-3 rounded">.tone-ai.bg-washi（藍 × 和紙）</div>
+  </div>
+  <aside class="callout bg-washi" style="margin-block: 0;">
+    <p class="callout-title">注釈ブロック × 和紙質感（aside.callout.bg-washi）</p>
+    <p>文字の可読性を損なわないよう粒子と陰影をごく薄く抑えており、注釈ブロックやカード面にもそのまま重ねられます。</p>
+  </aside>
 </div>
   `}
 />

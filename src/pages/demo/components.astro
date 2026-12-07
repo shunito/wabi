@@ -112,15 +112,21 @@ import Layout from "../../layouts/Layout.astro";
         <button type="button" class="chip-tag koke" aria-pressed="true" data-apg-toggle>公開済み (苔)</button>
         <span class="chip-tag">
           東京都
-          <button type="button" class="chip-remove" aria-label="東京都を削除"></button>
+          <button type="button" class="chip-remove">
+            <span class="sr-only">東京都を削除</span>
+          </button>
         </span>
         <span class="chip-tag solid ai">
           選択中の条件
-          <button type="button" class="chip-remove" aria-label="選択中の条件を削除"></button>
+          <button type="button" class="chip-remove">
+            <span class="sr-only">選択中の条件を削除</span>
+          </button>
         </span>
         <span class="chip-tag kuchiba">
           要確認項目
-          <button type="button" class="chip-remove" aria-label="要確認項目を削除"></button>
+          <button type="button" class="chip-remove">
+            <span class="sr-only">要確認項目を削除</span>
+          </button>
         </span>
       </div>
     </section>
@@ -270,13 +276,13 @@ import Layout from "../../layouts/Layout.astro";
       <h3>ページネーション・水平＆垂直ステッパー</h3>
       <nav class="pagination" aria-label="ページネーション">
         <ul>
-          <li><a href="#prev" class="with-icon" aria-disabled="true" aria-label="前のページ"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6l-6 6l6 6" /></svg><span>前へ</span></a></li>
+          <li><a href="#prev" class="with-icon" aria-disabled="true"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6l-6 6l6 6" /></svg><span>前へ<span class="sr-only">（前のページ）</span></span></a></li>
           <li><a href="#p1">1</a></li>
           <li><span class="ellipsis" aria-hidden="true">…</span></li>
           <li><a href="#p4">4</a></li>
           <li><a href="#p5" aria-current="page">5</a></li>
           <li><a href="#p6">6</a></li>
-          <li><a href="#next" class="with-icon" aria-label="次のページ"><span>次へ</span><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6l6 6l-6 6" /></svg></a></li>
+          <li><a href="#next" class="with-icon"><span>次へ<span class="sr-only">（次のページ）</span></span><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6l6 6l-6 6" /></svg></a></li>
         </ul>
       </nav>
 
@@ -428,7 +434,9 @@ import Layout from "../../layouts/Layout.astro";
       <dialog id="comp-drawer-start" class="drawer drawer-start" closedby="any" aria-labelledby="comp-drawer-start-title">
         <div class="drawer-header">
           <h3 id="comp-drawer-start-title">左メニュー</h3>
-          <button type="button" class="close" aria-label="閉じる" commandfor="comp-drawer-start" command="close"></button>
+          <button type="button" class="close" commandfor="comp-drawer-start" command="close">
+            <span class="sr-only">閉じる</span>
+          </button>
         </div>
         <div class="drawer-body">
           <aside>
@@ -446,7 +454,9 @@ import Layout from "../../layouts/Layout.astro";
       <dialog id="comp-drawer" class="drawer" closedby="any" aria-labelledby="comp-drawer-title">
         <div class="drawer-header">
           <h3 id="comp-drawer-title">デモドロワー</h3>
-          <button type="button" class="close" aria-label="閉じる" commandfor="comp-drawer" command="close"></button>
+          <button type="button" class="close" commandfor="comp-drawer" command="close">
+            <span class="sr-only">閉じる</span>
+          </button>
         </div>
         <div class="drawer-body">
           <p>Invoker Commands（<code>commandfor</code>）で開くドロワーパネルです。</p>
@@ -602,8 +612,8 @@ import Layout from "../../layouts/Layout.astro";
           </li>
         </ul>
         <div class="carousel-controls" aria-label="スライド選択">
-          <a href="#comp-slide-1" class="carousel-dot" aria-label="スライド 1 へ"></a>
-          <a href="#comp-slide-2" class="carousel-dot" aria-label="スライド 2 へ"></a>
+          <a href="#comp-slide-1" class="carousel-dot"><span class="sr-only">スライド 1 へ</span></a>
+          <a href="#comp-slide-2" class="carousel-dot"><span class="sr-only">スライド 2 へ</span></a>
         </div>
       </div>
 

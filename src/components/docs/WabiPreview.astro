@@ -1,6 +1,8 @@
 ---
 import { Code } from '@astrojs/starlight/components';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 
 export interface Props {
   html: string;
@@ -33,14 +35,29 @@ const trimmedHtml = html.trim();
 const isFixedHeight = Boolean(height);
 const closeScript = '</' + 'script>';
 
+const assetHref = (webPath: string, filePath: string) => {
+  try {
+    const hash = createHash('sha256')
+      .update(readFileSync(resolve(process.cwd(), filePath)))
+      .digest('hex')
+      .slice(0, 8);
+    return `${webPath}?v=${hash}`;
+  } catch {
+    return webPath;
+  }
+};
+
+const wabiCssHref = assetHref('/wabi.css', 'public/wabi.css');
+const wabiApgHref = assetHref('/js/wabi-apg.js', 'public/js/wabi-apg.js');
+
 const iframeSrcDoc = `<!DOCTYPE html>
 <html lang="${lang}">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
-    <link rel="stylesheet" href="/wabi.css" />
-    <script src="/js/wabi-apg.js" defer></script>
+    <link rel="stylesheet" href="${wabiCssHref}" />
+    <script src="${wabiApgHref}" defer></script>
     <style>
       html {
         height: auto;

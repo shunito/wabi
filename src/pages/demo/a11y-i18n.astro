@@ -144,7 +144,8 @@ import Layout from "../../layouts/Layout.astro";
           <progress id="rtl-prog" aria-label="تقدّم غير محدد"></progress>
         </div>
         <form class="search-box" role="search">
-          <input type="search" aria-label="بحث RTL" placeholder="ابحث هنا..." />
+          <label for="rtl-search" class="sr-only">بحث RTL</label>
+          <input id="rtl-search" type="search" placeholder="ابحث هنا..." />
           <button type="submit">بحث</button>
         </form>
       </article>

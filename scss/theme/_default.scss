@@ -7,17 +7,17 @@
     color-scheme: light dark;
 
     // Surfaces & texts
-    --background-color: light-dark(#{$white}, #{$grey-950});
-    --surface-subtle: light-dark(#{$grey-50}, #{$grey-900});
-    --surface-muted: light-dark(#{$grey-100}, #{$grey-800});
-    --surface-elevated: light-dark(#{$white}, #{$grey-900});
+    --background-color: light-dark(#{$white}, #{$dark-background});
+    --surface-subtle: light-dark(#{$grey-50}, #{$dark-surface-subtle});
+    --surface-muted: light-dark(#{$grey-100}, #{$dark-surface-muted});
+    --surface-elevated: light-dark(#{$white}, #{$dark-surface-elevated});
     --color: light-dark(#{$grey-900}, #{$grey-50});
     --header-color: light-dark(#{$grey-950}, #{$grey-50});
 
     // Borders
-    --border-subtle: light-dark(#{$grey-100}, #{$grey-800});
-    --border-color: light-dark(#{$grey-300}, #{$grey-700});
-    --border-strong: light-dark(#{$grey-400}, #{$grey-600});
+    --border-subtle: light-dark(#{$grey-100}, #{$dark-border-subtle});
+    --border-color: light-dark(#{$grey-300}, #{$dark-border});
+    --border-strong: light-dark(#{$grey-400}, #{$dark-border-strong});
     --muted-color: light-dark(#{$grey-700}, #{$grey-200});
     --muted-border-color: var(--border-subtle);
 
@@ -71,7 +71,7 @@
     // Traditional Japanese color aliases (Wabi-Sabi palette)
     --color-sumi: var(--muted-color);
     --sumi-subtle: var(--surface-subtle);
-    --sumi-border: light-dark(#{$grey-300}, #{$grey-700});
+    --sumi-border: var(--border-color);
     --sumi-text: light-dark(#{$grey-900}, #{$grey-50});
     --color-ai: var(--primary);
     --ai-subtle: var(--primary-subtle);
@@ -114,13 +114,13 @@
 
     // Form elements
     --form-element-background-color: light-dark(transparent, #{$grey-900});
-    --form-element-border-color: light-dark(#{$grey-400}, #{$grey-700});
+    --form-element-border-color: light-dark(#{$grey-400}, #{$dark-border});
     --form-element-color: var(--color);
     --form-element-placeholder-color: var(--muted-color);
     --form-element-active-background-color: var(--form-element-background-color);
     --form-element-active-border-color: var(--primary);
     --form-element-focus-color: var(--primary-focus);
-    --form-element-disabled-background-color: light-dark(#{$grey-100}, #{$grey-800});
+    --form-element-disabled-background-color: var(--surface-muted);
     --form-element-disabled-border-color: var(--border-color);
     --form-element-disabled-opacity: 0.5;
     --form-element-invalid-border-color: var(--danger);
@@ -131,13 +131,13 @@
     --form-element-valid-focus-color: color-mix(in oklch, var(--success) 20%, transparent);
 
     // Switch
-    --switch-background-color: light-dark(#{$grey-300}, #{$grey-700});
+    --switch-background-color: light-dark(#{$grey-300}, #{$dark-border});
     --switch-color: var(--primary-inverse);
     --switch-checked-background-color: var(--primary);
 
     // Range
-    --range-border-color: light-dark(#{$grey-200}, #{$grey-800});
-    --range-active-border-color: light-dark(#{$grey-300}, #{$grey-700});
+    --range-border-color: light-dark(#{$grey-200}, #{$dark-border-subtle});
+    --range-active-border-color: light-dark(#{$grey-300}, #{$dark-border});
     --range-thumb-border-color: var(--background-color);
     --range-thumb-color: var(--secondary);
     --range-thumb-hover-color: var(--secondary-hover);
@@ -150,7 +150,7 @@
     --table-row-hover-background-color: color-mix(in oklch, var(--primary) 6%, transparent);
 
     // Code
-    --code-background-color: light-dark(#{$grey-50}, #{$grey-900});
+    --code-background-color: var(--surface-subtle);
     --code-color: var(--muted-color);
     --code-kbd-background-color: var(--contrast);
     --code-kbd-color: var(--contrast-inverse);
@@ -171,7 +171,7 @@
     --card-box-shadow:
       0 1px 2px light-dark(rgb(0 0 0 / 5%), rgb(0 0 0 / 28%)),
       0 8px 24px light-dark(rgb(0 0 0 / 6%), rgb(0 0 0 / 36%)),
-      0 0 0 1px light-dark(rgb(0 0 0 / 5%), rgb(255 255 255 / 6%));
+      0 0 0 1px light-dark(rgb(0 0 0 / 5%), rgb(255 255 255 / 8%));
     --card-sectionning-background-color: var(--surface-subtle);
 
     // Dropdown
@@ -188,7 +188,7 @@
     );
 
     // Progress
-    --progress-background-color: light-dark(#{$grey-100}, #{$grey-800});
+    --progress-background-color: var(--surface-muted);
     --progress-color: var(--primary);
 
     // Loading ([aria-busy=true])
@@ -197,6 +197,23 @@
     // Tooltip ([popover][role="tooltip"])
     --tooltip-background-color: var(--contrast);
     --tooltip-color: var(--contrast-inverse);
+
+    // Paper & washi texture (subtle gradient + inline SVG grain)
+    --paper-gradient: linear-gradient(
+      160deg,
+      light-dark(oklch(100% 0 none / 32%), oklch(96% 0.008 240deg / 6.5%)) 0%,
+      light-dark(oklch(97% 0.004 240deg / 10%), oklch(88% 0.008 240deg / 3%)) 35%,
+      light-dark(oklch(80% 0.008 240deg / 9%), oklch(20% 0.01 240deg / 7%)) 68%,
+      light-dark(oklch(62% 0.012 240deg / 10.5%), oklch(8% 0.01 240deg / 20%)) 100%
+    );
+    --washi-gradient: linear-gradient(
+      160deg,
+      light-dark(oklch(100% 0 none / 40%), oklch(94% 0.014 82deg / 8%)) 0%,
+      light-dark(oklch(96% 0.01 82deg / 18%), oklch(84% 0.012 82deg / 3.5%)) 35%,
+      light-dark(oklch(86% 0.018 82deg / 18%), oklch(22% 0.012 82deg / 8%)) 68%,
+      light-dark(oklch(72% 0.022 82deg / 20%), oklch(8% 0.01 82deg / 24%)) 100%
+    );
+    --paper-noise-size: 180px;
   }
 
   html {
@@ -217,6 +234,7 @@
     --icon-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='#{to-rgb($grey-700)}' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m17 17l4 4M3 11a8 8 0 1 0 16 0a8 8 0 0 0-16 0'/%3E%3C/svg%3E");
     --icon-time: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='#{to-rgb($grey-700)}' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6v6h6'/%3E%3Cpath d='M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2S2 6.477 2 12s4.477 10 10 10'/%3E%3C/svg%3E");
     --icon-valid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='#{to-rgb($green-700)}' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 13l4 4L19 7'/%3E%3C/svg%3E");
+    --paper-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n' filterUnits='userSpaceOnUse' x='0' y='0' width='180' height='180' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.08 0 0 0 0 0.1 0 0 0 0 0.14 0.13 0 0 0 -0.042'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   [data-theme="light"] {

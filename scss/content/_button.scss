@@ -374,6 +374,7 @@
 
   // Icon, hamburger (with label), and scroll-top buttons (DADS)
   .icon-btn {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -383,6 +384,7 @@
   }
 
   .hamburger-btn {
+    position: relative;
     display: inline-flex;
     gap: 0.45rem;
     align-items: center;
@@ -392,6 +394,7 @@
   }
 
   .scroll-top-btn {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;

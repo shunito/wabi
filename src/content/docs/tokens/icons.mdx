@@ -45,10 +45,11 @@ Wabi CSS は、公式アイコンセットとして **Iconoir**（24×24 グリ�
     <span>検索</span>
   </button>
 
-  <button type="button" class="icon-btn ghost" aria-label="通知一覧を開く">
+  <button type="button" class="icon-btn ghost">
     <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M18 8.4c0-1.697-.632-3.325-1.757-4.525S13.59 2 12 2s-3.117.674-4.243 1.875C6.632 5.075 6 6.703 6 8.4C6 15.867 3 18 3 18h18s-3-2.133-3-9.6M13.73 21a2 2 0 0 1-3.46 0" />
     </svg>
+    <span class="sr-only">通知一覧を開く</span>
   </button>
 </div>
 
@@ -155,5 +156,5 @@ npm install iconoir-react
 ## アクセシビリティのポイント
 
 - **テキスト横のアイコン（装飾）**: ボタンやリンク内にテキストがある場合は、`<svg>` に `aria-hidden="true"` を付けてスクリーンリーダーの重複読み上げを防ぎます。
-- **アイコンのみのボタン（操作）**: `<button class="icon-btn">` のようにラベルテキストがない場合は、ボタン自身に `aria-label="閉じる"` のような操作名を指定してください。
+- **アイコンのみのボタン（操作）**: `<button class="icon-btn">` のように視覚的なラベルテキストがない場合は、ボタン内に `<span class="sr-only">閉じる</span>` のように隠しテキストで操作名を指定してください（自動翻訳や CSS 未読込時にも有効です。状況により `aria-label` も併用できます）。
 - **タップ領域**: `.icon-btn`（`2.5rem × 2.5rem` = 40px）など、アイコン自体が小さくても十分なヒット領域を確保します。

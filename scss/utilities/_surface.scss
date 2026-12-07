@@ -20,6 +20,33 @@
     background-color: var(--surface-elevated);
   }
 
+  // Subtle paper & washi grain texture overlays (composable with .bg-* / .tone-*)
+  .bg-paper,
+  .bg-washi {
+    background-repeat: repeat, no-repeat;
+    background-size: var(--paper-noise-size) var(--paper-noise-size), 100% 100%;
+  }
+
+  body.bg-paper,
+  body.bg-washi {
+    background-attachment: scroll, fixed;
+  }
+
+  .bg-paper {
+    background-image: var(--paper-noise), var(--paper-gradient);
+  }
+
+  .bg-washi {
+    background-image: var(--paper-noise), var(--washi-gradient);
+  }
+
+  @media (prefers-contrast: more), (forced-colors: active), print {
+    .bg-paper,
+    .bg-washi {
+      background-image: none;
+    }
+  }
+
   // Soft background + border + text tones (Wabi-Sabi 6-color palette)
   .tone-sumi {
     color: var(--sumi-text);

@@ -25,7 +25,9 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
 <dialog id="drawer-right" class="drawer" closedby="any" aria-labelledby="drawer-right-title">
   <div class="drawer-header">
     <h3 id="drawer-right-title">詳細設定</h3>
-    <button type="button" class="close" aria-label="閉じる" commandfor="drawer-right" command="close"></button>
+    <button type="button" class="close" commandfor="drawer-right" command="close">
+      <span class="sr-only">閉じる</span>
+    </button>
   </div>
   <div class="drawer-body stack">
     <p>画面右端からスライドインするドロワーです。背景クリックまたは Esc キーで閉じられます。</p>
@@ -40,7 +42,9 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
 <dialog id="drawer-left" class="drawer drawer-start" closedby="any" aria-labelledby="drawer-left-title">
   <div class="drawer-header">
     <h3 id="drawer-left-title">メニュー</h3>
-    <button type="button" class="close" aria-label="閉じる" commandfor="drawer-left" command="close"></button>
+    <button type="button" class="close" commandfor="drawer-left" command="close">
+      <span class="sr-only">閉じる</span>
+    </button>
   </div>
   <div class="drawer-body">
     <aside>

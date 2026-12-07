@@ -12,7 +12,8 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
   html={`
 <div class="stack">
   <form class="search-box" role="search">
-    <input type="search" aria-label="サイト内検索" placeholder="キーワードを入力..." />
+    <label for="search-site" class="sr-only">サイト内検索</label>
+    <input id="search-site" type="search" placeholder="キーワードを入力..." />
     <button type="submit" class="with-icon">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="m17 17l4 4M3 11a8 8 0 1 0 16 0a8 8 0 0 0-16 0" />
@@ -22,12 +23,14 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
   </form>
 
   <form class="search-box" role="search">
-    <select aria-label="検索対象カテゴリ">
+    <label for="search-category" class="sr-only">検索対象カテゴリ</label>
+    <select id="search-category">
       <option value="all">すべて</option>
       <option value="docs">ドキュメント</option>
       <option value="news">お知らせ</option>
     </select>
-    <input type="search" aria-label="カテゴリ別検索" placeholder="記事タイトルや用語..." />
+    <label for="search-cat-input" class="sr-only">カテゴリ別検索</label>
+    <input id="search-cat-input" type="search" placeholder="記事タイトルや用語..." />
     <button type="submit" class="secondary">検索する</button>
   </form>
 </div>

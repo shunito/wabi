@@ -27,19 +27,27 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
     <div class="cluster">
       <span class="chip-tag">
         東京都
-        <button type="button" class="chip-remove" aria-label="東京都を削除"></button>
+        <button type="button" class="chip-remove">
+          <span class="sr-only">東京都を削除</span>
+        </button>
       </span>
       <span class="chip-tag ai">
         CSS Grid
-        <button type="button" class="chip-remove" aria-label="CSS Grid を削除"></button>
+        <button type="button" class="chip-remove">
+          <span class="sr-only">CSS Grid を削除</span>
+        </button>
       </span>
       <span class="chip-tag solid ai">
         選択中の条件
-        <button type="button" class="chip-remove" aria-label="選択中の条件を削除"></button>
+        <button type="button" class="chip-remove">
+          <span class="sr-only">選択中の条件を削除</span>
+        </button>
       </span>
       <span class="chip-tag kuchiba">
         要確認項目
-        <button type="button" class="chip-remove" aria-label="要確認項目を削除"></button>
+        <button type="button" class="chip-remove">
+          <span class="sr-only">要確認項目を削除</span>
+        </button>
       </span>
     </div>
   </div>
@@ -53,5 +61,5 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
 
 ## アクセシビリティのポイント
 
-- 削除ボタン（`.chip-remove`）はアイコンのみ（`font-size: 0` ＋ `::before` マスク）で描画されるため、**必ず `aria-label="〇〇を削除"`** のように対象名を含めたラベルを付けてください。
+- 削除ボタン（`.chip-remove`）はアイコンのみ（`::before` マスク）で描画されるため、**`<span class="sr-only">〇〇を削除</span>`** のように対象名を含めたテキストを内蔵させてください（自動翻訳や CSS 未読込時にも有効です。テキスト選択や `textContent` に含めたくない場合のみ `aria-label` を併用・代替できます）。
 - 選択トグルタグには `<button type="button" class="chip-tag">` を使い、`aria-pressed="true"` / `"false"` で状態を伝達してください（`.is-selected` や `aria-selected="true"` でも同じ見た目が適用されます）。

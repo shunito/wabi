@@ -437,6 +437,7 @@
   }
 
   .file-dropzone {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: var(--spacing);
@@ -466,6 +467,7 @@
     --search-border-radius: var(--border-radius);
     --search-box-height: 2.75rem;
 
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;

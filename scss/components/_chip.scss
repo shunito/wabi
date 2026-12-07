@@ -207,6 +207,7 @@
 
   // Removable action inside .chip-tag (Iconoir xmark)
   .chip-remove {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -215,7 +216,6 @@
     padding: 0;
     margin: 0;
     margin-inline-end: -0.2rem;
-    font-size: 0;
     line-height: 1;
     color: inherit;
     cursor: pointer;

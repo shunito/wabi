@@ -44,7 +44,8 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
 
   <div class="file-dropzone">
     <p class="support-text">ここにファイルをドロップするか、下のボタンから選択してください。</p>
-    <input type="file" aria-label="添付ファイル" />
+    <label for="dads-file" class="sr-only">添付ファイル</label>
+    <input id="dads-file" type="file" />
   </div>
 </form>
   `}

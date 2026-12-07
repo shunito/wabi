@@ -26,10 +26,11 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
       <button
         type="button"
         class="close"
-        aria-label="閉じる"
         commandfor="modal-demo"
         command="close"
-      ></button>
+      >
+        <span class="sr-only">閉じる</span>
+      </button>
     </header>
     <p>変更内容を保存しますか？外側クリックまたは Esc キーでも閉じられます。</p>
     <footer>

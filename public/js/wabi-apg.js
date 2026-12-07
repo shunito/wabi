@@ -435,12 +435,22 @@
         }
       };
 
+      const setToggleLabel = (text) => {
+        if (!toggle) return;
+        const sr = toggle.querySelector('.sr-only, .visually-hidden');
+        if (sr) {
+          sr.textContent = text;
+        } else {
+          toggle.setAttribute('aria-label', text);
+        }
+      };
+
       const open = (showAll) => {
         filterOptions(showAll ? '' : input.value);
         updateListboxPlacement();
         listbox.hidden = false;
         input.setAttribute('aria-expanded', 'true');
-        if (toggle) toggle.setAttribute('aria-label', '候補リストを閉じる');
+        setToggleLabel('候補リストを閉じる');
       };
 
       const close = () => {
@@ -449,7 +459,7 @@
         listbox.style.removeProperty('max-block-size');
         input.setAttribute('aria-expanded', 'false');
         setActive(null);
-        if (toggle) toggle.setAttribute('aria-label', '候補リストを開く');
+        setToggleLabel('候補リストを開く');
       };
 
       const selectOption = (opt) => {
@@ -543,12 +553,20 @@
           enabled[0] ||
           null;
 
-        const setActive = (opt) => {
+        const setActive = (opt, { scroll = true } = {}) => {
           options.forEach((o) => o.removeAttribute('data-active'));
           if (!opt) return;
           opt.setAttribute('data-active', 'true');
           listbox.setAttribute('aria-activedescendant', opt.id);
-          opt.scrollIntoView({ block: 'nearest' });
+          if (scroll && listbox.scrollHeight > listbox.clientHeight) {
+            const cRect = listbox.getBoundingClientRect();
+            const oRect = opt.getBoundingClientRect();
+            if (oRect.top < cRect.top) {
+              listbox.scrollTop -= cRect.top - oRect.top;
+            } else if (oRect.bottom > cRect.bottom) {
+              listbox.scrollTop += oRect.bottom - cRect.bottom;
+            }
+          }
         };
 
         const selectSingle = (opt) => {
@@ -565,7 +583,7 @@
         };
 
         const initial = getActive();
-        if (initial) setActive(initial);
+        if (initial) setActive(initial, { scroll: false });
 
         options.forEach((opt) => {
           opt.addEventListener('click', () => {

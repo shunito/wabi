@@ -143,22 +143,24 @@ import Layout from "../../layouts/Layout.astro";
       </div>
 
       <div class="cluster">
-        <button type="button" class="hamburger-btn outline secondary" aria-label="メニューを開く">
+        <button type="button" class="hamburger-btn outline secondary">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M3 5h18M3 12h18M3 19h18" />
           </svg>
-          <span>メニュー (.hamburger-btn)</span>
+          <span>メニュー (.hamburger-btn)<span class="sr-only">を開く</span></span>
         </button>
-        <button type="button" class="icon-btn outline secondary" aria-label="設定">
+        <button type="button" class="icon-btn outline secondary">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 15a3 3 0 1 0 0-6a3 3 0 0 0 0 6" />
             <path d="m19.622 10.395l-1.097-2.65L20 6l-2-2l-1.735 1.483l-2.707-1.113L12.935 2h-1.954l-.632 2.401l-2.645 1.115L6 4L4 6l1.453 1.789l-1.08 2.657L2 11v2l2.401.656L5.516 16.3L4 18l2 2l1.791-1.46l2.606 1.072L11 22h2l.604-2.387l2.651-1.098C16.697 18.832 18 20 18 20l2-2l-1.484-1.75l1.098-2.652l2.386-.62V11z" />
           </svg>
+          <span class="sr-only">設定</span>
         </button>
-        <button type="button" class="scroll-top-btn secondary outline" aria-label="ページトップへ戻る">
+        <button type="button" class="scroll-top-btn secondary outline">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 21V3m0 0l8.5 8.5M12 3l-8.5 8.5" />
           </svg>
+          <span class="sr-only">ページトップへ戻る</span>
         </button>
       </div>
     </section>
@@ -230,7 +232,8 @@ import Layout from "../../layouts/Layout.astro";
 
         <div class="file-dropzone">
           <p class="support-text">ここにファイルをドロップするか、下のボタンから選択してください（.file-dropzone）。</p>
-          <input type="file" aria-label="添付ファイル" />
+          <label for="c-file-attach" class="sr-only">添付ファイル</label>
+          <input id="c-file-attach" type="file" />
         </div>
       </form>
 
@@ -238,15 +241,18 @@ import Layout from "../../layouts/Layout.astro";
         <div class="stack gap-2">
           <h3>検索ボックス（.search-box）</h3>
           <form class="search-box" role="search">
-            <input type="search" aria-label="単独検索キーワード" placeholder="キーワード..." />
+            <label for="c-search-single" class="sr-only">単独検索キーワード</label>
+            <input id="c-search-single" type="search" placeholder="キーワード..." />
             <button type="submit">検索</button>
           </form>
           <form class="search-box" role="search">
-            <select aria-label="検索カテゴリ">
+            <label for="c-search-cat" class="sr-only">検索カテゴリ</label>
+            <select id="c-search-cat">
               <option value="all">すべて</option>
               <option value="docs">文書</option>
             </select>
-            <input type="search" aria-label="カテゴリ別検索キーワード" placeholder="カテゴリ検索..." />
+            <label for="c-search-cat-input" class="sr-only">カテゴリ別検索キーワード</label>
+            <input id="c-search-cat-input" type="search" placeholder="カテゴリ検索..." />
             <button type="submit" class="secondary">検索する</button>
           </form>
         </div>
@@ -276,7 +282,9 @@ import Layout from "../../layouts/Layout.astro";
                   aria-controls="c-combo-list"
                   placeholder="入力または ▼ で選択..."
                 />
-                <button type="button" class="combobox-toggle" aria-label="候補リストを開く" aria-controls="c-combo-list"></button>
+                <button type="button" class="combobox-toggle" aria-controls="c-combo-list">
+                  <span class="sr-only">候補リストを開く</span>
+                </button>
               </div>
               <ul id="c-combo-list" role="listbox" aria-label="都市候補" class="combobox-listbox" hidden>
                 <li id="c-combo-opt-1" role="option" aria-selected="false">東京都</li>

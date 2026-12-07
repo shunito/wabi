@@ -37,7 +37,9 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
           aria-controls="combo-list-demo"
           placeholder="都道府県を入力または選択..."
         />
-        <button type="button" class="combobox-toggle" aria-label="候補リストを開く" aria-controls="combo-list-demo"></button>
+        <button type="button" class="combobox-toggle" aria-controls="combo-list-demo">
+          <span class="sr-only">候補リストを開く</span>
+        </button>
       </div>
       <ul id="combo-list-demo" role="listbox" aria-label="都道府県候補" class="combobox-listbox" hidden>
         <li id="combo-opt-1" role="option" aria-selected="false">東京都</li>

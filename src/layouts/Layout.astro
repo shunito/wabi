@@ -6,10 +6,32 @@ export interface Props {
 }
 const { title, pageLang = "en", showModal = false } = Astro.props;
 
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import Header from "../components/Header.astro";
 import DemoNav from "../components/DemoNav.astro";
 import Footer from "../components/Footer.astro";
 import Modal from "../components/Modal.astro";
+
+const assetHref = (webPath: string, filePath: string) => {
+  try {
+    const hash = createHash("sha256")
+      .update(readFileSync(resolve(process.cwd(), filePath)))
+      .digest("hex")
+      .slice(0, 8);
+    return `${webPath}?v=${hash}`;
+  } catch {
+    return webPath;
+  }
+};
+
+const wabiCssHref = assetHref("/wabi.css", "public/wabi.css");
+const themeSwitcherHref = assetHref(
+  "/js/minimal-theme-switcher.js",
+  "public/js/minimal-theme-switcher.js"
+);
+const wabiApgHref = assetHref("/js/wabi-apg.js", "public/js/wabi-apg.js");
 ---
 
 <!DOCTYPE html>
@@ -21,7 +43,7 @@ import Modal from "../components/Modal.astro";
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
-    <link rel="stylesheet" type="text/css" href="/wabi.css" />
+    <link rel="stylesheet" type="text/css" href={wabiCssHref} />
   </head>
   <body>
     <a href="#demo-main" class="skip-link">メインコンテンツへスキップ</a>
@@ -32,11 +54,15 @@ import Modal from "../components/Modal.astro";
       <Footer />  
     </div>
     {showModal && <Modal id="modal-example" />}
-    <script src="/js/minimal-theme-switcher.js" defer is:inline></script>
-    <script src="/js/wabi-apg.js" defer is:inline></script>
+    <script src={themeSwitcherHref} defer is:inline></script>
+    <script src={wabiApgHref} defer is:inline></script>
   </body>
 </html>
-<style></style>
+<style>
+  body {
+    min-block-size: 100dvh;
+  }
+</style>
 
 <script>
   import axe from "axe-core";

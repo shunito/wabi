@@ -69,7 +69,7 @@ Wabi CSS のツールチップは、疑似要素に依存する旧方式では�
 />
 
 <Aside type="note">
-  DADS の設計原則どおり、重要な操作説明やエラー理由はツールチップの中に隠さず、`.support-text` や `aside.callout`（注釈ブロック）として常時表示することを推奨します。CSS Anchor Positioning に未対応のブラウザ（Chrome / Edge 128 以前、Firefox 146 以前、Safari 18 系以前）では、ツールチップは画面の中央に表示されます。位置を合わせたい場合は `.tooltip-wrap` パターンを使ってください。矢印の自動反転（`@container anchored()`）は Chrome / Edge 143 以降のみです。また、`popover` 非対応ブラウザ向けにフォールバックが必要な場合は `@oddbird/popover-polyfill` を機能検出（`!Object.hasOwn(HTMLElement.prototype, "popover")`）で条件ロードしてください。
+  DADS の考え方を参考に、重要な操作説明やエラー理由はツールチップの中に隠さず、`.support-text` や `aside.callout`（注釈ブロック）として常時表示することを推奨します。CSS Anchor Positioning に未対応のブラウザ（Chrome / Edge 128 以前、Firefox 146 以前、Safari 18 系以前）では、ツールチップは画面の中央に表示されます。位置を合わせたい場合は `.tooltip-wrap` パターンを使ってください。矢印の自動反転（`@container anchored()`）は Chrome / Edge 143 以降のみです。また、`popover` 非対応ブラウザ向けにフォールバックが必要な場合は `@oddbird/popover-polyfill` を機能検出（`!Object.hasOwn(HTMLElement.prototype, "popover")`）で条件ロードしてください。
 </Aside>
 
 ## 主要 CSS 変数

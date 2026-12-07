@@ -9,7 +9,7 @@
 
 <p align="center">
   侘び寂びの静けさと、最新 Web 標準をひとつの CSS に。<br />
-  CSS Cascade Layers（<code>@layer</code>）・OKLCH 和色パレット・ゼロ依存モダンレイアウト・DADS 準拠 UI を備えたセマンティック CSS フレームワーク
+  CSS Cascade Layers（<code>@layer</code>）・OKLCH 和色パレット・ゼロ依存モダンレイアウト・DADS を参考にした UI を備えたセマンティック CSS フレームワーク
 </p>
 
 <p align="center">
@@ -28,16 +28,16 @@
   日本語タイポグラフィの余白と調和する `1.5px` ラインの [Iconoir](https://iconoir.com/) を公式採用。内蔵 UI アイコン（`--icon-*` / `--banner-icon`）の統一に加え、`.icon` / `.with-icon` ユーティリティを提供します（ランタイム依存なし）。
 - **ゼロ依存 16 分割モダン CSS レイアウト**
   外部グリッドライブラリを排し、段階スケール（`4 → 8 → 16`）の `.grid` / `.grid-16`、Intrinsic な `.auto-grid`、`.subgrid-rows` / `.subgrid-cols`、Named-line フルブリード `.content-grid`、Container Queries 対応 `.cq` / `.card-adaptive`、Stack / Cluster / Switcher プリミティブを収録しています。
-- **Zero-JS 優先の最新ブラウザ API & DADS 準拠コンポーネント**
+- **Zero-JS 優先の最新ブラウザ API & DADS を参考にしたコンポーネント**
   Popover API + CSS Anchor Positioning ツールチップ、`commandfor` / `closedby="any"` モーダル＆ドロワー、`@starting-style` トランジション、`::details-content` アコーディオン／ディスクロージャー、`field-sizing: content`、`:user-invalid` に加え、デジタル庁デザインシステム（DADS）研究に基づくバナー・チップ（6 色 × 4 表現）・ページネーション・ステッパー・タブ・リソースリストを同梱しています。一部は Baseline Newly available / Limited availability の機能です。未対応ブラウザでの挙動は、ドキュメントの「対応ブラウザ」にまとめています。
 - **アクセシビリティ（a11y）と日本語最適化（i18n）**
-  DADS 準拠の高コントラスト二重 `:focus-visible` リング、`prefers-reduced-motion` の尊重、RTL 対応、および `[lang="ja"]` / `[lang="en"]` に応じた行間・余白・見出しバランス調整を標準装備しています。
+  DADS を参考にした高コントラスト二重 `:focus-visible` リング、`prefers-reduced-motion` の尊重、RTL 対応、および `[lang="ja"]` / `[lang="en"]` に応じた行間・余白・見出しバランス調整を標準装備しています。
 
 ---
 
 ## 向いている用途
 
-- **コンテンツ中心のサイト**：コーポレートサイト、ドキュメント、ブログ、公共系のサイト。セマンティック HTML を書けば整い、日本語の組版と DADS 準拠の UI が最初から入っています。
+- **コンテンツ中心のサイト**：コーポレートサイト、ドキュメント、ブログ、公共系のサイト。セマンティック HTML を書けば整い、日本語の組版と DADS を参考にした UI が最初から入っています。
 - **ビルドなしで使いたい場面**：CSS 1 ファイルを読み込むだけなので、静的ページや単体の HTML にそのまま使えます。
 - **AI にマークアップを書かせる場面**：状態の見た目を `aria-*` 属性やネイティブ要素にかけているため、ARIA を省いたマークアップは見た目も崩れ、間違いに気づけます。クラスの数も少なく、生成される HTML が短く済みます。
 

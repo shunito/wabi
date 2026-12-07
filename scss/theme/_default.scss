@@ -82,7 +82,7 @@
       --#{$wa}-text: var(--#{$semantic}-text);
     }
 
-    // Focus ring (DADS high-contrast double ring)
+    // Focus ring (high-contrast double ring, inspired by DADS)
     --focus-ring-outer: light-dark(#{$grey-950}, #{$white});
     --focus-ring-inner: light-dark(#{$primary-100}, #{$primary-800});
 

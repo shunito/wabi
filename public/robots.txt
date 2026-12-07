@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wabi.studio-ito.net/sitemap-index.xml

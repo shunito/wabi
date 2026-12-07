@@ -7,7 +7,7 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
 
 `scss/components/_accordion.scss` が提供する区切り線付きの **アコーディオン（`details.accordion`）** です。枠線なしで本文に馴染む開閉 UI は [ディスクロージャー](/components/disclosure/) を参照してください。
 
-- **純 CSS アニメーション**: `::details-content`（Baseline 2025-09）と `interpolate-size: allow-keywords`（対応ブラウザでの段階的強化）により、JavaScript なしで滑らかに開閉します。
+- **純 CSS アニメーション**: `::details-content`（Baseline 2025-09）と `interpolate-size: allow-keywords`（Chrome / Edge 129 以降のみ。他のブラウザでは高さが即座に変わります）により、JavaScript なしで滑らかに開閉します。
 - **排他アコーディオン**: 複数の `<details>` に同じ `name="..."` 属性を付けると、常に 1 つだけが開く排他動作になります（Baseline 2024-09）。
 
 <WabiPreview

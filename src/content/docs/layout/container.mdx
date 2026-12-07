@@ -5,7 +5,7 @@ description: Named-line フルブリードグリッド（.content-grid）、.pag
 
 import WabiPreview from '../../../components/docs/WabiPreview.astro';
 
-Wabi CSS v0.2.0 では従来の `50vw` ハック（`.container-full`）を廃止し、Named Grid Lines を使った **`.content-grid`**（`content` / `.breakout` / `.full`）を採用しています。スクロールバー幅による横はみ出しを起こさず、安全にフルブリードレイアウトを構築できます。
+Wabi CSS は、`50vw` を使うハックではなく、Named Grid Lines を使った **`.content-grid`**（`content` / `.breakout` / `.full`）を採用しています。スクロールバー幅による横はみ出しを起こさず、安全にフルブリードレイアウトを構築できます。
 
 ## 1. Named-line フルブリードコンテナ（`.content-grid`）
 
@@ -80,12 +80,12 @@ Wabi CSS v0.2.0 では従来の `50vw` ハック（`.container-full`）を廃止
 <div class="scroller scroller-fade border rounded p-2" tabindex="0" role="region" aria-label="レイヤー一覧（横スクロール）" style="max-inline-size: 28rem;">
   <div class="d-flex gap-2" style="width: max-content;">
     <span class="chip-tag">1. Foundation</span>
-    <span class="chip-tag ruri">2. Layout</span>
-    <span class="chip-tag koke">3. Accessibility</span>
-    <span class="chip-tag kuchiba">4. i18n &amp; RTL</span>
-    <span class="chip-tag ai">5. Contents</span>
-    <span class="chip-tag akane">6. Components</span>
-    <span class="chip-tag solid ai">7. Utilities</span>
+    <span class="chip-tag info">2. Layout</span>
+    <span class="chip-tag success">3. Accessibility</span>
+    <span class="chip-tag warning">4. i18n &amp; RTL</span>
+    <span class="chip-tag primary">5. Contents</span>
+    <span class="chip-tag danger">6. Components</span>
+    <span class="chip-tag solid primary">7. Utilities</span>
   </div>
 </div>
   `}

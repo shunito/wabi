@@ -33,6 +33,7 @@ export default defineConfig({
             { label: '設計思想と概要', slug: 'getting-started/overview' },
             { label: '導入・別サイトへの応用', slug: 'getting-started/installation' },
             { label: 'カスケードレイヤー設計', slug: 'getting-started/layers' },
+            { label: '対応ブラウザ', slug: 'getting-started/browser-support' },
           ],
         },
         {

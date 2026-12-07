@@ -232,6 +232,12 @@ const iframeSrcDoc = `<!DOCTYPE html>
             syncIframeTheme(container);
             syncIframeLang(container);
           });
+          // A srcdoc iframe can finish loading (and send its wabi-ready message) before this
+          // module script has registered its listeners; that preview would never get a theme.
+          if (iframe.contentDocument?.readyState === 'complete') {
+            syncIframeTheme(container);
+            syncIframeLang(container);
+          }
         }
 
         container

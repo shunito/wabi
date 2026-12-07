@@ -5,7 +5,7 @@ description: details.dropdown による従来型メニュー、nav 内ドロッ�
 
 import WabiPreview from '../../../components/docs/WabiPreview.astro';
 
-`scss/components/_dropdown.scss` は、`<details class="dropdown">` に加えて、Top Layer と CSS Anchor Positioning を活用した **`[popover].popover-menu`** を提供します。
+`scss/components/_dropdown.scss` は、`<details class="dropdown">` に加えて、Top Layer と CSS Anchor Positioning を活用した **`[popover].popover-menu`** を提供します。 CSS Anchor Positioning に未対応のブラウザ（Chrome / Edge 128 以前、Firefox 146 以前、Safari 18 系以前）では、ポップオーバーメニューはトリガーのそばではなく画面の中央に表示されます。位置を合わせたい場合は `details.dropdown` を使ってください。
 
 ## 1. APG Menu Button（`[popover].popover-menu`）
 

@@ -7,25 +7,25 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
 
 [カラーパレット](/tokens/colors/) で定義された和色 6 色（墨・藍・瑠璃・苔・朽葉・茜）の `--*-subtle`（薄い背景）・`--*-border`（枠線）・`--*-text`（文字色）を一括適用します。ライト／ダーク両テーマで安全なコントラストを保ちます。
 
-| 和色クラス | 標準名エイリアス | 用途 |
+| クラス | 和色名（別名） | 用途 |
 | :--- | :--- | :--- |
-| `.tone-sumi` | — | 墨（Neutral）：汎用・待機・補足ボックス |
-| `.tone-ai` | `.tone-primary` | 藍（Primary）：ブランド強調・アクティブ領域 |
-| `.tone-ruri` | `.tone-info` | 瑠璃（Info）：案内・審査中・情報ボックス |
-| `.tone-koke` | `.tone-success` | 苔（Success）：完了・正常・承認 |
-| `.tone-kuchiba` | `.tone-warning` | 朽葉（Warning）：注意・要確認 |
-| `.tone-akane` | `.tone-danger` | 茜（Danger）：エラー・警告・危険 |
+| `.tone-sumi` | （正式名） | 墨（Neutral）：汎用・待機・補足ボックス |
+| `.tone-primary` | `.tone-ai` | 藍（Primary）：ブランド強調・アクティブ領域 |
+| `.tone-info` | `.tone-ruri` | 瑠璃（Info）：案内・審査中・情報ボックス |
+| `.tone-success` | `.tone-koke` | 苔（Success）：完了・正常・承認 |
+| `.tone-warning` | `.tone-kuchiba` | 朽葉（Warning）：注意・要確認 |
+| `.tone-danger` | `.tone-akane` | 茜（Danger）：エラー・警告・危険 |
 
 <WabiPreview
   title="和色トーンユーティリティ（.tone-*）"
   html={`
 <div class="auto-grid gap-2" style="--grid-min: 12rem;">
   <div class="tone-sumi p-2 rounded">.tone-sumi（墨）</div>
-  <div class="tone-ai p-2 rounded">.tone-ai / .tone-primary（藍）</div>
-  <div class="tone-ruri p-2 rounded">.tone-ruri / .tone-info（瑠璃）</div>
-  <div class="tone-koke p-2 rounded">.tone-koke / .tone-success（苔）</div>
-  <div class="tone-kuchiba p-2 rounded">.tone-kuchiba / .tone-warning（朽葉）</div>
-  <div class="tone-akane p-2 rounded">.tone-akane / .tone-danger（茜）</div>
+  <div class="tone-primary p-2 rounded">.tone-primary / .tone-ai（藍）</div>
+  <div class="tone-info p-2 rounded">.tone-info / .tone-ruri（瑠璃）</div>
+  <div class="tone-success p-2 rounded">.tone-success / .tone-koke（苔）</div>
+  <div class="tone-warning p-2 rounded">.tone-warning / .tone-kuchiba（朽葉）</div>
+  <div class="tone-danger p-2 rounded">.tone-danger / .tone-akane（茜）</div>
 </div>
   `}
 />

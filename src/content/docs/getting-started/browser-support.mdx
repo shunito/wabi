@@ -1,0 +1,110 @@
+---
+title: 対応ブラウザ
+description: Wabi CSS が使う Web プラットフォーム機能を Baseline の区分ごとに整理し、未対応ブラウザでの挙動と、フォールバックが必要な機能を示します。
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Wabi CSS の対応方針は次の 3 点です。
+
+1. **基本のスタイルは Baseline Widely available の機能で成り立ちます。** デザイントークン、レイアウト、タイポグラフィ、フォーム、テーブル、カードなどが該当します。`package.json` の `browserslist`（`baseline widely available`）も Autoprefixer のターゲットとしてこの範囲を指します。
+2. **一部のコンポーネントは、より新しい機能（Newly available / Limited availability）を使います。** その大半は段階的強化で、未対応ブラウザではアニメーションや自動調整が省かれるだけです。
+3. **モーダル、ドロワー、ツールチップ、ポップオーバーメニューは、新しい機能がないと本来の動きになりません。** モーダルとドロワーの開閉と閉じ方は、同梱の `wabi-apg.js` が未対応ブラウザで補います。ツールチップとメニューは、未対応ブラウザでは画面の中央に出ます。詳しくは[フォールバックが必要な機能](#フォールバックが必要な機能)を参照してください。
+
+したがって「Baseline Widely available のブラウザですべての機能が動く」わけではありません。IE や古いブラウザ向けのハックは含みません。
+
+<Aside type="note">
+  このページの対応状況は、`web-features` 3.49.0 と `@mdn/browser-compat-data` 8.1.12（どちらも 2026-12-03 公開）を 2026-12-07 に参照したものです。古いブラウザの実機での確認は行っていません。Baseline の区分は時間とともに変わります（Newly available になってから 30 か月で Widely available になります）。
+</Aside>
+
+## browserslist が指す範囲
+
+2026-12-07 時点で `baseline widely available` は、Chrome / Edge 125 以降、Firefox 126 以降、Safari / iOS Safari 17.5 以降に解決されます。下の表で「Newly available」「Limited availability」とした機能は、この範囲の古い側のブラウザでは動きません。
+
+## Widely available の機能
+
+次の機能は Widely available で、上記の範囲のすべてのブラウザで動きます。
+
+`@layer`、論理プロパティ、OKLCH、`color-mix()`（2 色）、`light-dark()`、`:has()`、`:is()` / `:where()`、`:dir()`、`:focus-visible`、`:user-invalid` / `:user-valid`、Subgrid、コンテナクエリ（サイズ）、`mask` / `mask-image`、`text-wrap: balance`、スクロールスナップ、`aspect-ratio`、`dvb` / `vi` などのビューポート単位、`<dialog>` と `::backdrop`、`:modal`、`inert`
+
+`light-dark()` と `text-wrap: balance` は 2026-11-13 に Widely available になったばかりです。
+
+## Newly available の機能
+
+主要ブラウザの最新版はすべて対応していますが、対応から 30 か月が経っていない機能です。
+
+| 機能 | 使っている場所 | 対応バージョン | 未対応ブラウザでの挙動 |
+| :--- | :--- | :--- | :--- |
+| Invoker Commands（`commandfor` / `command`） | モーダル、ドロワーの開閉ボタン | Chrome 135 / Edge 135 / Firefox 144 / Safari 26.2（2025-12） | CSS だけでは**機能しません**（ボタンを押しても開閉しません）。`wabi-apg.js` を読み込むと補われます |
+| CSS Anchor Positioning（`anchor-name` / `position-anchor` / `position-area` / `position-try-fallbacks`） | ツールチップ、ポップオーバーメニュー | Chrome 129 / Edge 129 / Firefox 147 / Safari 26（2026-01）。`inline-start` などの論理キーワードは Chrome 144 / Firefox 148 | **位置が合いません。** 開きはしますが、トリガーのそばではなく画面の中央に出ます |
+| Popover API（`popover` / `showPopover()`） | ツールチップ、ポップオーバーメニュー | Chrome 114 / Edge 114 / Firefox 125 / Safari 17（iOS は 18.3 で Baseline） | browserslist の範囲内はすべて対応。それより古いブラウザでは中身が常に表示されます |
+| `@starting-style` | モーダル、ドロワー、ツールチップ、メニューの登場アニメーション | Chrome 117 / Firefox 129 / Safari 17.5（2024-08） | アニメーションなしで表示されます |
+| `transition-behavior: allow-discrete` | 同上（退場アニメーション） | Chrome 117 / Firefox 129 / Safari 17.4（2024-08） | アニメーションなしで開閉します。Firefox は `display` の離散トランジションに未対応で、退場アニメーションが省かれます |
+| `::details-content` | アコーディオン、ディスクロージャー | Chrome 131 / Firefox 143 / Safari 18.4（2025-09） | 開閉アニメーションと本文の字下げがなくなります。開閉自体は動きます |
+| `<details name>` | 排他アコーディオン | Chrome 120 / Firefox 130 / Safari 17.2（2024-09） | 排他にならず、複数を同時に開けます |
+| コンテナスタイルクエリ（`@container style()`） | 密度（`--density`）の入れ子切り替え | Chrome 111 / Firefox 151 / Safari 18（2026-05） | `.density-*` クラスと `data-density` 属性による切り替えは動きます。`--density` を直接指定した場合だけ反映されません |
+| `field-sizing: content` | `textarea` の自動伸縮 | Chrome 123 / Firefox 152 / Safari 26.2（2026-06） | 固定の高さ（最小 5rem）になり、手動でリサイズします |
+| `text-box` | チップ、バッジ、アイコン付きテキスト、`.text-trim` | Chrome 133 / Firefox 154 / Safari 18.2（2026-08） | 文字の上下の余白が詰まらず、縦位置がわずかにずれます |
+| Scroll-driven Animations（`animation-timeline`）と `@property` | `.scroller-fade`、`.reading-progress` | Chrome 115 / Firefox 159 / Safari 26（2026-10） | `@supports` で分岐しています。フェードは出ず、読了プログレスバーは非表示になります |
+| `text-autospace` | 和欧間のアキ | Chrome 140 / Firefox 145 / Safari 18.4（2025-11） | アキが入りません |
+| `scrollbar-gutter` | モーダル表示中のページ、リストボックス | Chrome 94 / Firefox 97 / Safari 18.2（2024-12） | モーダルを開くとスクロールバーの幅だけページが横にずれます |
+| `backdrop-filter` | モーダル、ドロワーの背景ぼかし | Safari 18 で接頭辞なしに対応（2024-09） | ビルド時に `-webkit-` 接頭辞を付けているため、Safari 17.5 でも動きます |
+| `align-items: safe center` | `.cluster` | Chrome 115 / Firefox 63 / Safari 17.6（2024-07） | Safari 17.5 では `safe` なしの `center` が使われます |
+| `scrollbar-width`、`ruby-align`、`ruby-position`、`text-underline-position: right` | タブ、カルーセル、ルビ、縦書き | Safari 18.2（2024-12） | 既定の見た目になります |
+
+## Limited availability の機能
+
+主要ブラウザのいずれかが未対応の機能です。
+
+| 機能 | 使っている場所 | 未対応のブラウザ | 未対応ブラウザでの挙動 |
+| :--- | :--- | :--- | :--- |
+| `<dialog closedby>` | モーダル、ドロワー、Alert Dialog | Safari（27.2 まで）。Chrome 134 / Firefox 141 以降は対応 | CSS だけでは、`closedby="any"` でも外側クリックで閉じず（`Esc` と閉じるボタンは動きます）、**`closedby="none"` でも `Esc` で閉じます**。`wabi-apg.js` を読み込むと補われます |
+| Anchored Container Queries（`container-type: anchored`） | ツールチップの矢印の反転 | Firefox、Safari。Chrome / Edge 143 以降のみ | `@supports` で分岐しています。画面端で吹き出しが反転しても、矢印の向きは変わりません |
+| `interpolate-size` | アコーディオン、ディスクロージャーの高さアニメーション | Firefox、Safari。Chrome / Edge 129 以降のみ | `@supports` で分岐しています。高さは即座に変わり、フェードだけが付きます |
+| `::scroll-button()` / `::scroll-marker` | `.carousel-native` | Firefox、Safari。Chrome / Edge 135 以降のみ | `@supports` で分岐しています。`.carousel-controls` がそのまま表示されます |
+| `mask` の `no-clip` | `.scroller-fade` | Safari | Scroll-driven Animations に対応した Safari 26 以降でも、`mask` の宣言が無効になりフェードが出ないと考えられます（データからの推定） |
+| `text-spacing-trim` | 約物詰め | Firefox、Safari | 約物が詰まりません |
+| `word-break: auto-phrase` | 日本語見出しの文節改行 | Firefox、Safari | 通常の位置で改行します |
+| `text-wrap: pretty` | `.text-pretty` | Firefox | 通常の折り返しになります |
+| `flex-wrap: balance` | `.cluster` | Firefox、Safari。Chrome / Edge 150 以降のみ | 直前に書いた `flex-wrap: wrap` が使われます |
+| `overlay` | モーダル、ドロワー、ツールチップの退場アニメーション | Firefox、Safari | 退場アニメーションの途中で最上位レイヤーから外れます |
+| `accent-color` | チェックボックスなどの既定色 | Safari 26.1 まで | ブラウザ既定の色になります |
+| `line-clamp`（接頭辞なし） | `.line-clamp-2` / `.line-clamp-3` | すべて | 併記している `-webkit-line-clamp` が使われます |
+
+## フォールバックが必要な機能
+
+対象ブラウザに未対応のものが含まれる場合の挙動です。影響の大きい順に並べています。1〜3 は同梱の `wabi-apg.js`（`wabi-css/js/apg`）を読み込めば補われます。読み込まない場合は、それぞれの対処が必要です。
+
+### 1. モーダルとドロワーが開かない（Invoker Commands）
+
+`commandfor` / `command` に未対応のブラウザ（Chrome / Edge 134 以前、Firefox 143 以前、Safari 26.1 以前）では、ボタンを押しても何も起きません。
+
+- **`wabi-apg.js` を読み込んでいる場合**：未対応のブラウザでだけ、`command="show-modal"` / `"close"` / `"request-close"` を `<dialog>` に対して実行します。
+- **読み込まない場合**：`invokers-polyfill` を機能検出のうえ読み込むか、`showModal()` / `close()` を呼ぶスクリプトを用意してください。
+
+```js
+if (!('commandForElement' in HTMLButtonElement.prototype)) {
+  import('invokers-polyfill');
+}
+```
+
+### 2. Alert Dialog が `Esc` で閉じる・外側クリックで閉じない（`closedby`）
+
+`closedby` に未対応のブラウザ（Safari）では、`closedby="none"` を指定した Alert Dialog も `Esc` で閉じ、`closedby="any"` でも外側クリックでは閉じません。
+
+- **`wabi-apg.js` を読み込んでいる場合**：未対応のブラウザでだけ、`closedby="none"` の `Esc` を止め、`closedby="any"` を外側クリックで閉じます。
+- **読み込まない場合**：`cancel` イベントで `preventDefault()` を呼び、外側クリックは `click` イベントで補ってください。
+
+### 3. ツールチップとポップオーバーメニューがトリガーのそばに出ない（Anchor Positioning）
+
+未対応のブラウザ（Chrome / Edge 128 以前、Firefox 146 以前、Safari 18 系以前）では、`[popover][role="tooltip"]` と `[popover].popover-menu` はトリガーのそばではなく、画面の中央に表示されます（ブラウザ既定のポップオーバーの位置です）。内容は読めて操作もできますが、位置は合いません。
+
+- ツールチップは、Popover を使わない CSS のみの `.tooltip-wrap` パターンに切り替えられます。
+- メニューは `details.dropdown` に切り替えられます。
+- Popover のままトリガーのそばに出したい場合は、CSS Anchor Positioning のポリフィルを別途用意してください。
+
+どちらのコンポーネントも、開閉には `wabi-apg.js` 相当のスクリプトが必要です。
+
+### 4. Popover API に未対応のブラウザ
+
+Chrome / Edge 113 以前、Firefox 124 以前、Safari 16 系以前が該当します。`browserslist` の範囲外ですが、対象に含める場合はツールチップとメニューの中身が常に表示されます。`@oddbird/popover-polyfill` を機能検出のうえ読み込んでください。

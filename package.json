@@ -8,7 +8,8 @@
   "main": "./dist/wabi.min.css",
   "sideEffects": [
     "**/*.css",
-    "**/*.scss"
+    "**/*.scss",
+    "./dist/js/*.js"
   ],
   "files": [
     "dist",
@@ -24,24 +25,32 @@
     "./css": "./dist/wabi.css",
     "./min": "./dist/wabi.min.css",
     "./scss": "./scss/wabi.scss",
-    "./scss/*": "./scss/*"
+    "./scss/*": "./scss/*",
+    "./js/apg": "./dist/js/wabi-apg.js",
+    "./js/theme-switcher": "./dist/js/minimal-theme-switcher.js",
+    "./manifest": "./dist/wabi-manifest.json"
   },
   "browserslist": [
     "baseline widely available"
   ],
   "scripts": {
-    "dev": "npm run build:css && astro dev",
+    "dev": "npm run build:dist && astro dev",
     "start": "npm run dev",
-    "build": "npm run build:css && astro build",
+    "build": "npm run build:dist && astro build",
     "preview": "astro preview",
     "astro": "astro",
+    "build:dist": "run-s build:css build:js build:manifest",
     "build:css": "run-s build:css:expanded build:css:minify build:css:sync-public",
     "build:css:expanded": "sass scss/wabi.scss dist/wabi.css --style=expanded && postcss dist/wabi.css -o dist/wabi.css",
     "build:css:minify": "sass scss/wabi.scss dist/wabi.min.css --style=compressed && postcss dist/wabi.min.css -o dist/wabi.min.css",
     "build:css:sync-public": "node -e \"import('node:fs').then(fs => { fs.mkdirSync('public', { recursive: true }); for (const f of ['wabi.css', 'wabi.css.map', 'wabi.min.css', 'wabi.min.css.map']) { if (fs.existsSync('dist/' + f)) fs.copyFileSync('dist/' + f, 'public/' + f); } })\"",
+    "build:js": "node scripts/build/copy-js.mjs",
+    "build:manifest": "node scripts/ai/build-manifest.mjs --out public/wabi-manifest.json --out dist/wabi-manifest.json",
+    "check:classes": "node scripts/ai/check-classes.mjs \"src/pages/demo/*.astro\" \"src/content/docs/**/*.mdx\"",
     "dev:css": "sass scss/wabi.scss public/wabi.css --style=expanded --watch",
     "dev-compile": "npm run build:css",
-    "prepack": "npm run build:css",
+    "prepack": "npm run build:dist",
+    "test:a11y": "node scripts/test/a11y.mjs",
     "lint": "run-s lint:css lint:js",
     "lint:css": "stylelint \"scss/**/*.scss\"",
     "lint:js": "eslint .",
@@ -63,6 +72,7 @@
     "eslint-plugin-jsx-a11y-x": "^0.2.0",
     "markuplint": "^5.8.0",
     "npm-run-all2": "^9.1.0",
+    "playwright": "^1.65.2",
     "postcss": "^8.5.34",
     "postcss-cli": "^11.0.0",
     "prettier": "^3.10.2",

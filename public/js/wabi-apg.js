@@ -804,7 +804,65 @@
     });
   };
 
+  // 10. Fallbacks for browsers without Invoker Commands or <dialog closedby>
+  // Modals and drawers are opened with commandfor/command and closed with closedby, which are
+  // newer than the rest of the framework's baseline. Without them the buttons do nothing, so the
+  // helper reproduces just the dialog commands and light-dismiss rules. Both parts are skipped
+  // when the browser implements the feature natively.
+  const supportsInvokerCommands = 'commandForElement' in HTMLButtonElement.prototype;
+  const supportsClosedBy = 'closedBy' in HTMLDialogElement.prototype;
+
+  const initDialogFallbacks = () => {
+    if (document.documentElement.dataset.wabiDialogFallback === 'true') return;
+    document.documentElement.dataset.wabiDialogFallback = 'true';
+
+    if (!supportsInvokerCommands) {
+      document.addEventListener('click', (event) => {
+        const invoker = event.target.closest?.('button[commandfor]');
+        if (!invoker || isDisabled(invoker)) return;
+        const target = document.getElementById(invoker.getAttribute('commandfor'));
+        if (!(target instanceof HTMLDialogElement)) return;
+        const command = invoker.getAttribute('command');
+        if (command === 'show-modal' && !target.open) target.showModal();
+        else if (command === 'close' && target.open) target.close(invoker.value);
+        else if (command === 'request-close' && target.open) {
+          if (typeof target.requestClose === 'function') target.requestClose(invoker.value);
+          else target.close(invoker.value);
+        }
+      });
+    }
+
+    if (!supportsClosedBy) {
+      // closedby="none" must not close on Esc; the cancel event is how Esc reaches a dialog.
+      document.addEventListener(
+        'cancel',
+        (event) => {
+          const dialog = event.target;
+          if (dialog instanceof HTMLDialogElement && dialog.getAttribute('closedby') === 'none') {
+            event.preventDefault();
+          }
+        },
+        true
+      );
+      // closedby="any" also closes on a click outside. A click on the backdrop is dispatched to
+      // the dialog element itself, so compare the pointer position with the dialog's box.
+      document.addEventListener('click', (event) => {
+        const dialog = event.target;
+        if (!(dialog instanceof HTMLDialogElement) || !dialog.open) return;
+        if (dialog.getAttribute('closedby') !== 'any') return;
+        const box = dialog.getBoundingClientRect();
+        const inside =
+          event.clientX >= box.left &&
+          event.clientX <= box.right &&
+          event.clientY >= box.top &&
+          event.clientY <= box.bottom;
+        if (!inside) dialog.close();
+      });
+    }
+  };
+
   const init = (root = document) => {
+    initDialogFallbacks();
     initTooltips(root);
     initTabs(root);
     initMenuButtons(root);

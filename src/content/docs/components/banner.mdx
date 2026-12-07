@@ -12,7 +12,7 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
 - `.banner` / `.banner-info`: 情報通知（ニュートラルサーフェス＋Info アイコン）
 - `.banner-success`: 完了・成功通知（ニュートラルサーフェス＋Success アイコン）
 - `.banner-warning`: 注意喚起（ニュートラルサーフェス＋Warning アイコン）
-- `.banner-error`: エラー・障害通知（繊細な赤枠＋Danger アイコン）
+- `.banner-danger`: エラー・障害通知（繊細な赤枠＋Danger アイコン）。DADS の用語に合わせた `.banner-error` も同じ意味で使えます。
 - `.banner-emergency`: 緊急時バナー（極薄ティント背景＋明確な 1.5px 赤枠）
 
 <WabiPreview
@@ -33,7 +33,7 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
   <p class="banner-body">有効期限が 7 日後に切れます。更新手続きを行ってください。</p>
 </div>
 
-<div class="banner banner-error" role="alert">
+<div class="banner banner-danger" role="alert">
   <p class="banner-title">送信に失敗しました（Error）</p>
   <p class="banner-body">入力内容またはネットワーク接続を確認して再度お試しください。</p>
   <div class="banner-actions">

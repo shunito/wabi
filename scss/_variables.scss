@@ -30,6 +30,10 @@ $wa-colors: (
   danger: akane,
 );
 
+// Inputs that open a native date/time picker. They share the calendar icon
+// and are excluded from the generic validation and datalist icons.
+$date-time-types: '[type="date"], [type="datetime-local"], [type="month"], [type="time"], [type="week"]';
+
 // Emit @content from the named breakpoint up. Setting a breakpoint to null in
 // $breakpoints disables it, so the whole block is skipped instead of producing
 // an invalid media query. Lives here rather than in _mixins.scss because this

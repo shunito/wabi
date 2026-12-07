@@ -2,6 +2,8 @@
  * APG Listbox ([role="listbox"])
  */
 
+@use "../mixins" as *;
+
 @layer component.listbox {
   [role="listbox"]:not(.combobox-listbox) {
     display: flex;
@@ -64,11 +66,8 @@
           inline-size: 1rem;
           block-size: 1rem;
           content: "";
-          background-color: var(--primary);
-          mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 13l4 4L19 7'/%3E%3C/svg%3E");
-          mask-repeat: no-repeat;
-          mask-position: center;
-          mask-size: contain;
+
+          @include icon-mask(var(--icon-valid), $color: var(--primary), $size: contain, $forced-color: CanvasText);
         }
       }
 

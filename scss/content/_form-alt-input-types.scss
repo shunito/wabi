@@ -3,6 +3,8 @@
  * Alternatives input types (Not Checkboxes & Radios)
  */
 
+@use "../variables" as *;
+
 @layer contents.form {
   // Color
   [type="color"] {
@@ -33,13 +35,7 @@
   // Date & Time
   // :not() are needed to add Specificity and avoid !important on padding
   input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]) {
-    &:is(
-        [type="date"],
-        [type="datetime-local"],
-        [type="month"],
-        [type="time"],
-        [type="week"]
-      ) {
+    &:is(#{$date-time-types}) {
       --icon-position: 0.75rem;
       --icon-width: 1rem;
 
@@ -57,11 +53,7 @@
   }
 
   // Calendar picker
-  [type="date"],
-  [type="datetime-local"],
-  [type="month"],
-  [type="time"],
-  [type="week"] {
+  #{$date-time-types} {
     &::-webkit-calendar-picker-indicator {
       width: var(--icon-width);
       padding: 0;
@@ -82,14 +74,7 @@
     }
   }
 
-  [dir="rtl"]
-    :is(
-      [type="date"],
-      [type="datetime-local"],
-      [type="month"],
-      [type="time"],
-      [type="week"]
-    ) {
+  [dir="rtl"] :is(#{$date-time-types}) {
     text-align: right;
   }
 
@@ -236,15 +221,7 @@
   }
 
   // Native <datalist> (input[list]) Iconoir chevron alignment
-  input[list]:not(
-      [type="date"],
-      [type="datetime-local"],
-      [type="month"],
-      [type="time"],
-      [type="week"],
-      [type="search"],
-      [aria-invalid]
-    ) {
+  input[list]:not(#{$date-time-types}, [type="search"], [aria-invalid]) {
     padding-inline-end: calc(var(--form-element-spacing-horizontal) + 1.5rem);
     background-image: var(--icon-chevron);
     background-repeat: no-repeat;
@@ -252,13 +229,7 @@
     background-size: 1rem auto;
   }
 
-  input[list]:not(
-      [type="date"],
-      [type="datetime-local"],
-      [type="month"],
-      [type="time"],
-      [type="week"]
-    )::-webkit-calendar-picker-indicator {
+  input[list]:not(#{$date-time-types})::-webkit-calendar-picker-indicator {
     cursor: pointer;
     opacity: 0;
   }
@@ -282,15 +253,7 @@
       }
     }
 
-    input[list]:not(
-        [type="date"],
-        [type="datetime-local"],
-        [type="month"],
-        [type="time"],
-        [type="week"],
-        [type="search"],
-        [aria-invalid]
-      ) {
+    input[list]:not(#{$date-time-types}, [type="search"], [aria-invalid]) {
       background-position: center left 0.75rem;
     }
   }

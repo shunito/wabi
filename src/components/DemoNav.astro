@@ -39,9 +39,21 @@ const demoLinks = [
     flex-wrap: wrap;
     gap: 0.5rem;
     padding-block: 0.5rem;
-    margin-bottom: var(--spacing);
+    /* rem, not var(--spacing): Wabi halves --spacing inside nav */
+    margin-block: 1rem 2rem;
     border-top: var(--border-width) solid var(--border-subtle);
     border-bottom: var(--border-width) solid var(--border-color);
+  }
+
+  /* Wabi's nav pulls its outer lists outward so link text lines up with the
+     heading edge. This menu paints a background on the current link, so the
+     whole link box has to stay inside the container instead. */
+  .demo-layer-nav ul:first-of-type {
+    margin-inline-start: calc(var(--nav-link-spacing-horizontal) - var(--nav-element-spacing-horizontal));
+  }
+
+  .demo-layer-nav ul:last-of-type {
+    margin-inline-end: calc(var(--nav-link-spacing-horizontal) - var(--nav-element-spacing-horizontal));
   }
 
   .demo-layer-links {

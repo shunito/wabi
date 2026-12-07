@@ -1,8 +1,17 @@
 <!-- Footer -->
-<footer class="container">
-  <small
-    >Built with <a href="/">Wabi CSS</a> •
-    <a href="https://github.com/shunito/wabi">GitHub</a></small
-  >
+<footer class="container demo-footer">
+  <!-- Keep the bullet and both links on one line: Astro's HTML compression
+       drops a line break between text and a tag, which glued "•GitHub". -->
+  <small>Built with <a href="/">Wabi CSS</a> • <a href="https://github.com/shunito/wabi">GitHub</a></small>
 </footer>
 <!-- ./ Footer -->
+
+<style>
+  /* Inside .page, Wabi gives header/main/footer no block padding of their own,
+     so the footer needs its own breathing room from the content and page end. */
+  .demo-footer {
+    padding-block: 1.5rem 2.5rem;
+    margin-top: 2.5rem;
+    border-top: var(--border-width) solid var(--border-subtle);
+  }
+</style>

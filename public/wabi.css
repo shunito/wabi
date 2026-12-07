@@ -204,7 +204,7 @@
     --code-tag-color: light-dark(oklch(52% 0.16 350deg), oklch(75% 0.13 350deg));
     --code-property-color: light-dark(oklch(48% 0.11 195deg), oklch(75% 0.1 195deg));
     --code-value-color: light-dark(oklch(50% 0.08 80deg), oklch(76% 0.08 80deg));
-    --code-comment-color: light-dark(oklch(64% 0.014 240deg), oklch(54% 0.015 240deg));
+    --code-comment-color: light-dark(oklch(54% 0.015 240deg), oklch(64% 0.014 240deg));
     --accordion-border-color: var(--muted-border-color);
     --accordion-active-summary-color: var(--primary);
     --accordion-close-summary-color: var(--color);

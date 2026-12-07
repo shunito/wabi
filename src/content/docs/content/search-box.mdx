@@ -11,7 +11,7 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
   title="検索ボックス (.search-box)"
   html={`
 <div class="stack">
-  <form class="search-box" role="search">
+  <form class="search-box" role="search" aria-label="サイト内検索">
     <label for="search-site" class="sr-only">サイト内検索</label>
     <input id="search-site" type="search" placeholder="キーワードを入力..." />
     <button type="submit" class="with-icon">
@@ -22,7 +22,7 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
     </button>
   </form>
 
-  <form class="search-box" role="search">
+  <form class="search-box" role="search" aria-label="カテゴリ別検索">
     <label for="search-category" class="sr-only">検索対象カテゴリ</label>
     <select id="search-category">
       <option value="all">すべて</option>

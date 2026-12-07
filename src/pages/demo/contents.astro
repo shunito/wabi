@@ -123,7 +123,7 @@ import Layout from "../../layouts/Layout.astro";
         <button type="button" class="outline contrast">Contrast Outline</button>
         <button type="button" class="outline danger">Danger Outline</button>
         <a href="#layer-contents-buttons" role="button">Link as Button</a>
-        <a role="button">Disabled Link</a>
+        <a role="button" aria-disabled="true">Disabled Link</a>
       </div>
 
       <div class="cluster">
@@ -240,12 +240,12 @@ import Layout from "../../layouts/Layout.astro";
       <div class="auto-grid gap-3" style="--grid-min: 16rem;">
         <div class="stack gap-2">
           <h3>検索ボックス（.search-box）</h3>
-          <form class="search-box" role="search">
+          <form class="search-box" role="search" aria-label="キーワード検索">
             <label for="c-search-single" class="sr-only">単独検索キーワード</label>
             <input id="c-search-single" type="search" placeholder="キーワード..." />
             <button type="submit">検索</button>
           </form>
-          <form class="search-box" role="search">
+          <form class="search-box" role="search" aria-label="カテゴリ別検索">
             <label for="c-search-cat" class="sr-only">検索カテゴリ</label>
             <select id="c-search-cat">
               <option value="all">すべて</option>

@@ -1,4 +1,3 @@
-@charset "UTF-8";
 /*!
  * Wabi CSS v0.4.0
  * Copyright 2023-2026 - Licensed under MIT
@@ -1188,7 +1187,7 @@
     --line-height: 1.8;
     text-autospace: normal;
     text-spacing-trim: trim-start;
-    quotes: "「" "」" "『" "』";
+    quotes: "\300c" "\300d" "\300e" "\300f";
     line-break: strict;
   }
   :where([lang]):lang(ja) :where(h1, h2, h3, h4) {
@@ -1206,18 +1205,18 @@
   :where([lang]):lang(en) {
     --font-family: system-ui, -apple-system, "Segoe UI", "Helvetica Neue", "Arial", sans-serif;
     --line-height: 1.6;
-    quotes: "“" "”" "‘" "’";
+    quotes: "\201c" "\201d" "\2018" "\2019";
     font-kerning: normal;
   }
   :where([lang]):lang(zh-Hans) {
     --font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
     --line-height: 1.75;
-    quotes: "“" "”" "‘" "’";
+    quotes: "\201c" "\201d" "\2018" "\2019";
   }
   :where([lang]):lang(zh-Hant) {
     --font-family: system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
     --line-height: 1.75;
-    quotes: "「" "」" "『" "』";
+    quotes: "\300c" "\300d" "\300e" "\300f";
   }
   :where([lang]):lang(ko) {
     --font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
@@ -4656,12 +4655,12 @@
     .carousel-native .carousel-track::scroll-button(left) {
       position-area: inline-start center;
       margin-inline-end: -1rem;
-      content: "←"/"前へ";
+      content: "\2190" / "\524d\3078";
     }
     .carousel-native .carousel-track::scroll-button(right) {
       position-area: inline-end center;
       margin-inline-start: -1rem;
-      content: "→"/"次へ";
+      content: "\2192" / "\6b21\3078";
     }
     .carousel-native .carousel-track::scroll-button(*):disabled {
       cursor: default;
@@ -5460,7 +5459,7 @@
 }
 /**
  * Tooltip ([popover][role="tooltip"], [popover].tooltip)
- * Powered by Popover API, CSS Anchor Positioning, and Anchored Container Queries
+ * Powered by Popover API and CSS Anchor Positioning
  */
 @layer utilities.tooltip {
   [popover][role=tooltip],
@@ -5484,73 +5483,50 @@
       position-area: block-start;
       position-try-fallbacks: flip-block, flip-inline;
       margin: 0;
-      margin-block-end: 0.5rem;
+      margin-block-end: 0.75rem;
       inset: auto;
+      inset-block-end: -0.25rem;
     }
     [popover].tooltip-bottom {
       position-area: block-end;
       position-try-fallbacks: flip-block;
-      margin-block: 0.5rem 0;
+      margin-block: 0.75rem 0;
+      inset-block: -0.25rem auto;
     }
     [popover].tooltip-left {
       position-area: inline-start;
       position-try-fallbacks: flip-inline;
-      margin-inline-end: 0.5rem;
+      margin-inline-end: 0.75rem;
       margin-block-end: 0;
+      inset-block: auto;
+      inset-inline-end: -0.25rem;
     }
     [popover].tooltip-right {
       position-area: inline-end;
       position-try-fallbacks: flip-inline;
-      margin-inline-start: 0.5rem;
+      margin-inline-start: 0.75rem;
       margin-block-end: 0;
+      inset-block: auto;
+      inset-inline-start: -0.25rem;
     }
-    [popover]:where([role=tooltip], .tooltip) .tooltip-body::before, [popover]:where([role=tooltip], .tooltip):not(:has(.tooltip-body))::before {
+    [popover]:where([role=tooltip], .tooltip) > .tooltip-body {
+      inset: inherit;
+    }
+    [popover]:where([role=tooltip], .tooltip) > .tooltip-body::before, [popover]:where([role=tooltip], .tooltip):not(:has(> .tooltip-body))::before {
       position: absolute;
       inline-size: 0.5rem;
       block-size: 0.5rem;
-      inset-block: auto -0.25rem;
+      inset-block: inherit;
       inset-inline: 50% auto;
       transform: translateX(-50%) rotate(45deg);
       background-color: var(--tooltip-background-color);
       content: "";
       pointer-events: none;
     }
-    [popover].tooltip-bottom:where([role=tooltip], .tooltip) .tooltip-body::before, [popover].tooltip-bottom:where([role=tooltip], .tooltip):not(:has(.tooltip-body))::before {
-      inset-block: -0.25rem auto;
-      inset-inline: 50% auto;
-      transform: translateX(-50%) rotate(45deg);
-    }
-    [popover].tooltip-left:where([role=tooltip], .tooltip) .tooltip-body::before, [popover].tooltip-left:where([role=tooltip], .tooltip):not(:has(.tooltip-body))::before {
+    [popover]:where(.tooltip-left, .tooltip-right):where([role=tooltip], .tooltip) > .tooltip-body::before, [popover]:where(.tooltip-left, .tooltip-right):where([role=tooltip], .tooltip):not(:has(> .tooltip-body))::before {
       inset-block: 50% auto;
-      inset-inline: auto -0.25rem;
+      inset-inline: inherit;
       transform: translateY(-50%) rotate(45deg);
-    }
-    [popover].tooltip-right:where([role=tooltip], .tooltip) .tooltip-body::before, [popover].tooltip-right:where([role=tooltip], .tooltip):not(:has(.tooltip-body))::before {
-      inset-block: 50% auto;
-      inset-inline: -0.25rem auto;
-      transform: translateY(-50%) rotate(45deg);
-    }
-  }
-  @supports (container-type: anchored) {
-    [popover][role=tooltip],
-    [popover].tooltip {
-      container-type: anchored;
-    }
-    @container anchored(fallback: flip-block) {
-      [popover]:where([role=tooltip], .tooltip):not(.tooltip-bottom, .tooltip-left, .tooltip-right) .tooltip-body::before, [popover]:where([role=tooltip], .tooltip):not(.tooltip-bottom, .tooltip-left, .tooltip-right):not(:has(.tooltip-body))::before {
-        inset-block: -0.25rem auto;
-      }
-      [popover].tooltip-bottom:where([role=tooltip], .tooltip) .tooltip-body::before, [popover].tooltip-bottom:where([role=tooltip], .tooltip):not(:has(.tooltip-body))::before {
-        inset-block: auto -0.25rem;
-      }
-    }
-    @container anchored(fallback: flip-inline) {
-      [popover].tooltip-left:where([role=tooltip], .tooltip) .tooltip-body::before, [popover].tooltip-left:where([role=tooltip], .tooltip):not(:has(.tooltip-body))::before {
-        inset-inline: -0.25rem auto;
-      }
-      [popover].tooltip-right:where([role=tooltip], .tooltip) .tooltip-body::before, [popover].tooltip-right:where([role=tooltip], .tooltip):not(:has(.tooltip-body))::before {
-        inset-inline: auto -0.25rem;
-      }
     }
   }
   .tooltip-wrap {

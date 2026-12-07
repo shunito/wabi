@@ -3032,6 +3032,7 @@
   @media (prefers-reduced-motion: no-preference) {
     details.accordion:not(.dropdown)::details-content,
     details.disclosure::details-content {
+      display: flow-root;
       block-size: 0;
       overflow-y: clip;
       opacity: 0;

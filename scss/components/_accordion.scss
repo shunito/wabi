@@ -102,6 +102,10 @@
   @media (prefers-reduced-motion: no-preference) {
     details.accordion:not(.dropdown)::details-content,
     details.disclosure::details-content {
+      // Keep the last child's margin inside the box. Otherwise it only starts to
+      // count once block-size reaches auto, and the layout below jumps by that
+      // margin at the end of opening (and at the start of closing).
+      display: flow-root;
       block-size: 0;
       overflow-y: clip;
       opacity: 0;

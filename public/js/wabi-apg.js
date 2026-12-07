@@ -651,7 +651,8 @@
     root.querySelectorAll('[role="toolbar"]').forEach((toolbar) => {
       if (toolbar.dataset.wabiApgInit === 'true') return;
       const items = Array.from(
-        toolbar.querySelectorAll('button, a[href], [role="button"]')
+        // A button-styled dropdown <summary> carries a class, not role="button".
+        toolbar.querySelectorAll('button, a[href], [role="button"], summary.dropdown-button')
       ).filter((el) => !isDisabled(el));
       if (!items.length) return;
 

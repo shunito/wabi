@@ -4,7 +4,10 @@
 
 // Elements that accept the .secondary / .contrast / .outline / .ghost / .danger
 // modifiers. input[type="reset"] is left out on purpose: it is always secondary.
-$variant-buttons: 'button, input[type="submit"], input[type="button"], [role="button"]';
+// These classes mark the button-styled <summary> of an accordion or dropdown: ARIA in
+// HTML allows no role on <summary>, so a class is the hook. :where() keeps its
+// specificity equal to [role="button"].
+$variant-buttons: 'button, input[type="submit"], input[type="button"], [role="button"], :where(summary):is(.accordion-button, .dropdown-button)';
 
 // A pressed outline/ghost toggle turns into its solid counterpart. The hover
 // block repeats --color because the later .ghost:hover rule would otherwise win.
@@ -28,7 +31,8 @@ $variant-buttons: 'button, input[type="submit"], input[type="button"], [role="bu
     text-transform: none;
   }
 
-  [role="button"] {
+  [role="button"],
+  :where(summary):is(.accordion-button, .dropdown-button) {
     display: inline-block;
     text-decoration: none;
   }
@@ -54,7 +58,8 @@ $variant-buttons: 'button, input[type="submit"], input[type="button"], [role="bu
   input[type="submit"],
   input[type="button"],
   input[type="reset"],
-  [role="button"] {
+  [role="button"],
+  :where(summary):is(.accordion-button, .dropdown-button) {
     --background-color: var(--primary);
     --border-color: var(--primary);
     --color: var(--primary-inverse);
@@ -155,7 +160,8 @@ $variant-buttons: 'button, input[type="submit"], input[type="button"], [role="bu
       [type="submit"],
       [type="button"],
       [type="reset"],
-      [role="button"]
+      [role="button"],
+      :where(summary):is(.accordion-button, .dropdown-button)
     ),
   a[role="button"]:not([href]) {
     pointer-events: none;
@@ -292,7 +298,7 @@ $variant-buttons: 'button, input[type="submit"], input[type="button"], [role="bu
     }
   }
 
-  // Icon, hamburger (with label), and scroll-top buttons (DADS)
+  // Icon, hamburger (with label), and scroll-top buttons (inspired by DADS)
   .icon-btn {
     position: relative;
     display: inline-flex;

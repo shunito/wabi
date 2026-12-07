@@ -1,8 +1,114 @@
+// markuplint reads an extension-less .markuplintrc as JSONC, so comments are allowed here.
+// Every exclusion below is scoped to one feature or one selector and says why it exists;
+// nothing from markuplint:recommended is switched off globally.
 {
   "parser": {
     "\\.astro$": "@markuplint/astro-parser"
   },
   "extends": [
     "markuplint:recommended"
-  ]
+  ],
+  "rules": {
+    "no-unsupported-browser-features": {
+      "options": {
+        // Wabi CSS is built on these newer platform features on purpose and ships fallbacks
+        // for browsers that lack them (see the "older browsers" docs), so the demos must keep
+        // using them even though they are newer than the "baseline widely available" target.
+        "ignoreFeatures": [
+          // Invoker Commands open and close modals, drawers and popovers without JavaScript.
+          "button[commandfor]",
+          "button[command]",
+          // Light dismiss of <dialog>.
+          "dialog[closedby]",
+          // Exclusive accordion; without support the items simply open independently.
+          "details[name]"
+        ]
+      }
+    }
+  },
+  "nodeRules": [
+    {
+      // ARIA in HTML discourages aria-disabled only on a link that has href, and tells authors
+      // to remove href instead. markuplint's spec data applies that restriction to every <a>,
+      // so the corrected form (<a role="link" aria-disabled="true"> with no href) is still
+      // reported. <a href aria-disabled> stays an error.
+      "selector": "a:not([href])[aria-disabled]",
+      "rules": {
+        "element-supports-aria-prop": false
+      }
+    },
+    {
+      // <datalist> accepts no aria-* attribute at all and is never rendered, so it cannot be
+      // given a name; its <option value="…"> items are named by their value in the browser's
+      // suggestion list. This is the form the docs teach.
+      "selector": "datalist, datalist > option",
+      "rules": {
+        "require-accessible-name": false
+      }
+    },
+    {
+      // aria-invalid="false" is the styling hook for the "valid" state of a field
+      // (scss/content/_form.scss); removing it removes the green validation style.
+      "selector": "[aria-invalid=\"false\"]",
+      "rules": {
+        "no-default-aria-value": false
+      }
+    },
+    {
+      // The APG patterns the docs teach write these states out: wabi-apg.js toggles
+      // aria-selected between "true" and "false" on tabs, and the meter docs require
+      // aria-valuemin / aria-valuemax so the bar's range is explicit in the markup.
+      "selector": "[role=\"tab\"], [role=\"meter\"]",
+      "rules": {
+        "no-default-aria-value": false
+      }
+    },
+    {
+      // The demo table exists to show how merged header cells are styled.
+      "selector": "#layer-contents-tables tfoot th[colspan]",
+      "rules": {
+        "no-restricted-attr": false
+      }
+    },
+    {
+      // The scroll-to-top button starts with the hidden attribute, which a script removes
+      // after scrolling. markuplint sees only the hidden state and concludes that the icon's
+      // aria-hidden has no effect.
+      "selector": ".demo-scroll-top > svg",
+      "rules": {
+        "no-aria-on-presentational-children": false
+      }
+    }
+  ],
+  // Without "merge", an override replaces the whole configuration for the files it matches
+  // (parser and presets included), which silently lints nothing.
+  "overrideMode": "merge",
+  "overrides": {
+    "./src/**/*.astro": {
+      "rules": {
+        // The 1024-byte limit is counted from the top of the file, which in an .astro file
+        // includes the frontmatter script that is never sent to the browser. The limit applies
+        // to the built HTML, where lint:dist still checks it.
+        "html-standard/meta-charset-position": false
+      }
+    },
+    "./src/components/docs/WabiPreview.astro": {
+      "rules": {
+        // Docs previews are srcdoc iframes that report their height to the parent after load.
+        // Lazy loading would make every preview jump from its minimum height while scrolling
+        // (moving anchor targets), and scripts/test/a11y.mjs would no longer scan previews
+        // below the fold.
+        "performance/iframe-lazy-loading": false
+      },
+      "nodeRules": [
+        {
+          // The preset rule switched off above also required a title; keep that half.
+          "selector": "iframe",
+          "rules": {
+            "require-attr": ["title"]
+          }
+        }
+      ]
+    }
+  }
 }

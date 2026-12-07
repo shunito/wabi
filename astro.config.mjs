@@ -62,7 +62,7 @@ export default defineConfig({
           label: 'アクセシビリティ & 国際化 (a11y / i18n)',
           items: [
             { label: 'アクセシビリティ基礎 (a11y)', slug: 'a11y/accessibility' },
-            { label: 'WAI-ARIA APG 対応と参考ヘルパー', slug: 'a11y/apg-guide' },
+            { label: 'WAI-ARIA APG パターンと参考ヘルパー', slug: 'a11y/apg-guide' },
             { label: '国際化 (i18n) と RTL', slug: 'a11y/i18n-and-rtl' },
           ],
         },

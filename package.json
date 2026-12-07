@@ -4,6 +4,15 @@
   "version": "0.4.0",
   "description": "Layer-based semantic CSS framework for building responsive, accessible, and customizable websites.",
   "license": "MIT",
+  "author": "Shunsuke Ito",
+  "homepage": "https://wabi.studio-ito.net",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shunito/wabi.git"
+  },
+  "bugs": {
+    "url": "https://github.com/shunito/wabi/issues"
+  },
   "style": "./dist/wabi.min.css",
   "main": "./dist/wabi.min.css",
   "sideEffects": [
@@ -15,6 +24,7 @@
     "dist",
     "scss",
     "LICENSE",
+    "THIRD-PARTY-NOTICES.md",
     "README.md"
   ],
   "exports": {
@@ -51,7 +61,7 @@
     "dev-compile": "npm run build:css",
     "prepack": "npm run build:dist",
     "test:a11y": "node scripts/test/a11y.mjs",
-    "lint": "run-s lint:css lint:js",
+    "lint": "run-s lint:css lint:js lint:astro",
     "lint:css": "stylelint \"scss/**/*.scss\"",
     "lint:js": "eslint .",
     "lint:dist": "markuplint \"./docs-dist/**/*.html\"",
@@ -60,7 +70,7 @@
   "devDependencies": {
     "@astrojs/starlight": "^0.43.2",
     "@eslint/js": "^10.0.1",
-    "@markuplint/astro-parser": "^5.8.0",
+    "@markuplint/astro-parser": "^5.9.0",
     "@types/node": "^26.6.11",
     "astro": "^7.4.14",
     "autoprefixer": "^10.7.1",
@@ -70,7 +80,7 @@
     "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-astro": "^3.2.3",
     "eslint-plugin-jsx-a11y-x": "^0.2.0",
-    "markuplint": "^5.8.0",
+    "markuplint": "^5.9.0",
     "npm-run-all2": "^9.1.0",
     "playwright": "^1.65.2",
     "postcss": "^8.5.34",

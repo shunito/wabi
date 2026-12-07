@@ -40,10 +40,10 @@ const wabiApgHref = assetHref("/js/wabi-apg.js", "public/js/wabi-apg.js");
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
-    <meta name="color-scheme" content="light dark" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+    <meta name="color-scheme" content="light dark" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="stylesheet" type="text/css" href={wabiCssHref} />
   </head>
   <body>
@@ -65,6 +65,55 @@ const wabiApgHref = assetHref("/js/wabi-apg.js", "public/js/wabi-apg.js");
     {showModal && <Modal id="modal-example" />}
     <script src={themeSwitcherHref} defer is:inline></script>
     <script src={wabiApgHref} defer is:inline></script>
+    <!-- Scripts stay inside <body>: written after </html> they are emitted there,
+         which is not valid HTML. Pages add theirs through the "scripts" slot. -->
+    <script>
+      const scrollTopButton = document.querySelector<HTMLButtonElement>(".demo-scroll-top");
+
+      if (scrollTopButton) {
+        const updateVisibility = () => {
+          scrollTopButton.hidden = window.scrollY < window.innerHeight;
+        };
+        updateVisibility();
+        window.addEventListener("scroll", updateVisibility, { passive: true });
+
+        scrollTopButton.addEventListener("click", () => {
+          const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+          // Move focus with the view; otherwise the next Tab continues from the
+          // bottom of the page while the reader is looking at the top.
+          const pageTitle = document.getElementById("page-title");
+          if (pageTitle) {
+            pageTitle.focus({ preventScroll: true });
+          } else {
+            document.querySelector<HTMLElement>(".skip-link")?.focus({ preventScroll: true });
+          }
+        });
+      }
+    </script>
+
+    <script>
+      import axe from "axe-core";
+      import {axeConsoleLogs, axeViolations} from "../scripts/axe-console-logs.js";
+
+      axe
+        .run()
+        .then((results) => {
+          axeConsoleLogs(results);
+
+          if (results.violations.length) {
+            axeViolations(results.violations);
+            throw new Error("Accessibility issues found");
+          }
+          else{
+            console.log("No accessibility issues found");
+          }
+        })
+        .catch((err) => {
+          console.error("Error:", err.message);
+        });
+    </script>
+    <slot name="scripts" />
   </body>
 </html>
 <style>
@@ -88,50 +137,3 @@ const wabiApgHref = assetHref("/js/wabi-apg.js", "public/js/wabi-apg.js");
     display: none;
   }
 </style>
-
-<script>
-  const scrollTopButton = document.querySelector<HTMLButtonElement>(".demo-scroll-top");
-
-  if (scrollTopButton) {
-    const updateVisibility = () => {
-      scrollTopButton.hidden = window.scrollY < window.innerHeight;
-    };
-    updateVisibility();
-    window.addEventListener("scroll", updateVisibility, { passive: true });
-
-    scrollTopButton.addEventListener("click", () => {
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
-      // Move focus with the view; otherwise the next Tab continues from the
-      // bottom of the page while the reader is looking at the top.
-      const pageTitle = document.getElementById("page-title");
-      if (pageTitle) {
-        pageTitle.focus({ preventScroll: true });
-      } else {
-        document.querySelector<HTMLElement>(".skip-link")?.focus({ preventScroll: true });
-      }
-    });
-  }
-</script>
-
-<script>
-  import axe from "axe-core";
-  import {axeConsoleLogs, axeViolations} from "../scripts/axe-console-logs.js";
-
-  axe
-    .run()
-    .then((results) => {
-      axeConsoleLogs(results);
-
-      if (results.violations.length) {
-        axeViolations(results.violations);
-        throw new Error("Accessibility issues found");
-      }
-      else{
-        console.log("No accessibility issues found");
-      }
-    })
-    .catch((err) => {
-      console.error("Error:", err.message);
-    });
-</script>

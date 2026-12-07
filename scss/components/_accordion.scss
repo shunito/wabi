@@ -19,7 +19,7 @@
       cursor: pointer;
       list-style-type: none;
 
-      &:not([role]) {
+      &:not(.accordion-button) {
         color: var(--accordion-close-summary-color);
       }
 
@@ -49,12 +49,12 @@
         @include icon-mask(var(--icon-chevron));
       }
 
-      &:not([role="button"]):is(:hover, :focus) {
+      &:not(.accordion-button):is(:hover, :focus) {
         color: var(--accordion-active-summary-color);
       }
 
       // Type button
-      &[role="button"] {
+      &.accordion-button {
         justify-content: flex-start;
         width: 100%;
         text-align: left;
@@ -76,7 +76,7 @@
       > summary {
         margin-bottom: calc(var(--spacing));
 
-        &:not([role="button"]) {
+        &:not(.accordion-button) {
           color: var(--accordion-open-summary-color);
         }
 
@@ -86,7 +86,7 @@
       }
     }
 
-    &:not(:has(> summary[role="button"]))::details-content {
+    &:not(:has(> summary.accordion-button))::details-content {
       padding-inline-start: 1.5rem;
     }
   }
@@ -122,7 +122,7 @@
     }
   }
 
-  // DADS-style lightweight inline Disclosure (details.disclosure)
+  // DADS-inspired lightweight inline Disclosure (details.disclosure)
   details.disclosure {
     display: block;
     margin-bottom: var(--spacing);

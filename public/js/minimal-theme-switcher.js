@@ -1,5 +1,7 @@
 /*!
  * Minimal theme & texture switcher for Wabi CSS
+ * Derived from the minimal theme switcher example of Pico CSS (https://picocss.com)
+ * MIT License - Copyright 2019-2023 Pico
  */
 (() => {
   const THEME_STORAGE_KEY = 'wabiPreferredColorScheme';

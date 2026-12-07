@@ -329,21 +329,21 @@
       if (!parent || !children.length) return;
 
       group.dataset.wabiApgInit = 'true';
+      // A native checkbox already exposes its mixed state through `indeterminate`;
+      // ARIA in HTML says authors should not add aria-checked to it, since it can contradict the native state.
+      parent.removeAttribute('aria-checked');
 
       const syncParent = () => {
         const checkedCount = children.filter((c) => c.checked).length;
         if (checkedCount === 0) {
           parent.checked = false;
           parent.indeterminate = false;
-          parent.setAttribute('aria-checked', 'false');
         } else if (checkedCount === children.length) {
           parent.checked = true;
           parent.indeterminate = false;
-          parent.setAttribute('aria-checked', 'true');
         } else {
           parent.checked = false;
           parent.indeterminate = true;
-          parent.setAttribute('aria-checked', 'mixed');
         }
       };
 
@@ -355,7 +355,6 @@
           c.checked = targetState;
         });
         parent.indeterminate = false;
-        parent.setAttribute('aria-checked', String(targetState));
       });
 
       children.forEach((child) => {

@@ -5,7 +5,7 @@ description: ネイティブ checkbox（選択・未選択・無効・:indetermi
 
 import WabiPreview from '../../../components/docs/WabiPreview.astro';
 
-`scss/content/_form-checkbox-radio.scss` により、システム依存のない統一されたチェックボックスと、親子の選択状態を同期する 3 状態（`aria-checked="mixed"` / `:indeterminate`）表現を提供します。
+`scss/content/_form-checkbox-radio.scss` により、システム依存のない統一されたチェックボックスと、親子の選択状態を同期する 3 状態（`:indeterminate`）表現を提供します。ネイティブの checkbox は `indeterminate` プロパティだけで支援技術に「mixed」と伝わるため、`aria-checked` は付けません（ARIA in HTML では使用しないよう求められており、ネイティブの状態と食い違う原因になります）。`indeterminate` は HTML 属性では指定できないため、`/js/wabi-apg.js` が子の状態から設定します。
 
 <WabiPreview
   title="通常チェックボックスと 3 状態チェックボックス (mixed)"
@@ -21,7 +21,7 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
   <fieldset data-apg-mixed-group>
     <legend><strong>3 状態チェックボックス（APG Tri-state / mixed）</strong></legend>
     <label style="font-weight: var(--font-bold-weight);">
-      <input type="checkbox" data-apg-mixed-parent aria-checked="mixed" />
+      <input type="checkbox" data-apg-mixed-parent />
       すべての通知カテゴリ
     </label>
     <div style="padding-inline-start: 1.5rem; margin-top: 0.35rem;">

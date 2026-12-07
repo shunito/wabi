@@ -603,12 +603,6 @@
     "date-day": {
       "layers": [
         "contents.form"
-      ],
-      "with": [
-        "date-input-part"
-      ],
-      "on": [
-        "input"
       ]
     },
     "date-input-group": {
@@ -619,11 +613,6 @@
     "date-input-part": {
       "layers": [
         "contents.form"
-      ],
-      "with": [
-        "date-day",
-        "date-month",
-        "date-year"
       ]
     },
     "date-input-unit": {
@@ -634,20 +623,11 @@
     "date-month": {
       "layers": [
         "contents.form"
-      ],
-      "with": [
-        "date-input-part"
-      ],
-      "on": [
-        "input"
       ]
     },
     "date-year": {
       "layers": [
         "contents.form"
-      ],
-      "with": [
-        "date-input-part"
       ],
       "on": [
         "input"

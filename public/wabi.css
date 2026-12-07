@@ -2137,6 +2137,9 @@
     gap: 0.5rem 0.75rem;
     border: 0;
   }
+  .date-input-group > :is(.support-text, .error-text) {
+    flex-basis: 100%;
+  }
   .date-input-group .date-input-part {
     display: inline-flex;
     flex-direction: column;
@@ -2147,29 +2150,32 @@
     color: var(--muted-color);
     font-size: 0.8125rem;
   }
-  .date-input-group .date-input-part input {
-    inline-size: 4rem;
+  .date-input-group .date-input-unit {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    white-space: nowrap;
+  }
+  .date-input-group .date-input-unit label {
+    margin: 0;
+  }
+  .date-input-group :is(.date-input-part, .date-input-unit) input {
+    inline-size: calc(2rem + var(--form-element-spacing-horizontal) * 2);
     margin-bottom: 0;
     font-variant-numeric: tabular-nums;
     text-align: center;
   }
-  .date-input-group .date-input-part.date-year input {
-    inline-size: 5.5rem;
-  }
-  .date-input-group .date-input-part.date-month input, .date-input-group .date-input-part.date-day input {
-    inline-size: 3.75rem;
-  }
-  .date-input-group .date-input-unit {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-  }
+  .date-input-group :is(.date-input-part, .date-input-unit).date-year input,
   .date-input-group input.date-year {
-    inline-size: 5.5rem;
+    inline-size: calc(3.5rem + var(--form-element-spacing-horizontal) * 2);
   }
-  .date-input-group input.date-month,
-  .date-input-group input.date-day {
-    inline-size: 3.75rem;
+  .date-input-group :is(.date-input-part, .date-input-unit):is(.date-month, .date-day) input,
+  .date-input-group input:is(.date-month, .date-day) {
+    inline-size: calc(1.75rem + var(--form-element-spacing-horizontal) * 2);
+  }
+  .date-input-group input[aria-invalid] {
+    padding-inline: var(--form-element-spacing-horizontal) !important;
+    background-image: none;
   }
   .combobox {
     display: flex;

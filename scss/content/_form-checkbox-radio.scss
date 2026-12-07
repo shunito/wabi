@@ -39,8 +39,7 @@
 
   // Checkboxes
   [type="checkbox"] {
-    &:indeterminate,
-    &[aria-checked="mixed"] {
+    &:indeterminate {
       --background-color: var(--primary);
       --border-color: var(--primary);
 

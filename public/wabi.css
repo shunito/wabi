@@ -2327,7 +2327,7 @@
     margin-bottom: 0;
     cursor: pointer;
   }
-  [type=checkbox]:indeterminate, [type=checkbox][aria-checked=mixed] {
+  [type=checkbox]:indeterminate {
     --background-color: var(--primary);
     --border-color: var(--primary);
     background-image: var(--icon-minus);

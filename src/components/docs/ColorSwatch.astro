@@ -92,7 +92,9 @@ const { items, columns = 3 } = Astro.props;
   }
 
   .wabi-swatch-note {
-    color: var(--sl-color-gray-3);
+    /* gray-3 alone is 4.48:1 on the dark card, just under AA for this small text;
+       nudging it toward gray-2 passes while staying quieter than the value line. */
+    color: color-mix(in oklab, var(--sl-color-gray-2) 30%, var(--sl-color-gray-3));
     font-size: 0.72rem;
     margin-top: 0.15rem;
   }

@@ -10,10 +10,10 @@ Wabi CSS のツールチップは、疑似要素に依存する旧方式では�
 
 - **Top Layer 描画**: 親の `overflow: hidden / clip` や `z-index` の影響を受けません。
 - **画面端での自動反転**: `position-try-fallbacks: flip-block, flip-inline` により、画面端に近づくと自動で反対側へ折り返し、吹き出しの矢印（`::before`）も `@container anchored()` で上下・左右反転します。
-- **WAI-ARIA APG / WCAG 1.4.13（Hover or Focus Content）準拠**: トリガーのホバー・フォーカスで開き、ツールチップ上にカーソルを乗せても消えない（Hoverable）うえ、`Escape` キーでフォーカスを移動させずに閉じられます（Dismissible）。プレビューおよび `/demo` のキーボード／ホバー制御には参考用の軽量ヘルパー `public/js/wabi-apg.js`（`/js/wabi-apg.js`）を使用しており、Popover 非利用環境向けに CSS のみの `.tooltip-wrap` パターンも備えています。
+- **WAI-ARIA APG のパターンに沿い、WCAG 1.4.13（Hover or Focus Content）を満たすよう設計**: トリガーのホバー・フォーカスで開き、ツールチップ上にカーソルを乗せても消えない（Hoverable）うえ、`Escape` キーでフォーカスを移動させずに閉じられます（Dismissible）。プレビューおよび `/demo` のキーボード／ホバー制御には参考用の軽量ヘルパー `public/js/wabi-apg.js`（`/js/wabi-apg.js`）を使用しており、Popover 非利用環境向けに CSS のみの `.tooltip-wrap` パターンも備えています。
 
 <WabiPreview
-  title="APG 準拠ツールチップ（ホバー / フォーカスで表示・Esc で閉じる）"
+  title="APG のパターンに沿ったツールチップ（ホバー / フォーカスで表示・Esc で閉じる）"
   height="220px"
   html={`
 <div class="cluster" style="justify-content: center; padding-block: 3rem;">
@@ -69,7 +69,7 @@ Wabi CSS のツールチップは、疑似要素に依存する旧方式では�
 />
 
 <Aside type="note">
-  DADS の設計原則どおり、重要な操作説明やエラー理由はツールチップの中に隠さず、`.support-text` や `aside.callout`（注釈ブロック）として常時表示することを推奨します。CSS Anchor Positioning に未対応のブラウザ（Chrome / Edge 128 以前、Firefox 146 以前、Safari 18 系以前）では、ツールチップは画面の中央に表示されます。位置を合わせたい場合は `.tooltip-wrap` パターンを使ってください。矢印の自動反転（`@container anchored()`）は Chrome / Edge 143 以降のみです。また、`popover` 非対応ブラウザ向けにフォールバックが必要な場合は `@oddbird/popover-polyfill` を機能検出（`!Object.hasOwn(HTMLElement.prototype, "popover")`）で条件ロードしてください。
+  DADS の考え方を参考に、重要な操作説明やエラー理由はツールチップの中に隠さず、`.support-text` や `aside.callout`（注釈ブロック）として常時表示することを推奨します。CSS Anchor Positioning に未対応のブラウザ（Chrome / Edge 128 以前、Firefox 146 以前、Safari 18 系以前）では、ツールチップは画面の中央に表示されます。位置を合わせたい場合は `.tooltip-wrap` パターンを使ってください。矢印の自動反転（`@container anchored()`）は Chrome / Edge 143 以降のみです。また、`popover` 非対応ブラウザ向けにフォールバックが必要な場合は `@oddbird/popover-polyfill` を機能検出（`!Object.hasOwn(HTMLElement.prototype, "popover")`）で条件ロードしてください。
 </Aside>
 
 ## 主要 CSS 変数

@@ -3913,7 +3913,7 @@
 }
 /**
  * Utility Links (.utility-links) & Language Selector (.lang-selector)
- * DADS-aligned compact header/footer utility links and fixed "Language" selector
+ * DADS-inspired compact header/footer utility links and fixed "Language" selector
  */
 @layer component.utility-links {
   .utility-links {
@@ -3994,7 +3994,7 @@
 }
 /**
  * Table of Contents (nav.toc)
- * DADS-aligned in-page navigation for long articles and documentation
+ * DADS-inspired in-page navigation for long articles and documentation
  */
 @layer component.toc {
   nav.toc {
@@ -4068,7 +4068,7 @@
 }
 /**
  * Site Landmarks (.site-header / .site-footer)
- * DADS-aligned multi-zone page header and sitemap footer layout
+ * DADS-inspired multi-zone page header and sitemap footer layout
  */
 @layer component.landmark {
   .site-header {

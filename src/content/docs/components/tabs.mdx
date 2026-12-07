@@ -8,7 +8,7 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
 `scss/components/_tabs.scss` は `[role="tablist"]`・`[role="tab"]`・`[role="tabpanel"]` に対して、アンダーライン型（既定）・ピル型（`.tabs-pills`）・縦型（`aria-orientation="vertical"`）のタブスタイルを提供します。横幅が狭い画面では水平 `[role="tablist"]` が自然に横スクロールし、プレビューおよび `/demo` のキーボード操作には参考用の軽量ヘルパー `public/js/wabi-apg.js`（`/js/wabi-apg.js`）を組み込んでいます。
 
 <WabiPreview
-  title="APG 準拠タブ（自動・手動アクティベーション / 縦型 / 無効タブ対応）"
+  title="APG のパターンに沿ったタブ（自動・手動アクティベーション / 縦型 / 無効タブ対応）"
   html={`
 <div class="tabs" data-apg-tabs>
   <div role="tablist" aria-label="概要タブ（自動切替）">
@@ -74,4 +74,4 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
 - `[role="tablist"]` には `aria-label`（または `aria-labelledby`）、縦並びにする場合は `aria-orientation="vertical"` を付けます。
 - **Roving Tabindex**: 選択中タブに `tabindex="0"`、非選択タブに `tabindex="-1"` を設定し、Tab キー 1 回で選択中タブから `[role="tabpanel"]`（`tabindex="0"`）へ移動できるようにします。
 - 各 `[role="tab"]` に `aria-controls` と `aria-selected` を設定し、対応する `[role="tabpanel"]` には `aria-labelledby` と非表示時の `hidden` 属性を設定します。
-- キーボード操作（水平時は `←`/`→`、垂直時は `↑`/`↓`、`Home`/`End`、手動アクティベーション時は `Enter`/`Space`）は [WAI-ARIA APG Tabs Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) に準拠しています。
+- キーボード操作（水平時は `←`/`→`、垂直時は `↑`/`↓`、`Home`/`End`、手動アクティベーション時は `Enter`/`Space`）は [WAI-ARIA APG Tabs Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) に沿っています。

@@ -1,11 +1,11 @@
 ---
 title: メーター ([role="meter"])
-description: 適正範囲・しきい値・使用率などを安定した見た目で表現する WAI-ARIA APG 準拠の [role="meter"] コンポーネントを解説します。
+description: 適正範囲・しきい値・使用率などを安定した見た目で表現する、WAI-ARIA APG のパターンに沿った [role="meter"] コンポーネントを解説します。
 ---
 
 import WabiPreview from '../../../components/docs/WabiPreview.astro';
 
-進行中のタスクではなく、ディスク使用量やバッテリー残量・評価スコアなど「既知の最小値〜最大値内での現在値」を示す場合は WAI-ARIA APG 準拠の **`[role="meter"]`** を使用します。（進捗率表現には [プログレスバー](/components/progress/) を使用してください）
+進行中のタスクではなく、ディスク使用量やバッテリー残量・評価スコアなど「既知の最小値〜最大値内での現在値」を示す場合は WAI-ARIA APG のパターンに沿った **`[role="meter"]`** を使用します。（進捗率表現には [プログレスバー](/components/progress/) を使用してください）
 
 ネイティブ `<meter>` はブラウザの Shadow DOM 実装差によりトラック高さや丸みが崩れやすいため、Wabi CSS では `[role="meter"]` + `<span class="meter-bar"></span>` により全ブラウザで一貫した見た目を提供します。
 

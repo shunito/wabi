@@ -7,7 +7,7 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
 
 フォーム関連スタイルは `_form.scss`, `_form-checkbox-radio.scss`, `_form-alt-input-types.scss` で構成されています。チェックボックス・ラジオボタン・スイッチ・検索ボックス・日付入力・コンボボックスはそれぞれ専用ページで解説しています。
 
-## 1. DADS フォーム補助（必須／任意・サポート・エラーサマリー・自動伸縮 Textarea）
+## 1. DADS を参考にしたフォーム補助（必須／任意・サポート・エラーサマリー・自動伸縮 Textarea）
 
 - **`.form-field` + `.label-row` + `.badge-required` / `.badge-optional`**: 項目名と必須/任意ラベルを整列させます。
 - **`.support-text` / `.error-text` / `.error-summary`**: 入力の補足説明やフォーム冒頭のエラー一覧（`role="alert"`）を明確に提示します。
@@ -15,7 +15,7 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
 - **`:user-invalid` / `:user-valid`**: ユーザーが操作した後にのみ検証状態の枠線色を適用します。
 
 <WabiPreview
-  title="DADS フォーム構造・自動伸縮 Textarea・:user-invalid"
+  title="DADS を参考にしたフォーム構造・自動伸縮 Textarea・:user-invalid"
   html={`
 <form>
   <div class="error-summary" role="alert">

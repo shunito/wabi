@@ -2,52 +2,7 @@
  * Embedded content
  */
 
-// Reboot based on :
-// - normalize.css v8.0.1 | MIT License | github.com/necolas/normalize.css
-// - sanitize.css v13.0.0 | CC0 1.0 Universal | github.com/csstools/sanitize.css
-// ––––––––––––––––––––
-
 @layer contents.embedded {
-  // Change the alignment on media elements in all browsers (opinionated)
-  :where(audio, canvas, iframe, img, svg, video) {
-    vertical-align: middle;
-  }
-
-  // Add the correct display in IE 9-
-  audio,
-  video {
-    display: inline-block;
-  }
-
-  // Add the correct display in iOS 4-7
-  audio:not([controls]) {
-    display: none;
-    height: 0;
-  }
-
-  // Remove the border on iframes in all browsers (opinionated)
-  :where(iframe) {
-    border-style: none;
-  }
-
-  // 1. Remove the border on images inside links in IE 10.
-  // 2. Responsive by default
-  img {
-    max-width: 100%; // 2
-    height: auto; // 2
-    border-style: none; // 1
-  }
-
-  // Change the fill color to match the text color in all browsers (opinionated)
-  :where(svg:not([fill])) {
-    fill: currentcolor;
-  }
-
-  // Hide the overflow in IE
-  svg:not(:root) {
-    overflow: hidden;
-  }
-
   // Media figure & caption (DADS)
   figure.media {
     margin: 0 0 var(--typography-spacing-vertical);
@@ -68,23 +23,10 @@
   }
 
   // Aspect ratio helpers
-  .aspect-16-9 {
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-  }
-
-  .aspect-4-3 {
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-  }
-
-  .aspect-3-2 {
-    aspect-ratio: 3 / 2;
-    object-fit: cover;
-  }
-
-  .aspect-1-1 {
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
+  @each $name, $w, $h in ("16-9", 16, 9), ("4-3", 4, 3), ("3-2", 3, 2), ("1-1", 1, 1) {
+    .aspect-#{$name} {
+      aspect-ratio: #{$w} / #{$h};
+      object-fit: cover;
+    }
   }
 }

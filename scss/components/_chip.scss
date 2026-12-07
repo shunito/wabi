@@ -34,59 +34,16 @@
       --chip-soft-color: var(--sumi-text);
     }
 
-    // 藍 (Ai) — Primary
-    &.primary,
-    &.ai {
-      --chip-accent: var(--primary);
-      --chip-solid-bg: var(--primary);
-      --chip-solid-color: var(--primary-inverse);
-      --chip-soft-bg: var(--primary-subtle);
-      --chip-soft-border: var(--primary-border);
-      --chip-soft-color: var(--primary-text);
-    }
-
-    // 瑠璃 (Ruri) — Info
-    &.info,
-    &.ruri {
-      --chip-accent: var(--info);
-      --chip-solid-bg: var(--info);
-      --chip-solid-color: var(--info-inverse);
-      --chip-soft-bg: var(--info-subtle);
-      --chip-soft-border: var(--info-border);
-      --chip-soft-color: var(--info-text);
-    }
-
-    // 苔 (Koke) — Success
-    &.success,
-    &.koke {
-      --chip-accent: var(--success);
-      --chip-solid-bg: var(--success);
-      --chip-solid-color: var(--success-inverse);
-      --chip-soft-bg: var(--success-subtle);
-      --chip-soft-border: var(--success-border);
-      --chip-soft-color: var(--success-text);
-    }
-
-    // 朽葉 (Kuchiba) — Warning
-    &.warning,
-    &.kuchiba {
-      --chip-accent: var(--warning);
-      --chip-solid-bg: var(--warning);
-      --chip-solid-color: var(--warning-inverse);
-      --chip-soft-bg: var(--warning-subtle);
-      --chip-soft-border: var(--warning-border);
-      --chip-soft-color: var(--warning-text);
-    }
-
-    // 茜 (Akane) — Danger
-    &.danger,
-    &.akane {
-      --chip-accent: var(--danger);
-      --chip-solid-bg: var(--danger);
-      --chip-solid-color: var(--danger-inverse);
-      --chip-soft-bg: var(--danger-subtle);
-      --chip-soft-border: var(--danger-border);
-      --chip-soft-color: var(--danger-text);
+    @each $sem, $wa in (primary: ai, info: ruri, success: koke, warning: kuchiba, danger: akane) {
+      &.#{$sem},
+      &.#{$wa} {
+        --chip-accent: var(--#{$sem});
+        --chip-solid-bg: var(--#{$sem});
+        --chip-solid-color: var(--#{$sem}-inverse);
+        --chip-soft-bg: var(--#{$sem}-subtle);
+        --chip-soft-border: var(--#{$sem}-border);
+        --chip-soft-color: var(--#{$sem}-text);
+      }
     }
 
     // Visual variants orthogonal to the 6 colors

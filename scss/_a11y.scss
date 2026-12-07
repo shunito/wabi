@@ -12,8 +12,6 @@
     overflow: hidden;
     white-space: nowrap;
     border: 0;
-    /* stylelint-disable-next-line property-no-deprecated */
-    clip: rect(0 0 0 0);
     clip-path: inset(50%);
   }
 
@@ -27,8 +25,6 @@
     padding: 0;
     overflow: hidden;
     white-space: nowrap;
-    /* stylelint-disable-next-line property-no-deprecated */
-    clip: rect(0 0 0 0);
     clip-path: inset(50%);
 
     &:focus,
@@ -45,8 +41,6 @@
       border: 2px solid var(--focus-ring-outer);
       border-radius: var(--border-radius);
       box-shadow: var(--card-box-shadow);
-      /* stylelint-disable-next-line property-no-deprecated */
-      clip: auto;
       clip-path: none;
     }
   }
@@ -69,12 +63,10 @@
 
   [aria-hidden="false"][hidden]:not(:focus) {
     position: absolute;
-    /* stylelint-disable-next-line property-no-deprecated */
-    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
   }
 
-  // User interaction
-  // Remove the tapping delay in IE 10
+  // Prevent double-tap zoom delay on interactive elements
   a,
   area,
   button,
@@ -86,9 +78,6 @@
   [tabindex] {
     touch-action: manipulation;
   }
-
-  // Pico
-  // ––––––––––––––––––––
 
   [dir="rtl"] {
     direction: rtl;

@@ -2,37 +2,12 @@
  * Button
  */
 
-// Reboot based on :
-// - normalize.css v8.0.1 | MIT License | github.com/necolas/normalize.css
-// - sanitize.css v13.0.0 | CC0 1.0 Universal | github.com/csstools/sanitize.css
-// ––––––––––––––––––––
-
 @layer contents.button {
-  // 1. Change the font styles in all browsers
-  // 2. Remove the margin on controls in Safari
-  // 3. Show the overflow in Edge
-  button {
-    margin: 0; // 2
-    overflow: visible; // 3
-    font-family: inherit; // 1
-    text-transform: none; // 1
-  }
-
-  // Correct the inability to style buttons in iOS and Safari
-  button,
-  [type="button"],
-  [type="reset"],
-  [type="submit"] {
-    appearance: auto;
-  }
-
-  // Pico
-  // ––––––––––––––––––––
-
   button {
     display: block;
     width: 100%;
     margin-bottom: var(--spacing);
+    text-transform: none;
   }
 
   [role="button"] {

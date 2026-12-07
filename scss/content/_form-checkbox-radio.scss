@@ -10,17 +10,11 @@
     height: 1.25em;
     margin-inline: 0 0.375em;
     margin-top: -0.125em;
-    margin-right: 0.375em;
-    margin-left: 0;
     font-size: inherit;
     vertical-align: middle;
     appearance: none;
     cursor: pointer;
     border-width: var(--border-width);
-
-    &::-ms-check {
-      display: none; // unstyle IE checkboxes
-    }
 
     &:checked,
     &:checked:active,

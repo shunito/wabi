@@ -54,39 +54,13 @@
     border: var(--border-width) solid var(--sumi-border);
   }
 
-  .tone-ai,
-  .tone-primary {
-    color: var(--ai-text);
-    background-color: var(--ai-subtle);
-    border: var(--border-width) solid var(--ai-border);
-  }
-
-  .tone-ruri,
-  .tone-info {
-    color: var(--ruri-text);
-    background-color: var(--ruri-subtle);
-    border: var(--border-width) solid var(--ruri-border);
-  }
-
-  .tone-koke,
-  .tone-success {
-    color: var(--koke-text);
-    background-color: var(--koke-subtle);
-    border: var(--border-width) solid var(--koke-border);
-  }
-
-  .tone-kuchiba,
-  .tone-warning {
-    color: var(--kuchiba-text);
-    background-color: var(--kuchiba-subtle);
-    border: var(--border-width) solid var(--kuchiba-border);
-  }
-
-  .tone-akane,
-  .tone-danger {
-    color: var(--akane-text);
-    background-color: var(--akane-subtle);
-    border: var(--border-width) solid var(--akane-border);
+  @each $sem, $wa in (primary: ai, info: ruri, success: koke, warning: kuchiba, danger: akane) {
+    .tone-#{$wa},
+    .tone-#{$sem} {
+      color: var(--#{$wa}-text);
+      background-color: var(--#{$wa}-subtle);
+      border: var(--border-width) solid var(--#{$wa}-border);
+    }
   }
 
   // Text colors
@@ -98,29 +72,11 @@
     color: var(--muted-color);
   }
 
-  .text-primary,
-  .text-ai {
-    color: var(--primary);
-  }
-
-  .text-info,
-  .text-ruri {
-    color: var(--info);
-  }
-
-  .text-success,
-  .text-koke {
-    color: var(--success);
-  }
-
-  .text-warning,
-  .text-kuchiba {
-    color: var(--warning);
-  }
-
-  .text-danger,
-  .text-akane {
-    color: var(--danger);
+  @each $sem, $wa in (primary: ai, info: ruri, success: koke, warning: kuchiba, danger: akane) {
+    .text-#{$sem},
+    .text-#{$wa} {
+      color: var(--#{$sem});
+    }
   }
 
   // Borders, radius & shadow

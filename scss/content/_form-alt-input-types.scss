@@ -15,10 +15,6 @@
       @include color-wrapper;
     }
 
-    &::-moz-focus-inner {
-      @include color-wrapper;
-    }
-
     // Swatch
     @mixin color-swatch {
       border: 0;
@@ -135,14 +131,6 @@
     &::file-selector-button {
       @include file-selector-button;
     }
-
-    &::-webkit-file-upload-button {
-      @include file-selector-button;
-    }
-
-    &::-ms-browse {
-      @include file-selector-button;
-    }
   }
 
   // Range
@@ -175,10 +163,6 @@
       @include slider-track;
     }
 
-    &::-ms-track {
-      @include slider-track;
-    }
-
     // Slider Thumb
     @mixin slider-thumb {
       width: $height-thumb;
@@ -199,10 +183,6 @@
       @include slider-thumb;
     }
 
-    &::-ms-thumb {
-      @include slider-thumb;
-    }
-
     &:hover,
     &:focus {
       --range-border-color: var(--range-active-border-color);
@@ -218,10 +198,6 @@
       }
 
       &::-moz-range-thumb {
-        transform: scale(1.25);
-      }
-
-      &::-ms-thumb {
         transform: scale(1.25);
       }
     }

@@ -74,7 +74,7 @@ Scroll-driven Animations（`animation-timeline: scroll()`）により、JS な�
 <WabiPreview
   title="内部スクロール連動プログレスバー（.reading-progress-local）"
   html={`
-<div class="border rounded" style="max-block-size: 11rem; overflow-y: auto;">
+<div class="border rounded" tabindex="0" role="region" aria-label="スクロール連動バーの例" style="max-block-size: 11rem; overflow-y: auto;">
   <div class="reading-progress-local" aria-hidden="true"></div>
   <div class="p-3 stack gap-2">
     <p class="mb-0"><strong>下にスクロールしてください</strong> — 上部の青いバーがスクロール量に応じて伸び縮みします。</p>

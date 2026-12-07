@@ -23,13 +23,11 @@
       margin-bottom: var(--spacing);
     }
 
-    @if map.get($breakpoints, "sm") {
-      @media (min-width: map.get($breakpoints, "sm")) {
-        grid-template-columns: minmax(9rem, 14rem) 1fr;
+    @include breakpoint-up(sm) {
+      grid-template-columns: minmax(9rem, 14rem) 1fr;
 
-        dd {
-          margin-bottom: 0;
-        }
+      dd {
+        margin-bottom: 0;
       }
     }
 

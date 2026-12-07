@@ -2,6 +2,13 @@
  * Progress
  */
 
+@use "sass:map";
+@use "../variables" as *;
+
+// Meters and rings already default to primary, so only the feedback colours
+// get a modifier class.
+$feedback-colors: map.remove($wa-colors, primary);
+
 @layer component.progress {
   progress {
     display: inline-block;
@@ -89,7 +96,7 @@
       transition: inline-size 0.25s ease;
     }
 
-    @each $sem, $wa in (info: ruri, success: koke, warning: kuchiba, danger: akane) {
+    @each $sem, $wa in $feedback-colors {
       &.meter-#{$sem} .meter-bar,
       &.#{$wa} .meter-bar {
         background-color: var(--#{$sem});
@@ -145,7 +152,7 @@
       background-color: transparent;
     }
 
-    @each $sem, $wa in (info: ruri, success: koke, warning: kuchiba, danger: akane) {
+    @each $sem, $wa in $feedback-colors {
       &.#{$sem},
       &.#{$wa} {
         --progress-ring-color: var(--#{$sem});

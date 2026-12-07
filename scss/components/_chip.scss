@@ -3,6 +3,8 @@
  * 6 Semantic / Wabi-Sabi Colors x 4 Variants (Soft, Solid, Outline, Dot)
  */
 
+@use "../variables" as *;
+
 @layer component.chip {
   .chip,
   .chip-tag {
@@ -34,7 +36,7 @@
       --chip-soft-color: var(--sumi-text);
     }
 
-    @each $sem, $wa in (primary: ai, info: ruri, success: koke, warning: kuchiba, danger: akane) {
+    @each $sem, $wa in $wa-colors {
       &.#{$sem},
       &.#{$wa} {
         --chip-accent: var(--#{$sem});

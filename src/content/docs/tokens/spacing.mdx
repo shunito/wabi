@@ -38,15 +38,35 @@ Wabi CSS は `@layer foundation.variables` 内の `:root` にスペーシング�
 
 ## UI 密度モード（`--density` / `@container style()`）
 
-親要素に `--density: compact` または `--density: spacious`（あるいはユーティリティ `.density-compact` / `.density-spacious`、属性 `data-density="compact" | "spacious"`）を指定すると、**Container Style Queries** によって配下のカード・フォーム・テーブル・グリッドの余白トークンが一括で切り替わります（ネスト切り替えにも対応）。
+密度は `compact`（詰める）・`comfortable`（標準）・`spacious`（ゆとり）の 3 種類で、次のどの書き方でも同じ余白トークンに切り替わります。
+
+| 書き方 | 例 | 適用される範囲 |
+| :--- | :--- | :--- |
+| クラス | `class="density-compact"` | その要素と配下 |
+| 属性 | `data-density="compact"` | その要素と配下 |
+| カスタムプロパティ | `style="--density: compact"` | その要素の配下（**Container Style Queries** で子要素に適用するため、指定した要素自身の余白は変わりません） |
 
 ```html
-<!-- CSS カスタムプロパティだけで配下密度を切り替え -->
-<section style="--density: compact">...</section>
-
-<!-- クラス／data 属性（Style Queries 未対応環境へのフォールバック付き） -->
+<!-- クラス／data 属性（Style Queries 未対応のブラウザでも動作） -->
 <section class="density-spacious">...</section>
+
+<!-- CSS カスタムプロパティだけで配下の密度を切り替え -->
+<section style="--density: compact">...</section>
 ```
+
+密度は入れ子にできます。`.density-comfortable`（`data-density="comfortable"` / `--density: comfortable`）は、compact や spacious の範囲の内側で一部を標準の余白に戻すために使います。3 つの書き方は自由に混ぜられます。
+
+```html
+<body class="density-compact">
+  <!-- この範囲だけ標準の余白 -->
+  <main class="density-comfortable">
+    <!-- さらに内側の一覧だけ詰める -->
+    <div data-density="compact">...</div>
+  </main>
+</body>
+```
+
+`comfortable` が戻す値は Wabi CSS の既定値です（`--spacing: 0.5rem` など）。`:root` の余白トークンを独自の値に変えている場合、その値には戻りません。
 
 <WabiPreview
   title="UI 密度モード比較（compact / 標準 / spacious）"
@@ -93,6 +113,27 @@ Wabi CSS は `@layer foundation.variables` 内の `:root` にスペーシング�
       </div>
     </article>
   </section>
+</div>
+  `}
+/>
+
+<WabiPreview
+  title="密度の入れ子（compact の中の comfortable、その中の compact）"
+  html={`
+<div class="density-compact">
+  <article class="card">
+    <header><strong>Compact</strong>（<code>.density-compact</code>）</header>
+    <div class="stack">
+      <button type="button" class="outline w-full">compact のボタン</button>
+      <div class="density-comfortable stack">
+        <p class="text-sm mb-0"><code>.density-comfortable</code> の範囲は標準の余白に戻ります。</p>
+        <button type="button" class="outline w-full">標準のボタン</button>
+        <div data-density="compact">
+          <button type="button" class="outline w-full">再び compact のボタン（<code>data-density="compact"</code>）</button>
+        </div>
+      </div>
+    </div>
+  </article>
 </div>
   `}
 />

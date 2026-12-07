@@ -33,6 +33,10 @@ const themeSwitcherHref = assetHref(
   "public/js/minimal-theme-switcher.js"
 );
 const wabiApgHref = assetHref("/js/wabi-apg.js", "public/js/wabi-apg.js");
+
+// The demo pages are in the sitemap, so they name their own canonical URL like the
+// docs pages do. Without `site` in the Astro config there is no absolute URL to give.
+const canonicalHref = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 ---
 
 <!DOCTYPE html>
@@ -44,6 +48,7 @@ const wabiApgHref = assetHref("/js/wabi-apg.js", "public/js/wabi-apg.js");
     <meta name="color-scheme" content="light dark" />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {canonicalHref && <link rel="canonical" href={canonicalHref} />}
     <link rel="stylesheet" type="text/css" href={wabiCssHref} />
   </head>
   <body>
@@ -93,25 +98,26 @@ const wabiApgHref = assetHref("/js/wabi-apg.js", "public/js/wabi-apg.js");
     </script>
 
     <script>
-      import axe from "axe-core";
-      import {axeConsoleLogs, axeViolations} from "../scripts/axe-console-logs.js";
+      // Development aid only: the check runs in the browser console under
+      // `astro dev`. The condition is a build-time constant and the imports are
+      // dynamic, so the production bundle carries neither axe-core nor the logger.
+      if (import.meta.env.DEV) {
+        Promise.all([import("axe-core"), import("../scripts/axe-console-logs.js")])
+          .then(async ([{ default: axe }, { axeConsoleLogs, axeViolations }]) => {
+            const results = await axe.run();
+            axeConsoleLogs(results);
 
-      axe
-        .run()
-        .then((results) => {
-          axeConsoleLogs(results);
-
-          if (results.violations.length) {
-            axeViolations(results.violations);
-            throw new Error("Accessibility issues found");
-          }
-          else{
-            console.log("No accessibility issues found");
-          }
-        })
-        .catch((err) => {
-          console.error("Error:", err.message);
-        });
+            if (results.violations.length) {
+              axeViolations(results.violations);
+              throw new Error("Accessibility issues found");
+            } else {
+              console.log("No accessibility issues found");
+            }
+          })
+          .catch((err) => {
+            console.error("Error:", err.message);
+          });
+      }
     </script>
     <slot name="scripts" />
   </body>

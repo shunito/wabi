@@ -112,7 +112,7 @@
         }
       }
 
-      &:not([role], .dropdown-button) {
+      &:not(.dropdown-button) {
         height: calc(1rem * var(--line-height) + var(--form-element-spacing-vertical) * 2 + var(--border-width) * 2);
         padding: var(--form-element-spacing-vertical)
           var(--form-element-spacing-horizontal);
@@ -178,18 +178,10 @@
   // Dropdowns inside <nav> as nested <details>
   nav details.dropdown {
     summary,
-    summary:not([role], .dropdown-button) {
+    summary:not(.dropdown-button) {
       height: auto;
       padding: var(--nav-link-spacing-vertical)
         var(--nav-link-spacing-horizontal);
-    }
-
-    summary[role="link"] {
-      padding: var(--nav-link-spacing-vertical)
-        var(--nav-link-spacing-horizontal);
-      margin: calc(var(--nav-link-spacing-vertical) * -1)
-        calc(var(--nav-link-spacing-horizontal) * -1);
-      line-height: var(--line-height);
     }
   }
 

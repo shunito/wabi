@@ -1171,7 +1171,7 @@
   button:not([role=switch]),
   [role=button],
   :where(summary):is(.accordion-button, .dropdown-button),
-  details.dropdown summary:not([role], .dropdown-button)):focus-visible {
+  details.dropdown summary:not(.dropdown-button)):focus-visible {
     border-color: transparent;
   }
 }
@@ -4982,7 +4982,7 @@
       background-color: ButtonText;
     }
   }
-  details.dropdown summary:not([role], .dropdown-button) {
+  details.dropdown summary:not(.dropdown-button) {
     height: calc(1rem * var(--line-height) + var(--form-element-spacing-vertical) * 2 + var(--border-width) * 2);
     padding: var(--form-element-spacing-vertical) var(--form-element-spacing-horizontal);
     border: var(--border-width) solid var(--form-element-border-color);
@@ -4992,7 +4992,7 @@
     line-height: inherit;
     cursor: pointer;
   }
-  details.dropdown summary:not([role], .dropdown-button):active {
+  details.dropdown summary:not(.dropdown-button):active {
     border-color: var(--form-element-active-border-color);
     background-color: var(--form-element-active-background-color);
   }
@@ -5030,14 +5030,9 @@
     inset-inline: auto 0;
   }
   nav details.dropdown summary,
-  nav details.dropdown summary:not([role], .dropdown-button) {
+  nav details.dropdown summary:not(.dropdown-button) {
     height: auto;
     padding: var(--nav-link-spacing-vertical) var(--nav-link-spacing-horizontal);
-  }
-  nav details.dropdown summary[role=link] {
-    margin: calc(var(--nav-link-spacing-vertical) * -1) calc(var(--nav-link-spacing-horizontal) * -1);
-    padding: var(--nav-link-spacing-vertical) var(--nav-link-spacing-horizontal);
-    line-height: var(--line-height);
   }
   li.list > ul {
     display: none;

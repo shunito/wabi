@@ -33,6 +33,10 @@ const themeSwitcherHref = assetHref(
   "public/js/minimal-theme-switcher.js"
 );
 const wabiApgHref = assetHref("/js/wabi-apg.js", "public/js/wabi-apg.js");
+
+// The demo pages are in the sitemap, so they name their own canonical URL like the
+// docs pages do. Without `site` in the Astro config there is no absolute URL to give.
+const canonicalHref = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 ---
 
 <!DOCTYPE html>
@@ -44,6 +48,7 @@ const wabiApgHref = assetHref("/js/wabi-apg.js", "public/js/wabi-apg.js");
     <meta name="color-scheme" content="light dark" />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {canonicalHref && <link rel="canonical" href={canonicalHref} />}
     <link rel="stylesheet" type="text/css" href={wabiCssHref} />
   </head>
   <body>

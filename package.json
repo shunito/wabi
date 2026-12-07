@@ -51,7 +51,7 @@
     "dev-compile": "npm run build:css",
     "prepack": "npm run build:dist",
     "test:a11y": "node scripts/test/a11y.mjs",
-    "lint": "run-s lint:css lint:js",
+    "lint": "run-s lint:css lint:js lint:astro",
     "lint:css": "stylelint \"scss/**/*.scss\"",
     "lint:js": "eslint .",
     "lint:dist": "markuplint \"./docs-dist/**/*.html\"",

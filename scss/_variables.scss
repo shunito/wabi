@@ -19,6 +19,31 @@ $viewports: (
   xl: 1130px
 ) !default;
 
+// Semantic colour → 和色 alias. Every component that offers both spellings
+// (.info / .ruri, .tone-success / .tone-koke, …) iterates over this one map,
+// so a new pair only has to be registered here.
+$wa-colors: (
+  primary: ai,
+  info: ruri,
+  success: koke,
+  warning: kuchiba,
+  danger: akane,
+);
+
+// Emit @content from the named breakpoint up. Setting a breakpoint to null in
+// $breakpoints disables it, so the whole block is skipped instead of producing
+// an invalid media query. Lives here rather than in _mixins.scss because this
+// file needs it too and _mixins would have to import this file for the map.
+@mixin breakpoint-up($name) {
+  $min-width: map.get($breakpoints, $name);
+
+  @if $min-width {
+    @media (min-width: $min-width) {
+      @content;
+    }
+  }
+}
+
 @layer foundation.variables {
   :root {
     --font-family: system-ui, -apple-system, "Segoe UI", "Roboto", "Ubuntu",
@@ -79,32 +104,24 @@ $viewports: (
     --content-max-width: var(--viewport-xl);
     --breakout-max-width: calc(var(--content-max-width) + 12rem);
   
-    @if map.get($breakpoints, "sm") {
-      @media (min-width: map.get($breakpoints, "sm")) {
-        --font-size: 16px;
-      }
+    @include breakpoint-up(sm) {
+      --font-size: 16px;
     }
   
-    @if map.get($breakpoints, "md") {
-      @media (min-width: map.get($breakpoints, "md")) {
-        --font-size: 17px;
-        --grid-columns: 8;
-        --grid-gap: calc(var(--spacing) * 3);
-      }
+    @include breakpoint-up(md) {
+      --font-size: 17px;
+      --grid-columns: 8;
+      --grid-gap: calc(var(--spacing) * 3);
     }
   
-    @if map.get($breakpoints, "lg") {
-      @media (min-width: map.get($breakpoints, "lg")) {
-        --font-size: 18px;
-        --grid-columns: 16;
-        --grid-gap: calc(var(--spacing) * 4);
-      }
+    @include breakpoint-up(lg) {
+      --font-size: 18px;
+      --grid-columns: 16;
+      --grid-gap: calc(var(--spacing) * 4);
     }
   
-    @if map.get($breakpoints, "xl") {
-      @media (min-width: map.get($breakpoints, "xl")) {
-        --font-size: 19px;
-      }
+    @include breakpoint-up(xl) {
+      --font-size: 19px;
     }
   } 
 }

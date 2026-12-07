@@ -2,6 +2,8 @@
  * Surface, Wabi-Sabi Tone, Text Color, Border, Radius & Shadow Utilities
  */
 
+@use "../variables" as *;
+
 @layer utilities.surface {
   // Surface backgrounds
   .bg-base {
@@ -54,7 +56,7 @@
     border: var(--border-width) solid var(--sumi-border);
   }
 
-  @each $sem, $wa in (primary: ai, info: ruri, success: koke, warning: kuchiba, danger: akane) {
+  @each $sem, $wa in $wa-colors {
     .tone-#{$wa},
     .tone-#{$sem} {
       color: var(--#{$wa}-text);
@@ -72,7 +74,7 @@
     color: var(--muted-color);
   }
 
-  @each $sem, $wa in (primary: ai, info: ruri, success: koke, warning: kuchiba, danger: akane) {
+  @each $sem, $wa in $wa-colors {
     .text-#{$sem},
     .text-#{$wa} {
       color: var(--#{$sem});

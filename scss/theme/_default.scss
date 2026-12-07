@@ -1,5 +1,6 @@
 @use "colors" as *;
 @use "../functions" as *;
+@use "../variables" as *;
 
 @layer foundation.variables {
   :root {
@@ -73,26 +74,13 @@
     --sumi-subtle: var(--surface-subtle);
     --sumi-border: var(--border-color);
     --sumi-text: light-dark(#{$grey-900}, #{$grey-50});
-    --color-ai: var(--primary);
-    --ai-subtle: var(--primary-subtle);
-    --ai-border: var(--primary-border);
-    --ai-text: var(--primary-text);
-    --color-ruri: var(--info);
-    --ruri-subtle: var(--info-subtle);
-    --ruri-border: var(--info-border);
-    --ruri-text: var(--info-text);
-    --color-koke: var(--success);
-    --koke-subtle: var(--success-subtle);
-    --koke-border: var(--success-border);
-    --koke-text: var(--success-text);
-    --color-kuchiba: var(--warning);
-    --kuchiba-subtle: var(--warning-subtle);
-    --kuchiba-border: var(--warning-border);
-    --kuchiba-text: var(--warning-text);
-    --color-akane: var(--danger);
-    --akane-subtle: var(--danger-subtle);
-    --akane-border: var(--danger-border);
-    --akane-text: var(--danger-text);
+
+    @each $semantic, $wa in $wa-colors {
+      --color-#{$wa}: var(--#{$semantic});
+      --#{$wa}-subtle: var(--#{$semantic}-subtle);
+      --#{$wa}-border: var(--#{$semantic}-border);
+      --#{$wa}-text: var(--#{$semantic}-text);
+    }
 
     // Focus ring (DADS high-contrast double ring)
     --focus-ring-outer: light-dark(#{$grey-950}, #{$white});

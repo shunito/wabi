@@ -1348,6 +1348,13 @@
     mask-repeat: no-repeat;
     mask-size: contain;
   }
+  @media (forced-colors: active) {
+    a.link-external::after, a[target=_blank]:not([role=button], .no-external-icon)::after,
+    [role=link].link-external::after,
+    [role=link][target=_blank]:not([role=button], .no-external-icon)::after {
+      background-color: LinkText;
+    }
+  }
   a.link-download::before,
   [role=link].link-download::before {
     display: inline-block;
@@ -1361,6 +1368,12 @@
     mask-position: center;
     mask-repeat: no-repeat;
     mask-size: contain;
+  }
+  @media (forced-colors: active) {
+    a.link-download::before,
+    [role=link].link-download::before {
+      background-color: LinkText;
+    }
   }
   h1,
   h2,
@@ -1892,34 +1905,16 @@
     opacity: var(--form-element-disabled-opacity);
     pointer-events: none;
   }
-  :where(input, select, textarea):not([type=checkbox],
-  [type=radio],
-  [type=date],
-  [type=datetime-local],
-  [type=month],
-  [type=time],
-  [type=week])[aria-invalid] {
+  :where(input, select, textarea):not([type=checkbox], [type=radio], [type=date], [type=datetime-local], [type=month], [type=time], [type=week])[aria-invalid] {
     padding-inline: var(--form-element-spacing-horizontal) calc(var(--form-element-spacing-horizontal) + 1.5rem) !important;
     background-position: center right 0.75rem;
     background-size: 1rem auto;
     background-repeat: no-repeat;
   }
-  :where(input, select, textarea):not([type=checkbox],
-  [type=radio],
-  [type=date],
-  [type=datetime-local],
-  [type=month],
-  [type=time],
-  [type=week])[aria-invalid=false] {
+  :where(input, select, textarea):not([type=checkbox], [type=radio], [type=date], [type=datetime-local], [type=month], [type=time], [type=week])[aria-invalid=false] {
     background-image: var(--icon-valid);
   }
-  :where(input, select, textarea):not([type=checkbox],
-  [type=radio],
-  [type=date],
-  [type=datetime-local],
-  [type=month],
-  [type=time],
-  [type=week])[aria-invalid=true] {
+  :where(input, select, textarea):not([type=checkbox], [type=radio], [type=date], [type=datetime-local], [type=month], [type=time], [type=week])[aria-invalid=true] {
     background-image: var(--icon-invalid);
   }
   :where(input, select, textarea)[aria-invalid=false] {
@@ -2280,10 +2275,15 @@
     block-size: 1rem;
     background-color: var(--primary);
     content: "";
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 13l4 4L19 7'/%3E%3C/svg%3E");
+    mask-image: var(--icon-valid);
     mask-position: center;
     mask-repeat: no-repeat;
     mask-size: contain;
+  }
+  @media (forced-colors: active) {
+    .combobox-listbox [role=option][aria-selected=true]::after {
+      background-color: CanvasText;
+    }
   }
   .combobox-listbox .combobox-empty {
     padding: 0.5rem 0.875rem;
@@ -2467,11 +2467,7 @@
     border: 0;
     border-radius: calc(var(--border-radius) * 0.5);
   }
-  input:not([type=checkbox], [type=radio], [type=range], [type=file]):is([type=date],
-  [type=datetime-local],
-  [type=month],
-  [type=time],
-  [type=week]) {
+  input:not([type=checkbox], [type=radio], [type=range], [type=file]):is([type=date], [type=datetime-local], [type=month], [type=time], [type=week]) {
     --icon-position: 0.75rem;
     --icon-width: 1rem;
     padding-right: calc(var(--icon-width) + var(--icon-position));
@@ -2483,11 +2479,7 @@
   input:not([type=checkbox], [type=radio], [type=range], [type=file])[type=time] {
     background-image: var(--icon-time);
   }
-  [type=date]::-webkit-calendar-picker-indicator,
-  [type=datetime-local]::-webkit-calendar-picker-indicator,
-  [type=month]::-webkit-calendar-picker-indicator,
-  [type=time]::-webkit-calendar-picker-indicator,
-  [type=week]::-webkit-calendar-picker-indicator {
+  [type=date]::-webkit-calendar-picker-indicator, [type=datetime-local]::-webkit-calendar-picker-indicator, [type=month]::-webkit-calendar-picker-indicator, [type=time]::-webkit-calendar-picker-indicator, [type=week]::-webkit-calendar-picker-indicator {
     width: var(--icon-width);
     margin-right: calc(var(--icon-width) * -1);
     margin-left: var(--icon-position);
@@ -2495,27 +2487,15 @@
     border-radius: var(--border-radius);
     background-image: none;
   }
-  [type=date]::-webkit-calendar-picker-indicator:focus:not(:focus-visible),
-  [type=datetime-local]::-webkit-calendar-picker-indicator:focus:not(:focus-visible),
-  [type=month]::-webkit-calendar-picker-indicator:focus:not(:focus-visible),
-  [type=time]::-webkit-calendar-picker-indicator:focus:not(:focus-visible),
-  [type=week]::-webkit-calendar-picker-indicator:focus:not(:focus-visible) {
+  [type=date]::-webkit-calendar-picker-indicator:focus:not(:focus-visible), [type=datetime-local]::-webkit-calendar-picker-indicator:focus:not(:focus-visible), [type=month]::-webkit-calendar-picker-indicator:focus:not(:focus-visible), [type=time]::-webkit-calendar-picker-indicator:focus:not(:focus-visible), [type=week]::-webkit-calendar-picker-indicator:focus:not(:focus-visible) {
     outline: none;
   }
-  [type=date]::-webkit-calendar-picker-indicator:focus-visible,
-  [type=datetime-local]::-webkit-calendar-picker-indicator:focus-visible,
-  [type=month]::-webkit-calendar-picker-indicator:focus-visible,
-  [type=time]::-webkit-calendar-picker-indicator:focus-visible,
-  [type=week]::-webkit-calendar-picker-indicator:focus-visible {
+  [type=date]::-webkit-calendar-picker-indicator:focus-visible, [type=datetime-local]::-webkit-calendar-picker-indicator:focus-visible, [type=month]::-webkit-calendar-picker-indicator:focus-visible, [type=time]::-webkit-calendar-picker-indicator:focus-visible, [type=week]::-webkit-calendar-picker-indicator:focus-visible {
     outline: 2px solid var(--focus-ring-outer);
     outline-offset: 2px;
     box-shadow: 0 0 0 2px var(--focus-ring-inner);
   }
-  [dir=rtl] :is([type=date],
-  [type=datetime-local],
-  [type=month],
-  [type=time],
-  [type=week]) {
+  [dir=rtl] :is([type=date], [type=datetime-local], [type=month], [type=time], [type=week]) {
     text-align: right;
   }
   [type=file] {
@@ -2619,24 +2599,14 @@
     display: none;
     appearance: none;
   }
-  input[list]:not([type=date],
-  [type=datetime-local],
-  [type=month],
-  [type=time],
-  [type=week],
-  [type=search],
-  [aria-invalid]) {
+  input[list]:not([type=date], [type=datetime-local], [type=month], [type=time], [type=week], [type=search], [aria-invalid]) {
     padding-inline-end: calc(var(--form-element-spacing-horizontal) + 1.5rem);
     background-image: var(--icon-chevron);
     background-position: center right 0.75rem;
     background-size: 1rem auto;
     background-repeat: no-repeat;
   }
-  input[list]:not([type=date],
-  [type=datetime-local],
-  [type=month],
-  [type=time],
-  [type=week])::-webkit-calendar-picker-indicator {
+  input[list]:not([type=date], [type=datetime-local], [type=month], [type=time], [type=week])::-webkit-calendar-picker-indicator {
     cursor: pointer;
     opacity: 0;
   }
@@ -2651,13 +2621,7 @@
   [dir=rtl] :where(input):not([type=checkbox], [type=radio], [type=range], [type=file])[type=search][aria-invalid] {
     background-position: center right 1.125rem, center left 0.75rem;
   }
-  [dir=rtl] input[list]:not([type=date],
-  [type=datetime-local],
-  [type=month],
-  [type=time],
-  [type=week],
-  [type=search],
-  [aria-invalid]) {
+  [dir=rtl] input[list]:not([type=date], [type=datetime-local], [type=month], [type=time], [type=week], [type=search], [aria-invalid]) {
     background-position: center left 0.75rem;
   }
 }
@@ -3141,6 +3105,11 @@
     mask-repeat: no-repeat;
     mask-size: contain;
   }
+  @media (forced-colors: active) {
+    .banner::before {
+      background-color: CanvasText;
+    }
+  }
   .banner-info {
     --banner-accent: var(--info);
   }
@@ -3460,10 +3429,15 @@
     block-size: 0.8125rem;
     background-color: currentcolor;
     content: "";
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.758 17.243L12.001 12m5.243-5.243L12 12m0 0L6.758 6.757M12.001 12l5.243 5.243'/%3E%3C/svg%3E");
+    mask-image: var(--icon-close);
     mask-position: center;
     mask-repeat: no-repeat;
     mask-size: contain;
+  }
+  @media (forced-colors: active) {
+    .chip-remove::before {
+      background-color: ButtonText;
+    }
   }
   .chip-remove:is(:hover, :active, :focus) {
     border: 0;
@@ -5252,10 +5226,15 @@
     block-size: 1rem;
     background-color: var(--primary);
     content: "";
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 13l4 4L19 7'/%3E%3C/svg%3E");
+    mask-image: var(--icon-valid);
     mask-position: center;
     mask-repeat: no-repeat;
     mask-size: contain;
+  }
+  @media (forced-colors: active) {
+    [role=listbox]:not(.combobox-listbox) [role=option][aria-selected=true]::after {
+      background-color: CanvasText;
+    }
   }
   [role=listbox]:not(.combobox-listbox) [role=option][aria-disabled=true] {
     color: var(--muted-color);

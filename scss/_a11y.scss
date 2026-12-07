@@ -100,7 +100,7 @@
     button:not([role="switch"]),
     [role="button"],
     :where(summary):is(.accordion-button, .dropdown-button),
-    details.dropdown summary:not([role], .dropdown-button)
+    details.dropdown summary:not(.dropdown-button)
   ):focus-visible {
     border-color: transparent;
   }

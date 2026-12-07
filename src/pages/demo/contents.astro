@@ -332,6 +332,22 @@ import Layout from "../../layouts/Layout.astro";
         </div>
       </fieldset>
 
+      <fieldset class="date-input-group">
+        <legend class="label-row">有効期限（単位を後ろに置く .date-input-unit）</legend>
+        <div class="date-input-unit date-year">
+          <input type="text" id="c-exp-y" inputmode="numeric" maxlength="4" placeholder="2030" />
+          <label for="c-exp-y">年</label>
+        </div>
+        <div class="date-input-unit date-month">
+          <input type="text" id="c-exp-m" inputmode="numeric" maxlength="2" placeholder="04" />
+          <label for="c-exp-m">月</label>
+        </div>
+        <div class="date-input-unit date-day">
+          <input type="text" id="c-exp-d" inputmode="numeric" maxlength="2" placeholder="12" />
+          <label for="c-exp-d">日</label>
+        </div>
+      </fieldset>
+
       <div class="auto-grid gap-3" style="--grid-min: 14rem;">
         <fieldset data-apg-mixed-group>
           <legend><strong>3 状態チェックボックス (mixed)</strong></legend>

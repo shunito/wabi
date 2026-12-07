@@ -11,27 +11,8 @@
     overflow-x: clip;
   }
 
-  .page > :where(header, main, footer),
-  section {
-    @include breakpoint-up(sm) {
-      --block-spacing-vertical: calc(var(--spacing) * 1.5);
-      --block-spacing-horizontal: calc(var(--spacing) * 2.5);
-    }
-
-    @include breakpoint-up(md) {
-      --block-spacing-vertical: calc(var(--spacing) * 1.8);
-      --block-spacing-horizontal: calc(var(--spacing) * 3);
-    }
-
-    @include breakpoint-up(lg) {
-      --block-spacing-vertical: calc(var(--spacing) * 2);
-      --block-spacing-horizontal: calc(var(--spacing) * 3.5);
-    }
-
-    @include breakpoint-up(xl) {
-      --block-spacing-vertical: calc(var(--spacing) * 2.4);
-      --block-spacing-horizontal: calc(var(--spacing) * 4);
-    }
+  #{$block-spacing-scopes} {
+    @include responsive-block-spacing;
   }
 
   .container,

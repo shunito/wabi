@@ -427,6 +427,12 @@
     margin: 0 0 var(--typography-spacing-vertical);
     border: 0;
 
+    // Help and error messages take a row of their own
+    > :is(.support-text, .error-text) {
+      flex-basis: 100%;
+    }
+
+    // Label above the field
     .date-input-part {
       display: inline-flex;
       flex-direction: column;
@@ -437,37 +443,50 @@
         font-size: 0.8125rem;
         color: var(--muted-color);
       }
+    }
 
+    // Field followed by its unit (年 / 月 / 日) on one line. The unit is the
+    // field's <label>; baseline alignment keeps it level with the digits at
+    // every density, and nowrap keeps it from wrapping away from its field.
+    .date-input-unit {
+      display: inline-flex;
+      gap: 0.35rem;
+      align-items: baseline;
+      white-space: nowrap;
+
+      label {
+        margin: 0;
+      }
+    }
+
+    // Field widths are the room for the digits plus the horizontal padding, so
+    // a density that widens the padding does not eat into the digits. At the
+    // default padding (1rem) they come to 4rem, 5.5rem and 3.75rem.
+    :is(.date-input-part, .date-input-unit) {
       input {
-        inline-size: 4rem;
+        inline-size: calc(2rem + var(--form-element-spacing-horizontal) * 2);
         margin-bottom: 0;
         font-variant-numeric: tabular-nums;
         text-align: center;
       }
-
-      &.date-year input {
-        inline-size: 5.5rem;
-      }
-
-      &.date-month input,
-      &.date-day input {
-        inline-size: 3.75rem;
-      }
     }
 
-    .date-input-unit {
-      display: inline-flex;
-      gap: 0.35rem;
-      align-items: center;
-    }
-
+    :is(.date-input-part, .date-input-unit).date-year input,
     input.date-year {
-      inline-size: 5.5rem;
+      inline-size: calc(3.5rem + var(--form-element-spacing-horizontal) * 2);
     }
 
-    input.date-month,
-    input.date-day {
-      inline-size: 3.75rem;
+    :is(.date-input-part, .date-input-unit):is(.date-month, .date-day) input,
+    input:is(.date-month, .date-day) {
+      inline-size: calc(1.75rem + var(--form-element-spacing-horizontal) * 2);
+    }
+
+    // The validation icon and the padding reserved for it leave no room for
+    // the digits in fields this narrow. The border colour stays; the message
+    // belongs in an .error-text for the whole group.
+    input[aria-invalid] {
+      padding-inline: var(--form-element-spacing-horizontal) !important; // overrides the !important of the generic [aria-invalid] padding
+      background-image: none;
     }
   }
 

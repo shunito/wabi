@@ -49,3 +49,68 @@ DADS では、生年月日や有効期限など利用者がすでに把握して
 </div>
   `}
 />
+
+各枠は `.date-input-part`（ラベルを入力欄の上に置く縦並び）で組み、枠の幅は `.date-year` / `.date-month` / `.date-day` で指定します。
+
+## 3. 単位を入力欄の後ろに置く（`.date-input-unit`）
+
+「2030 年 4 月 12 日」のように、入力欄の直後に単位を並べる書き方です。`.date-input-part` の代わりに `.date-input-unit` で入力欄と単位を囲みます。枠の幅のクラス（`.date-year` / `.date-month` / `.date-day`）は同じです。
+
+- 単位の「年」「月」「日」は、その入力欄の `<label for="...">` として書きます。見えている単位がそのまま入力欄の名前になります。
+- 入力欄と単位は文字のベースラインで揃い、単位が入力欄から離れて折り返すことはありません。幅が足りないときは、枠と単位の組ごとに次の行へ送られます。
+- `dir="rtl"` の中では、単位は入力欄の左側に並びます。
+
+<WabiPreview
+  title="単位を後ろに置く分割日付入力 (.date-input-unit)"
+  html={`
+<div class="form-field">
+  <fieldset class="date-input-group">
+    <legend class="label-row">
+      有効期限
+      <span class="badge-required">必須</span>
+    </legend>
+    <p class="support-text">半角数字で入力してください（例: 2030 年 4 月 12 日）</p>
+    <div class="date-input-unit date-year">
+      <input type="text" id="exp-year" inputmode="numeric" maxlength="4" placeholder="2030" />
+      <label for="exp-year">年</label>
+    </div>
+    <div class="date-input-unit date-month">
+      <input type="text" id="exp-month" inputmode="numeric" maxlength="2" placeholder="04" />
+      <label for="exp-month">月</label>
+    </div>
+    <div class="date-input-unit date-day">
+      <input type="text" id="exp-day" inputmode="numeric" maxlength="2" placeholder="12" />
+      <label for="exp-day">日</label>
+    </div>
+  </fieldset>
+</div>
+  `}
+/>
+
+## 4. エラーの示し方
+
+`.date-input-group` の中の入力欄は幅が狭いため、`aria-invalid` を指定しても検証アイコンは表示せず、枠線の色だけが変わります（`.date-input-part` と `.date-input-unit` のどちらでも同じです）。色だけに頼らないよう、エラーの内容は `.error-text` で文章として示し、`aria-describedby` で `<fieldset>` に関連付けてください。`.support-text` と `.error-text` は、グループの中で 1 行を占めます。
+
+<WabiPreview
+  title="エラー表示（aria-invalid + .error-text）"
+  html={`
+<div class="form-field">
+  <fieldset class="date-input-group" aria-describedby="exp2-error">
+    <legend class="label-row">有効期限</legend>
+    <div class="date-input-unit date-year">
+      <input type="text" id="exp2-year" inputmode="numeric" maxlength="4" value="2030" />
+      <label for="exp2-year">年</label>
+    </div>
+    <div class="date-input-unit date-month">
+      <input type="text" id="exp2-month" inputmode="numeric" maxlength="2" value="13" aria-invalid="true" />
+      <label for="exp2-month">月</label>
+    </div>
+    <div class="date-input-unit date-day">
+      <input type="text" id="exp2-day" inputmode="numeric" maxlength="2" value="12" />
+      <label for="exp2-day">日</label>
+    </div>
+    <p id="exp2-error" class="error-text">月は 1 から 12 の数字で入力してください。</p>
+  </fieldset>
+</div>
+  `}
+/>

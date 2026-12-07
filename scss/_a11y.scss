@@ -99,7 +99,8 @@
     textarea,
     button:not([role="switch"]),
     [role="button"],
-    details.dropdown summary:not([role])
+    :where(summary):is(.accordion-button, .dropdown-button),
+    details.dropdown summary:not([role], .dropdown-button)
   ):focus-visible {
     border-color: transparent;
   }

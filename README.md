@@ -169,16 +169,20 @@ wabi/
 Wabi CSS は、優れた先達プロジェクトとオープンな設計思想に支えられて作られています。
 
 - **[Pico.css](https://picocss.com/)**
-  Wabi CSS の出発点であり、セマンティック HTML ファーストの設計哲学と最小限かつ誠実な変数構成の着想元です。Pico.css はすでにメンテナンスを終了していますが、マークアップ本来の美しさを大切にする同プロジェクトの功績に深く感謝と敬意を表します。Wabi CSS はその精神を受け継ぎつつ、`@layer`・OKLCH 和色パレット・最新ブラウザ API・ゼロ依存 16 分割グリッド・日本語タイポグラフィ最適化へと独自に発展させています。
+  Wabi CSS の出発点です。Wabi CSS は Pico CSS v1.5（MIT License）の Sass ソースを改変するところから始まり、現在もフォーム・タイポグラフィ・ボタンなどのスタイルや変数名に Pico 由来のコードが残っています。セマンティック HTML ファーストの設計哲学と最小限かつ誠実な変数構成の着想元でもあります。Pico.css はすでにメンテナンスを終了していますが、マークアップ本来の美しさを大切にする同プロジェクトの功績に深く感謝と敬意を表します。Wabi CSS はその精神を受け継ぎつつ、`@layer`・OKLCH 和色パレット・最新ブラウザ API・ゼロ依存 16 分割グリッド・日本語タイポグラフィ最適化へと独自に発展させています。
 - **[デジタル庁デザインシステム（DADS）](https://design.digital.go.jp/dads/)**
   バナー、チップ、ステッパー、ドロワー、エラーサマリー、高コントラストな二重フォーカスリングなどのアクセシビリティおよび UI パターン設計で多くの知見を参照しています。
 - **[Iconoir](https://iconoir.com/)**
-  Wabi CSS の公式アイコンセットとして採用しています（MIT License）。
+  Wabi CSS の公式アイコンセットとして採用しています（MIT License）。内蔵 UI アイコンは Iconoir の SVG を埋め込んだものです。
 - **[Astro](https://astro.build/) & [Starlight](https://starlight.astro.build/)**
   インタラクティブなライブプレビュー付きデザインシステムドキュメントの構築に使用しています。
+- **写真**
+  ドキュメントとデモのサンプル画像は、[Unsplash](https://unsplash.com/photos/a562ZEFKW8I) で公開されている Aleksandar Jason 氏の写真です。
 
 ---
 
 ## ライセンス
 
 [MIT License](./LICENSE) © 2023 Shunsuke Ito
+
+Wabi CSS には Pico CSS・normalize.css・Iconoir に由来するコードとアイコンが含まれます。それぞれの著作権表示とライセンス全文は [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md) に記載しています。

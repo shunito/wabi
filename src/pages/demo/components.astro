@@ -573,44 +573,44 @@ import Layout from "../../layouts/Layout.astro";
 
       <h3>マルチカードカルーセル（.carousel-multi）</h3>
       <div class="carousel" role="region" aria-roledescription="carousel" aria-label="トピックカルーセル">
-        <ul class="carousel-track carousel-multi">
-          <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 / 3">
+        <div class="carousel-track carousel-multi" tabindex="0">
+          <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 / 3">
             <article class="card">
               <h4>Zero-JS カルーセル</h4>
               <p class="text-sm text-muted mb-0">CSS Scroll Snap による軽量スライダーです。</p>
             </article>
-          </li>
-          <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 / 3">
+          </div>
+          <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 / 3">
             <article class="card">
               <h4>ARIA ロール対応</h4>
               <p class="text-sm text-muted mb-0">各スライドに番号ラベルを付与しています。</p>
             </article>
-          </li>
-          <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 / 3">
+          </div>
+          <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 / 3">
             <article class="card">
               <h4>モバイルスナップ</h4>
               <p class="text-sm text-muted mb-0">タッチスワイプにも滑らかに追従します。</p>
             </article>
-          </li>
-        </ul>
+          </div>
+        </div>
       </div>
 
       <h3>シングルイメージスライダー（.carousel-native + .carousel-dot）</h3>
       <div class="carousel carousel-native" role="region" aria-roledescription="carousel" aria-label="イメージギャラリー">
-        <ul class="carousel-track">
-          <li id="comp-slide-1" class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 / 2">
+        <div class="carousel-track" tabindex="0">
+          <div id="comp-slide-1" class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 / 2">
             <figure class="media">
               <img src="/img/aleksandar-jason-a562ZEFKW8I-unsplash-2000x1000.jpg" class="aspect-16-9" alt="風景写真 1" />
               <figcaption>スライド 1: アンカーリンクで切り替えできます</figcaption>
             </figure>
-          </li>
-          <li id="comp-slide-2" class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 / 2">
+          </div>
+          <div id="comp-slide-2" class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 / 2">
             <figure class="media">
               <img src="/img/aleksandar-jason-a562ZEFKW8I-unsplash-2000x1000.jpg" class="aspect-16-9" alt="風景写真 2" />
               <figcaption>スライド 2: ::scroll-button / ::scroll-marker 対応</figcaption>
             </figure>
-          </li>
-        </ul>
+          </div>
+        </div>
         <div class="carousel-controls" aria-label="スライド選択">
           <a href="#comp-slide-1" class="carousel-dot"><span class="sr-only">スライド 1 へ</span></a>
           <a href="#comp-slide-2" class="carousel-dot"><span class="sr-only">スライド 2 へ</span></a>

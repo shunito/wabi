@@ -204,7 +204,7 @@ import Layout from "../../layouts/Layout.astro";
       </figure>
 
       <h3>スクロール可能ヒント付き横スクローラー（.scroller.scroller-fade）</h3>
-      <div class="scroller scroller-fade border rounded p-2" style="max-inline-size: 28rem;">
+      <div class="scroller scroller-fade border rounded p-2" tabindex="0" role="region" aria-label="レイヤー一覧（横スクロール）" style="max-inline-size: 28rem;">
         <div class="d-flex gap-2" style="width: max-content;">
           <span class="chip-tag">1. Foundation</span>
           <span class="chip-tag ruri">2. Layout</span>
@@ -218,7 +218,8 @@ import Layout from "../../layouts/Layout.astro";
     </section>
   </main>
 
-  <div class="content-grid stack gap-2 mt-4">
+  <!-- Kept outside the fixed-width main so the tracks can reach the viewport edges -->
+  <div class="content-grid stack gap-2 mt-4" role="region" aria-label=".content-grid のトラック">
     <div class="p-3 border rounded bg-subtle">
       <strong>.content-grid 既定トラック（content）</strong> — 本文基準幅に収まります。
     </div>

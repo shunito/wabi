@@ -145,7 +145,7 @@
     --code-tag-color: light-dark(oklch(52% 0.16 350deg), oklch(75% 0.13 350deg));
     --code-property-color: light-dark(oklch(48% 0.11 195deg), oklch(75% 0.1 195deg));
     --code-value-color: light-dark(oklch(50% 0.08 80deg), oklch(76% 0.08 80deg));
-    --code-comment-color: light-dark(#{$grey-400}, #{$grey-500});
+    --code-comment-color: light-dark(#{$grey-500}, #{$grey-400});
 
     // Accordion & Disclosure
     --accordion-border-color: var(--muted-border-color);

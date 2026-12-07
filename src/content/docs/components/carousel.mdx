@@ -11,14 +11,16 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
 - `.carousel-track.carousel-multi`: 複数枚のカードを横並びスナップ表示（`--carousel-item-width: min(100%, 18rem)`）。
 - `.carousel-native`: 対応ブラウザ（Chrome 135+ 等）向けに標準疑似要素 `::scroll-button()`・`::scroll-marker` をプログレッシブ適用します。
 
+マークアップは `div` で組みます。各スライドは APG のカルーセルパターンに従って `role="group"` と `aria-roledescription="slide"` を持つため、`ul` / `li` を使うとリストの構造と矛盾します。また `.carousel-track` に `tabindex="0"` を付けて、スライド内にリンクなどがなくてもキーボードでフォーカスしてスクロールできるようにします。
+
 ## 1. シングル＆マルチカードカルーセル
 
 <WabiPreview
   title="CSS Scroll Snap カルーセル（横スクロール／スナップ対応）"
   html={`
 <div class="carousel" role="region" aria-roledescription="carousel" aria-label="注目トピック">
-  <ul class="carousel-track carousel-multi">
-    <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 / 3">
+  <div class="carousel-track carousel-multi" tabindex="0">
+    <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 / 3">
       <article class="card">
         <figure class="media" style="margin-bottom: 0.75rem;">
           <img src="/img/aleksandar-jason-a562ZEFKW8I-unsplash-2000x1000.jpg" class="aspect-16-9" alt="スライド1の画像" />
@@ -29,8 +31,8 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
           <p style="margin: 0; font-size: 0.875rem; color: var(--muted-color);">知覚均等な色空間でライト／ダーク両対応のコントラストを保ちます。</p>
         </div>
       </article>
-    </li>
-    <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 / 3">
+    </div>
+    <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 / 3">
       <article class="card">
         <figure class="media" style="margin-bottom: 0.75rem;">
           <img src="/img/aleksandar-jason-a562ZEFKW8I-unsplash-2000x1000.jpg" class="aspect-16-9" alt="スライド2の画像" />
@@ -41,8 +43,8 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
           <p style="margin: 0; font-size: 0.875rem; color: var(--muted-color);">日本語フォントと調和する繊細なラインを全 UI に適用しています。</p>
         </div>
       </article>
-    </li>
-    <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 / 3">
+    </div>
+    <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 / 3">
       <article class="card">
         <figure class="media" style="margin-bottom: 0.75rem;">
           <img src="/img/aleksandar-jason-a562ZEFKW8I-unsplash-2000x1000.jpg" class="aspect-16-9" alt="スライド3の画像" />
@@ -53,8 +55,8 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
           <p style="margin: 0; font-size: 0.875rem; color: var(--muted-color);">CSS Grid と Subgrid で柔軟かつ軽量なレイアウトを実現します。</p>
         </div>
       </article>
-    </li>
-  </ul>
+    </div>
+  </div>
 </div>
   `}
 />
@@ -67,20 +69,20 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
   title="アンカー連動イメージスライダー（Zero-JS）"
   html={`
 <div class="carousel carousel-native" role="region" aria-roledescription="carousel" aria-label="ギャラリー">
-  <ul class="carousel-track">
-    <li id="slide-1" class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 / 2">
+  <div class="carousel-track" tabindex="0">
+    <div id="slide-1" class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 / 2">
       <figure class="media">
         <img src="/img/aleksandar-jason-a562ZEFKW8I-unsplash-2000x1000.jpg" class="aspect-16-9" alt="風景写真 1" />
         <figcaption>スライド 1: 静かな景観のサンプル</figcaption>
       </figure>
-    </li>
-    <li id="slide-2" class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 / 2">
+    </div>
+    <div id="slide-2" class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 / 2">
       <figure class="media">
         <img src="/img/aleksandar-jason-a562ZEFKW8I-unsplash-2000x1000.jpg" class="aspect-16-9" alt="風景写真 2" />
         <figcaption>スライド 2: CSS Scroll Snap による滑らかな切替</figcaption>
       </figure>
-    </li>
-  </ul>
+    </div>
+  </div>
   <div class="carousel-controls" aria-label="スライド選択">
     <a href="#slide-1" class="carousel-dot"><span class="sr-only">スライド 1 へ</span></a>
     <a href="#slide-2" class="carousel-dot"><span class="sr-only">スライド 2 へ</span></a>

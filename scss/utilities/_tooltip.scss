@@ -1,6 +1,6 @@
 /**
  * Tooltip ([popover][role="tooltip"], [popover].tooltip)
- * Powered by Popover API, CSS Anchor Positioning, and Anchored Container Queries
+ * Powered by Popover API and CSS Anchor Positioning
  */
 
 @layer utilities.tooltip {
@@ -23,42 +23,61 @@
   }
 
   @supports (anchor-name: --wabi-anchor) {
+    // The gap to the trigger is 0.5rem, written as a -0.25rem inset plus a 0.75rem margin
+    // instead of a plain 0.5rem margin. The layout is the same, but the inset gives the arrow
+    // something to inherit: `flip-block` / `flip-inline` swap the tooltip's computed insets,
+    // so the arrow follows the flip. An anchored container query would say this directly,
+    // but Lightning CSS (Vite's default minifier) fails the build on `@container anchored()`.
     [popover][role="tooltip"],
     [popover].tooltip {
       position: fixed;
       inset: auto;
+      inset-block-end: -0.25rem;
       margin: 0;
-      margin-block-end: 0.5rem;
+      margin-block-end: 0.75rem;
       position-area: block-start;
       position-try-fallbacks: flip-block, flip-inline;
     }
 
     [popover].tooltip-bottom {
-      margin-block: 0.5rem 0;
+      inset-block: -0.25rem auto;
+      margin-block: 0.75rem 0;
       position-area: block-end;
       position-try-fallbacks: flip-block;
     }
 
     [popover].tooltip-left {
+      inset-block: auto;
+      inset-inline-end: -0.25rem;
       margin-block-end: 0;
-      margin-inline-end: 0.5rem;
+      margin-inline-end: 0.75rem;
       position-area: inline-start;
       position-try-fallbacks: flip-inline;
     }
 
     [popover].tooltip-right {
+      inset-block: auto;
+      inset-inline-start: -0.25rem;
       margin-block-end: 0;
-      margin-inline-start: 0.5rem;
+      margin-inline-start: 0.75rem;
       position-area: inline-end;
       position-try-fallbacks: flip-inline;
     }
 
-    // Arrow (triangle) for all 4 placements; supports both .tooltip-body and plain text
+    // Arrow (triangle) for all 4 placements; supports both .tooltip-body and plain text.
+    // It sits on the edge that faces the trigger: the inherited inset is -0.25rem on that
+    // side and `auto` on the other.
     [popover]:where([role="tooltip"], .tooltip) {
-      .tooltip-body::before,
-      &:not(:has(.tooltip-body))::before {
+      // Hands the tooltip's inset on to the arrow. It does not move .tooltip-body itself,
+      // which is not positioned.
+      > .tooltip-body {
+        inset: inherit;
+      }
+
+      > .tooltip-body::before,
+      &:not(:has(> .tooltip-body))::before {
         position: absolute;
-        inset-block: auto -0.25rem;
+        inset-block: inherit;
         inset-inline: 50% auto;
         inline-size: 0.5rem;
         block-size: 0.5rem;
@@ -69,69 +88,12 @@
       }
     }
 
-    [popover].tooltip-bottom:where([role="tooltip"], .tooltip) {
-      .tooltip-body::before,
-      &:not(:has(.tooltip-body))::before {
-        inset-block: -0.25rem auto;
-        inset-inline: 50% auto;
-        transform: translateX(-50%) rotate(45deg);
-      }
-    }
-
-    [popover].tooltip-left:where([role="tooltip"], .tooltip) {
-      .tooltip-body::before,
-      &:not(:has(.tooltip-body))::before {
+    [popover]:where(.tooltip-left, .tooltip-right):where([role="tooltip"], .tooltip) {
+      > .tooltip-body::before,
+      &:not(:has(> .tooltip-body))::before {
         inset-block: 50% auto;
-        inset-inline: auto -0.25rem;
+        inset-inline: inherit;
         transform: translateY(-50%) rotate(45deg);
-      }
-    }
-
-    [popover].tooltip-right:where([role="tooltip"], .tooltip) {
-      .tooltip-body::before,
-      &:not(:has(.tooltip-body))::before {
-        inset-block: 50% auto;
-        inset-inline: -0.25rem auto;
-        transform: translateY(-50%) rotate(45deg);
-      }
-    }
-  }
-
-  @supports (container-type: anchored) {
-    [popover][role="tooltip"],
-    [popover].tooltip {
-      container-type: anchored;
-    }
-
-    @container anchored(fallback: flip-block) {
-      [popover]:where([role="tooltip"], .tooltip):not(.tooltip-bottom, .tooltip-left, .tooltip-right) {
-        .tooltip-body::before,
-        &:not(:has(.tooltip-body))::before {
-          inset-block: -0.25rem auto;
-        }
-      }
-
-      [popover].tooltip-bottom:where([role="tooltip"], .tooltip) {
-        .tooltip-body::before,
-        &:not(:has(.tooltip-body))::before {
-          inset-block: auto -0.25rem;
-        }
-      }
-    }
-
-    @container anchored(fallback: flip-inline) {
-      [popover].tooltip-left:where([role="tooltip"], .tooltip) {
-        .tooltip-body::before,
-        &:not(:has(.tooltip-body))::before {
-          inset-inline: -0.25rem auto;
-        }
-      }
-
-      [popover].tooltip-right:where([role="tooltip"], .tooltip) {
-        .tooltip-body::before,
-        &:not(:has(.tooltip-body))::before {
-          inset-inline: auto -0.25rem;
-        }
       }
     }
   }

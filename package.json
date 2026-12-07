@@ -15,6 +15,8 @@
   },
   "style": "./dist/wabi.min.css",
   "main": "./dist/wabi.min.css",
+  "unpkg": "./dist/wabi.min.css",
+  "jsdelivr": "./dist/wabi.min.css",
   "sideEffects": [
     "**/*.css",
     "**/*.scss",
@@ -38,7 +40,8 @@
     "./scss/*": "./scss/*",
     "./js/apg": "./dist/js/wabi-apg.js",
     "./js/theme-switcher": "./dist/js/minimal-theme-switcher.js",
-    "./manifest": "./dist/wabi-manifest.json"
+    "./manifest": "./dist/wabi-manifest.json",
+    "./package.json": "./package.json"
   },
   "browserslist": [
     "baseline widely available"
@@ -50,7 +53,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "build:dist": "run-s build:css build:js build:manifest",
-    "build:css": "run-s build:css:expanded build:css:minify build:css:sync-public",
+    "build:css": "run-s build:css:expanded build:css:minify build:css:check build:css:sync-public",
+    "build:css:check": "node scripts/build/check-css.mjs",
     "build:css:expanded": "sass scss/wabi.scss dist/wabi.css --style=expanded && postcss dist/wabi.css -o dist/wabi.css",
     "build:css:minify": "sass scss/wabi.scss dist/wabi.min.css --style=compressed && postcss dist/wabi.min.css -o dist/wabi.min.css",
     "build:css:sync-public": "node -e \"import('node:fs').then(fs => { fs.mkdirSync('public', { recursive: true }); for (const f of ['wabi.css', 'wabi.css.map', 'wabi.min.css', 'wabi.min.css.map']) { if (fs.existsSync('dist/' + f)) fs.copyFileSync('dist/' + f, 'public/' + f); } })\"",

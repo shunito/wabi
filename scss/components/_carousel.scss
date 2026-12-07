@@ -111,13 +111,17 @@
       &::scroll-button(left) {
         margin-inline-end: -1rem;
         position-area: inline-start center;
-        content: "←" / "前へ";
+
+        // "←" / "前へ", as CSS escapes so the compiled CSS stays ASCII (see _i18n.scss)
+        content: #{'"\\2190" / "\\524d\\3078"'};
       }
 
       &::scroll-button(right) {
         margin-inline-start: -1rem;
         position-area: inline-end center;
-        content: "→" / "次へ";
+
+        // "→" / "次へ"
+        content: #{'"\\2192" / "\\6b21\\3078"'};
       }
 
       &::scroll-button(*):disabled {

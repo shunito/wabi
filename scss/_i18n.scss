@@ -15,7 +15,12 @@
     text-autospace: normal;
     text-spacing-trim: trim-start;
     line-break: strict;
-    quotes: "「" "」" "『" "』";
+
+    // Non-ASCII characters are written as CSS escapes, through an interpolated string because
+    // Sass turns an escape in a plain string back into the character. With the compiled CSS
+    // all ASCII, Sass adds no `@charset` or BOM in front of the licence banner, and the file
+    // reads the same whatever encoding it is served or bundled as. Here: 「 」 『 』
+    quotes: #{'"\\300c" "\\300d" "\\300e" "\\300f"'};
 
     :where(h1, h2, h3, h4) {
       font-feature-settings: "palt" 1;
@@ -39,7 +44,9 @@
     --line-height: 1.6;
 
     font-kerning: normal;
-    quotes: "“" "”" "‘" "’";
+
+    // “ ” ‘ ’ (escaped: see :lang(ja) above)
+    quotes: #{'"\\201c" "\\201d" "\\2018" "\\2019"'};
   }
 
   // Simplified Chinese (glyph separation)
@@ -47,7 +54,8 @@
     --font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
     --line-height: 1.75;
 
-    quotes: "“" "”" "‘" "’";
+    // “ ” ‘ ’ (escaped: see :lang(ja) above)
+    quotes: #{'"\\201c" "\\201d" "\\2018" "\\2019"'};
   }
 
   // Traditional Chinese (glyph separation)
@@ -55,7 +63,8 @@
     --font-family: system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
     --line-height: 1.75;
 
-    quotes: "「" "」" "『" "』";
+    // 「 」 『 』 (escaped: see :lang(ja) above)
+    quotes: #{'"\\300c" "\\300d" "\\300e" "\\300f"'};
   }
 
   // Korean (Hangul word-unit wrapping)

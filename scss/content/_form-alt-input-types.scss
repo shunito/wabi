@@ -102,15 +102,13 @@
     border: 0;
     border-radius: 0;
 
-    @mixin file-selector-button {
+    &::file-selector-button {
       --background-color: var(--secondary);
       --border-color: var(--secondary);
       --color: var(--secondary-inverse);
 
       padding: calc(var(--form-element-spacing-vertical) * 0.5) calc(var(--form-element-spacing-vertical) * 2);
       margin-inline: 0 calc(var(--spacing) / 2);
-      margin-right: calc(var(--spacing) / 2);
-      margin-left: 0;
       font-size: 90%;
       font-weight: var(--font-weight);
       line-height: var(--line-height);
@@ -126,10 +124,6 @@
         --background-color: var(--secondary-hover);
         --border-color: var(--secondary-hover);
       }
-    }
-
-    &::file-selector-button {
-      @include file-selector-button;
     }
   }
 

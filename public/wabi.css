@@ -1987,8 +1987,6 @@
     margin-bottom: var(--spacing);
   }
   select:not([multiple], [size]) {
-    padding-right: calc(var(--form-element-spacing-horizontal) + 1.5rem);
-    padding-left: var(--form-element-spacing-horizontal);
     padding-inline: var(--form-element-spacing-horizontal) calc(var(--form-element-spacing-horizontal) + 1.5rem);
     background-image: var(--icon-chevron);
     background-position: center right 0.75rem;
@@ -2422,7 +2420,6 @@
   }
   .switch[type=checkbox]:checked::before,
   [type=checkbox][role=switch]:checked::before {
-    margin-left: calc(1.125em - var(--border-width));
     margin-inline-start: calc(1.125em - var(--border-width));
   }
   button[role=switch] {
@@ -2572,8 +2569,6 @@
     --background-color: var(--secondary);
     --border-color: var(--secondary);
     --color: var(--secondary-inverse);
-    margin-right: calc(var(--spacing) / 2);
-    margin-left: 0;
     margin-inline: 0 calc(var(--spacing) / 2);
     padding: calc(var(--form-element-spacing-vertical) * 0.5) calc(var(--form-element-spacing-vertical) * 2);
     border: var(--border-width) solid var(--border-color);
@@ -5432,14 +5427,11 @@
     border-radius: 1em;
     border-right-color: transparent;
     content: "";
-    vertical-align: text-bottom;
     vertical-align: -0.125em;
     animation: spinner 0.75s linear infinite;
     opacity: var(--loading-spinner-opacity);
   }
   [aria-busy=true]:not(input, select, textarea):not(:empty)::before {
-    margin-right: calc(var(--spacing) * 0.5);
-    margin-left: 0;
     margin-inline: 0 calc(var(--spacing) * 0.5);
   }
   [aria-busy=true]:not(input, select, textarea):empty {

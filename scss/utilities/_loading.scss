@@ -14,7 +14,6 @@
       display: inline-block;
       width: 1em;
       height: 1em;
-      vertical-align: text-bottom;
       vertical-align: -0.125em; // Visual alignment
       content: "";
       border: 0.1875em solid currentcolor;
@@ -27,8 +26,6 @@
     &:not(:empty) {
       &::before {
         margin-inline: 0 calc(var(--spacing) * 0.5);
-        margin-right: calc(var(--spacing) * 0.5);
-        margin-left: 0;
       }
     }
 

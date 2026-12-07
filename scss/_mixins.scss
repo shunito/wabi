@@ -1,0 +1,16 @@
+// Paint an icon through its alpha mask instead of a pre-coloured SVG.
+// The data URI only supplies the shape, so a single copy serves light, dark and
+// any button variant — no per-theme duplicate of the SVG is needed.
+// Forced-colors mode discards author background colours, which would make the
+// masked icon vanish; a system colour is the only value that survives there.
+@mixin icon-mask($image, $color: var(--icon-color), $size: 1rem auto, $forced-color: CanvasText) {
+  background-color: $color;
+  mask-image: $image;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: $size;
+
+  @media (forced-colors: active) {
+    background-color: $forced-color;
+  }
+}

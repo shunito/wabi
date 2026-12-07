@@ -245,6 +245,8 @@
       light-dark(oklch(72% 0.022 82deg / 20%), oklch(8% 0.01 82deg / 24%)) 100%
     );
     --paper-noise-size: 180px;
+    --icon-color: light-dark(oklch(35% 0.016 240deg), oklch(76% 0.012 240deg));
+    --icon-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.758 17.243L12.001 12m5.243-5.243L12 12m0 0L6.758 6.757M12.001 12l5.243 5.243'/%3E%3C/svg%3E");
   }
   html {
     accent-color: var(--primary);
@@ -253,9 +255,6 @@
   [data-theme=light] {
     --icon-checkbox: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(255, 255, 255)' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 13l4 4L19 7'/%3E%3C/svg%3E");
     --icon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(51, 60, 66)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9l6 6l6-6'/%3E%3C/svg%3E");
-    --icon-chevron-button: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(255, 255, 255)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9l6 6l6-6'/%3E%3C/svg%3E");
-    --icon-chevron-button-inverse: var(--icon-chevron-button);
-    --icon-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(75, 84, 91)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.758 17.243L12.001 12m5.243-5.243L12 12m0 0L6.758 6.757M12.001 12l5.243 5.243'/%3E%3C/svg%3E");
     --icon-date: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(51, 60, 66)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 4V2m0 2v2m0-2h-4.5M3 10v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-9zm0 0V6a2 2 0 0 1 2-2h2m0-2v4m14 4V6a2 2 0 0 0-2-2h-.5'/%3E%3C/svg%3E");
     --icon-invalid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(160, 14, 28)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 7v6m0 4.01l.01-.011M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2S2 6.477 2 12s4.477 10 10 10'/%3E%3C/svg%3E");
     --icon-minus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(255, 255, 255)' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E");
@@ -275,9 +274,6 @@
     :root:not([data-theme]) {
       --icon-checkbox: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(0, 22, 31)' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 13l4 4L19 7'/%3E%3C/svg%3E");
       --icon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(171, 178, 184)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9l6 6l6-6'/%3E%3C/svg%3E");
-      --icon-chevron-button: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(0, 22, 31)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9l6 6l6-6'/%3E%3C/svg%3E");
-      --icon-chevron-button-inverse: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(6, 10, 13)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9l6 6l6-6'/%3E%3C/svg%3E");
-      --icon-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(171, 178, 184)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.758 17.243L12.001 12m5.243-5.243L12 12m0 0L6.758 6.757M12.001 12l5.243 5.243'/%3E%3C/svg%3E");
       --icon-date: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(171, 178, 184)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 4V2m0 2v2m0-2h-4.5M3 10v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-9zm0 0V6a2 2 0 0 1 2-2h2m0-2v4m14 4V6a2 2 0 0 0-2-2h-.5'/%3E%3C/svg%3E");
       --icon-invalid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(245, 128, 121)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 7v6m0 4.01l.01-.011M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2S2 6.477 2 12s4.477 10 10 10'/%3E%3C/svg%3E");
       --icon-minus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(0, 22, 31)' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E");
@@ -293,9 +289,6 @@
     color-scheme: dark;
     --icon-checkbox: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(0, 22, 31)' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 13l4 4L19 7'/%3E%3C/svg%3E");
     --icon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(171, 178, 184)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9l6 6l6-6'/%3E%3C/svg%3E");
-    --icon-chevron-button: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(0, 22, 31)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9l6 6l6-6'/%3E%3C/svg%3E");
-    --icon-chevron-button-inverse: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(6, 10, 13)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9l6 6l6-6'/%3E%3C/svg%3E");
-    --icon-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(171, 178, 184)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.758 17.243L12.001 12m5.243-5.243L12 12m0 0L6.758 6.757M12.001 12l5.243 5.243'/%3E%3C/svg%3E");
     --icon-date: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(171, 178, 184)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 4V2m0 2v2m0-2h-4.5M3 10v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-9zm0 0V6a2 2 0 0 1 2-2h2m0-2v4m14 4V6a2 2 0 0 0-2-2h-.5'/%3E%3C/svg%3E");
     --icon-invalid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(245, 128, 121)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 7v6m0 4.01l.01-.011M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2S2 6.477 2 12s4.477 10 10 10'/%3E%3C/svg%3E");
     --icon-minus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(0, 22, 31)' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E");
@@ -1567,81 +1560,50 @@
     --box-shadow: var(--button-hover-box-shadow, 0 0 0 rgb(0 0 0 / 0%));
     --color: var(--primary-inverse);
   }
-  :is(button,
-  input[type=submit],
-  input[type=button],
-  [role=button]).secondary,
+  :is(button, input[type=submit], input[type=button], [role=button]).secondary,
   input[type=reset] {
     --background-color: var(--secondary);
     --border-color: var(--secondary);
     --color: var(--secondary-inverse);
-    cursor: pointer;
   }
-  :is(button,
-  input[type=submit],
-  input[type=button],
-  [role=button]).secondary:is([aria-current], :hover, :active, :focus),
+  :is(button, input[type=submit], input[type=button], [role=button]).secondary:is([aria-current], :hover, :active, :focus),
   input[type=reset]:is([aria-current], :hover, :active, :focus) {
     --background-color: var(--secondary-hover);
     --border-color: var(--secondary);
     --color: var(--secondary-inverse);
   }
-  :is(button,
-  input[type=submit],
-  input[type=button],
-  [role=button]).contrast {
+  :is(button, input[type=submit], input[type=button], [role=button]).contrast {
     --background-color: var(--contrast);
     --border-color: var(--contrast);
     --color: var(--contrast-inverse);
   }
-  :is(button,
-  input[type=submit],
-  input[type=button],
-  [role=button]).contrast:is([aria-current], :hover, :active, :focus) {
+  :is(button, input[type=submit], input[type=button], [role=button]).contrast:is([aria-current], :hover, :active, :focus) {
     --background-color: var(--contrast-hover);
     --border-color: var(--contrast);
     --color: var(--contrast-inverse);
   }
-  :is(button,
-  input[type=submit],
-  input[type=button],
-  [role=button]).outline,
+  :is(button, input[type=submit], input[type=button], [role=button]).outline,
   input[type=reset].outline {
     --background-color: transparent;
     --color: var(--primary);
   }
-  :is(button,
-  input[type=submit],
-  input[type=button],
-  [role=button]).outline:is([aria-current], :hover, :active, :focus),
+  :is(button, input[type=submit], input[type=button], [role=button]).outline:is([aria-current], :hover, :active, :focus),
   input[type=reset].outline:is([aria-current], :hover, :active, :focus) {
     --background-color: transparent;
     --color: var(--primary-hover);
   }
-  :is(button,
-  input[type=submit],
-  input[type=button],
-  [role=button]).outline.secondary,
+  :is(button, input[type=submit], input[type=button], [role=button]).outline.secondary,
   input[type=reset].outline {
     --color: var(--secondary);
   }
-  :is(button,
-  input[type=submit],
-  input[type=button],
-  [role=button]).outline.secondary:is([aria-current], :hover, :active, :focus),
+  :is(button, input[type=submit], input[type=button], [role=button]).outline.secondary:is([aria-current], :hover, :active, :focus),
   input[type=reset].outline:is([aria-current], :hover, :active, :focus) {
     --color: var(--secondary-hover);
   }
-  :is(button,
-  input[type=submit],
-  input[type=button],
-  [role=button]).outline.contrast {
+  :is(button, input[type=submit], input[type=button], [role=button]).outline.contrast {
     --color: var(--contrast);
   }
-  :is(button,
-  input[type=submit],
-  input[type=button],
-  [role=button]).outline.contrast:is([aria-current], :hover, :active, :focus) {
+  :is(button, input[type=submit], input[type=button], [role=button]).outline.contrast:is([aria-current], :hover, :active, :focus) {
     --color: var(--contrast-hover);
   }
   :where(button,
@@ -1937,8 +1899,6 @@
   [type=month],
   [type=time],
   [type=week])[aria-invalid] {
-    padding-right: calc(var(--form-element-spacing-horizontal) + 1.5rem) !important;
-    padding-left: var(--form-element-spacing-horizontal);
     padding-inline: var(--form-element-spacing-horizontal) calc(var(--form-element-spacing-horizontal) + 1.5rem) !important;
     background-position: center right 0.75rem;
     background-size: 1rem auto;
@@ -1974,7 +1934,7 @@
   :where(input, select, textarea)[aria-invalid=true]:active {
     --border-color: var(--form-element-invalid-active-border-color);
   }
-  [dir=rtl] :where(input, select, textarea):not([type=checkbox], [type=radio]):is([aria-invalid], [aria-invalid=true], [aria-invalid=false]) {
+  [dir=rtl] :where(input, select, textarea):not([type=checkbox], [type=radio])[aria-invalid] {
     background-position: center left 0.75rem;
   }
   input::placeholder,
@@ -3022,12 +2982,18 @@
     width: 1rem;
     height: 1rem;
     transform: rotate(-90deg);
-    background-image: var(--icon-chevron);
-    background-position: center;
-    background-size: 1rem auto;
-    background-repeat: no-repeat;
+    background-color: var(--icon-color);
     content: "";
+    mask-image: var(--icon-chevron);
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: 1rem auto;
     transition: transform 0.2s ease;
+  }
+  @media (forced-colors: active) {
+    details.accordion:not(.dropdown) > summary::before {
+      background-color: CanvasText;
+    }
   }
   details.accordion:not(.dropdown) > summary:not([role=button]):is(:hover, :focus) {
     color: var(--accordion-active-summary-color);
@@ -3037,14 +3003,13 @@
     width: 100%;
     text-align: left;
   }
-  details.accordion:not(.dropdown) > summary[role=button]::before {
-    background-image: var(--icon-chevron-button);
+  details.accordion:not(.dropdown) > summary[role=button]:not(.outline)::before {
+    background-color: currentcolor;
   }
-  details.accordion:not(.dropdown) > summary[role=button].outline::before {
-    background-image: var(--icon-chevron);
-  }
-  details.accordion:not(.dropdown) > summary[role=button]:not(.outline).contrast::before {
-    background-image: var(--icon-chevron-button-inverse);
+  @media (forced-colors: active) {
+    details.accordion:not(.dropdown) > summary[role=button]:not(.outline)::before {
+      background-color: ButtonText;
+    }
   }
   details.accordion:not(.dropdown)[open] > summary {
     margin-bottom: calc(var(--spacing));
@@ -3100,12 +3065,18 @@
     width: 1rem;
     height: 1rem;
     transform: rotate(-90deg);
-    background-image: var(--icon-chevron);
-    background-position: center;
-    background-size: 1rem auto;
-    background-repeat: no-repeat;
+    background-color: var(--icon-color);
     content: "";
+    mask-image: var(--icon-chevron);
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: 1rem auto;
     transition: transform 0.2s ease;
+  }
+  @media (forced-colors: active) {
+    details.disclosure > summary::before {
+      background-color: CanvasText;
+    }
   }
   details.disclosure > summary:hover {
     color: var(--primary-hover);
@@ -3560,13 +3531,24 @@
     padding: 0;
     border: 0;
     border-radius: var(--border-radius);
-    background-image: var(--icon-close);
-    background-position: center;
-    background-size: 1.125rem;
-    background-repeat: no-repeat;
     background-color: transparent;
     box-shadow: none;
     opacity: 0.7;
+  }
+  dialog article.modal .close::before {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    background-color: var(--icon-color);
+    content: "";
+    mask-image: var(--icon-close);
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: contain;
+  }
+  @media (forced-colors: active) {
+    dialog article.modal .close::before {
+      background-color: ButtonText;
+    }
   }
   dialog article.modal .close:active, dialog article.modal .close:focus:not(:focus-visible) {
     border: 0;
@@ -3724,13 +3706,24 @@
     padding: 0;
     border: 0;
     border-radius: var(--border-radius);
-    background-image: var(--icon-close);
-    background-position: center;
-    background-size: 1.125rem;
-    background-repeat: no-repeat;
     background-color: transparent;
     box-shadow: none;
     opacity: 0.7;
+  }
+  .drawer-header .close::before {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    background-color: var(--icon-color);
+    content: "";
+    mask-image: var(--icon-close);
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: contain;
+  }
+  @media (forced-colors: active) {
+    .drawer-header .close::before {
+      background-color: ButtonText;
+    }
   }
   .drawer-header .close:active, .drawer-header .close:focus:not(:focus-visible) {
     border: 0;
@@ -4893,22 +4886,25 @@
     position: relative;
   }
   details.dropdown summary + ul,
-  li.list > ul {
-    display: flex;
-    z-index: 99;
-    position: absolute;
-    top: 100%;
-    right: 0;
-    left: 0;
-    flex-direction: column;
-    align-items: stretch;
-    margin: 0.25rem 0 0;
+  li.list > ul,
+  [popover].popover-menu {
     padding: 0.375rem;
     border: var(--border-width) solid var(--dropdown-border-color);
     border-radius: var(--border-radius);
     background-color: var(--dropdown-background-color);
     box-shadow: var(--dropdown-box-shadow);
     color: var(--dropdown-color);
+  }
+  details.dropdown summary + ul,
+  li.list > ul {
+    display: flex;
+    z-index: 99;
+    position: absolute;
+    flex-direction: column;
+    align-items: stretch;
+    margin: 0.25rem 0 0;
+    inset-block-start: 100%;
+    inset-inline: 0;
     white-space: nowrap;
   }
   details.dropdown summary + ul li,
@@ -4947,14 +4943,21 @@
     width: 1rem;
     height: calc(1rem * var(--line-height, 1.5));
     margin-inline-start: 0.5rem;
-    float: right;
+    float: inline-end;
     transform: rotate(0deg);
-    background-image: var(--icon-chevron);
-    background-position: center;
-    background-size: 1rem auto;
-    background-repeat: no-repeat;
+    background-color: var(--icon-color);
     content: "";
+    mask-image: var(--icon-chevron);
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: 1rem auto;
     transition: transform var(--transition);
+  }
+  @media (forced-colors: active) {
+    details.dropdown summary::after,
+    li.list > a::after {
+      background-color: CanvasText;
+    }
   }
   details.dropdown {
     padding: 0;
@@ -4972,10 +4975,12 @@
     display: none;
   }
   details.dropdown summary[role=button]:not(.outline)::after {
-    background-image: var(--icon-chevron-button);
+    background-color: currentcolor;
   }
-  details.dropdown summary[role=button]:not(.outline).contrast::after {
-    background-image: var(--icon-chevron-button-inverse);
+  @media (forced-colors: active) {
+    details.dropdown summary[role=button]:not(.outline)::after {
+      background-color: ButtonText;
+    }
   }
   details.dropdown summary:not([role]) {
     height: calc(1rem * var(--line-height) + var(--form-element-spacing-vertical) * 2 + var(--border-width) * 2);
@@ -5016,15 +5021,13 @@
   }
   nav details.dropdown summary + ul,
   nav li.list > ul {
-    right: auto;
-    left: 0;
     min-inline-size: 10rem;
     margin-inline: 0;
+    inset-inline: 0 auto;
   }
   nav > ul:last-of-type details.dropdown summary + ul,
   nav > ul:last-of-type li.list > ul {
-    right: 0;
-    left: auto;
+    inset-inline: auto 0;
   }
   nav details.dropdown summary,
   nav details.dropdown summary:not([role]) {
@@ -5058,12 +5061,6 @@
   [popover].popover-menu {
     min-inline-size: 12rem;
     margin: 0;
-    padding: 0.375rem;
-    border: var(--border-width) solid var(--dropdown-border-color);
-    border-radius: var(--border-radius);
-    background-color: var(--dropdown-background-color);
-    box-shadow: var(--dropdown-box-shadow);
-    color: var(--dropdown-color);
     list-style: none;
   }
   [popover].popover-menu ul,
@@ -5359,12 +5356,18 @@
     flex-shrink: 0;
     inline-size: 1rem;
     block-size: 1rem;
-    background-image: var(--icon-chevron);
-    background-position: center;
-    background-size: 1rem auto;
-    background-repeat: no-repeat;
+    background-color: var(--icon-color);
     content: "";
+    mask-image: var(--icon-chevron);
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: 1rem auto;
     transition: transform 0.18s ease;
+  }
+  @media (forced-colors: active) {
+    [role=tree] [role=treeitem][aria-expanded] > .tree-label::before {
+      background-color: CanvasText;
+    }
   }
   [role=tree] [role=treeitem][aria-expanded=false] > .tree-label::before {
     transform: rotate(-90deg);

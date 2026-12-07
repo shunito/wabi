@@ -143,13 +143,15 @@ npm install iconoir-react
 | :--- | :--- | :--- |
 | `--icon-checkbox` / `--icon-valid` | `check` | チェックボックス、妥当性検証済み入力 |
 | `--icon-minus` | `minus` | チェックボックス `:indeterminate` |
-| `--icon-chevron`（他 button 系） | `nav-arrow-down` | `select`、アコーディオン、ドロップダウン |
+| `--icon-chevron` | `nav-arrow-down` | `select`、アコーディオン、ドロップダウン、ツリー |
 | `--icon-close` | `xmark` | モーダル・ドロワーの閉じるボタン |
 | `--icon-date` | `calendar` | `input[type="date"]` |
 | `--icon-time` | `clock` | `input[type="time"]` |
 | `--icon-search` | `search` | `input[type="search"]` |
 | `--icon-invalid` | `warning-circle` | 入力エラー時の検証アイコン |
 | `--banner-icon` | `info-circle-solid` / `check-circle-solid` / `warning-triangle-solid` / `warning-circle-solid` | `.banner` 各バリエーション（fill 系） |
+
+アコーディオン・ドロップダウン・ツリーのシェブロンと閉じるボタンは、SVG を `mask-image` として使い、色は CSS 側で塗っています。既定の色は `--icon-color` で、ボタン型の `summary[role="button"]`（`.outline` 以外）ではボタンの文字色（`currentcolor`）に追従します。そのため SVG 自体はライト／ダークで共通で、強制カラーモード（ハイコントラスト）でもシステムカラーで表示されます。`select` やチェックボックスなど要素自身の `background-image` として描くアイコンは、従来どおりテーマ別の SVG を使います。
 
 ---
 

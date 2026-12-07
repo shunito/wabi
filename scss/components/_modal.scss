@@ -4,6 +4,7 @@
  */
 @use "sass:map";
 @use "../variables" as *;
+@use "../mixins" as *;
 
 @layer component.dialog {
   dialog {
@@ -65,14 +66,19 @@
         margin: 0;
         margin-inline-start: auto;
         background-color: transparent;
-        background-image: var(--icon-close);
-        background-repeat: no-repeat;
-        background-position: center;
-        background-size: 1.125rem;
         border: 0;
         border-radius: var(--border-radius);
         box-shadow: none;
         opacity: 0.7;
+
+        // Drawn on a pseudo-element so the mask never clips the hover background
+        &::before {
+          inline-size: 1.125rem;
+          block-size: 1.125rem;
+          content: "";
+
+          @include icon-mask(var(--icon-close), $size: contain, $forced-color: ButtonText);
+        }
 
         &:active,
         &:focus:not(:focus-visible) {

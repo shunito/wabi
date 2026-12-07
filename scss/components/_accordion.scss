@@ -2,6 +2,8 @@
  * Accordion (<details>)
  */
 
+@use "../mixins" as *;
+
 @layer component.accordion {
   details.accordion:not(.dropdown) {
     display: block;
@@ -41,12 +43,10 @@
         width: 1rem;
         height: 1rem;
         content: "";
-        background-image: var(--icon-chevron);
-        background-repeat: no-repeat;
-        background-position: center;
-        background-size: 1rem auto;
         transform: rotate(-90deg);
         transition: transform 0.2s ease;
+
+        @include icon-mask(var(--icon-chevron));
       }
 
       &:not([role="button"]):is(:hover, :focus) {
@@ -59,21 +59,13 @@
         width: 100%;
         text-align: left;
 
-        // Marker
-        &::before {
-          background-image: var(--icon-chevron-button);
-        }
+        // Marker follows the button's own text colour (every solid variant),
+        // while .outline keeps the neutral --icon-color
+        &:not(.outline)::before {
+          background-color: currentcolor;
 
-        // .outline
-        &.outline::before {
-          background-image: var(--icon-chevron);
-        }
-
-        // .contrast
-        &:not(.outline).contrast {
-          // Marker
-          &::before {
-            background-image: var(--icon-chevron-button-inverse);
+          @media (forced-colors: active) {
+            background-color: ButtonText;
           }
         }
       }
@@ -150,12 +142,10 @@
         width: 1rem;
         height: 1rem;
         content: "";
-        background-image: var(--icon-chevron);
-        background-repeat: no-repeat;
-        background-position: center;
-        background-size: 1rem auto;
         transform: rotate(-90deg);
         transition: transform 0.2s ease;
+
+        @include icon-mask(var(--icon-chevron));
       }
 
       &:hover {

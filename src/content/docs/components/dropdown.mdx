@@ -1,6 +1,6 @@
 ---
 title: ドロップダウン (details / popover)
-description: details.dropdown による従来型メニュー、nav 内ドロップダウン、および Popover API + Anchor Positioning（[popover].popover-menu）を解説します。
+description: details.dropdown による従来型メニュー、ボタン型トリガー（summary.dropdown-button）、nav 内ドロップダウン、および Popover API + Anchor Positioning（[popover].popover-menu）を解説します。
 ---
 
 import WabiPreview from '../../../components/docs/WabiPreview.astro';
@@ -88,6 +88,47 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
     </li>
   </ul>
 </nav>
+  `}
+/>
+
+## 4. ボタン型トリガー（`summary.dropdown-button`）
+
+`<summary>` に `class="dropdown-button"` を付けると、トリガーがセレクトボックス風ではなくボタンの見た目になります（[アコーディオン](/components/accordion/)の `summary.accordion-button` と対になるクラスです）。開閉の仕組みは `<details>` のままなので、`role` や `aria-*` は追加しません。
+
+[ボタン](/content/buttons/)と同じバリアントクラス（`.secondary` / `.contrast` / `.outline` / `.ghost` / `.danger`）とサイズクラス（`.btn-sm` / `.btn-lg`）を組み合わせられます。シェブロンはボタンの文字色に追従し、`.outline` のときだけ既定のアイコン色（`--icon-color`）になります。
+
+通常の `<button>` と違って、トリガーの幅はラベルの長さに合わせて決まります。メニューは `<details>` の幅いっぱいに開くので、幅は `<details>` を置く側（グリッドの列など）で決めてください。
+
+<WabiPreview
+  title="ボタン型の details.dropdown（summary.dropdown-button）"
+  height="260px"
+  html={`
+<div class="auto-grid gap-3 items-start" style="--grid-min: 9rem;">
+  <details class="dropdown">
+    <summary class="dropdown-button">Primary</summary>
+    <ul>
+      <li><a href="#profile">プロフィール</a></li>
+      <li><a href="#settings">設定</a></li>
+      <li><a href="#help">ヘルプ</a></li>
+    </ul>
+  </details>
+
+  <details class="dropdown">
+    <summary class="dropdown-button secondary">Secondary</summary>
+    <ul>
+      <li><a href="#profile">プロフィール</a></li>
+      <li><a href="#settings">設定</a></li>
+    </ul>
+  </details>
+
+  <details class="dropdown">
+    <summary class="dropdown-button outline">Outline</summary>
+    <ul>
+      <li><a href="#profile">プロフィール</a></li>
+      <li><a href="#settings">設定</a></li>
+    </ul>
+  </details>
+</div>
   `}
 />
 

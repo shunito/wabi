@@ -59,7 +59,6 @@ Wabi CSS の対応方針は次の 3 点です。
 | 機能 | 使っている場所 | 未対応のブラウザ | 未対応ブラウザでの挙動 |
 | :--- | :--- | :--- | :--- |
 | `<dialog closedby>` | モーダル、ドロワー、Alert Dialog | Safari（27.2 まで）。Chrome 134 / Firefox 141 以降は対応 | CSS だけでは、`closedby="any"` でも外側クリックで閉じず（`Esc` と閉じるボタンは動きます）、**`closedby="none"` でも `Esc` で閉じます**。`wabi-apg.js` を読み込むと補われます |
-| Anchored Container Queries（`container-type: anchored`） | ツールチップの矢印の反転 | Firefox、Safari。Chrome / Edge 143 以降のみ | `@supports` で分岐しています。画面端で吹き出しが反転しても、矢印の向きは変わりません |
 | `interpolate-size` | アコーディオン、ディスクロージャーの高さアニメーション | Firefox、Safari。Chrome / Edge 129 以降のみ | `@supports` で分岐しています。高さは即座に変わり、フェードだけが付きます |
 | `::scroll-button()` / `::scroll-marker` | `.carousel-native` | Firefox、Safari。Chrome / Edge 135 以降のみ | `@supports` で分岐しています。`.carousel-controls` がそのまま表示されます |
 | `mask` の `no-clip` | `.scroller-fade` | Safari | Scroll-driven Animations に対応した Safari 26 以降でも、`mask` の宣言が無効になりフェードが出ないと考えられます（データからの推定） |

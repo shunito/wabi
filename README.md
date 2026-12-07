@@ -110,8 +110,6 @@ import 'wabi-css';
 import 'wabi-css/css';
 ```
 
-Vite 8 では、既定の CSS ミニファイア（Lightning CSS）が Wabi CSS の `@container anchored(...)` を解釈できず、本番ビルドが失敗します。回避方法は[導入ガイド](https://wabi.studio-ito.net/getting-started/installation/)にあります。
-
 ### 3. SCSS ソースを取り込んでカスタマイズ
 
 SCSS ソースもパッケージに同梱しています。コンパイルには Dart Sass（`npm install -D sass`）が必要です。

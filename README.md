@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <strong>v0.3.0</strong> · <strong>MIT License</strong> · <strong>ランタイム依存ゼロ</strong> · <code>dist/wabi.min.css</code> 約 21 KB (gzip)
+  <strong>v0.4.0</strong> · <strong>MIT License</strong> · <strong>ランタイム依存ゼロ</strong> · <code>dist/wabi.min.css</code> 約 24 KB (gzip)
 </p>
 
 ---

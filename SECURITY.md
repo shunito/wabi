@@ -1,21 +1,36 @@
-# Security Policy
+# セキュリティポリシー
 
-## Supported Versions
+## 対応バージョン
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+セキュリティ修正は最新のマイナーバージョンに対して行います。
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+| バージョン | 対応 |
+| :--- | :--- |
+| 0.4.x | 対応します |
+| 0.4.0 より前 | 対応しません（公開していない内部バージョンです） |
 
-## Reporting a Vulnerability
+## 脆弱性の報告
 
-Use this section to tell people how to report a vulnerability.
+脆弱性を見つけた場合は、公開の Issue には書かず、GitHub の非公開の報告機能を使ってください。リポジトリの **Security** タブ → **Report a vulnerability** から送れます。
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+報告には、次の内容を含めてもらえると助かります。
+
+- 影響を受けるファイルやクラス、バージョン
+- 再現手順（最小の HTML があると確認が早くなります）
+- 想定される影響
+
+受け取りの連絡は 7 日以内を目安に返します。修正の見込みや公開の時期は、その後のやり取りでお知らせします。
+
+## 対象になるもの
+
+Wabi CSS は CSS と、任意で読み込む補助スクリプト（`dist/js/wabi-apg.js`、`dist/js/minimal-theme-switcher.js`）で構成されます。次のような問題が対象です。
+
+- 補助スクリプトが原因で起きる XSS などの問題
+- 配布物（npm パッケージ）に意図しないファイルやコードが含まれている問題
+- ビルドや公開の手順に関わる問題
+
+利用側のサイトの HTML や設定に起因する問題は対象外です。
+
+---
+
+To report a vulnerability, please use GitHub's private vulnerability reporting (**Security** tab → **Report a vulnerability**) instead of opening a public issue.

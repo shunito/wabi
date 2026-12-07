@@ -20,16 +20,16 @@ import { Card, CardGrid } from '@astrojs/starlight/components';
 ## Wabi CSS の特徴
 
 <CardGrid>
-  <Card title="@layer による安全なカスケード" icon="list-format">
-    `foundation` → `layout` → `a11y` → `i18n` → `contents` → `component` → `utilities` の 7 層構造。詳細度争いを避け、別サイトの CSS から安全に上書きできます。
+  <Card title="@layer による安全なカスケード">
+    `foundation` → `layout` → `a11y` → `i18n` → `contents` → `component` → `utilities` の 7 層構造。詳細度争いを避け、既存サイトの CSS から安全に上書きできます。
   </Card>
-  <Card title="セマンティック HTML ファースト" icon="document">
-    クラス地獄を避け、`h1`〜`h6`、`button`、`input`、`table`、`nav`、`details`、`dialog` など標準 HTML 要素に美しい既定スタイルを与えます。
+  <Card title="セマンティック HTML ファースト">
+    過度なクラス指定を避け、`h1`〜`h6`、`button`、`input`、`table`、`nav`、`details`、`dialog` など標準 HTML 要素に美しい既定スタイルを与えます。
   </Card>
-  <Card title="ライト / ダーク 自動対応" icon="moon">
-    `prefers-color-scheme` と `data-theme="light" | "dark"` の両方をサポート。CSS カスタムプロパティの差し替えだけでブランドテーマを適用できます。
+  <Card title="OKLCH 和色パレット & ダークモード自動対応">
+    OKLCH と CSS 標準 `light-dark()` により、`prefers-color-scheme` と `data-theme="light" | "dark"` の両方に自動追従。墨・藍・瑠璃・苔・朽葉・茜の和色トークンを標準装備しています。
   </Card>
-  <Card title="別サイトへすぐ応用可能" icon="rocket">
-    ビルド済み CSS（`dist/wabi.min.css`）の単体読み込みから、SCSS ソースの変数カスタマイズ、日本語・英語の i18n 切り替えまで対応しています。
+  <Card title="WAI-ARIA APG & アクセシビリティ対応">
+    タブ・ツリー・リストボックス・ツールバー等の [WAI-ARIA APG](/a11y/apg-guide/) パターン、高コントラスト二重 `:focus-visible` リング、`.sr-only`・`prefers-reduced-motion`・日本語／RTL 組版を標準サポートしています。
   </Card>
 </CardGrid>

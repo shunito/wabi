@@ -29,7 +29,7 @@
 - **ゼロ依存 16 分割モダン CSS レイアウト**
   外部グリッドライブラリを排し、段階スケール（`4 → 8 → 16`）の `.grid` / `.grid-16`、Intrinsic な `.auto-grid`、`.subgrid-rows` / `.subgrid-cols`、Named-line フルブリード `.content-grid`、Container Queries 対応 `.cq` / `.card-adaptive`、Stack / Cluster / Switcher プリミティブを収録しています。
 - **Zero-JS 優先の最新ブラウザ API & DADS を参考にしたコンポーネント**
-  Popover API + CSS Anchor Positioning ツールチップ、`commandfor` / `closedby="any"` モーダル＆ドロワー、`@starting-style` トランジション、`::details-content` アコーディオン／ディスクロージャー、`field-sizing: content`、`:user-invalid` に加え、デジタル庁デザインシステム（DADS）研究に基づくバナー・チップ（6 色 × 4 表現）・ページネーション・ステッパー・タブ・リソースリストを同梱しています。一部は Baseline Newly available / Limited availability の機能です。未対応ブラウザでの挙動は、ドキュメントの「対応ブラウザ」にまとめています。
+  Popover API + CSS Anchor Positioning ツールチップ、`commandfor` / `closedby="any"` モーダル＆ドロワー、`@starting-style` トランジション、`::details-content` アコーディオン／ディスクロージャー、`field-sizing: content`、`:user-invalid` に加え、デジタル庁デザインシステム（DADS）を参考にしたバナー・チップ（6 色 × 4 表現）・ページネーション・ステッパー・タブ・リソースリストを同梱しています。一部は Baseline Newly available / Limited availability の機能です。未対応ブラウザでの挙動は、ドキュメントの「対応ブラウザ」にまとめています。
 - **アクセシビリティ（a11y）と日本語最適化（i18n）**
   DADS を参考にした高コントラスト二重 `:focus-visible` リング、`prefers-reduced-motion` の尊重、RTL 対応、および `[lang="ja"]` / `[lang="en"]` に応じた行間・余白・見出しバランス調整を標準装備しています。
 

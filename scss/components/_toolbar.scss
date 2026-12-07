@@ -15,7 +15,8 @@
     border-radius: var(--border-radius);
 
     button,
-    [role="button"] {
+    [role="button"],
+    :where(summary):is(.accordion-button, .dropdown-button) {
       display: inline-flex;
       gap: 0.35rem;
       align-items: center;

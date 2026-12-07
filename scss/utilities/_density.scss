@@ -1,0 +1,90 @@
+/**
+ * UI Density Modes (Container Style Queries + attribute/class fallback)
+ */
+
+@mixin density-compact-vars {
+  --spacing: 0.375rem;
+  --typography-spacing-vertical: 1rem;
+  --block-spacing-vertical: 0.625rem;
+  --block-spacing-horizontal: 1rem;
+  --form-element-spacing-vertical: 0.35rem;
+  --form-element-spacing-horizontal: 0.75rem;
+  --stack-gap: 0.625rem;
+  --grid-gap: 0.75rem;
+}
+
+@mixin density-spacious-vars {
+  --spacing: 0.625rem;
+  --typography-spacing-vertical: 1.75rem;
+  --block-spacing-vertical: 1.5rem;
+  --block-spacing-horizontal: 2rem;
+  --form-element-spacing-vertical: 0.75rem;
+  --form-element-spacing-horizontal: 1.25rem;
+  --stack-gap: 1.5rem;
+  --grid-gap: 1.75rem;
+}
+
+@layer utilities.density {
+  .density-compact,
+  [data-density="compact"] {
+    --density: compact;
+  }
+
+  .density-comfortable,
+  [data-density="comfortable"] {
+    --density: comfortable;
+  }
+
+  .density-spacious,
+  [data-density="spacious"] {
+    --density: spacious;
+  }
+
+  // Class / attribute fallback for environments without style query support
+  :where([data-density="compact"], .density-compact) {
+    @include density-compact-vars;
+  }
+
+  :where([data-density="spacious"], .density-spacious) {
+    @include density-spacious-vars;
+  }
+
+  // Container Style Queries (supports nested density changes via --density)
+  @container style(--density: compact) {
+    :where(
+      article.card,
+      table,
+      form,
+      .form-field,
+      .stack,
+      .cluster,
+      .grid,
+      .auto-grid,
+      aside.callout,
+      ul.resource-list,
+      dl.description-list,
+      .banner
+    ) {
+      @include density-compact-vars;
+    }
+  }
+
+  @container style(--density: spacious) {
+    :where(
+      article.card,
+      table,
+      form,
+      .form-field,
+      .stack,
+      .cluster,
+      .grid,
+      .auto-grid,
+      aside.callout,
+      ul.resource-list,
+      dl.description-list,
+      .banner
+    ) {
+      @include density-spacious-vars;
+    }
+  }
+}

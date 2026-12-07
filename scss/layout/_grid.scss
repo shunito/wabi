@@ -47,7 +47,7 @@
     --grid-columns: 16;
   }
 
-  @include grid-utilities(4);
+  @include grid-utilities(16);
 
   @if map.get($breakpoints, "sm") {
     @media (min-width: map.get($breakpoints, "sm")) {

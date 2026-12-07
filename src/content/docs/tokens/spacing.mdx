@@ -3,6 +3,8 @@ title: スペーシング・レイアウトトークン
 description: scss/_variables.scss で定義されている余白（--spacing）およびグリッド・プリミティブ・コンテナ最大幅のトークン一覧です。
 ---
 
+import WabiPreview from '../../../components/docs/WabiPreview.astro';
+
 Wabi CSS は `@layer foundation.variables` 内の `:root` にスペーシングおよびレイアウト制御用のカスタムプロパティを定義しています。
 
 ## 基本スペーシングトークン
@@ -33,3 +35,64 @@ Wabi CSS は `@layer foundation.variables` 内の `:root` にスペーシング�
 | `--switcher-threshold` | `36rem` | `.switcher` の折り返し基準幅 |
 | `--content-max-width` | `var(--viewport-xl)` | `.content-grid` の本文トラック最大幅 |
 | `--breakout-max-width` | `calc(var(--content-max-width) + 12rem)` | `.content-grid` の `.breakout` トラック最大幅 |
+
+## UI 密度モード（`--density` / `@container style()`）
+
+親要素に `--density: compact` または `--density: spacious`（あるいはユーティリティ `.density-compact` / `.density-spacious`、属性 `data-density="compact" | "spacious"`）を指定すると、**Container Style Queries** によって配下のカード・フォーム・テーブル・グリッドの余白トークンが一括で切り替わります（ネスト切り替えにも対応）。
+
+```html
+<!-- CSS カスタムプロパティだけで配下密度を切り替え -->
+<section style="--density: compact">...</section>
+
+<!-- クラス／data 属性（Style Queries 未対応環境へのフォールバック付き） -->
+<section class="density-spacious">...</section>
+```
+
+<WabiPreview
+  title="UI 密度モード比較（compact / 標準 / spacious）"
+  html={`
+<div class="auto-grid gap-2" style="--grid-min: 14rem;">
+  <section style="--density: compact">
+    <article class="card">
+      <header><strong>Compact</strong>（<code>--density: compact</code>）</header>
+      <div class="stack">
+        <p class="text-sm mb-0">余白を詰めた一覧・管理画面向けの密度です。</p>
+        <div class="form-field">
+          <label for="density-compact-input" class="sr-only">Compact 入力例</label>
+          <input id="density-compact-input" type="text" placeholder="入力欄" />
+        </div>
+        <button type="button" class="outline w-full">送信</button>
+      </div>
+    </article>
+  </section>
+
+  <section>
+    <article class="card">
+      <header><strong>Comfortable</strong>（標準）</header>
+      <div class="stack">
+        <p class="text-sm mb-0">通常のバランスを保つ既定の密度です。</p>
+        <div class="form-field">
+          <label for="density-default-input" class="sr-only">標準 入力例</label>
+          <input id="density-default-input" type="text" placeholder="入力欄" />
+        </div>
+        <button type="button" class="outline w-full">送信</button>
+      </div>
+    </article>
+  </section>
+
+  <section style="--density: spacious">
+    <article class="card">
+      <header><strong>Spacious</strong>（<code>--density: spacious</code>）</header>
+      <div class="stack">
+        <p class="text-sm mb-0">ゆとりを持たせた記事・LP 向けの密度です。</p>
+        <div class="form-field">
+          <label for="density-spacious-input" class="sr-only">Spacious 入力例</label>
+          <input id="density-spacious-input" type="text" placeholder="入力欄" />
+        </div>
+        <button type="button" class="outline w-full">送信</button>
+      </div>
+    </article>
+  </section>
+</div>
+  `}
+/>

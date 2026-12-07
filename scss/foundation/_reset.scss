@@ -1,0 +1,116 @@
+/**
+ * Modern CSS Reset
+ * Lightweight normalization tailored for modern evergreen browsers
+ */
+
+@layer foundation.reset {
+  *,
+  ::before,
+  ::after {
+    box-sizing: border-box;
+  }
+
+  ::before,
+  ::after {
+    vertical-align: inherit;
+    text-decoration: inherit;
+  }
+
+  :where(:root) {
+    line-height: 1.5;
+    overflow-wrap: break-word;
+    tab-size: 4;
+    text-size-adjust: 100%;
+    cursor: default;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :where(body) {
+    margin: 0;
+    color: var(--color);
+    background-color: var(--background-color);
+  }
+
+  :where(dl, ol, ul) :where(dl, ol, ul) {
+    margin: 0;
+  }
+
+  :where(hr) {
+    height: 0;
+    color: inherit;
+  }
+
+  :where(nav) :where(ol, ul) {
+    padding: 0;
+    list-style-type: none;
+  }
+
+  :where(pre) {
+    overflow: auto;
+    font-family: monospace;
+    font-size: 1em;
+  }
+
+  :where(abbr[title]) {
+    text-decoration: underline dotted;
+  }
+
+  :where(b, strong) {
+    font-weight: bolder;
+  }
+
+  :where(code, kbd, samp) {
+    font-family: monospace;
+    font-size: 1em;
+  }
+
+  :where(small) {
+    font-size: 80%;
+  }
+
+  :where(audio, canvas, iframe, img, svg, video) {
+    vertical-align: middle;
+  }
+
+  :where(iframe, img, input, picture, select, textarea, video) {
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
+  :where(iframe) {
+    border: 0;
+  }
+
+  :where(table) {
+    text-indent: 0;
+    border-collapse: collapse;
+    border-color: currentcolor;
+  }
+
+  :where(button, input, optgroup, select, textarea) {
+    margin: 0;
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+  }
+
+  :where(button, [type="button" i], [type="reset" i], [type="submit" i]) {
+    appearance: auto;
+  }
+
+  :where(textarea) {
+    resize: vertical;
+  }
+
+  :where(progress) {
+    vertical-align: baseline;
+  }
+
+  :where(details > summary:first-of-type) {
+    display: list-item;
+  }
+
+  :where([aria-busy="true" i]) {
+    cursor: progress;
+  }
+}

@@ -1,11 +1,5 @@
-// based by sanitize.css
-// https://github.com/csstools/sanitize.css
+// Foundation
+// ––––––––––––––––––––
 
-@use 'sass:meta';
-
-@layer foundation.sanitize {
-  @include meta.load-css('sanitize.css');
-  @include meta.load-css('assets.css');
-  @include meta.load-css('forms.css');
-  @include meta.load-css('reduce-motion.css');
-}
+@use "reset";
+@use "reduce-motion";

@@ -72,6 +72,10 @@
     text-wrap: pretty;
   }
 
+  .text-trim {
+    text-box: trim-both cap alphabetic;
+  }
+
   /* stylelint-disable property-no-vendor-prefix, value-no-vendor-prefix */
   .line-clamp-2,
   .line-clamp-3 {

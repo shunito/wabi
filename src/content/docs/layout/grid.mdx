@@ -13,7 +13,7 @@ Wabi CSS v0.2.0 は外部ライブラリ（Bootstrap 等）に依存しない、
 
 | ブレークポイント | 最小幅 | `--grid-columns` | `--grid-gap` | 利用可能なスパン・開始位置クラス |
 | :--- | :--- | :---: | :--- | :--- |
-| ベース (`xs`) | `0px` | `4` | `calc(var(--spacing) * 2)` | `.span-1`〜`4`, `.span-full`, `.start-1`〜`4` |
+| ベース (`xs`) | `0px` | `4` | `calc(var(--spacing) * 2)` | `.span-1`〜`16`（`.grid-16` 等で使用）, `.span-full`, `.start-1`〜`16` |
 | `sm` | `576px` | `4` | `calc(var(--spacing) * 2)` | `.span-sm-1`〜`4`, `.span-sm-full`, `.start-sm-1`〜`4` |
 | `md` | `768px` | `8` | `calc(var(--spacing) * 3)` | `.span-md-1`〜`8`, `.span-md-full`, `.start-md-1`〜`8` |
 | `lg` | `992px` | **`16`** | `calc(var(--spacing) * 4)` | `.span-lg-1`〜`16`, `.span-lg-full`, `.start-lg-1`〜`16` |
@@ -62,19 +62,19 @@ Wabi CSS v0.2.0 は外部ライブラリ（Bootstrap 等）に依存しない、
   `}
   html={`
 <div class="grid grid-16" style="margin-bottom: 1rem;">
-  <div class="sample-cell" style="--col-span: 10;">Feature (10/16)</div>
-  <div class="sample-cell" style="--col-span: 6;">Aside (6/16)</div>
+  <div class="sample-cell span-10">Feature (10/16)</div>
+  <div class="sample-cell span-6">Aside (6/16)</div>
 </div>
 
 <div class="grid grid-16" style="margin-bottom: 1rem;">
-  <div class="sample-cell" style="--col-span: 4;">Nav (4/16)</div>
-  <div class="sample-cell" style="--col-span: 8;">Main (8/16)</div>
-  <div class="sample-cell" style="--col-span: 4;">Meta (4/16)</div>
+  <div class="sample-cell span-4">Nav (4/16)</div>
+  <div class="sample-cell span-8">Main (8/16)</div>
+  <div class="sample-cell span-4">Meta (4/16)</div>
 </div>
 
 <div class="grid grid-16">
-  <div class="sample-cell" style="--col-start: 4; --col-span: 10;">
-    Article Body (start: 4, span: 10)
+  <div class="sample-cell start-4 span-10">
+    Article Body (start-4, span-10)
   </div>
 </div>
   `}

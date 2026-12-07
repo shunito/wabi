@@ -1,6 +1,20 @@
 /**
- * Horizontal scroller (<figure>)
+ * Horizontal scroller (<figure>) & Scrollability Affordance Fade (.scroller-fade)
  */
+
+@property --scroller-fade-start {
+  syntax: "<length>";
+  inherits: false;
+  /* stylelint-disable-next-line length-zero-no-unit */
+  initial-value: 0px;
+}
+
+@property --scroller-fade-end {
+  syntax: "<length>";
+  inherits: false;
+  /* stylelint-disable-next-line length-zero-no-unit */
+  initial-value: 0px;
+}
 
 // Wrapper to make any content responsive across all viewports
 @layer layout.scroller {
@@ -17,6 +31,52 @@
     figcaption {
       padding: calc(var(--spacing) * 0.5) 0;
       color: var(--muted-color);
+    }
+  }
+
+  .scroller {
+    overflow: auto;
+    scrollbar-gutter: stable;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .scroller-fade {
+      --scroller-fade-size: 2.5rem;
+      --scroller-fade-dir: right;
+      --scroller-fade-start-pos: 0;
+      --scroller-fade-end-pos: 100%;
+
+      scroll-padding-inline: var(--scroller-fade-size);
+      mask:
+        linear-gradient(#000, #000) no-clip subtract,
+        linear-gradient(to var(--scroller-fade-dir), #000, transparent) var(--scroller-fade-start-pos) 0 / var(--scroller-fade-start) 100% no-repeat no-clip,
+        linear-gradient(to var(--scroller-fade-dir), transparent, #000) var(--scroller-fade-end-pos) 0 / var(--scroller-fade-end) 100% no-repeat no-clip;
+      animation-name: wabi-scroller-fade-start, wabi-scroller-fade-end;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(self inline);
+      animation-range:
+        0 var(--scroller-fade-size),
+        calc(100% - var(--scroller-fade-size)) 100%;
+    }
+
+    [dir="rtl"] .scroller-fade,
+    .scroller-fade:dir(rtl) {
+      --scroller-fade-dir: left;
+      --scroller-fade-start-pos: 100%;
+      --scroller-fade-end-pos: 0;
+    }
+
+    @keyframes wabi-scroller-fade-start {
+      to {
+        --scroller-fade-start: var(--scroller-fade-size);
+      }
+    }
+
+    @keyframes wabi-scroller-fade-end {
+      from {
+        --scroller-fade-end: var(--scroller-fade-size);
+      }
     }
   }
 }

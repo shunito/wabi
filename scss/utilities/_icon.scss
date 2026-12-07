@@ -35,6 +35,10 @@
     .icon {
       vertical-align: 0;
     }
+
+    > span {
+      text-box: trim-both cap alphabetic;
+    }
   }
 
   :is(button, [role="button"]).with-icon {

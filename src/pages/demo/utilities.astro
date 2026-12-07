@@ -114,6 +114,41 @@ import Layout from "../../layouts/Layout.astro";
         <p class="line-clamp-2 text-sm text-muted mb-0" style="max-inline-size: 28rem;">
           .line-clamp-2 はカードの概要文などで指定行数（2 行）を超えた部分を三点リーダで省略します。複数行のテキスト量がばらつく場合でもカード高さを整えやすくなります。
         </p>
+        <div class="cluster items-center">
+          <span class="border px-2 py-1 rounded text-sm">通常ボックス</span>
+          <span class="border px-2 py-1 rounded text-sm text-trim">.text-trim（上下余白トリミング）</span>
+        </div>
+      </div>
+
+      <h3>UI 密度モード（@container style(--density) / .density-*）</h3>
+      <div class="auto-grid gap-2" style="--grid-min: 14rem;">
+        <div class="density-compact">
+          <article class="card">
+            <header><strong>Compact</strong>（<code>.density-compact</code>）</header>
+            <div class="stack">
+              <p class="text-sm mb-0">余白を詰めた高密度レイアウトです。</p>
+              <button type="button" class="outline w-full">実行</button>
+            </div>
+          </article>
+        </div>
+        <div>
+          <article class="card">
+            <header><strong>Comfortable</strong>（標準）</header>
+            <div class="stack">
+              <p class="text-sm mb-0">既定の標準バランスです。</p>
+              <button type="button" class="outline w-full">実行</button>
+            </div>
+          </article>
+        </div>
+        <div class="density-spacious">
+          <article class="card">
+            <header><strong>Spacious</strong>（<code>.density-spacious</code>）</header>
+            <div class="stack">
+              <p class="text-sm mb-0">ゆとりを持たせた記事・LP 向け密度です。</p>
+              <button type="button" class="outline w-full">実行</button>
+            </div>
+          </article>
+        </div>
       </div>
 
       <h3>スペーシング（.p-* / .px-* / .py-* / .gap-* / .ms-auto / .mx-auto）と表示・幅</h3>

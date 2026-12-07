@@ -134,7 +134,7 @@ import 'wabi-css/css';
 wabi/
 ├── scss/
 │   ├── theme/            # OKLCH 和色パレット・light-dark() トークン・Iconoir 内蔵アイコン
-│   ├── foundation/       # sanitize.css ベースの正規化・document/forms 初期化
+│   ├── foundation/       # モダンブラウザ向け軽量リセット・モーション軽減設定
 │   ├── layout/           # コンテナ・16分割グリッド・Subgrid・プリミティブ
 │   ├── content/          # タイポグラフィ・ボタン・フォーム・テーブル・コード
 │   ├── components/       # カード・バナー・チップ・ドロワー・モーダル・タブ・ステッパー等
@@ -162,8 +162,6 @@ Wabi CSS は、優れた先達プロジェクトとオープンな設計思想�
   バナー、チップ、ステッパー、ドロワー、エラーサマリー、高コントラストな二重フォーカスリングなどのアクセシビリティおよび UI パターン設計で多くの知見を参照しています。
 - **[Iconoir](https://iconoir.com/)**
   Wabi CSS の公式アイコンセットとして採用しています（MIT License）。
-- **[sanitize.css](https://csstools.github.io/sanitize.css/)**
-  モダンなブラウザ差異吸収とフォーム・モーション配慮のベースとして活用しています。
 - **[Astro](https://astro.build/) & [Starlight](https://starlight.astro.build/)**
   インタラクティブなライブプレビュー付きデザインシステムドキュメントの構築に使用しています。
 

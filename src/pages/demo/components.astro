@@ -624,6 +624,38 @@ import Layout from "../../layouts/Layout.astro";
       <label for="comp-prog-ind" class="text-sm">プログレス (不確定: value なし)</label>
       <progress id="comp-prog-ind" aria-label="読み込み中"></progress>
 
+      <h3>円形プログレスリング（progress.progress-ring）＆読了バー（.reading-progress-local）</h3>
+      <div class="stack gap-2">
+        <div class="cluster items-center gap-3">
+          <div class="progress-ring-wrapper">
+            <progress id="comp-ring-1" class="progress-ring" value="65" max="100" aria-label="アップロード進捗" style="--progress-value: 65;"></progress>
+            <span class="progress-ring-content" aria-hidden="true">65%</span>
+          </div>
+          <div class="progress-ring-wrapper">
+            <progress class="progress-ring koke" value="80" max="100" aria-label="テスト合格率" style="--progress-value: 80;"></progress>
+            <span class="progress-ring-content" aria-hidden="true">80%</span>
+          </div>
+          <div class="progress-ring-wrapper">
+            <progress class="progress-ring akane" value="92" max="100" aria-label="高負荷警告" style="--progress-value: 92;"></progress>
+            <span class="progress-ring-content" aria-hidden="true">92%</span>
+          </div>
+        </div>
+        <div class="cluster">
+          <button type="button" class="btn-sm btn-inline outline" onclick="const p=document.getElementById('comp-ring-1');p.value=25;p.style.setProperty('--progress-value','25');p.nextElementSibling.textContent='25%';">25%</button>
+          <button type="button" class="btn-sm btn-inline outline" onclick="const p=document.getElementById('comp-ring-1');p.value=65;p.style.setProperty('--progress-value','65');p.nextElementSibling.textContent='65%';">65%</button>
+          <button type="button" class="btn-sm btn-inline outline" onclick="const p=document.getElementById('comp-ring-1');p.value=100;p.style.setProperty('--progress-value','100');p.nextElementSibling.textContent='100%';">100%</button>
+        </div>
+      </div>
+
+      <div class="border rounded" style="max-block-size: 9.5rem; overflow-y: auto;">
+        <div class="reading-progress-local" aria-hidden="true"></div>
+        <div class="p-3 stack gap-2">
+          <p class="mb-0"><strong>スクロール連動バー（.reading-progress-local）</strong> — 下へスクロールすると上端のバーが進みます。</p>
+          <p class="text-sm text-muted mb-0">Scroll-driven Animations により、JavaScript なしでスクロール位置へ追従します。</p>
+          <p class="text-sm text-muted mb-0">さらにスクロールして終端までの変化を確認できます。</p>
+        </div>
+      </div>
+
       <h3>APG メーター（[role="meter"] 全 5 カラー）</h3>
       <div class="stack gap-2">
         <div>

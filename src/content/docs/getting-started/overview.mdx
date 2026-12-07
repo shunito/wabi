@@ -22,7 +22,7 @@ import { Aside } from '@astrojs/starlight/components';
 
 | 要素 | 採用技術 / 参考元 | 役割 |
 | :--- | :--- | :--- |
-| CSS リセット基盤 | `sanitize.css`（同梱） | ブラウザ間の差異吸収・`forms.css`・`assets.css`・`reduce-motion.css` |
+| CSS リセット基盤 | 独自モダンリセット（`foundation/_reset.scss`） | モダンブラウザ向け軽量正規化・`prefers-reduced-motion` 対応 |
 | カラー & テーマ | OKLCH + `light-dark()` + 和色トークン | 墨 / 藍 / 瑠璃 / 苔 / 朽葉 / 茜のライト・ダーク自動対応 |
 | 公式アイコン | Iconoir（`1.5px` / MIT） | 内蔵 UI アイコン統一・`.icon` / `.with-icon` ユーティリティ |
 | グリッド・レイアウト | 独自モダン CSS レイアウト（依存ゼロ） | `4 → 8 → 16` 分割 CSS Grid、`.auto-grid`、Subgrid、Container Queries、Stack / Cluster / Switcher、`.content-grid` |
@@ -36,7 +36,7 @@ Wabi CSS は以下のオープンソースプロジェクトおよびデザイ�
 - **[Pico.css](https://picocss.com/)**: Wabi CSS の設計初期において、セマンティック HTML ファーストの哲学と簡潔なカスタムプロパティ体系の着想を与えてくれた原点です。メンテナンスを終了した現在も、その誠実な設計思想に深い敬意と感謝を表します。
 - **[デジタル庁デザインシステム（DADS）](https://design.digital.go.jp/dads/)**: 通知バナー・チップ・ステッパー・フォームバリデーション・フォーカス視認性など公共品質の UI パターンを参照しています。
 - **[Iconoir](https://iconoir.com/)**: 公式アイコンセット（MIT License）として採用しています。
-- **[sanitize.css](https://csstools.github.io/sanitize.css/)**・**[Astro](https://astro.build/)**・**[Starlight](https://starlight.astro.build/)**: CSS 正規化基盤およびドキュメントサイト構築に活用しています。
+- **[Astro](https://astro.build/)**・**[Starlight](https://starlight.astro.build/)**: ドキュメントサイト構築に活用しています。
 
 <Aside type="tip">
   すべてのコンポーネントとフォーム要素を一画面で俯瞰したい場合は、[フルデモページ](/demo/) もあわせて確認できます。

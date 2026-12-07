@@ -27,3 +27,61 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
 | :--- | :--- |
 | `--progress-background-color` | トラック背景色 |
 | `--progress-color` | インジケータバーの色（既定値: `var(--primary)`） |
+| `--progress-value` | 円形プログレスの数値（`@property` `<number>` / 初期値 `0`） |
+| `--progress-ring-size` | `.progress-ring` の直径（既定値: `5rem`） |
+| `--progress-ring-thickness` | `.progress-ring` のリング太さ（既定値: `0.5rem`） |
+| `--reading-progress-height` | `.reading-progress*` の高さ（既定値: `0.25rem`） |
+
+## 円形プログレスリング（`progress.progress-ring`）
+
+`@property --progress-value` と `conic-gradient()` + `mask-image` を組み合わせ、**ネイティブ `<progress>` のまま SVG なしで滑らかにアニメーションする円形プログレス**を描画できます。和色クラス（`.ruri`, `.koke`, `.kuchiba`, `.akane`）にも対応しています。
+
+<WabiPreview
+  title="円形プログレスリング（progress.progress-ring）"
+  html={`
+<div class="stack gap-3">
+  <div class="cluster items-center gap-3">
+    <div class="progress-ring-wrapper">
+      <progress id="doc-ring" class="progress-ring" value="65" max="100" aria-label="アップロード進捗" style="--progress-value: 65;"></progress>
+      <span class="progress-ring-content" aria-hidden="true">65%</span>
+    </div>
+    <div class="progress-ring-wrapper">
+      <progress class="progress-ring koke" value="80" max="100" aria-label="テスト合格率" style="--progress-value: 80;"></progress>
+      <span class="progress-ring-content" aria-hidden="true">80%</span>
+    </div>
+    <div class="progress-ring-wrapper">
+      <progress class="progress-ring kuchiba" value="45" max="100" aria-label="容量使用率" style="--progress-value: 45;"></progress>
+      <span class="progress-ring-content" aria-hidden="true">45%</span>
+    </div>
+    <div class="progress-ring-wrapper">
+      <progress class="progress-ring akane" value="92" max="100" aria-label="高負荷警告" style="--progress-value: 92;"></progress>
+      <span class="progress-ring-content" aria-hidden="true">92%</span>
+    </div>
+  </div>
+  <div class="cluster">
+    <button type="button" class="btn-sm btn-inline outline" onclick="const p=document.getElementById('doc-ring');p.value=25;p.style.setProperty('--progress-value','25');p.nextElementSibling.textContent='25%';">25%</button>
+    <button type="button" class="btn-sm btn-inline outline" onclick="const p=document.getElementById('doc-ring');p.value=65;p.style.setProperty('--progress-value','65');p.nextElementSibling.textContent='65%';">65%</button>
+    <button type="button" class="btn-sm btn-inline outline" onclick="const p=document.getElementById('doc-ring');p.value=100;p.style.setProperty('--progress-value','100');p.nextElementSibling.textContent='100%';">100%</button>
+  </div>
+</div>
+  `}
+/>
+
+## 読了・スクロール連動プログレスバー（`.reading-progress` / `.reading-progress-local`）
+
+Scroll-driven Animations（`animation-timeline: scroll()`）により、JS なしでスクロール位置に追従するプログレスバーを描画します。ページ上端固定の **`.reading-progress`** と、スクロール領域内上端へ張り付く **`.reading-progress-local`** を用意しています（`@media (prefers-reduced-motion: reduce)` および未対応ブラウザでは自動非表示）。
+
+<WabiPreview
+  title="内部スクロール連動プログレスバー（.reading-progress-local）"
+  html={`
+<div class="border rounded" style="max-block-size: 11rem; overflow-y: auto;">
+  <div class="reading-progress-local" aria-hidden="true"></div>
+  <div class="p-3 stack gap-2">
+    <p class="mb-0"><strong>下にスクロールしてください</strong> — 上部の青いバーがスクロール量に応じて伸び縮みします。</p>
+    <p class="text-sm text-muted mb-0">1. Scroll-driven Animations はメインスレッドの scroll イベントを使わず、コンポジタ上で滑らかに動作します。</p>
+    <p class="text-sm text-muted mb-0">2. ページ全体向けには <code>&lt;div class="reading-progress" aria-hidden="true"&gt;&lt;/div&gt;</code> を <code>&lt;body&gt;</code> 直下に配置します。</p>
+    <p class="text-sm text-muted mb-0">3. 終端までスクロールするとバーが 100% に達します。</p>
+  </div>
+</div>
+  `}
+/>

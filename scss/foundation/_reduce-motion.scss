@@ -1,0 +1,20 @@
+/**
+ * Reduced Motion
+ * Respect prefers-reduced-motion user preferences
+ */
+
+@layer foundation.reduce-motion {
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      scroll-behavior: auto !important;
+      background-attachment: initial !important;
+      transition-delay: 0s !important;
+      transition-duration: 0s !important;
+      animation-duration: 1ms !important;
+      animation-delay: -1ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}

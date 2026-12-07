@@ -374,53 +374,33 @@
     --paper-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n' filterUnits='userSpaceOnUse' x='0' y='0' width='180' height='180' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.94 0 0 0 0 0.96 0 0 0 0 1 0.14 0 0 0 -0.048'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 }
-@layer foundation.sanitize {
-  /* Document
-   * ========================================================================== */
-  /**
-   * 1. Add border box sizing in all browsers (opinionated).
-   * 2. Backgrounds do not repeat by default (opinionated).
-   */
+/**
+ * Modern CSS Reset
+ * Lightweight normalization tailored for modern evergreen browsers
+ */
+@layer foundation.reset {
   *,
   ::before,
   ::after {
-    box-sizing: border-box; /* 1 */
-    background-repeat: no-repeat; /* 2 */
+    box-sizing: border-box;
   }
-  /**
-   * 1. Add text decoration inheritance in all browsers (opinionated).
-   * 2. Add vertical alignment inheritance in all browsers (opinionated).
-   */
   ::before,
   ::after {
-    text-decoration: inherit; /* 1 */
-    vertical-align: inherit; /* 2 */
+    text-decoration: inherit;
+    vertical-align: inherit;
   }
-  /**
-   * 1. Use the default cursor in all browsers (opinionated).
-   * 2. Change the line height in all browsers (opinionated).
-   * 3. Breaks words to prevent overflow in all browsers (opinionated).
-   * 4. Use a 4-space tab width in all browsers (opinionated).
-   * 5. Remove the grey highlight on links in iOS (opinionated).
-   * 6. Prevent adjustments of font size after orientation changes in iOS.
-   */
   :where(:root) {
-    line-height: 1.5; /* 2 */
-    cursor: default; /* 1 */
-    word-wrap: break-word; /* 3 */
-    -moz-tab-size: 4; /* 4 */
-    -o-tab-size: 4;
-       tab-size: 4; /* 4 */
-    -webkit-tap-highlight-color: transparent; /* 5 */
-    -webkit-text-size-adjust: 100%; /* 6 */
-    -moz-text-size-adjust: 100%;
-         text-size-adjust: 100%; /* 6 */
+    line-height: 1.5;
+    word-wrap: break-word;
+    -moz-tab-size: 4;
+      -o-tab-size: 4;
+         tab-size: 4;
+    -webkit-text-size-adjust: 100%;
+       -moz-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+    cursor: default;
+    -webkit-tap-highlight-color: transparent;
   }
-  /* Sections
-   * ========================================================================== */
-  /**
-   * Remove the margin in all browsers (opinionated).
-   */
   :where(body) {
     margin: 0;
     background-color: light-dark(oklch(100% 0 none), oklch(17% 0.011 240deg));
@@ -428,306 +408,93 @@
     color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
     color: var(--color);
   }
-  /**
-   * Correct the font size and margin on `h1` elements within `section` and
-   * `article` contexts in Chrome, Edge, Firefox, and Safari.
-   */
-  :where(h1) {
-    margin: 0.67em 0;
-    font-size: 2em;
-  }
-  /* Grouping content
-   * ========================================================================== */
-  /**
-   * Remove the margin on nested lists in Chrome, Edge, and Safari.
-   */
   :where(dl, ol, ul) :where(dl, ol, ul) {
     margin: 0;
   }
-  /**
-   * 1. Correct the inheritance of border color in Firefox.
-   * 2. Add the correct box sizing in Firefox.
-   */
   :where(hr) {
-    height: 0; /* 2 */
-    color: inherit; /* 1 */
+    height: 0;
+    color: inherit;
   }
-  /**
-   * Remove the list style on navigation lists in all browsers (opinionated).
-   */
   :where(nav) :where(ol, ul) {
     padding: 0;
     list-style-type: none;
   }
-  /**
-   * Prevent VoiceOver from ignoring list semantics in Safari (opinionated).
-   */
-  :where(nav li)::before {
-    float: left;
-    content: "​";
-  }
-  /**
-   * 1. Correct the inheritance and scaling of font size in all browsers.
-   * 2. Correct the odd `em` font sizing in all browsers.
-   * 3. Prevent overflow of the container in all browsers (opinionated).
-   */
   :where(pre) {
-    overflow: auto; /* 3 */
-    font-size: 1em; /* 2 */
-    font-family: monospace; /* 1 */
+    overflow: auto;
+    font-size: 1em;
+    font-family: monospace;
   }
-  /* Text-level semantics
-   * ========================================================================== */
-  /**
-   * Add the correct text decoration in Safari.
-   */
   :where(abbr[title]) {
     text-decoration: underline;
     -webkit-text-decoration: underline dotted;
             text-decoration: underline dotted;
   }
-  /**
-   * Add the correct font weight in Chrome, Edge, and Safari.
-   */
   :where(b, strong) {
     font-weight: bolder;
   }
-  /**
-   * 1. Correct the inheritance and scaling of font size in all browsers.
-   * 2. Correct the odd `em` font sizing in all browsers.
-   */
   :where(code, kbd, samp) {
-    font-size: 1em; /* 2 */
-    font-family: monospace; /* 1 */
+    font-size: 1em;
+    font-family: monospace;
   }
-  /**
-   * Add the correct font size in all browsers.
-   */
   :where(small) {
     font-size: 80%;
   }
-  /* Embedded content
-   * ========================================================================== */
-  /*
-   * Change the alignment on media elements in all browsers (opinionated).
-   */
   :where(audio, canvas, iframe, img, svg, video) {
     vertical-align: middle;
   }
-  /**
-   * Remove the border on iframes in all browsers (opinionated).
-   */
-  :where(iframe) {
-    border-style: none;
-  }
-  /**
-   * Change the fill color to match the text color in all browsers (opinionated).
-   */
-  :where(svg:not([fill])) {
-    fill: currentcolor;
-  }
-  /* Tabular data
-   * ========================================================================== */
-  /**
-   * 1. Collapse border spacing in all browsers (opinionated).
-   * 2. Correct table border color in Chrome, Edge, and Safari.
-   * 3. Remove text indentation from table contents in Chrome, Edge, and Safari.
-   */
-  :where(table) {
-    border-color: currentcolor; /* 2 */
-    border-collapse: collapse; /* 1 */
-    text-indent: 0; /* 3 */
-  }
-  /* Forms
-   * ========================================================================== */
-  /**
-   * Remove the margin on controls in Safari.
-   */
-  :where(button, input, select) {
-    margin: 0;
-  }
-  /**
-   * Correct the inability to style buttons in iOS and Safari.
-   */
-  :where(button, [type=button i], [type=reset i], [type=submit i]) {
-    -webkit-appearance: button;
-    -moz-appearance: button;
-         appearance: button;
-  }
-  /**
-   * Change the inconsistent appearance in all browsers (opinionated).
-   */
-  :where(fieldset) {
-    border: 1px solid #a0a0a0;
-  }
-  /**
-   * Add the correct vertical alignment in Chrome, Edge, and Firefox.
-   */
-  :where(progress) {
-    vertical-align: baseline;
-  }
-  /**
-   * 1. Remove the margin in Firefox and Safari.
-   * 3. Change the resize direction in all browsers (opinionated).
-   */
-  :where(textarea) {
-    margin: 0; /* 1 */
-    resize: vertical; /* 3 */
-  }
-  /**
-   * 1. Correct the odd appearance in Chrome, Edge, and Safari.
-   * 2. Correct the outline style in Safari.
-   */
-  :where([type=search i]) {
-    -webkit-appearance: textfield; /* 1 */
-    -moz-appearance: textfield;
-         appearance: textfield;
-    outline-offset: -2px; /* 2 */
-  }
-  /**
-   * Correct the cursor style of increment and decrement buttons in Safari.
-   */
-  ::-webkit-inner-spin-button,
-  ::-webkit-outer-spin-button {
-    height: auto;
-  }
-  /**
-   * Correct the text style of placeholders in Chrome, Edge, and Safari.
-   */
-  ::-webkit-input-placeholder {
-    color: inherit;
-    opacity: 0.54;
-  }
-  /**
-   * Remove the inner padding in Chrome, Edge, and Safari on macOS.
-   */
-  ::-webkit-search-decoration {
-    -webkit-appearance: none;
-    appearance: none;
-  }
-  /**
-   * 1. Correct the inability to style upload buttons in iOS and Safari.
-   * 2. Change font properties to `inherit` in Safari.
-   */
-  ::-webkit-file-upload-button {
-    -webkit-appearance: button; /* 1 */
-    appearance: button;
-    font: inherit; /* 2 */
-  }
-  /* Interactive
-   * ========================================================================== */
-  /*
-   * Add the correct styles in Safari.
-   */
-  :where(dialog) {
-    position: absolute;
-    right: 0;
-    left: 0;
-    width: -moz-fit-content;
-    width: fit-content;
-    height: -moz-fit-content;
-    height: fit-content;
-    margin: auto;
-    padding: 1em;
-    border: solid;
-  }
-  :where(dialog:not([open])) {
-    display: none;
-  }
-  /*
-   * Add the correct display in Safari.
-   */
-  :where(details > summary:first-of-type) {
-    display: list-item;
-  }
-  /* Accessibility
-   * ========================================================================== */
-  /**
-   * Change the cursor on busy elements in all browsers (opinionated).
-   */
-  :where([aria-busy=true i]) {
-    cursor: progress;
-  }
-  /*
-   * Change the cursor on disabled, not-editable, or otherwise
-   * inoperable elements in all browsers (opinionated).
-   */
-  :where([aria-disabled=true i], [disabled]) {
-    cursor: not-allowed;
-  }
-  /*
-   * Change the display on visually hidden accessible elements
-   * in all browsers (opinionated).
-   */
-  :where([aria-hidden=false i][hidden]) {
-    display: inline;
-    display: initial;
-  }
-  :where([aria-hidden=false i][hidden]:not(:focus)) {
-    clip: rect(0, 0, 0, 0);
-    position: absolute;
-  }
-  /**
-   * Restrict sizing to the page width in all browsers (opinionated).
-   */
-  :where(iframe, img, input, video, select, textarea) {
+  :where(iframe, img, input, picture, select, textarea, video) {
     max-width: 100%;
     height: auto;
   }
-  /**
-   * 1. Change the inconsistent appearance in all browsers (opinionated).
-   * 2. Add typography inheritance in all browsers (opinionated).
-   */
-  :where(button, input, select, textarea) {
-    padding: 0.25em 0.375em; /* 1 */
-    border: 1px solid WindowFrame; /* 1 */
-    background-color: transparent; /* 1 */
-    color: inherit; /* 1 */
-    font: inherit; /* 2 */
-    letter-spacing: inherit; /* 2 */
+  :where(iframe) {
+    border: 0;
   }
-  /**
-   * Change the inconsistent appearance in all browsers (opinionated).
-   */
-  :where(select) {
-    -webkit-appearance: none;
-    -moz-appearance: none;
-         appearance: none;
-    padding-right: 1em;
-    border-radius: 0;
-    background: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='4'%3E%3Cpath d='M4 0h6L7 4'/%3E%3C/svg%3E") no-repeat right center/1em;
+  :where(table) {
+    border-color: currentcolor;
+    border-collapse: collapse;
+    text-indent: 0;
   }
-  /**
-   * Don't show the arrow for multiple choice selects
-   */
-  :where(select[multiple]) {
-    background-image: none;
+  :where(button, input, optgroup, select, textarea) {
+    margin: 0;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
   }
-  /**
-   * Remove the border and padding in all browsers (opinionated).
-   */
-  :where([type=color i], [type=range i]) {
-    padding: 0;
-    border-width: 0;
+  :where(button, [type=button i], [type=reset i], [type=submit i]) {
+    -webkit-appearance: auto;
+       -moz-appearance: auto;
+            appearance: auto;
   }
-  /*
-   * 1. Remove animations when motion is reduced (opinionated).
-   * 2. Remove fixed background attachments when motion is reduced (opinionated).
-   * 3. Remove timed scrolling behaviors when motion is reduced (opinionated).
-   * 4. Remove transitions when motion is reduced (opinionated).
-   */
+  :where(textarea) {
+    resize: vertical;
+  }
+  :where(progress) {
+    vertical-align: baseline;
+  }
+  :where(details > summary:first-of-type) {
+    display: list-item;
+  }
+  :where([aria-busy=true i]) {
+    cursor: progress;
+  }
+}
+/**
+ * Reduced Motion
+ * Respect prefers-reduced-motion user preferences
+ */
+@layer foundation.reduce-motion {
   @media (prefers-reduced-motion: reduce) {
     *,
     ::before,
     ::after {
       background-attachment: scroll !important;
-      background-attachment: initial !important; /* 2 */
-      animation-duration: 1ms !important; /* 1 */
-      animation-delay: -1ms !important; /* 1 */
-      animation-iteration-count: 1 !important; /* 1 */
-      scroll-behavior: auto !important; /* 3 */
-      transition-delay: 0s !important; /* 4 */
-      transition-duration: 0s !important; /* 4 */
+      background-attachment: initial !important;
+      animation-duration: 1ms !important;
+      animation-delay: -1ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-delay: 0s !important;
+      transition-duration: 0s !important;
     }
   }
 }
@@ -916,6 +683,78 @@
   }
   .start-4 {
     --col-start: 4;
+  }
+  .span-5 {
+    --col-span: 5;
+  }
+  .start-5 {
+    --col-start: 5;
+  }
+  .span-6 {
+    --col-span: 6;
+  }
+  .start-6 {
+    --col-start: 6;
+  }
+  .span-7 {
+    --col-span: 7;
+  }
+  .start-7 {
+    --col-start: 7;
+  }
+  .span-8 {
+    --col-span: 8;
+  }
+  .start-8 {
+    --col-start: 8;
+  }
+  .span-9 {
+    --col-span: 9;
+  }
+  .start-9 {
+    --col-start: 9;
+  }
+  .span-10 {
+    --col-span: 10;
+  }
+  .start-10 {
+    --col-start: 10;
+  }
+  .span-11 {
+    --col-span: 11;
+  }
+  .start-11 {
+    --col-start: 11;
+  }
+  .span-12 {
+    --col-span: 12;
+  }
+  .start-12 {
+    --col-start: 12;
+  }
+  .span-13 {
+    --col-span: 13;
+  }
+  .start-13 {
+    --col-start: 13;
+  }
+  .span-14 {
+    --col-span: 14;
+  }
+  .start-14 {
+    --col-start: 14;
+  }
+  .span-15 {
+    --col-span: 15;
+  }
+  .start-15 {
+    --col-start: 15;
+  }
+  .span-16 {
+    --col-span: 16;
+  }
+  .start-16 {
+    --col-start: 16;
   }
   .span-full {
     --col-start: 1;
@@ -1296,8 +1135,20 @@
   }
 }
 /**
- * Horizontal scroller (<figure>)
+ * Horizontal scroller (<figure>) & Scrollability Affordance Fade (.scroller-fade)
  */
+@property --scroller-fade-start {
+  syntax: "<length>";
+  inherits: false;
+  /* stylelint-disable-next-line length-zero-no-unit */
+  initial-value: 0px;
+}
+@property --scroller-fade-end {
+  syntax: "<length>";
+  inherits: false;
+  /* stylelint-disable-next-line length-zero-no-unit */
+  initial-value: 0px;
+}
 @layer layout.scroller {
   figure {
     display: block;
@@ -1313,6 +1164,48 @@
     padding: calc(var(--spacing) * 0.5) 0;
     color: light-dark(oklch(35% 0.016 240deg), oklch(86% 0.01 240deg));
     color: var(--muted-color);
+  }
+  .scroller {
+    overflow: auto;
+    scrollbar-gutter: stable;
+  }
+  @supports (animation-timeline: scroll()) {
+    .scroller-fade {
+      --scroller-fade-size: 2.5rem;
+      --scroller-fade-dir: right;
+      --scroller-fade-start-pos: 0;
+      --scroller-fade-end-pos: 100%;
+      scroll-padding-inline: 2.5rem;
+      scroll-padding-inline: var(--scroller-fade-size);
+      -webkit-mask: linear-gradient(#000, #000) no-clip, linear-gradient(to right, #000, transparent) 0 0/var(--scroller-fade-start) 100% no-repeat no-clip, linear-gradient(to right, transparent, #000) 100% 0/var(--scroller-fade-end) 100% no-repeat no-clip;
+      -webkit-mask-composite: source-out;
+              mask: linear-gradient(#000, #000) no-clip subtract, linear-gradient(to right, #000, transparent) 0 0/var(--scroller-fade-start) 100% no-repeat no-clip, linear-gradient(to right, transparent, #000) 100% 0/var(--scroller-fade-end) 100% no-repeat no-clip;
+      -webkit-mask: linear-gradient(#000, #000) no-clip, linear-gradient(to var(--scroller-fade-dir), #000, transparent) var(--scroller-fade-start-pos) 0/var(--scroller-fade-start) 100% no-repeat no-clip, linear-gradient(to var(--scroller-fade-dir), transparent, #000) var(--scroller-fade-end-pos) 0/var(--scroller-fade-end) 100% no-repeat no-clip;
+      -webkit-mask-composite: source-out;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-name: wabi-scroller-fade-start, wabi-scroller-fade-end;
+              mask: linear-gradient(#000, #000) no-clip subtract, linear-gradient(to var(--scroller-fade-dir), #000, transparent) var(--scroller-fade-start-pos) 0/var(--scroller-fade-start) 100% no-repeat no-clip, linear-gradient(to var(--scroller-fade-dir), transparent, #000) var(--scroller-fade-end-pos) 0/var(--scroller-fade-end) 100% no-repeat no-clip;
+      animation-timeline: scroll(self inline);
+      animation-range: 0 2.5rem, calc(100% - 2.5rem) 100%;
+      animation-range: 0 var(--scroller-fade-size), calc(100% - var(--scroller-fade-size)) 100%;
+    }
+    [dir=rtl] .scroller-fade,[dir="rtl"] 
+    .scroller-fade {
+      --scroller-fade-dir: left;
+      --scroller-fade-start-pos: 100%;
+      --scroller-fade-end-pos: 0;
+    }
+    @keyframes wabi-scroller-fade-start {
+      to {
+        --scroller-fade-start: var(--scroller-fade-size);
+      }
+    }
+    @keyframes wabi-scroller-fade-end {
+      from {
+        --scroller-fade-end: var(--scroller-fade-size);
+      }
+    }
   }
 }
 @layer a11y {
@@ -2922,11 +2815,12 @@
   .badge-optional {
     display: inline-block;
     padding: 0.15rem 0.55rem;
-    border-radius: 0.25rem;
-    border-radius: var(--border-radius);
     font-weight: 500;
     font-size: 0.7rem;
     line-height: 1.4;
+    text-box: trim-both cap alphabetic;
+    border-radius: 0.25rem;
+    border-radius: var(--border-radius);
   }
   .badge-required {
     border: 1px solid color-mix(in oklch, light-dark(oklch(45% 0.175 25deg), oklch(73% 0.145 25deg)) 28%, transparent);
@@ -4584,13 +4478,14 @@ table.sticky-col tbody tr.is-danger > :first-child {
     align-self: start;
     justify-self: start;
     gap: 0.375rem;
+    line-height: 1.45;
+    text-box: trim-both cap alphabetic;
     border: 1px solid light-dark(oklch(76% 0.012 240deg), oklch(38% 0.014 240deg));
     border: var(--border-width) solid var(--chip-soft-border);
     background-color: light-dark(oklch(97% 0.006 240deg), oklch(22% 0.013 240deg));
     background-color: var(--chip-soft-bg);
     color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
     color: var(--chip-soft-color);
-    line-height: 1.45;
     white-space: nowrap;
   }
   .chip.sumi,
@@ -6487,6 +6382,11 @@ ol.stepper > li.is-complete::after {
 /**
  * Progress
  */
+@property --progress-value {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
 @layer component.progress {
   progress {
     display: inline-block;
@@ -6585,6 +6485,126 @@ ol.stepper > li.is-complete::after {
   [role=meter].meter-danger .meter-bar, [role=meter].akane .meter-bar {
     background-color: light-dark(oklch(45% 0.175 25deg), oklch(73% 0.145 25deg));
     background-color: var(--danger);
+  }
+  .progress-ring-wrapper {
+    display: inline-grid;
+    position: relative;
+    place-items: center;
+    align-items: center;
+    justify-items: center;
+  }
+  progress.progress-ring {
+    --progress-ring-size: 5rem;
+    --progress-ring-thickness: 0.5rem;
+    --progress-ring-color: var(--progress-color);
+    --progress-ring-track: var(--progress-background-color);
+    width: 5rem;
+    width: var(--progress-ring-size);
+    height: 5rem;
+    height: var(--progress-ring-size);
+    margin: 0;
+    /* stylelint-enable length-zero-no-unit */
+    border-radius: 50%;
+    /* stylelint-disable length-zero-no-unit */
+    background: linear-gradient(light-dark(oklch(41% 0.12 215deg), oklch(83% 0.085 215deg)), light-dark(oklch(41% 0.12 215deg), oklch(83% 0.085 215deg))) top center/clamp(0px, (var(--progress-value) - 99.5) * 4px, 2px) 50% no-repeat, linear-gradient(light-dark(oklch(93% 0.008 240deg), oklch(29% 0.015 240deg)), light-dark(oklch(93% 0.008 240deg), oklch(29% 0.015 240deg))) top center/clamp(0px, (0.5 - var(--progress-value)) * 4px, 2px) 50% no-repeat, conic-gradient(light-dark(oklch(41% 0.12 215deg), oklch(83% 0.085 215deg)) calc(var(--progress-value) * 1%), light-dark(oklch(93% 0.008 240deg), oklch(29% 0.015 240deg)) 0);
+    background: linear-gradient(var(--progress-ring-color), var(--progress-ring-color)) top center/clamp(0px, (var(--progress-value) - 99.5) * 4px, 2px) 50% no-repeat, linear-gradient(var(--progress-ring-track), var(--progress-ring-track)) top center/clamp(0px, (0.5 - var(--progress-value)) * 4px, 2px) 50% no-repeat, conic-gradient(var(--progress-ring-color) calc(var(--progress-value) * 1%), var(--progress-ring-track) 0);
+    -webkit-mask-image: radial-gradient(circle closest-side, transparent calc(100% - 0.5rem), #000 calc(100% - 0.5rem + 0.5px));
+            mask-image: radial-gradient(circle closest-side, transparent calc(100% - 0.5rem), #000 calc(100% - 0.5rem + 0.5px));
+    -webkit-mask-image: radial-gradient(circle closest-side, transparent calc(100% - var(--progress-ring-thickness)), #000 calc(100% - var(--progress-ring-thickness) + 0.5px));
+            mask-image: radial-gradient(circle closest-side, transparent calc(100% - var(--progress-ring-thickness)), #000 calc(100% - var(--progress-ring-thickness) + 0.5px));
+  }
+  progress.progress-ring::-webkit-progress-bar {
+    background-color: transparent;
+  }
+  progress.progress-ring[value]::-webkit-progress-value {
+    background-color: transparent;
+  }
+  progress.progress-ring::-moz-progress-bar {
+    background-color: transparent;
+  }
+  progress.progress-ring.info, progress.progress-ring.ruri {
+    --progress-ring-color: var(--info);
+  }
+  progress.progress-ring.success, progress.progress-ring.koke {
+    --progress-ring-color: var(--success);
+  }
+  progress.progress-ring.warning, progress.progress-ring.kuchiba {
+    --progress-ring-color: var(--warning);
+  }
+  progress.progress-ring.danger, progress.progress-ring.akane {
+    --progress-ring-color: var(--danger);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    progress.progress-ring {
+      transition: --progress-value 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  }
+  @media (forced-colors: active) {
+    progress.progress-ring {
+      forced-color-adjust: none;
+      --progress-ring-color: CanvasText;
+      --progress-ring-track: Canvas;
+    }
+  }
+  .progress-ring-content {
+    position: absolute;
+    color: light-dark(oklch(19% 0.012 240deg), oklch(97% 0.006 240deg));
+    color: var(--color);
+    font-weight: 600;
+    font-weight: var(--font-bold-weight);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+    pointer-events: none;
+  }
+  .reading-progress,
+  .reading-progress-local {
+    display: none;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      .reading-progress,
+      .reading-progress-local {
+        display: block;
+        height: 0.25rem;
+        height: var(--reading-progress-height, 0.25rem);
+        transform-origin: 0 50%;
+        background-color: light-dark(oklch(41% 0.12 215deg), oklch(83% 0.085 215deg));
+        background-color: var(--reading-progress-color, var(--primary));
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-name: wabi-reading-progress;
+      }
+      .reading-progress {
+        z-index: 1000;
+        position: fixed;
+        top: 0;
+        right: 0;
+        left: 0;
+        animation-timeline: scroll(root block);
+      }
+      .reading-progress-local {
+        z-index: 10;
+        position: sticky;
+        top: 0;
+        width: 100%;
+        animation-timeline: scroll(nearest block);
+      }
+      [dir=rtl] .reading-progress, [dir=rtl] .reading-progress-local, [dir="rtl"] 
+      .reading-progress, [dir="rtl"] 
+      .reading-progress-local {
+        transform-origin: 100% 50%;
+      }
+      @keyframes wabi-reading-progress {
+        from {
+          transform: scaleX(0);
+        }
+        to {
+          transform: scaleX(1);
+        }
+      }
+    }
   }
 }
 /**
@@ -7212,6 +7232,9 @@ ol.stepper > li.is-complete::after {
   .with-icon .icon {
     vertical-align: 0;
   }
+  .with-icon > span {
+    text-box: trim-both cap alphabetic;
+  }
   button.with-icon:not(.does-not-exist), .with-icon[role=button] {
     justify-content: center;
   }
@@ -7635,6 +7658,89 @@ ol.stepper > li.is-complete::after {
   }
 }
 /**
+ * UI Density Modes (Container Style Queries + attribute/class fallback)
+ */
+@layer utilities.density {
+  .density-compact,
+  [data-density=compact] {
+    --density: compact;
+  }
+  .density-comfortable,
+  [data-density=comfortable] {
+    --density: comfortable;
+  }
+  .density-spacious,
+  [data-density=spacious] {
+    --density: spacious;
+  }
+  :where([data-density=compact], .density-compact) {
+    --spacing: 0.375rem;
+    --typography-spacing-vertical: 1rem;
+    --block-spacing-vertical: 0.625rem;
+    --block-spacing-horizontal: 1rem;
+    --form-element-spacing-vertical: 0.35rem;
+    --form-element-spacing-horizontal: 0.75rem;
+    --stack-gap: 0.625rem;
+    --grid-gap: 0.75rem;
+  }
+  :where([data-density=spacious], .density-spacious) {
+    --spacing: 0.625rem;
+    --typography-spacing-vertical: 1.75rem;
+    --block-spacing-vertical: 1.5rem;
+    --block-spacing-horizontal: 2rem;
+    --form-element-spacing-vertical: 0.75rem;
+    --form-element-spacing-horizontal: 1.25rem;
+    --stack-gap: 1.5rem;
+    --grid-gap: 1.75rem;
+  }
+  @container style(--density: compact) {
+    :where(article.card,
+    table,
+    form,
+    .form-field,
+    .stack,
+    .cluster,
+    .grid,
+    .auto-grid,
+    aside.callout,
+    ul.resource-list,
+    dl.description-list,
+    .banner) {
+      --spacing: 0.375rem;
+      --typography-spacing-vertical: 1rem;
+      --block-spacing-vertical: 0.625rem;
+      --block-spacing-horizontal: 1rem;
+      --form-element-spacing-vertical: 0.35rem;
+      --form-element-spacing-horizontal: 0.75rem;
+      --stack-gap: 0.625rem;
+      --grid-gap: 0.75rem;
+    }
+  }
+  @container style(--density: spacious) {
+    :where(article.card,
+    table,
+    form,
+    .form-field,
+    .stack,
+    .cluster,
+    .grid,
+    .auto-grid,
+    aside.callout,
+    ul.resource-list,
+    dl.description-list,
+    .banner) {
+      --spacing: 0.625rem;
+      --typography-spacing-vertical: 1.75rem;
+      --block-spacing-vertical: 1.5rem;
+      --block-spacing-horizontal: 2rem;
+      --form-element-spacing-vertical: 0.75rem;
+      --form-element-spacing-horizontal: 1.25rem;
+      --stack-gap: 1.5rem;
+      --grid-gap: 1.75rem;
+    }
+  }
+}
+/**
  * Typography Utilities
  */
 @layer utilities.typography {
@@ -7690,6 +7796,9 @@ ol.stepper > li.is-complete::after {
   }
   .text-pretty {
     text-wrap: pretty;
+  }
+  .text-trim {
+    text-box: trim-both cap alphabetic;
   }
   /* stylelint-disable property-no-vendor-prefix, value-no-vendor-prefix */
   .line-clamp-2,

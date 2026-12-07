@@ -17,13 +17,13 @@ Wabi CSS のエントリーポイント（`scss/wabi.scss`）では、最初に 
 
 | 優先順 | レイヤー名 | 主なサブレイヤー・対象 | 含まれるファイル | レイヤー別デモ |
 | :---: | :--- | :--- | :--- | :--- |
-| 1（最弱） | `foundation` | `foundation.variables`, `foundation.sanitize`, `foundation.reduce-motion` | `_variables.scss`, `theme/*`, `foundation/*` | [foundation / layout](/demo/foundation-layout/) |
+| 1（最弱） | `foundation` | `foundation.variables`, `foundation.reset`, `foundation.reduce-motion` | `_variables.scss`, `theme/*`, `foundation/*` | [foundation / layout](/demo/foundation-layout/) |
 | 2 | `layout` | `layout.sectionings`, `layout.container`, `layout.section`, `layout.grid`, `layout.primitives`, `layout.scroller` | `layout/*`（16 分割 Grid・Subgrid・プリミティブ） | [foundation / layout](/demo/foundation-layout/) |
 | 3 | `a11y` | `.visually-hidden`, `.sr-only`, `.skip-link`, `:focus-visible`, `[aria-controls]`, `[disabled]`, `[dir="rtl"]` | `_a11y.scss` | [a11y / i18n](/demo/a11y-i18n/) |
 | 4 | `i18n` | `[lang="ja"]`, `[lang="en"]` のフォント・行間 | `_i18n.scss` | [a11y / i18n](/demo/a11y-i18n/) |
 | 5 | `contents` | `contents.typography`, `contents.embedded`, `contents.button`, `contents.form`, `contents.table`, `contents.code`, `contents.miscs`, `contents.sentences` | `content/*` | [contents](/demo/contents/) |
 | 6 | `component` | `component.accordion`, `component.banner`, `component.card`, `component.chip`, `component.dialog`, `component.drawer`, `component.nav`, `component.pagination`, `component.stepper`, `component.tabs`, `component.listbox`, `component.toolbar`, `component.tree`, `component.carousel`, `component.progress`, `component.dropdown` 等 | `components/*` | [component](/demo/components/) |
-| 7（最強） | `utilities` | `utilities.icon`, `utilities.loading`, `utilities.tooltip`, `utilities.surface`, `utilities.typography`, `utilities.spacing`, `utilities.layout` | `utilities/*` | [utilities](/demo/utilities/) |
+| 7（最強） | `utilities` | `utilities.icon`, `utilities.loading`, `utilities.tooltip`, `utilities.surface`, `utilities.density`, `utilities.typography`, `utilities.spacing`, `utilities.layout` | `utilities/*` | [utilities](/demo/utilities/) |
 
 ## 別サイトで安全にカスタマイズ・上書きする方法
 

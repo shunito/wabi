@@ -68,4 +68,25 @@ Wabi CSS v0.2.0 では従来の `50vw` ハック（`.container-full`）を廃止
 | `.container-fluid` | `layout.container` | 常に親幅 100%（左右に `var(--spacing)` の余白） |
 | `body > :where(header, main, footer)` | `layout.sectionings` | `.page` や `.content-grid` を使わない場合の直下コンテナ |
 | `section` | `layout.section` | 下方向に `var(--block-spacing-vertical)` の余白を付与 |
-| `figure.scroller` | `layout.scroller` | `overflow: auto; scrollbar-gutter: stable;` で幅広要素や高さ制限要素をスクロール化 |
+| `figure.scroller` / `.scroller` | `layout.scroller` | `overflow: auto; scrollbar-gutter: stable;` で幅広要素や高さ制限要素をスクロール化 |
+
+## 3. スクロール可能ヒント付きスクローラー（`.scroller.scroller-fade`）
+
+横スクロール領域に `.scroller.scroller-fade` を指定すると、`@property`（`--scroller-fade-start` / `--scroller-fade-end`）と Scroll-driven Animations（`animation-timeline: scroll(self inline)`）により、**続きがある側だけ自動でフェード表示**し、端に到達すると自然に消えます（ゼロ JS・RTL 対応・未対応ブラウザでは通常スクロールにフォールバック）。
+
+<WabiPreview
+  title="横スクロール可能ヒント（.scroller.scroller-fade）"
+  html={`
+<div class="scroller scroller-fade border rounded p-2" style="max-inline-size: 28rem;">
+  <div class="d-flex gap-2" style="width: max-content;">
+    <span class="chip-tag">1. Foundation</span>
+    <span class="chip-tag ruri">2. Layout</span>
+    <span class="chip-tag koke">3. Accessibility</span>
+    <span class="chip-tag kuchiba">4. i18n &amp; RTL</span>
+    <span class="chip-tag ai">5. Contents</span>
+    <span class="chip-tag akane">6. Components</span>
+    <span class="chip-tag solid ai">7. Utilities</span>
+  </div>
+</div>
+  `}
+/>

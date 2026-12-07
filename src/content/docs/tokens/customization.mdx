@@ -60,7 +60,7 @@ Wabi CSS を別サイトへ応用する場合、**CSS カスタムプロパテ�
 
 ## 2. SCSS 変数（`!default`）で色相・ブレークポイントを変更する
 
-`scss/theme/_colors.scss` と `scss/_variables.scss` の変数はすべて `!default` 付きで宣言されています。`@use ... with (...)` を使うと、10 段階のパレット全体とアイコン SVG の色まで一貫して生成し直せます。
+`scss/theme/_colors.scss` と `scss/_variables.scss` の変数はすべて `!default` 付きで宣言されています。`@use ... with (...)` を使うと、10 段階のパレット全体とアイコン SVG の色まで一貫して生成し直せます。SCSS ソースは npm パッケージに同梱しています（`npm install wabi-css` と `npm install -D sass`。詳しくは[導入方法](/getting-started/installation/)）。
 
 ```scss
 // サイトの main.scss

@@ -5,16 +5,47 @@ description: Wabi CSS を別サイトや別プロジェクトへ取り込むた�
 
 import { Tabs, TabItem, Aside } from '@astrojs/starlight/components';
 
-Wabi CSS は **ビルド済み CSS の読み込み**、**npm パッケージとしての導入**、**SCSS ソースの直接カスタマイズ** の 3 通りの方法で別サイトへ組み込めます。
+Wabi CSS は npm パッケージ [`wabi-css`](https://www.npmjs.com/package/wabi-css) として配布しています。**CDN から読み込む**、**ファイルをダウンロードして配置する**、**npm でインストールする**、**SCSS ソースを取り込む** の 4 通りの方法で別サイトへ組み込めます。
 
 ## 1. 導入方法を選ぶ
 
 <Tabs>
-  <TabItem label="ビルド済み CSS を直接コピー">
-    静的 HTML サイトや既存の CMS テーマなど、ビルドパイプラインを触らずに導入したい場合に最適です。
+  <TabItem label="CDN から読み込む">
+    ビルドもインストールも不要です。静的 HTML や試作ページなら、`<head>` に 1 行足すだけで使えます。
 
-    1. 本リポジトリで `npm run build:css` を実行し、`dist/wabi.min.css`（または `dist/wabi.css`）を生成します。
-    2. 対象サイトの静的アセットディレクトリ（例: `public/css/wabi.min.css`）へコピーします。
+    ```html
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wabi-css@0.4.0/dist/wabi.min.css" />
+    ```
+
+    URL の `@0.4.0` はバージョンの指定です。1.0.0 より前はマイナーバージョンでも見た目が変わることがあるため、`@latest` や `@0` ではなくバージョンを固定してください。非圧縮版は `dist/wabi.css` です。
+
+    ライト・ダークテーマの FOUC を防ぐため `<meta name="color-scheme" content="light dark">` の併用を推奨します。
+
+    ```html
+    <!DOCTYPE html>
+    <html lang="ja">
+      <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="color-scheme" content="light dark" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wabi-css@0.4.0/dist/wabi.min.css" />
+      </head>
+      <body>
+        <div class="page">
+          <main class="container">
+            <h1>Hello Wabi</h1>
+          </main>
+        </div>
+      </body>
+    </html>
+    ```
+  </TabItem>
+
+  <TabItem label="ダウンロードして配置">
+    外部の CDN に依存したくない場合や、既存の CMS テーマに組み込む場合は、CSS ファイルを自分のサイトに置きます。
+
+    1. [GitHub のリリースページ](https://github.com/shunito/wabi/releases) から `wabi.min.css`（または非圧縮の `wabi.css`）をダウンロードします。
+    2. 対象サイトの静的アセットディレクトリ（例: `public/css/wabi.min.css`）へ置きます。
     3. HTML の `<head>` 内で読み込みます。ライト・ダークテーマの FOUC を防ぐため `<meta name="color-scheme" content="light dark">` の併用を推奨します。
 
     ```html
@@ -36,23 +67,15 @@ Wabi CSS は **ビルド済み CSS の読み込み**、**npm パッケージと�
       </body>
     </html>
     ```
+
+    npm を使っている場合は、インストール後に `node_modules/wabi-css/dist/wabi.min.css` をコピーしても同じです。
   </TabItem>
 
-  <TabItem label="npm / ローカル・GitHub 参照">
-    Vite、Astro、Next.js などのモダンなフロントエンドプロジェクトから `package.json` 経由で利用します。
-
-    ```json
-    {
-      "dependencies": {
-        "wabi-css": "file:../wabi"
-      }
-    }
-    ```
-
-    GitHub リポジトリを直接参照する場合：
+  <TabItem label="npm でインストール">
+    Vite、Astro、Next.js などのモダンなフロントエンドプロジェクトでは、npm からインストールします。`wabi-css` は依存パッケージを持ちません。
 
     ```sh
-    npm install github:<owner>/wabi
+    npm install wabi-css
     ```
 
     JavaScript / TypeScript エントリーファイルまたはレイアウトで読み込みます：
@@ -64,10 +87,17 @@ Wabi CSS は **ビルド済み CSS の読み込み**、**npm パッケージと�
     // 非圧縮版 CSS
     import 'wabi-css/css';
     ```
+
+    読み込むのはどちらか一方です。
   </TabItem>
 
   <TabItem label="SCSS ソースを取り込む">
-    カラーパレットやブレークポイント自体を Sass 変数で変更したい場合は、`scss/wabi.scss` をインポートします。
+    カラーパレットやブレークポイント自体を Sass 変数で変更したい場合は、パッケージに同梱した SCSS ソースをコンパイルします。コンパイルには Dart Sass（`sass` パッケージ）が必要です。`wabi-css` には含まれないので、あわせてインストールします。
+
+    ```sh
+    npm install wabi-css
+    npm install -D sass
+    ```
 
     ```scss
     // 1. 必要に応じて変数を事前設定（!default 変数）
@@ -86,8 +116,35 @@ Wabi CSS は **ビルド済み CSS の読み込み**、**npm パッケージと�
       }
     }
     ```
+
+    Vite では、この書き方のまま `node_modules` から解決されます。`sass` コマンドで直接コンパイルする場合は、読み込みパスに `node_modules` を指定します。
+
+    ```sh
+    npx sass --load-path=node_modules src/main.scss dist/main.css
+    ```
   </TabItem>
 </Tabs>
+
+<Aside type="caution" title="Vite 8 で本番ビルドが失敗する場合">
+  Vite 8 が既定で使う CSS ミニファイア（Lightning CSS）は、Wabi CSS がツールチップの位置調整に使う `@container anchored(...)` をまだ解釈できません。そのため `vite build` が `Unexpected token Function("anchored")` というエラーで止まります（Vite 8.4.1 / Lightning CSS 1.33.0 で確認）。CSS を import する場合も、SCSS をコンパイルする場合も同じです。
+
+  `esbuild` を追加し、CSS のミニファイアを切り替えると回避できます。
+
+  ```sh
+  npm install -D esbuild
+  ```
+
+  ```js
+  // vite.config.js
+  import { defineConfig } from 'vite';
+
+  export default defineConfig({
+    build: { cssMinify: 'esbuild' },
+  });
+  ```
+
+  Vite 7 は既定のミニファイアが esbuild のため、設定なしでビルドできます。Lightning CSS で CSS を処理するほかのツールでも、同じエラーになることがあります。
+</Aside>
 
 ## 2. エクスポート定義（`package.json`）
 
@@ -99,6 +156,11 @@ Wabi CSS は **ビルド済み CSS の読み込み**、**npm パッケージと�
 | `wabi-css/scss/*` | `scss/*` | 個別モジュール（例: `wabi-css/scss/theme/colors`） |
 | `wabi-css/js/apg` | `dist/js/wabi-apg.js` | APG キーボード操作の補助スクリプト（任意） |
 | `wabi-css/js/theme-switcher` | `dist/js/minimal-theme-switcher.js` | テーマ・質感の手動切替スクリプト（任意） |
+| `wabi-css/manifest` | `dist/wabi-manifest.json` | 全クラス・カスタムプロパティ・属性の一覧（ツール向け） |
+
+`wabi-css/dist/...` のように、表にないパスは import できません。CDN の URL や `node_modules` 内のファイルパスは、この表とは関係なく `dist/` 以下のファイルを直接指します。
+
+`wabi-css/manifest` は JSON です。Node.js や import 属性に対応したバンドラーでは `import manifest from 'wabi-css/manifest' with { type: 'json' };` と書きます。
 
 ## 3. オプションの補助 JavaScript
 
@@ -122,8 +184,17 @@ Wabi CSS のモーダル・ドロワー・アコーディオンは、対応ブ�
     `window` と `document` を前提とするため、サーバー側で評価されるモジュールからは import しないでください。
   </TabItem>
 
-  <TabItem label="script タグで読み込む">
-    バンドラーを使わない場合は、`node_modules/wabi-css/dist/js/` のファイルを静的アセットディレクトリへコピーして読み込みます。
+  <TabItem label="CDN から読み込む">
+    バンドラーを使わない場合は、CSS と同じく CDN から `<script>` で読み込めます。バージョンは CSS と揃えてください。
+
+    ```html
+    <script src="https://cdn.jsdelivr.net/npm/wabi-css@0.4.0/dist/js/wabi-apg.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/wabi-css@0.4.0/dist/js/minimal-theme-switcher.js" defer></script>
+    ```
+  </TabItem>
+
+  <TabItem label="ダウンロードして配置">
+    [GitHub のリリースページ](https://github.com/shunito/wabi/releases) から `wabi-apg.js` と `minimal-theme-switcher.js` をダウンロードし、静的アセットディレクトリへ置いて読み込みます。npm を使っている場合は、`node_modules/wabi-css/dist/js/` からコピーしても同じです。
 
     ```sh
     cp node_modules/wabi-css/dist/js/wabi-apg.js public/js/

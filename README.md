@@ -62,9 +62,9 @@ React などで作るアプリケーションの部品集としては設計し�
 
 ## クイックスタート・別サイトへの導入
 
-### 1. ビルド済み CSS を直接読み込む
+### 1. CDN から読み込む（ビルド不要）
 
-`npm run build:css` で生成される `dist/wabi.min.css`（または `dist/wabi.css`）をコピーして読み込みます。
+`<head>` に 1 行足すだけで使えます。1.0.0 より前はマイナーバージョンでも見た目が変わることがあるため、URL のバージョンは固定してください。
 
 ```html
 <!doctype html>
@@ -73,7 +73,7 @@ React などで作るアプリケーションの部品集としては設計し�
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <link rel="stylesheet" href="./wabi.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wabi-css@0.4.0/dist/wabi.min.css" />
   </head>
   <body>
     <main class="container">
@@ -94,14 +94,12 @@ React などで作るアプリケーションの部品集としては設計し�
 </html>
 ```
 
-### 2. npm（ローカルパス / GitHub）経由で導入
+CDN を使わず自分のサイトに置く場合は、[リリースページ](https://github.com/shunito/wabi/releases) から `wabi.min.css`（または非圧縮の `wabi.css`）をダウンロードして読み込みます。
 
-```json
-{
-  "dependencies": {
-    "wabi-css": "file:../wabi"
-  }
-}
+### 2. npm でインストール
+
+```sh
+npm install wabi-css
 ```
 
 ```ts
@@ -112,7 +110,11 @@ import 'wabi-css';
 import 'wabi-css/css';
 ```
 
+Vite 8 では、既定の CSS ミニファイア（Lightning CSS）が Wabi CSS の `@container anchored(...)` を解釈できず、本番ビルドが失敗します。回避方法は[導入ガイド](https://wabi.studio-ito.net/getting-started/installation/)にあります。
+
 ### 3. SCSS ソースを取り込んでカスタマイズ
+
+SCSS ソースもパッケージに同梱しています。コンパイルには Dart Sass（`npm install -D sass`）が必要です。
 
 ```scss
 @use "wabi-css/scss/theme/colors" with (
@@ -121,7 +123,23 @@ import 'wabi-css/css';
 @use "wabi-css/scss/wabi";
 ```
 
-任意のライト/ダーク手動切替 UI を使う場合のみ、軽量スクリプト [`public/js/minimal-theme-switcher.js`](./public/js/minimal-theme-switcher.js)（`wabiPreferredColorScheme` キーで管理、`Auto` 時は `localStorage` を削除して OS 設定にリアルタイム追従）を読み込めます。
+### 4. 任意の補助スクリプト
+
+キーボード操作などを担う `wabi-apg.js` と、ライト/ダーク手動切替の `minimal-theme-switcher.js`（`wabiPreferredColorScheme` キーで管理、`Auto` 時は `localStorage` を削除して OS 設定にリアルタイム追従）は、必要な場合だけ読み込みます。
+
+```ts
+// バンドラーを使う場合
+import 'wabi-css/js/apg';
+import 'wabi-css/js/theme-switcher';
+```
+
+```html
+<!-- バンドラーを使わない場合 -->
+<script src="https://cdn.jsdelivr.net/npm/wabi-css@0.4.0/dist/js/wabi-apg.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/wabi-css@0.4.0/dist/js/minimal-theme-switcher.js" defer></script>
+```
+
+各方法の詳細は[導入ガイド](https://wabi.studio-ito.net/getting-started/installation/)を参照してください。
 
 ---
 

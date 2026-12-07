@@ -315,6 +315,8 @@ export const mdxToMarkdown = (mdx: string): string => {
  */
 export const keyRules = (site: URL | undefined): string => {
   const manifest = urlFor('/wabi-manifest.json', site);
+  // Pinned to the exact version: before 1.0.0 a minor release may change the look.
+  const cdnBase = `https://cdn.jsdelivr.net/npm/wabi-css@${packageVersion()}/dist`;
   return [
     // dist/wabi.css (via the manifest): none of the names below exist.
     `1. **クラス名を推測しない。** Wabi のクラスは少なく、他フレームワークの名前は存在しません（\`.btn\` \`.btn-primary\` \`.row\` \`.col-6\` \`.flex\` \`.active\` \`.disabled\` \`.mt-5\` などは無い）。全クラス・\`:root\` カスタムプロパティ・属性フックの一覧は [wabi-manifest.json](${manifest}) にあり、ここに無い名前は何もスタイルしません。`,
@@ -331,8 +333,10 @@ export const keyRules = (site: URL | undefined): string => {
     // layout/*.mdx, utilities/spacing.mdx
     '7. **レイアウト**: ページは `div.page > main.container`（または `.content-grid` と子の `.breakout` / `.full`）。`.grid` は 4 → 8（md）→ 16（lg）列で、子に `.span-{n}` `.span-md-{n}` `.span-lg-{n}` `.start-*`。均等なカード並びは `.auto-grid`、1 次元は `.stack`（縦）`.cluster`（横・折り返し）`.switcher`。余白ユーティリティ `.m*-{n}` `.p*-{n}` `.gap-{n}` の `n` は `0 1 2 3 4 6` だけです。',
     // a11y/apg-guide.mdx, public/js/wabi-apg.js (header + init selectors), installation.mdx
-    '8. **JavaScript**: 本体は純 CSS で、見た目は属性だけで決まります。モーダル / ドロワー（`<dialog>` + `commandfor` / `command`。`commandfor` や `closedby` に未対応のブラウザでは `wabi-apg.js` が補う）、アコーディオン / ディスクロージャー / `details.dropdown`、カルーセル、ネイティブの checkbox・radio・`input[role="switch"]` は JS 不要です。次のパターンは CSS が状態属性を書き換えないので、キーボード操作と状態切替に同梱の補助スクリプト `wabi-apg.js`（npm では `import "wabi-css/js/apg"` または `dist/js/wabi-apg.js`、サイトでは `/js/wabi-apg.js`）か同等の実装が要ります: タブ（`.tabs` > `[role="tablist"]`）、メニューボタン（`[aria-haspopup="menu"][aria-controls]`）、ツールチップ（`[data-tooltip-target]` + `[popover="manual"][role="tooltip"]`）、トグルボタン（`[data-apg-toggle][aria-pressed]`）、`button[role="switch"][aria-checked]`、3 状態チェックボックス（`[data-apg-mixed-group]`）、`.combobox`、リストボックス（`[role="listbox"][data-apg-listbox]`）、ツールバー、ツリービュー。',
+    '8. **JavaScript**: 本体は純 CSS で、見た目は属性だけで決まります。モーダル / ドロワー（`<dialog>` + `commandfor` / `command`。`commandfor` や `closedby` に未対応のブラウザでは `wabi-apg.js` が補う）、アコーディオン / ディスクロージャー / `details.dropdown`、カルーセル、ネイティブの checkbox・radio・`input[role="switch"]` は JS 不要です。次のパターンは CSS が状態属性を書き換えないので、キーボード操作と状態切替に同梱の補助スクリプト `wabi-apg.js`（バンドラーでは `import "wabi-css/js/apg"`、`<script>` では 10 の URL）か同等の実装が要ります: タブ（`.tabs` > `[role="tablist"]`）、メニューボタン（`[aria-haspopup="menu"][aria-controls]`）、ツールチップ（`[data-tooltip-target]` + `[popover="manual"][role="tooltip"]`）、トグルボタン（`[data-apg-toggle][aria-pressed]`）、`button[role="switch"][aria-checked]`、3 状態チェックボックス（`[data-apg-mixed-group]`）、`.combobox`、リストボックス（`[role="listbox"][data-apg-listbox]`）、ツールバー、ツリービュー。',
     // tokens/colors.mdx, tokens/customization.mdx
     '9. **テーマとトークン**: 色は `light-dark()` で自動切替、固定するときは `<html data-theme="light|dark">`。値を直書きせず `var(--primary)` `var(--spacing)` `var(--border-radius)` `var(--surface-subtle)` などのカスタムプロパティを使います。',
+    // getting-started/installation.mdx, package.json (exports)
+    `10. **読み込み方**: ビルドなしの HTML では \`<link rel="stylesheet" href="${cdnBase}/wabi.min.css">\` を \`<head>\` に置き、補助スクリプトが要るときだけ \`<script src="${cdnBase}/js/wabi-apg.js" defer></script>\` を足します（URL のバージョンは固定する）。npm では \`npm install wabi-css\` のあと、バンドラーのエントリーで \`import "wabi-css";\`（補助スクリプトは \`import "wabi-css/js/apg";\`）。SCSS から使うときは \`@use "wabi-css/scss/wabi";\`（別途 \`sass\` が必要）。`,
   ].join('\n');
 };

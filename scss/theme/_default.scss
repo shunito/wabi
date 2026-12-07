@@ -7,6 +7,38 @@
     // Enable browser automatic light/dark adaptation for native UI & light-dark()
     color-scheme: light dark;
 
+    // Tokens that do not depend on the colour scheme stay on :root alone, so a
+    // value overridden on an ancestor still reaches a nested [data-theme].
+
+    // Button
+    --button-box-shadow: 0 0 0 rgb(0 0 0 / 0%);
+    --button-hover-box-shadow: 0 0 0 rgb(0 0 0 / 0%);
+
+    // Form elements
+    --form-element-disabled-opacity: 0.5;
+
+    // Loading ([aria-busy=true])
+    --loading-spinner-opacity: 0.5;
+
+    // Paper & washi texture
+    --paper-noise-size: 180px;
+
+    // Mask-drawn icons (accordion/dropdown/tree chevrons, close buttons) take
+    // their colour from --icon-color; the SVG itself is only a shape, so
+    // --icon-close needs no dark counterpart.
+    --icon-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.758 17.243L12.001 12m5.243-5.243L12 12m0 0L6.758 6.757M12.001 12l5.243 5.243'/%3E%3C/svg%3E");
+  }
+
+  // Colour tokens are declared again on every element that picks a scheme, not
+  // only on :root. Natively this changes nothing: a custom property keeps
+  // light-dark() unresolved until it is used. Build tools that lower
+  // light-dark() for older browsers (Lightning CSS, the default in Vite 8)
+  // turn it into var() toggles, and var() is substituted on the element that
+  // declares the token. A token declared on :root alone would then reach a
+  // nested [data-theme] already resolved for the page's scheme.
+  :root,
+  [data-theme="light"],
+  [data-theme="dark"] {
     // Surfaces & texts
     --background-color: light-dark(#{$white}, #{$dark-background});
     --surface-subtle: light-dark(#{$grey-50}, #{$dark-surface-subtle});
@@ -96,10 +128,6 @@
     --blockquote-border-color: var(--muted-border-color);
     --blockquote-footer-color: var(--muted-color);
 
-    // Button
-    --button-box-shadow: 0 0 0 rgb(0 0 0 / 0%);
-    --button-hover-box-shadow: 0 0 0 rgb(0 0 0 / 0%);
-
     // Form elements
     --form-element-background-color: light-dark(transparent, #{$grey-900});
     --form-element-border-color: light-dark(#{$grey-400}, #{$dark-border});
@@ -110,7 +138,6 @@
     --form-element-focus-color: var(--primary-focus);
     --form-element-disabled-background-color: var(--surface-muted);
     --form-element-disabled-border-color: var(--border-color);
-    --form-element-disabled-opacity: 0.5;
     --form-element-invalid-border-color: var(--danger);
     --form-element-invalid-active-border-color: var(--danger-hover);
     --form-element-invalid-focus-color: color-mix(in oklch, var(--danger) 20%, transparent);
@@ -179,9 +206,6 @@
     --progress-background-color: var(--surface-muted);
     --progress-color: var(--primary);
 
-    // Loading ([aria-busy=true])
-    --loading-spinner-opacity: 0.5;
-
     // Tooltip ([popover][role="tooltip"])
     --tooltip-background-color: var(--contrast);
     --tooltip-color: var(--contrast-inverse);
@@ -201,16 +225,16 @@
       light-dark(oklch(86% 0.018 82deg / 18%), oklch(22% 0.012 82deg / 8%)) 68%,
       light-dark(oklch(72% 0.022 82deg / 20%), oklch(8% 0.01 82deg / 24%)) 100%
     );
-    --paper-noise-size: 180px;
 
-    // Mask-drawn icons (accordion/dropdown/tree chevrons, close buttons) take
-    // their colour from here; the SVG itself is only a shape, so --icon-close
-    // needs no dark counterpart.
+    // Mask-drawn icons (accordion/dropdown/tree chevrons, close buttons)
     --icon-color: light-dark(#{$grey-700}, #{$grey-300});
-    --icon-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.758 17.243L12.001 12m5.243-5.243L12 12m0 0L6.758 6.757M12.001 12l5.243 5.243'/%3E%3C/svg%3E");
   }
 
-  html {
+  // accent-color inherits as a resolved colour, so a nested [data-theme] has
+  // to set it again or its native controls keep the page's accent.
+  html,
+  [data-theme="light"],
+  [data-theme="dark"] {
     accent-color: var(--primary);
   }
 

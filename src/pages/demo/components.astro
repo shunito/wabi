@@ -202,8 +202,8 @@ import Layout from "../../layouts/Layout.astro";
         </li>
       </ul>
 
-      <aside class="callout">
-        <p class="callout-title">注釈ブロック（aside.callout）</p>
+      <aside class="callout" aria-labelledby="comp-callout-title">
+        <p id="comp-callout-title" class="callout-title">注釈ブロック（aside.callout）</p>
         <p>常時表示しておきたい重要補足に使用します。</p>
       </aside>
     </section>
@@ -251,9 +251,9 @@ import Layout from "../../layouts/Layout.astro";
             </button>
             <div id="comp-lang-menu" popover class="popover-menu">
               <ul>
-                <li><a href="#ja" lang="ja" aria-current="true">日本語</a></li>
-                <li><a href="#en" lang="en">English</a></li>
-                <li><a href="#ko" lang="ko">한국어</a></li>
+                <li><a href="#layer-component-nav" lang="ja" aria-current="true">日本語</a></li>
+                <li><a href="#layer-component-nav" lang="en">English</a></li>
+                <li><a href="#layer-component-nav" lang="ko">한국어</a></li>
               </ul>
             </div>
           </div>
@@ -262,7 +262,7 @@ import Layout from "../../layouts/Layout.astro";
 
       <h3>垂直ナビゲーション（aside 内）と目次（nav.toc）</h3>
       <div class="auto-grid gap-3" style="--grid-min: 16rem;">
-        <aside class="border rounded p-2" style="max-width: 18rem;">
+        <aside class="border rounded p-2" style="max-width: 18rem;" aria-label="サイドバーデモ">
           <nav aria-label="垂直ナビゲーションデモ">
             <ul>
               <li><a href="#layer-component-cards" aria-current="page">概要</a></li>
@@ -291,12 +291,12 @@ import Layout from "../../layouts/Layout.astro";
       <nav class="pagination" aria-label="ページネーション">
         <ul>
           <li><a role="link" class="with-icon" aria-disabled="true"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6l-6 6l6 6" /></svg><span>前へ<span class="sr-only">（前のページ）</span></span></a></li>
-          <li><a href="#p1">1</a></li>
+          <li><a href="#layer-component-nav">1</a></li>
           <li><span class="ellipsis" aria-hidden="true">…</span></li>
-          <li><a href="#p4">4</a></li>
-          <li><a href="#p5" aria-current="page">5</a></li>
-          <li><a href="#p6">6</a></li>
-          <li><a href="#next" class="with-icon"><span>次へ<span class="sr-only">（次のページ）</span></span><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6l6 6l-6 6" /></svg></a></li>
+          <li><a href="#layer-component-nav">4</a></li>
+          <li><a href="#layer-component-nav" aria-current="page">5</a></li>
+          <li><a href="#layer-component-nav">6</a></li>
+          <li><a href="#layer-component-nav" class="with-icon"><span>次へ<span class="sr-only">（次のページ）</span></span><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6l6 6l-6 6" /></svg></a></li>
         </ul>
       </nav>
 
@@ -453,7 +453,7 @@ import Layout from "../../layouts/Layout.astro";
           </button>
         </div>
         <div class="drawer-body">
-          <aside>
+          <aside aria-label="ドロワー内サイドバー">
             <nav aria-label="ドロワー内ナビゲーション">
               <ul>
                 <li><a href="#layer-component-cards" aria-current="page">カード</a></li>
@@ -711,21 +711,22 @@ import Layout from "../../layouts/Layout.astro";
       </div>
     </section>
   </main>
+  <Fragment slot="scripts">
+    <script>
+      // Inline onclick handlers would need 'unsafe-inline' under a strict CSP, so the ring demo buttons are wired here.
+      document.querySelectorAll<HTMLElement>('[data-ring-target]').forEach((group) => {
+        const ring = document.getElementById(group.dataset.ringTarget ?? '');
+        if (!(ring instanceof HTMLProgressElement)) return;
+        group.addEventListener('click', (event) => {
+          const button = (event.target as Element).closest<HTMLButtonElement>('button[data-ring-value]');
+          if (!button) return;
+          const value = Number(button.dataset.ringValue);
+          ring.value = value;
+          ring.style.setProperty('--progress-value', String(value));
+          const label = ring.nextElementSibling;
+          if (label) label.textContent = `${value}%`;
+        });
+      });
+    </script>
+  </Fragment>
 </Layout>
-
-<script>
-  // Inline onclick handlers would need 'unsafe-inline' under a strict CSP, so the ring demo buttons are wired here.
-  document.querySelectorAll<HTMLElement>('[data-ring-target]').forEach((group) => {
-    const ring = document.getElementById(group.dataset.ringTarget ?? '');
-    if (!(ring instanceof HTMLProgressElement)) return;
-    group.addEventListener('click', (event) => {
-      const button = (event.target as Element).closest<HTMLButtonElement>('button[data-ring-value]');
-      if (!button) return;
-      const value = Number(button.dataset.ringValue);
-      ring.value = value;
-      ring.style.setProperty('--progress-value', String(value));
-      const label = ring.nextElementSibling;
-      if (label) label.textContent = `${value}%`;
-    });
-  });
-</script>

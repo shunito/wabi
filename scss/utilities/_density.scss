@@ -61,6 +61,27 @@ $density-components: "article.card, table, form, .form-field, .stack, .cluster, 
   --grid-gap: 1.75rem;
 }
 
+// Tokens that belong to one component. They are declared where a region
+// starts and inherited from there, never on the component itself: a table
+// keeps its own `.compact` modifier, and a value an author sets on a wrapper
+// inside the region still reaches the cells. The steps follow the other
+// presets (about 0.7x and 1.3x of the default) on a 1px grid: 7 / 10 / 13px
+// block and 10 / 14 / 18px inline. Compact stays looser than `table.compact`,
+// which also shrinks the text and remains the tightest table.
+@mixin density-region-vars($density) {
+  @if $density == compact {
+    --table-cell-padding-y: 0.4375rem;
+    --table-cell-padding-x: 0.625rem;
+  } @else if $density == spacious {
+    --table-cell-padding-y: 0.8125rem;
+    --table-cell-padding-x: 1.125rem;
+  } @else {
+    // The values :root declares in _variables.scss. Keep the two in step.
+    --table-cell-padding-y: 0.625rem;
+    --table-cell-padding-x: 0.875rem;
+  }
+}
+
 @mixin density-vars($density) {
   // Records which density the tokens in effect belong to. The style queries
   // below compare it with --density to find the elements where the density
@@ -87,6 +108,7 @@ $density-components: "article.card, table, form, .form-field, .stack, .cluster, 
     @container style(--density: #{$density}) and (not style(--density-applied: #{$density})) {
       :where(*) {
         @include density-vars($density);
+        @include density-region-vars($density);
       }
 
       @if $density == comfortable {
@@ -112,6 +134,7 @@ $density-components: "article.card, table, form, .form-field, .stack, .cluster, 
   @each $density in $densities {
     :where(.density-#{$density}, [data-density="#{$density}"]) {
       @include density-vars($density);
+      @include density-region-vars($density);
     }
   }
 

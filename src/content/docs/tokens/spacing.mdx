@@ -21,6 +21,8 @@ Wabi CSS は `@layer foundation.variables` 内の `:root` にスペーシング�
 | `--nav-element-spacing-horizontal` | `1rem` | `nav li` の左右パディング |
 | `--nav-link-spacing-vertical` | `0.4rem` | `nav a` の上下パディング |
 | `--nav-link-spacing-horizontal` | `0.875rem` | `nav a` の左右パディング |
+| `--table-cell-padding-y` | `0.625rem` | 表のセル（`th` / `td`）の上下パディング |
+| `--table-cell-padding-x` | `0.875rem` | 表のセル（`th` / `td`）の左右パディング |
 
 ## モダンレイアウトトークン（`scss/_variables.scss`）
 
@@ -67,6 +69,25 @@ Wabi CSS は `@layer foundation.variables` 内の `:root` にスペーシング�
 ```
 
 `comfortable` が戻す値は Wabi CSS の既定値です（`--spacing: 0.5rem` など）。`:root` の余白トークンを独自の値に変えている場合、その値には戻りません。
+
+### 密度で切り替わるトークン
+
+密度が変えるのは次のトークンです。ボタン・フォーム・カード・`.stack` / `.grid` などの余白に加えて、表のセル余白も密度に合わせて変わります。
+
+| CSS 変数 | `compact` | `comfortable`（既定） | `spacious` |
+| :--- | :--- | :--- | :--- |
+| `--spacing` | `0.375rem` | `0.5rem` | `0.625rem` |
+| `--typography-spacing-vertical` | `1rem` | `1.5rem` | `1.75rem` |
+| `--block-spacing-vertical` | `0.625rem` | `var(--spacing)`（画面幅で倍率増加） | `1.5rem` |
+| `--block-spacing-horizontal` | `1rem` | `calc(var(--spacing) * 2.5)`（画面幅で倍率増加） | `2rem` |
+| `--form-element-spacing-vertical` | `0.35rem` | `0.5rem` | `0.75rem` |
+| `--form-element-spacing-horizontal` | `0.75rem` | `1rem` | `1.25rem` |
+| `--stack-gap` | `0.625rem` | `calc(var(--spacing) * 2)` | `1.5rem` |
+| `--grid-gap` | `0.75rem` | `calc(var(--spacing) * 2)`（`md`: `*3` / `lg`: `*4`） | `1.75rem` |
+| `--table-cell-padding-y` | `0.4375rem` | `0.625rem` | `0.8125rem` |
+| `--table-cell-padding-x` | `0.625rem` | `0.875rem` | `1.125rem` |
+
+表のセル余白は、密度を `<table>` 自身や `figure.scroller` に指定した場合にも変わります（`style="--density: …"` を `<table>` に書いた場合も、余白を持つのは配下のセルなので反映されます）。表だけをさらに詰める `.compact` との使い分けは[テーブル](/content/tables/)を参照してください。
 
 <WabiPreview
   title="UI 密度モード比較（compact / 標準 / spacious）"

@@ -4,6 +4,34 @@ import Layout from "../../layouts/Layout.astro";
 
 <Layout title="1-2. foundation / layout デモ — Wabi CSS" pageLang="ja">
   <main id="demo-main" class="container stack gap-4">
+    <nav class="toc" aria-labelledby="foundation-layout-toc-title">
+      <p id="foundation-layout-toc-title" class="toc-title">このページの目次</p>
+      <ol>
+        <li>
+          <a href="#layer-foundation">Layer 1: foundation</a>
+          <ol>
+            <li><a href="#foundation-borders">ボーダー 3 段階</a></li>
+            <li><a href="#foundation-colors">和色 6 色</a></li>
+            <li><a href="#foundation-icons">アイコンサイズ</a></li>
+          </ol>
+        </li>
+        <li>
+          <a href="#layer-layout">Layer 2: layout</a>
+          <ol>
+            <li><a href="#layout-grid">16 分割レスポンシブグリッド</a></li>
+            <li><a href="#layout-grid-16">16 分割固定と非対称比率</a></li>
+            <li><a href="#layout-auto-grid">オートグリッド</a></li>
+            <li><a href="#layout-align">上下位置揃え</a></li>
+            <li><a href="#layout-subgrid">CSS Subgrid</a></li>
+            <li><a href="#layout-cq">コンテナクエリ</a></li>
+            <li><a href="#layout-primitives">プリミティブ</a></li>
+            <li><a href="#layout-scroller">横スクロール</a></li>
+            <li><a href="#layout-scroller-fade">スクロールヒント付きスクローラー</a></li>
+          </ol>
+        </li>
+      </ol>
+    </nav>
+
     <!-- Layer 1: foundation -->
     <section id="layer-foundation" class="stack gap-3">
       <h2>Layer 1: foundation（サーフェス・ボーダー・和色・アイコン）</h2>
@@ -30,7 +58,7 @@ import Layout from "../../layouts/Layout.astro";
         </div>
       </div>
 
-      <h3>ボーダー 3 段階階層</h3>
+      <h3 id="foundation-borders">ボーダー 3 段階階層</h3>
       <div class="auto-grid gap-2" style="--grid-min: 13rem;">
         <div class="p-2 rounded border-subtle">
           <strong>--border-subtle</strong>
@@ -46,7 +74,7 @@ import Layout from "../../layouts/Layout.astro";
         </div>
       </div>
 
-      <h3>和色 6 色セマンティックトークン</h3>
+      <h3 id="foundation-colors">和色 6 色セマンティックトークン</h3>
       <div class="auto-grid gap-2" style="--grid-min: 12rem;">
         <div class="p-2 rounded tone-sumi">墨 (sumi)</div>
         <div class="p-2 rounded tone-ai">藍 (ai / primary)</div>
@@ -56,7 +84,7 @@ import Layout from "../../layouts/Layout.astro";
         <div class="p-2 rounded tone-akane">茜 (akane / danger)</div>
       </div>
 
-      <h3>アイコンサイズ（Iconoir 1.5px / .icon-sm・.icon・.icon-lg・.with-icon）</h3>
+      <h3 id="foundation-icons">アイコンサイズ（Iconoir 1.5px / .icon-sm・.icon・.icon-lg・.with-icon）</h3>
       <div class="cluster">
         <span class="with-icon text-sm">
           <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -83,7 +111,7 @@ import Layout from "../../layouts/Layout.astro";
     <section id="layer-layout" class="stack gap-3">
       <h2>Layer 2: layout（16 分割グリッド・Subgrid・プリミティブ・コンテナクエリ）</h2>
 
-      <h3>16 分割レスポンシブグリッド（4 → 8 → 16）</h3>
+      <h3 id="layout-grid">16 分割レスポンシブグリッド（4 → 8 → 16）</h3>
       <div class="grid layout-sample">
         <div class="span-4 span-md-4 span-lg-10">span-4 / md-4 / lg-10</div>
         <div class="span-4 span-md-4 span-lg-6">span-4 / md-4 / lg-6</div>
@@ -99,14 +127,14 @@ import Layout from "../../layouts/Layout.astro";
         </div>
       </div>
 
-      <h3>16 分割固定（.grid-16）と非対称エディトリアル比率</h3>
+      <h3 id="layout-grid-16">16 分割固定（.grid-16）と非対称エディトリアル比率</h3>
       <div class="grid grid-16 layout-sample">
         <div class="span-3">3 col</div>
         <div class="span-10">10 col（メイン）</div>
         <div class="span-3">3 col</div>
       </div>
 
-      <h3>オートグリッド（.auto-grid と .auto-grid-fill）</h3>
+      <h3 id="layout-auto-grid">オートグリッド（.auto-grid と .auto-grid-fill）</h3>
       <div class="auto-grid layout-sample" style="--grid-min: 8rem;">
         <div>auto-grid 1 (auto-fit)</div>
         <div>auto-grid 2 (auto-fit)</div>
@@ -117,7 +145,7 @@ import Layout from "../../layouts/Layout.astro";
         <div>auto-grid-fill 2</div>
       </div>
 
-      <h3>上下位置揃え（--grid-align と .self-*）</h3>
+      <h3 id="layout-align">上下位置揃え（--grid-align と .self-*）</h3>
       <div class="grid layout-sample" style="--grid-align: center; min-block-size: 7rem;">
         <div class="span-1 span-md-2 span-lg-4 self-start">.self-start</div>
         <div class="span-1 span-md-2 span-lg-4">.grid (--grid-align: center)</div>
@@ -125,7 +153,7 @@ import Layout from "../../layouts/Layout.astro";
         <div class="span-1 span-md-2 span-lg-4 self-stretch">.self-stretch</div>
       </div>
 
-      <h3>CSS Subgrid（.subgrid-rows によるカード行揃え）</h3>
+      <h3 id="layout-subgrid">CSS Subgrid（.subgrid-rows によるカード行揃え）</h3>
       <div class="auto-grid card-holder" style="--grid-min: 14rem;">
         <article class="card subgrid-rows">
           <header><strong>見出し 1</strong></header>
@@ -139,7 +167,7 @@ import Layout from "../../layouts/Layout.astro";
         </article>
       </div>
 
-      <h3>コンテナクエリ（.cq + article.card.card-adaptive）</h3>
+      <h3 id="layout-cq">コンテナクエリ（.cq + article.card.card-adaptive）</h3>
       <div class="grid items-start">
         <div class="cq span-4 span-md-5 span-lg-10">
           <article class="card card-adaptive">
@@ -161,7 +189,7 @@ import Layout from "../../layouts/Layout.astro";
         </div>
       </div>
 
-      <h3>プリミティブ（.stack / .cluster / .switcher）</h3>
+      <h3 id="layout-primitives">プリミティブ（.stack / .cluster / .switcher）</h3>
       <div class="switcher">
         <div class="bg-subtle border p-3 rounded stack gap-1">
           <strong>.stack</strong>
@@ -181,7 +209,7 @@ import Layout from "../../layouts/Layout.astro";
         </div>
       </div>
 
-      <h3>横スクロール（figure.scroller）</h3>
+      <h3 id="layout-scroller">横スクロール（figure.scroller）</h3>
       <figure class="scroller" tabindex="0" role="region" aria-label="横スクロールするテーブル">
         <table>
           <thead>
@@ -207,7 +235,7 @@ import Layout from "../../layouts/Layout.astro";
         </table>
       </figure>
 
-      <h3>スクロール可能ヒント付き横スクローラー（.scroller.scroller-fade）</h3>
+      <h3 id="layout-scroller-fade">スクロール可能ヒント付き横スクローラー（.scroller.scroller-fade）</h3>
       <div class="scroller scroller-fade border rounded p-2" tabindex="0" role="region" aria-label="レイヤー一覧（横スクロール）" style="max-inline-size: 28rem;">
         <div class="d-flex gap-2" style="width: max-content;">
           <span class="chip-tag">1. Foundation</span>

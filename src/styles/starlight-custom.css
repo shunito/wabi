@@ -57,3 +57,21 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Markdown の表：見出し行を地色で本文の行と分け、1列目（項目名）が
+   数文字ごとに折り返さない幅を確保する。表は Starlight 側で横スクロール
+   できるので、列が多い表でもはみ出さない。 */
+.sl-markdown-content table th {
+  background-color: var(--sl-color-gray-6);
+}
+
+.sl-markdown-content table :is(th, td):first-child {
+  min-inline-size: 10em;
+  /* Starlight は端のセルの外側の余白を 0 にしている。見出し行に地色を
+     付けたので、文字が地色の端に付かないよう戻す。 */
+  padding-inline-start: 0.75rem;
+}
+
+.sl-markdown-content table :is(th, td):last-child {
+  padding-inline-end: 0.75rem;
+}

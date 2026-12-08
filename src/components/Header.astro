@@ -124,6 +124,12 @@ const themeOptions = [
 <!-- ./ Header -->
 
 <style>
+  /* Wabi leaves the space above the first block to the page; without it the
+     site name touches the top edge of the window. */
+  .demo-header {
+    padding-block-start: 1.5rem;
+  }
+
   .demo-header-bar {
     display: flex;
     flex-wrap: wrap;

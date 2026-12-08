@@ -2,6 +2,12 @@
 
 Wabi CSS の主な変更を記録します。書式は [Keep a Changelog](https://keepachangelog.com/ja/1.1.0/) に、バージョン番号は [Semantic Versioning](https://semver.org/lang/ja/) に従います。1.0.0 より前は、マイナーバージョンでも見た目や挙動が変わることがあります。
 
+## [0.4.1] - 2026-12-08
+
+### 修正
+
+- `nav` の中に置いた `<ul popover>`（ポップオーバーメニューなど）が、閉じていても透明なまま画面に残り、下にあるリンクやボタンへのクリックを受け取ってしまう問題を直しました。`nav ul` の `display: flex` が、閉じたポップオーバーを隠すブラウザ標準の指定に勝っていたためです。
+
 ## [0.4.0] - 2026-12-08
 
 最初の公開版です。0.3.0 までは開発中の内部バージョンで、公開していません。
@@ -41,4 +47,5 @@ Wabi CSS の主な変更を記録します。書式は [Keep a Changelog](https:
   - クラスチェッカー（`scripts/ai/check-classes.mjs`）：HTML から、Wabi に存在しないクラスを見つけます。リポジトリ内のツールで、npm パッケージには含まれません。
 - **色の名前**：役割を表す標準名（`primary` / `info` / `success` / `warning` / `danger`）が正式な名前です。和色名（`ai` / `ruri` / `koke` / `kuchiba` / `akane`）は同じ色の別名として、修飾クラス・文字色・トーンで使えます。
 
+[0.4.1]: https://github.com/shunito/wabi/releases/tag/v0.4.1
 [0.4.0]: https://github.com/shunito/wabi/releases/tag/v0.4.0

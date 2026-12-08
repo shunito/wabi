@@ -1,7 +1,7 @@
 {
   "name": "wabi-css",
   "type": "module",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Layer-based semantic CSS framework for building responsive, accessible, and customizable websites.",
   "license": "MIT",
   "author": "Shunsuke Ito",

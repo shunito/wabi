@@ -53,6 +53,15 @@
 }
 
 @media (min-width: 50rem) {
+  /* Starlight はヒーローの上下に同じ余白（最大 10rem）を取るが、このサイトの
+     ヒーローは画像がなく低いので、下側も同じだけ空くと直後の特徴カードが
+     ヒーローと切り離されて見える。下側だけ詰める。 */
+  .hero {
+    padding-block-end: 2rem;
+  }
+}
+
+@media (min-width: 50rem) {
   .card-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

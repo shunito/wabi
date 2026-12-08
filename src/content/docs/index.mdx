@@ -9,7 +9,7 @@ hero:
       link: /getting-started/overview/
       icon: right-arrow
       variant: primary
-    - text: フルデモを見る
+    - text: デモを見る
       link: /demo/
       icon: external
       variant: secondary
@@ -17,7 +17,9 @@ hero:
 
 import { Card, CardGrid } from '@astrojs/starlight/components';
 
-## Wabi CSS の特徴
+{/* 見出しが1つだけのトップページでは、ページ内リンク用のアンカーは飛び先として意味がない。
+    Markdown の `##` だと Starlight がアンカーリンクを付けるので、要素で直接書いて付けさせない。 */}
+<h2>Wabi CSS の特徴</h2>
 
 <CardGrid>
   <Card title="@layer による安全なカスケード">

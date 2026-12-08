@@ -116,6 +116,7 @@ $feedback-colors: map.remove($wa-colors, primary);
     --progress-ring-thickness: 0.5rem;
     --progress-ring-color: var(--progress-color);
     --progress-ring-track: var(--progress-background-color);
+    --progress-ring-edge: 0.5px; // internal: half the width of the inner edge's fade
 
     inline-size: var(--progress-ring-size);
     block-size: var(--progress-ring-size);
@@ -128,16 +129,27 @@ $feedback-colors: map.remove($wa-colors, primary);
       linear-gradient(var(--progress-ring-track), var(--progress-ring-track))
         top center / clamp(0px, calc((0.5 - var(--progress-value)) * 4px), 2px)
         50% no-repeat,
+      // Browsers do not antialias a hard conic stop, so the end of the bar showed
+      // stair-steps. Blend over 0.3% of the turn (under 1px on the default size)
+      // instead. The blend shrinks to nothing at 0 so an empty ring stays clean.
+      // min() is kept unitless: WebKit mis-resolves clamp() of percentages here
+      // and paints the whole ring in the bar colour.
       conic-gradient(
         var(--progress-ring-color) calc(var(--progress-value) * 1%),
-        var(--progress-ring-track) 0
+        var(--progress-ring-track)
+          calc((var(--progress-value) + min(var(--progress-value), 0.3)) * 1%)
       );
     /* stylelint-enable length-zero-no-unit */
     border-radius: 50%;
+
+    // The inner edge fades across one device pixel centred on the radius:
+    // a narrower fade leaves visible steps, a wider one looks blurred. That is
+    // 1px on 1x screens and 0.5px on 2x and denser ones (see the media query below).
     mask-image: radial-gradient(
       circle closest-side,
-      transparent calc(100% - var(--progress-ring-thickness)),
-      #000 calc(100% - var(--progress-ring-thickness) + 0.5px)
+      transparent
+        calc(100% - var(--progress-ring-thickness) - var(--progress-ring-edge)),
+      #000 calc(100% - var(--progress-ring-thickness) + var(--progress-ring-edge))
     );
 
     &::-webkit-progress-bar {
@@ -157,6 +169,10 @@ $feedback-colors: map.remove($wa-colors, primary);
       &.#{$wa} {
         --progress-ring-color: var(--#{$sem});
       }
+    }
+
+    @media (resolution >= 2dppx) {
+      --progress-ring-edge: 0.25px;
     }
 
     @media (prefers-reduced-motion: no-preference) {

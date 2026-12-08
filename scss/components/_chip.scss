@@ -117,8 +117,8 @@
     &:hover,
     &:active {
       color: var(--chip-soft-color);
-      background-color: color-mix(in srgb, var(--chip-accent) 9%, var(--surface-elevated));
-      border-color: color-mix(in srgb, var(--chip-accent) 48%, var(--sumi-border));
+      background-color: color-mix(in oklab, var(--chip-accent) 9%, var(--surface-elevated));
+      border-color: color-mix(in oklab, var(--chip-accent) 48%, var(--sumi-border));
     }
 
     &:focus {
@@ -160,9 +160,13 @@
     &:hover,
     &:active,
     &:focus {
+      // The border has to stay the same colour as the fill, so both come from
+      // one expression.
+      $pressed-hover-fill: color-mix(in oklab, var(--chip-solid-bg) 88%, var(--contrast));
+
       color: var(--chip-solid-color);
-      background-color: color-mix(in srgb, var(--chip-solid-bg) 88%, var(--contrast));
-      border-color: color-mix(in srgb, var(--chip-solid-bg) 88%, var(--contrast));
+      background-color: $pressed-hover-fill;
+      border-color: $pressed-hover-fill;
     }
   }
 

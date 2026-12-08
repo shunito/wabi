@@ -97,7 +97,7 @@
     --danger-subtle: color-mix(in oklch, var(--danger) 10%, transparent);
     --danger-border: color-mix(in oklch, var(--danger) 28%, transparent);
     --danger-text: light-dark(#{$red-900}, #{$red-100});
-    --emergency-bg: color-mix(in srgb, var(--danger) 6%, var(--surface-elevated));
+    --emergency-bg: color-mix(in oklab, var(--danger) 6%, var(--surface-elevated));
     --emergency-border: color-mix(in oklch, var(--danger) 55%, transparent);
     --emergency-text: var(--color);
 

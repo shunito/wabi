@@ -57,7 +57,7 @@
       line-height: 1.4;
       text-decoration: underline;
       text-decoration-thickness: 1px;
-      text-decoration-color: color-mix(in srgb, currentcolor 35%, transparent);
+      text-decoration-color: color-mix(in oklab, currentcolor 35%, transparent);
       text-underline-offset: 0.22em;
       border-radius: var(--border-radius);
       transition:

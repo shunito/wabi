@@ -2,6 +2,23 @@
  * Table
  */
 
+// A sticky cell has to be opaque, or the cells scrolling under it show
+// through, so it cannot take the row's translucent tint as its background.
+// Painting that same token over the page colour gives exactly the colour the
+// rest of the row composites to, and follows the token when it is overridden;
+// a separate opaque color-mix() drifts from it by a few steps per channel.
+// Forced-colors mode replaces the row's background-color, while the
+// specification leaves background-image untouched, so the layer is removed
+// there and the cell cannot end up tinted beside an untinted row.
+@mixin sticky-cell-tint($tint) {
+  background-color: var(--background-color);
+  background-image: linear-gradient($tint, $tint);
+
+  @media (forced-colors: active) {
+    background-image: none;
+  }
+}
+
 @layer contents.table {
   :where(table) {
     width: 100%;
@@ -152,27 +169,17 @@
       }
 
       &:where(.hoverable) tbody tr:hover > :first-child {
-        background-color: color-mix(in srgb, var(--primary) 6%, var(--background-color));
+        @include sticky-cell-tint(var(--table-row-hover-background-color));
       }
 
       tbody tr[aria-selected="true"] > :first-child {
-        background-color: color-mix(in srgb, var(--primary) 11%, var(--background-color));
+        @include sticky-cell-tint(var(--primary-subtle));
       }
 
-      tbody tr.is-info > :first-child {
-        background-color: color-mix(in srgb, var(--info) 11%, var(--background-color));
-      }
-
-      tbody tr.is-success > :first-child {
-        background-color: color-mix(in srgb, var(--success) 11%, var(--background-color));
-      }
-
-      tbody tr.is-warning > :first-child {
-        background-color: color-mix(in srgb, var(--warning) 13%, var(--background-color));
-      }
-
-      tbody tr.is-danger > :first-child {
-        background-color: color-mix(in srgb, var(--danger) 10%, var(--background-color));
+      @each $state in info, success, warning, danger {
+        tbody tr.is-#{$state} > :first-child {
+          @include sticky-cell-tint(var(--#{$state}-subtle));
+        }
       }
     }
 

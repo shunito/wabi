@@ -6,7 +6,7 @@ description: OKLCH ベースパレット、light-dark() による自動ライト
 import ColorSwatch from '../../../components/docs/ColorSwatch.astro';
 import WabiPreview from '../../../components/docs/WabiPreview.astro';
 
-Wabi CSS のカラーシステムは、**OKLCH（知覚均等色空間）** と CSS 標準の **`light-dark()`** + **`color-mix(in oklch, ...)`** で組み立てています。同一明度（`L`）ステップで視覚的な明るさとコントラストが揃うため、ライト／ダーク両テーマで一貫した視認性を維持できます。
+Wabi CSS のカラーシステムは、**OKLCH（知覚均等色空間）** と CSS 標準の **`light-dark()`** + **`color-mix()`**（`in oklch` / `in oklab`）で組み立てています。同一明度（`L`）ステップで視覚的な明るさとコントラストが揃うため、ライト／ダーク両テーマで一貫した視認性を維持できます。
 
 ## ベースパレット（`scss/theme/_colors.scss`）
 

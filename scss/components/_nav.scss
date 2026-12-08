@@ -103,6 +103,11 @@
             margin-inline-start: 0.5rem;
             color: var(--muted-color);
             content: "/";
+
+            // The separator is decoration: the empty alternative text keeps screen
+            // readers from announcing it. Browsers without the syntax drop this
+            // declaration and use the one above.
+            content: "/" / "";
           }
         }
       }
@@ -180,6 +185,7 @@
         ul li {
           &:not(:last-child)::after {
             content: "\\";
+            content: "\\" / "";
           }
         }
       }

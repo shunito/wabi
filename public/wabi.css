@@ -16,7 +16,7 @@
     --heading-line-height: 1.4;
     --font-weight: 400;
     --font-bold-weight: 600;
-    --font-size: 16px;
+    --font-size: 100%;
     --border-radius: 0.25rem;
     --border-width: 1px;
     --outline-width: 3px;
@@ -63,26 +63,26 @@
   }
   @media (min-width: 576px) {
     :root {
-      --font-size: 16px;
+      --font-size: 100%;
     }
   }
   @media (min-width: 768px) {
     :root {
-      --font-size: 17px;
+      --font-size: 106.25%;
       --grid-columns: 8;
       --grid-gap: calc(var(--spacing) * 3);
     }
   }
   @media (min-width: 992px) {
     :root {
-      --font-size: 18px;
+      --font-size: 112.5%;
       --grid-columns: 16;
       --grid-gap: calc(var(--spacing) * 4);
     }
   }
   @media (min-width: 1200px) {
     :root {
-      --font-size: 19px;
+      --font-size: 118.75%;
     }
   }
 }
@@ -1435,7 +1435,7 @@
   .headings > *:last-child {
     --color: var(--muted-color);
     font-weight: var(--font-weight);
-    font-size: var(--font-size);
+    font-size: 1rem;
   }
   p {
     margin-bottom: var(--typography-spacing-vertical);
@@ -1820,7 +1820,7 @@
   optgroup,
   select,
   textarea {
-    font-size: var(--font-size);
+    font-size: 1rem;
     line-height: var(--line-height);
   }
   select {
@@ -2673,7 +2673,7 @@
     border-bottom: var(--border-width) solid var(--table-border-color);
     color: var(--color);
     font-weight: var(--font-weight);
-    font-size: var(--font-size);
+    font-size: 1rem;
     text-align: start;
     vertical-align: middle;
   }
@@ -2885,7 +2885,7 @@
     display: block;
     padding: 1rem 1.25rem;
     background: none;
-    font-size: 14px;
+    font-size: 0.875rem;
     line-height: var(--line-height);
   }
   code b {
@@ -3871,6 +3871,7 @@
     width: auto;
     margin-inline-start: 0.5rem;
     content: "/";
+    content: "/"/"";
     color: var(--muted-color);
   }
   nav[aria-label=breadcrumb] a {
@@ -3921,6 +3922,7 @@
   }
   [dir=rtl] nav[aria-label=breadcrumb] ul li:not(:last-child)::after {
     content: "\\";
+    content: "\\"/"";
   }
 }
 /**
@@ -5110,7 +5112,7 @@
     box-shadow: none;
     color: var(--sumi-text);
     font-weight: var(--font-weight);
-    font-size: var(--font-size);
+    font-size: 1rem;
     line-height: 1.4;
     text-align: start;
     text-decoration: none;

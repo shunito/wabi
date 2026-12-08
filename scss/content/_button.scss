@@ -26,8 +26,8 @@ $variant-buttons: 'button, input[type="submit"], input[type="button"], [role="bu
 @layer contents.button {
   button {
     display: block;
-    width: 100%;
-    margin-bottom: var(--spacing);
+    inline-size: 100%;
+    margin-block-end: var(--spacing);
     text-transform: none;
   }
 
@@ -51,7 +51,7 @@ $variant-buttons: 'button, input[type="submit"], input[type="button"], [role="bu
       input[type="reset"],
       [role="button"]
     ) {
-    margin-bottom: 0;
+    margin-block-end: 0;
   }
 
   button,

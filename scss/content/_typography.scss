@@ -21,11 +21,11 @@
   }
 
   sub {
-    bottom: -0.25em;
+    inset-block-end: -0.25em;
   }
 
   sup {
-    top: -0.5em;
+    inset-block-start: -0.5em;
   }
 
   address,
@@ -38,8 +38,7 @@
   pre,
   table,
   ul {
-    margin-top: 0;
-    margin-bottom: var(--typography-spacing-vertical);
+    margin-block: 0 var(--typography-spacing-vertical);
     font-size: 1rem;
     font-style: normal;
     font-weight: var(--font-weight);
@@ -112,8 +111,7 @@
   h4,
   h5,
   h6 {
-    margin-top: 0;
-    margin-bottom: calc(1rem / 2);
+    margin-block: 0 calc(1rem / 2);
     font-family: var(--font-family);
     font-size: 1rem;
     font-weight: var(--font-bold-weight);
@@ -151,16 +149,16 @@
   // Margin-top for headings after a typography block
   :where(address, blockquote, dl, figure, form, ol, p, pre, table, ul) {
     ~ :is(h1, h2, h3, h4, h5, h6) {
-      margin-top: var(--typography-spacing-vertical);
+      margin-block-start: var(--typography-spacing-vertical);
     }
   }
 
   hgroup,
   .headings {
-    margin-bottom: var(--typography-spacing-vertical);
+    margin-block-end: var(--typography-spacing-vertical);
 
     > * {
-      margin-bottom: 0;
+      margin-block-end: 0;
     }
 
     > *:last-child {
@@ -173,7 +171,7 @@
 
   // Paragraphs
   p {
-    margin-bottom: var(--typography-spacing-vertical);
+    margin-block-end: var(--typography-spacing-vertical);
   }
 
   // Small
@@ -186,7 +184,7 @@
     padding-inline: calc(var(--spacing) * 4) 0;
 
     li {
-      margin-bottom: calc(var(--typography-spacing-vertical) * 0.25);
+      margin-block-end: calc(var(--typography-spacing-vertical) * 0.25);
     }
   }
 
@@ -194,7 +192,7 @@
   :where(dl, ol, ul) {
     :is(dl, ol, ul) {
       margin: 0;
-      margin-top: calc(var(--typography-spacing-vertical) * 0.25);
+      margin-block-start: calc(var(--typography-spacing-vertical) * 0.25);
     }
   }
 
@@ -220,7 +218,7 @@
     border-inline-end: none;
 
     footer {
-      margin-top: calc(var(--typography-spacing-vertical) * 0.5);
+      margin-block-start: calc(var(--typography-spacing-vertical) * 0.5);
       color: var(--blockquote-footer-color);
     }
   }
@@ -229,7 +227,7 @@
   abbr[title] {
     text-decoration: none;
     cursor: help;
-    border-bottom: 1px dotted;
+    border-block-end: 1px dotted;
   }
 
   // Ins

@@ -5,8 +5,8 @@
   .visually-hidden,
   .sr-only {
     position: absolute;
-    width: 1px;
-    height: 1px;
+    inline-size: 1px;
+    block-size: 1px;
     padding: 0;
     margin: -1px;
     overflow: hidden;
@@ -20,8 +20,8 @@
     inset-block-start: 0.75rem;
     inset-inline-start: 0.75rem;
     z-index: 10000;
-    width: 1px;
-    height: 1px;
+    inline-size: 1px;
+    block-size: 1px;
     padding: 0;
     overflow: hidden;
     white-space: nowrap;
@@ -29,8 +29,8 @@
 
     &:focus,
     &:focus-visible {
-      width: auto;
-      height: auto;
+      inline-size: auto;
+      block-size: auto;
       padding: 0.625rem 1rem;
       overflow: visible;
       font-weight: var(--font-bold-weight);

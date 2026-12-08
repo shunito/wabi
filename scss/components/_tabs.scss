@@ -13,7 +13,7 @@
       margin: 0;
       overflow-x: auto;
       scrollbar-width: thin;
-      border-bottom: var(--border-width) solid var(--border-color);
+      border-block-end: var(--border-width) solid var(--border-color);
     }
 
     [role="tab"] {
@@ -32,8 +32,10 @@
       cursor: pointer;
       background-color: transparent;
       border: 0;
-      border-bottom: 2px solid transparent;
-      border-radius: var(--border-radius) var(--border-radius) 0 0;
+      border-block-end: 2px solid transparent;
+      border-radius: 0;
+      border-start-start-radius: var(--border-radius);
+      border-start-end-radius: var(--border-radius);
 
       &:hover {
         color: var(--sumi-text);
@@ -42,7 +44,7 @@
 
       &[aria-selected="true"] {
         color: var(--primary);
-        border-bottom-color: var(--primary);
+        border-block-end-color: var(--primary);
       }
 
       &:focus:not(:focus-visible) {
@@ -81,14 +83,16 @@
 
     [role="tablist"][aria-orientation="vertical"] {
       flex-direction: column;
+      border-block-end: 0;
       border-inline-end: var(--border-width) solid var(--border-color);
-      border-bottom: 0;
 
       [role="tab"] {
         justify-content: flex-start;
+        border-block-end: 0;
         border-inline-end: 2px solid transparent;
-        border-bottom: 0;
-        border-radius: var(--border-radius) 0 0 var(--border-radius);
+        border-radius: 0;
+        border-start-start-radius: var(--border-radius);
+        border-end-start-radius: var(--border-radius);
 
         &[aria-selected="true"] {
           border-inline-end-color: var(--primary);
@@ -99,8 +103,8 @@
     &.tabs-pills {
       [role="tablist"] {
         gap: 0.4rem;
-        padding-bottom: 0.5rem;
-        border-bottom: 0;
+        padding-block-end: 0.5rem;
+        border-block-end: 0;
       }
 
       [role="tab"] {

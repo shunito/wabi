@@ -21,7 +21,7 @@
 
 @layer contents.table {
   :where(table) {
-    width: 100%;
+    inline-size: 100%;
     border-spacing: 0;
   }
 
@@ -55,13 +55,13 @@
       vertical-align: middle;
       color: var(--color);
       text-align: start;
-      border-bottom: var(--border-width) solid var(--table-border-color);
+      border-block-end: var(--border-width) solid var(--table-border-color);
     }
 
     thead th {
       font-weight: var(--font-bold-weight);
       color: var(--header-color);
-      border-bottom: 2px solid var(--border-color);
+      border-block-end: 2px solid var(--border-color);
     }
 
     tbody th {
@@ -72,8 +72,8 @@
     tfoot th,
     tfoot td {
       font-weight: var(--font-bold-weight);
-      border-top: 2px solid var(--border-color);
-      border-bottom: 0;
+      border-block-start: 2px solid var(--border-color);
+      border-block-end: 0;
     }
 
     // Striped (.striped / [role="grid"])
@@ -128,7 +128,7 @@
 
       tfoot th,
       tfoot td {
-        border-top-width: 2px;
+        border-block-start-width: 2px;
       }
     }
 
@@ -189,8 +189,8 @@
       th,
       td {
         border: 0;
+        border-block-end: var(--border-width) solid var(--border-color);
         border-inline-end: var(--border-width) solid var(--border-color);
-        border-bottom: var(--border-width) solid var(--border-color);
       }
 
       tr > :first-child {
@@ -198,7 +198,7 @@
       }
 
       thead tr:first-child th {
-        border-top: var(--border-width) solid var(--border-color);
+        border-block-start: var(--border-width) solid var(--border-color);
       }
     }
 
@@ -229,7 +229,7 @@
 
         tbody th {
           background-color: var(--table-header-background-color);
-          border-bottom: var(--border-width) solid var(--border-color);
+          border-block-end: var(--border-width) solid var(--border-color);
         }
 
         tbody td {
@@ -250,7 +250,7 @@
         }
 
         tbody tr > :last-child {
-          border-bottom: 0;
+          border-block-end: 0;
         }
 
         tfoot tr {

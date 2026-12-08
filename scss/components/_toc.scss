@@ -7,14 +7,14 @@
   nav.toc {
     display: block;
     padding: var(--block-spacing-vertical) var(--block-spacing-horizontal);
-    margin-bottom: var(--typography-spacing-vertical);
+    margin-block-end: var(--typography-spacing-vertical);
     background-color: var(--surface-subtle);
     border: var(--border-width) solid var(--border-color);
     border-radius: calc(var(--border-radius) * 2);
 
     &.toc-sticky {
       position: sticky;
-      top: 1.5rem;
+      inset-block-start: 1.5rem;
     }
 
     .toc-title {
@@ -42,7 +42,7 @@
       ol,
       ul {
         padding-inline-start: 0.875rem;
-        margin-top: 0.15rem;
+        margin-block-start: 0.15rem;
         border-inline-start: 1px solid var(--border-color);
       }
     }

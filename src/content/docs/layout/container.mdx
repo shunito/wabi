@@ -62,7 +62,7 @@ Wabi CSS は、`50vw` を使うハックではなく、Named Grid Lines を使�
 
 | クラス / 要素 | レイヤー | 挙動 |
 | :--- | :--- | :--- |
-| `.page` | `layout.container` | `width: 100%; overflow-x: clip;`（`position: sticky` を阻害しないクリップ） |
+| `.page` | `layout.container` | `inline-size: 100%; overflow-x: clip;`（`position: sticky` を阻害しないクリップ） |
 | `.content-grid` | `layout.container` | `full` / `breakout` / `content` の 3 トラックを持つ Named-line コンテナ |
 | `.container` | `layout.container` | `sm` 以上で最大幅が `--viewport-*`（510 / 700 / 920 / 1130px）に固定 |
 | `.container-fluid` | `layout.container` | 常に親幅 100%（左右に `var(--spacing)` の余白） |

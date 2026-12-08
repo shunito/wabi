@@ -12,9 +12,9 @@ $feedback-colors: map.remove($wa-colors, primary);
 @layer component.progress {
   progress {
     display: inline-block;
-    width: 100%;
-    height: 0.5rem;
-    margin-bottom: calc(var(--spacing) * 0.5);
+    inline-size: 100%;
+    block-size: 0.5rem;
+    margin-block-end: calc(var(--spacing) * 0.5);
     overflow: clip;
     vertical-align: baseline;
     color: var(--progress-color);
@@ -82,7 +82,7 @@ $feedback-colors: map.remove($wa-colors, primary);
     position: relative;
     inline-size: 100%;
     block-size: 0.625rem;
-    margin-bottom: calc(var(--spacing) * 0.5);
+    margin-block-end: calc(var(--spacing) * 0.5);
     overflow: clip;
     background-color: var(--progress-background-color);
     border-radius: 9999px;

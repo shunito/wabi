@@ -20,14 +20,14 @@
 
     dd {
       margin: 0;
-      margin-bottom: var(--spacing);
+      margin-block-end: var(--spacing);
     }
 
     @include breakpoint-up(sm) {
       grid-template-columns: minmax(9rem, 14rem) 1fr;
 
       dd {
-        margin-bottom: 0;
+        margin-block-end: 0;
       }
     }
 
@@ -35,7 +35,7 @@
       dt,
       dd {
         padding-block: 0.65rem;
-        border-bottom: var(--border-width) solid var(--muted-border-color);
+        border-block-end: var(--border-width) solid var(--muted-border-color);
       }
     }
   }
@@ -45,12 +45,12 @@
     padding: 0;
     margin-block: var(--typography-spacing-vertical);
     list-style: none;
-    border-top: var(--border-width) solid var(--border-color);
+    border-block-start: var(--border-width) solid var(--border-color);
 
     > li {
       margin: 0;
       list-style: none;
-      border-bottom: var(--border-width) solid var(--border-color);
+      border-block-end: var(--border-width) solid var(--border-color);
     }
   }
 
@@ -103,12 +103,12 @@
 
   // Dividers
   hr.divider-dashed {
-    border-top-style: dashed;
+    border-block-start-style: dashed;
   }
 
   hr.divider-thick {
-    border-top-color: var(--border-color);
-    border-top-width: 3px;
+    border-block-start-color: var(--border-color);
+    border-block-start-width: 3px;
   }
 
   .divider-label {
@@ -135,17 +135,18 @@
     background-color: var(--surface-subtle);
     border: var(--border-width) solid var(--border-subtle);
     border-inline-start: 0.25rem solid var(--primary);
-    border-radius: 0 var(--border-radius) var(--border-radius) 0;
+    border-radius: 0;
+    border-start-end-radius: var(--border-radius);
+    border-end-end-radius: var(--border-radius);
 
     .callout-title {
-      margin-top: 0;
-      margin-bottom: calc(var(--spacing) * 0.5);
+      margin-block: 0 calc(var(--spacing) * 0.5);
       font-weight: var(--font-bold-weight);
       color: var(--color);
     }
 
     > :last-child {
-      margin-bottom: 0;
+      margin-block-end: 0;
     }
   }
 }

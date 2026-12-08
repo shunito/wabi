@@ -7,9 +7,9 @@
 @layer component.accordion {
   details.accordion:not(.dropdown) {
     display: block;
-    padding-bottom: var(--spacing);
-    margin-bottom: var(--spacing);
-    border-bottom: var(--border-width) solid var(--accordion-border-color);
+    padding-block-end: var(--spacing);
+    margin-block-end: var(--spacing);
+    border-block-end: var(--border-width) solid var(--accordion-border-color);
 
     > summary {
       display: flex;
@@ -40,8 +40,8 @@
       &::before {
         display: inline-block;
         flex-shrink: 0;
-        width: 1rem;
-        height: 1rem;
+        inline-size: 1rem;
+        block-size: 1rem;
         content: "";
         transform: rotate(-90deg);
         transition: transform 0.2s ease;
@@ -56,8 +56,8 @@
       // Type button
       &.accordion-button {
         justify-content: flex-start;
-        width: 100%;
-        text-align: left;
+        inline-size: 100%;
+        text-align: start;
 
         // Marker follows the button's own text colour (every solid variant),
         // while .outline keeps the neutral --icon-color
@@ -74,7 +74,7 @@
     // Open
     &[open] {
       > summary {
-        margin-bottom: calc(var(--spacing));
+        margin-block-end: calc(var(--spacing));
 
         &:not(.accordion-button) {
           color: var(--accordion-open-summary-color);
@@ -125,7 +125,7 @@
   // DADS-inspired lightweight inline Disclosure (details.disclosure)
   details.disclosure {
     display: block;
-    margin-bottom: var(--spacing);
+    margin-block-end: var(--spacing);
 
     > summary {
       display: inline-flex;
@@ -143,8 +143,8 @@
       &::before {
         display: inline-block;
         flex-shrink: 0;
-        width: 1rem;
-        height: 1rem;
+        inline-size: 1rem;
+        block-size: 1rem;
         content: "";
         transform: rotate(-90deg);
         transition: transform 0.2s ease;
@@ -158,7 +158,7 @@
     }
 
     &[open] > summary {
-      margin-bottom: calc(var(--spacing) * 0.75);
+      margin-block-end: calc(var(--spacing) * 0.75);
 
       &::before {
         transform: rotate(0);
@@ -173,12 +173,8 @@
   [dir="rtl"] {
     details.accordion:not(.dropdown),
     details.disclosure {
-      > summary {
-        text-align: right;
-
-        &::before {
-          transform: rotate(90deg);
-        }
+      > summary::before {
+        transform: rotate(90deg);
       }
 
       &[open] > summary::before {

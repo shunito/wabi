@@ -26,7 +26,8 @@
     // Content
     article.modal {
       max-block-size: calc(100dvb - var(--spacing) * 2);
-      padding: var(--block-spacing-vertical) var(--block-spacing-horizontal);
+      padding-block: var(--block-spacing-vertical);
+      padding-inline: var(--block-spacing-horizontal);
       overflow: auto;
       background: var(--card-background-color);
       border-radius: calc(var(--border-radius) * 2);
@@ -91,7 +92,7 @@
       }
 
       > .close {
-        float: right;
+        float: inline-end;
         margin-inline-start: var(--spacing);
       }
 
@@ -100,13 +101,15 @@
         gap: var(--spacing);
         align-items: center;
         justify-content: space-between;
-        padding: calc(var(--block-spacing-vertical) * 0.85) var(--block-spacing-horizontal);
-        margin: calc(var(--block-spacing-vertical) * -1)
-          calc(var(--block-spacing-horizontal) * -1)
-          calc(var(--block-spacing-vertical) * 1.15);
+        padding-block: calc(var(--block-spacing-vertical) * 0.85);
+        padding-inline: var(--block-spacing-horizontal);
+        margin-block: calc(var(--block-spacing-vertical) * -1) calc(var(--block-spacing-vertical) * 1.15);
+        margin-inline: calc(var(--block-spacing-horizontal) * -1);
         background-color: var(--card-sectionning-background-color);
-        border-bottom: var(--border-width) solid var(--card-border-color);
-        border-radius: calc(var(--border-radius) * 2) calc(var(--border-radius) * 2) 0 0;
+        border-block-end: var(--border-width) solid var(--card-border-color);
+        border-radius: 0;
+        border-start-start-radius: calc(var(--border-radius) * 2);
+        border-start-end-radius: calc(var(--border-radius) * 2);
 
         > :is(h1, h2, h3, h4, h5, h6, p) {
           margin: 0;
@@ -133,13 +136,15 @@
         gap: var(--spacing);
         align-items: center;
         justify-content: flex-end;
-        padding: calc(var(--block-spacing-vertical) * 0.85) var(--block-spacing-horizontal);
-        margin: calc(var(--block-spacing-vertical) * 1.25)
-          calc(var(--block-spacing-horizontal) * -1)
-          calc(var(--block-spacing-vertical) * -1);
+        padding-block: calc(var(--block-spacing-vertical) * 0.85);
+        padding-inline: var(--block-spacing-horizontal);
+        margin-block: calc(var(--block-spacing-vertical) * 1.25) calc(var(--block-spacing-vertical) * -1);
+        margin-inline: calc(var(--block-spacing-horizontal) * -1);
         background-color: var(--card-background-color);
-        border-top: var(--border-width) solid var(--card-border-color);
-        border-radius: 0 0 calc(var(--border-radius) * 2) calc(var(--border-radius) * 2);
+        border-block-start: var(--border-width) solid var(--card-border-color);
+        border-radius: 0;
+        border-end-start-radius: calc(var(--border-radius) * 2);
+        border-end-end-radius: calc(var(--border-radius) * 2);
 
         > button,
         > [role="button"] {
@@ -157,7 +162,7 @@
     &[role="alertdialog"] article.modal > header {
       color: var(--danger-text);
       background-color: var(--danger-subtle);
-      border-bottom-color: var(--danger-border);
+      border-block-end-color: var(--danger-border);
 
       > :is(h1, h2, h3, h4, h5, h6, p) {
         color: var(--danger-text);

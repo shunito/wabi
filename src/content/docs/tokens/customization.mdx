@@ -58,6 +58,8 @@ Wabi CSS を別サイトへ応用する場合、**CSS カスタムプロパテ�
 }
 ```
 
+[ページの一部だけテーマを変える](/tokens/colors/#ページの一部だけテーマを変える)場合、`data-theme` を付けた要素では色のトークンが既定値で定義し直されます。上の例の `[data-theme="dark"]` はページ内のダークの範囲にも効きますが、`:root` に書いた色は `data-theme="light"` を付けた範囲には届きません。ライトの範囲にも反映するときは、セレクタを `:root, [data-theme="light"]` にします。
+
 ## 2. SCSS 変数（`!default`）で色相・ブレークポイントを変更する
 
 `scss/theme/_colors.scss` と `scss/_variables.scss` の変数はすべて `!default` 付きで宣言されています。`@use ... with (...)` を使うと、10 段階のパレット全体とアイコン SVG の色まで一貫して生成し直せます。SCSS ソースは npm パッケージに同梱しています（`npm install wabi-css` と `npm install -D sass`。詳しくは[導入方法](/getting-started/installation/)）。

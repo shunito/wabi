@@ -129,18 +129,7 @@ Wabi CSS は npm パッケージ [`wabi-css`](https://www.npmjs.com/package/wabi
   Vite 8 は設定なしでビルドできます。既定の CSS ミニファイア（Lightning CSS）について、次の 2 点を確認しています（Vite 8.4.1 / Lightning CSS 1.33.0）。
 
   - **警告が出ます。** `'scroll-button' is not recognized as a valid pseudo-element` など、カルーセルの `::scroll-button` / `::scroll-marker` / `:target-current` に対する警告が表示されます。ビルドは成功し、該当のルールは出力にそのまま残ります。
-  - **ページの一部だけテーマを変えている場合は、設定が必要です。** Vite 8 の既定のターゲットでは `light-dark()` が古いブラウザ向けの書き方に変換されます。`<html>` の `data-theme` や OS の設定によるテーマ切替はそのまま動きますが、ページ内の要素に `data-theme` を付けてその範囲だけテーマを変えている場合、その範囲の色が切り替わりません。`light-dark()` に対応したブラウザをターゲットに指定すると、変換されなくなります。
-
-  ```js
-  // vite.config.js
-  import { defineConfig } from 'vite';
-
-  export default defineConfig({
-    build: {
-      cssTarget: ['chrome123', 'edge123', 'firefox120', 'safari17.5'],
-    },
-  });
-  ```
+  - **`light-dark()` が変換されます。** Vite 8 の既定のターゲットでは、`light-dark()` が古いブラウザ向けの書き方（カスタムプロパティによる切替）に変換されます。OS の設定、`<html>` の `data-theme`、[ページ内の要素に付けた `data-theme`](/tokens/colors/#ページの一部だけテーマを変える) のどのテーマ切替も、変換後の CSS で同じように動きます。追加の設定は要りません。
 
   Vite 7 は既定のミニファイアが esbuild のため、警告も変換もありません。
 </Aside>

@@ -89,6 +89,16 @@
 @layer foundation.variables {
   :root {
     color-scheme: light dark;
+    --button-box-shadow: 0 0 0 rgb(0 0 0 / 0%);
+    --button-hover-box-shadow: 0 0 0 rgb(0 0 0 / 0%);
+    --form-element-disabled-opacity: 0.5;
+    --loading-spinner-opacity: 0.5;
+    --paper-noise-size: 180px;
+    --icon-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.758 17.243L12.001 12m5.243-5.243L12 12m0 0L6.758 6.757M12.001 12l5.243 5.243'/%3E%3C/svg%3E");
+  }
+  :root,
+  [data-theme=light],
+  [data-theme=dark] {
     --background-color: light-dark(oklch(100% 0 none), oklch(17% 0.011 240deg));
     --surface-subtle: light-dark(oklch(97% 0.006 240deg), oklch(22% 0.013 240deg));
     --surface-muted: light-dark(oklch(93% 0.008 240deg), oklch(29% 0.015 240deg));
@@ -171,8 +181,6 @@
     --del-color: var(--danger);
     --blockquote-border-color: var(--muted-border-color);
     --blockquote-footer-color: var(--muted-color);
-    --button-box-shadow: 0 0 0 rgb(0 0 0 / 0%);
-    --button-hover-box-shadow: 0 0 0 rgb(0 0 0 / 0%);
     --form-element-background-color: light-dark(transparent, oklch(19% 0.012 240deg));
     --form-element-border-color: light-dark(oklch(64% 0.014 240deg), oklch(38% 0.014 240deg));
     --form-element-color: var(--color);
@@ -182,7 +190,6 @@
     --form-element-focus-color: var(--primary-focus);
     --form-element-disabled-background-color: var(--surface-muted);
     --form-element-disabled-border-color: var(--border-color);
-    --form-element-disabled-opacity: 0.5;
     --form-element-invalid-border-color: var(--danger);
     --form-element-invalid-active-border-color: var(--danger-hover);
     --form-element-invalid-focus-color: color-mix(in oklch, var(--danger) 20%, transparent);
@@ -232,7 +239,6 @@
     );
     --progress-background-color: var(--surface-muted);
     --progress-color: var(--primary);
-    --loading-spinner-opacity: 0.5;
     --tooltip-background-color: var(--contrast);
     --tooltip-color: var(--contrast-inverse);
     --paper-gradient: linear-gradient(
@@ -249,11 +255,11 @@
       light-dark(oklch(86% 0.018 82deg / 18%), oklch(22% 0.012 82deg / 8%)) 68%,
       light-dark(oklch(72% 0.022 82deg / 20%), oklch(8% 0.01 82deg / 24%)) 100%
     );
-    --paper-noise-size: 180px;
     --icon-color: light-dark(oklch(35% 0.016 240deg), oklch(76% 0.012 240deg));
-    --icon-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.758 17.243L12.001 12m5.243-5.243L12 12m0 0L6.758 6.757M12.001 12l5.243 5.243'/%3E%3C/svg%3E");
   }
-  html {
+  html,
+  [data-theme=light],
+  [data-theme=dark] {
     accent-color: var(--primary);
   }
   :root,

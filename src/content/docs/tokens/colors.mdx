@@ -247,4 +247,51 @@ Wabi CSS では各セマンティックカラーに「侘び寂び」の和色�
 
 ## `light-dark()` による自動テーマ切替
 
-`:root` に `color-scheme: light dark;` を設定し、各トークンを `light-dark(<light値>, <dark値>)` で定義しています。`<html data-theme="light">` または `<html data-theme="dark">` を付与すると、メディアクエリを複製せずにサブツリー単位でも色スキームを即座に切り替えられます。
+`:root` に `color-scheme: light dark;` を設定し、各トークンを `light-dark(<light値>, <dark値>)` で定義しています。メディアクエリを複製せずに、OS の設定に合わせてライトとダークが切り替わります。`<html data-theme="light">` または `<html data-theme="dark">` を付けると、OS の設定にかかわらずテーマを固定できます。
+
+### ページの一部だけテーマを変える
+
+`data-theme` は `<html>` 以外の要素にも付けられます。付けた要素とその中だけが指定したテーマになり、その要素には文字色と背景色も設定されます。入れ子にもできます。プレビュー右上の Auto / Light / Dark でページ側のテーマを切り替えても、`data-theme` を付けた範囲の色は変わりません。
+
+<WabiPreview
+  title='要素に付けた data-theme="dark" / "light"'
+  html={`
+<div class="auto-grid" style="--grid-min: 14rem;">
+  <article class="card">
+    <header><strong>ページのテーマ</strong></header>
+    <p>この範囲はページ（<code>&lt;html&gt;</code>）のテーマに従います。</p>
+    <div class="cluster gap-2">
+      <button type="button">Primary</button>
+      <span class="chip ai">藍</span>
+    </div>
+  </article>
+  <article class="card" data-theme="dark">
+    <header><strong>data-theme="dark"</strong></header>
+    <p>この範囲は常にダークです。</p>
+    <div class="cluster gap-2">
+      <button type="button">Primary</button>
+      <span class="chip ai">藍</span>
+    </div>
+    <div class="stack gap-2 p-3 mt-3 rounded" data-theme="light">
+      <p class="mb-0">入れ子の <code>data-theme="light"</code> は常にライトです。</p>
+      <div class="cluster gap-2">
+        <button type="button" class="outline">Outline</button>
+        <span class="chip akane">茜</span>
+      </div>
+    </div>
+  </article>
+  <article class="card" data-theme="light">
+    <header><strong>data-theme="light"</strong></header>
+    <p>この範囲は常にライトです。</p>
+    <div class="cluster gap-2">
+      <button type="button">Primary</button>
+      <span class="chip ai">藍</span>
+    </div>
+  </article>
+</div>
+  `}
+/>
+
+- `data-theme` を付けた要素では、色のトークンが Wabi CSS の既定値で定義し直されます。`:root` などの祖先で上書きした色は、その範囲には引き継がれません。範囲の中でも独自の色を使うときは、[カスタマイズ実践](/tokens/customization/)のとおり `[data-theme="light"]` と `[data-theme="dark"]` にも上書きを書きます。
+- `data-theme` は、カード・バナー・`<dialog>` などのコンポーネント自身か、それらを囲む要素に付けます。コンポーネントの内側の一部だけに付ける使い方や、ボタン・リンク・入力欄そのものに付ける使い方は想定していません。
+- `light-dark()` を古いブラウザ向けに変換するビルドツール（Vite 8 の既定の設定など）を通した CSS でも、同じように切り替わります。

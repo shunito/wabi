@@ -259,7 +259,14 @@ import Layout from "../../layouts/Layout.astro";
       <strong>.breakout トラック</strong> — 図表や比較表向けに左右へひと回り広がります。
     </div>
     <section class="full" aria-label="フルブリード画像レイアウト">
+      <!-- A nested .content-grid keeps the note on the reading column while its band spans the viewport -->
+      <div class="content-grid py-3 bg-muted">
+        <p class="mb-0">
+          <strong>.full トラック</strong> — 画面の端から端まで広がります。下の写真のように、背景の帯や全幅の画像に使います。
+        </p>
+      </div>
       <img
+        class="full-bleed-image"
         src="/img/aleksandar-jason-a562ZEFKW8I-unsplash-2000x1000.jpg"
         height="1000"
         width="2000"
@@ -277,6 +284,20 @@ import Layout from "../../layouts/Layout.astro";
    */
   .content-grid-demo {
     row-gap: calc(var(--spacing) * 2);
+  }
+
+  /*
+   * An image is never scaled past its own pixel width (2000px here), so on a wider viewport it
+   * stopped short of the right edge. Stretch it to the track and cap the height instead, so a
+   * very wide window gets a wide band rather than a photo taller than the screen. The crop is
+   * anchored low because the subject (the mountains) sits in the lower half.
+   */
+  .full-bleed-image {
+    display: block;
+    inline-size: 100%;
+    max-block-size: min(60vb, 36rem);
+    object-fit: cover;
+    object-position: 50% 85%;
   }
 
   #layer-layout .layout-sample > div {

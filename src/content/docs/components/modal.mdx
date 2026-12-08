@@ -85,7 +85,7 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
 
 - **Invoker Commands 未対応の旧ブラウザ**: `if (!('commandForElement' in HTMLButtonElement.prototype)) import('invokers-polyfill');` のように機能検出でポリフィルを条件ロードしてください。
 - **`<form>` 内にボタンを置く場合**: `commandfor` を持つボタンには必ず `type="button"` を明記してください。
-- **DOM 順序とフォーカス**: `<header>` 内では見出し（`<h3>` 等）を先、閉じるボタン（`.close`）を後に記述し、視覚順序とキーボード移動順を一致させてください。
+- **DOM 順序とフォーカス**: `<header>` 内では見出し（`<h3>` 等）を先、閉じるボタン（`.close`）を後に記述し、視覚順序と読み上げ順・キーボード移動順を一致させてください。閉じるボタンを先に書いた以前のマークアップも同じ見た目で表示されますが、読み上げ順が見た目と逆になるので、新しく書くときは見出しを先にします。
 - **Dialog と Alert Dialog の使い分け**:
   - 通常ダイアログ: `aria-labelledby` を設定し、`closedby="any"` で外側クリック / `Esc` 終了を許可します。
   - Alert Dialog: `role="alertdialog"` と説明文用の `aria-describedby` を設定し、`closedby="none"` で誤閉じを防いだうえで安全側の操作（例：「キャンセル」）に初期フォーカスを置きます。

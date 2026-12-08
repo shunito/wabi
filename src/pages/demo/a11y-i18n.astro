@@ -4,12 +4,32 @@ import Layout from "../../layouts/Layout.astro";
 
 <Layout title="3-4. a11y / i18n デモ — Wabi CSS" pageLang="ja">
   <main id="demo-main" class="container stack gap-4">
+    <nav class="toc" aria-labelledby="a11y-i18n-toc-title">
+      <p id="a11y-i18n-toc-title" class="toc-title">このページの目次</p>
+      <ol>
+        <li>
+          <a href="#layer-a11y">Layer 3: a11y</a>
+          <ol>
+            <li><a href="#a11y-focus-ring">二重フォーカスリング</a></li>
+          </ol>
+        </li>
+        <li>
+          <a href="#layer-i18n">Layer 4: i18n</a>
+          <ol>
+            <li><a href="#i18n-ja-typography">日本語組版</a></li>
+            <li><a href="#i18n-vertical">縦書き・縦中横</a></li>
+            <li><a href="#i18n-rtl">RTL と BiDi</a></li>
+          </ol>
+        </li>
+      </ol>
+    </nav>
+
     <!-- Layer 3: a11y -->
     <section id="layer-a11y" class="stack gap-2">
       <h2>Layer 3: a11y（アクセシビリティ補助・統一二重フォーカスリング）</h2>
 
       <article class="card stack gap-3">
-        <h3>高コントラスト二重フォーカスリング（:focus-visible）</h3>
+        <h3 id="a11y-focus-ring">高コントラスト二重フォーカスリング（:focus-visible）</h3>
         <p class="text-sm text-muted mb-0">
           キーボードの <kbd>Tab</kbd> キーで移動すると、外側（<code>--focus-ring-outer</code>）と内側（<code>--focus-ring-inner</code>）の二重フォーカスリングが表示され、最内側の枠線は非表示になります。
         </p>
@@ -86,7 +106,7 @@ import Layout from "../../layouts/Layout.astro";
       </div>
 
       <article class="card stack gap-2" lang="ja">
-        <h3>日本語組版（見出し palt・和欧間・引用符 &lt;q&gt;・ルビ・傍点）</h3>
+        <h3 id="i18n-ja-typography">日本語組版（見出し palt・和欧間・引用符 &lt;q&gt;・ルビ・傍点）</h3>
         <p class="mb-0">
           漢字とWabi CSSや数字2026が混在する文章での自動アキに加え、<q>入れ子の引用符も <q>自動切替</q> されます</q>。
           また <ruby>侘<rt>わ</rt>寂<rt>び</rt></ruby> へのルビや、
@@ -96,7 +116,7 @@ import Layout from "../../layouts/Layout.astro";
       </article>
 
       <article class="card p-4 bg-subtle" lang="ja">
-        <h3 class="mb-2">縦書き（<code>.vertical-rl</code>）・縦中横（<code>.tcy</code>）・正立英字（<code>.text-upright</code>）</h3>
+        <h3 id="i18n-vertical" class="mb-2">縦書き（<code>.vertical-rl</code>）・縦中横（<code>.tcy</code>）・正立英字（<code>.text-upright</code>）</h3>
         <div class="vertical-rl mx-auto" style="block-size: 16rem;">
           <h4 class="mt-0">「<ruby>侘<rt>わ</rt>寂<rt>び</rt></ruby>」の<span class="text-upright">CSS</span>設計</h4>
           <p>
@@ -124,7 +144,7 @@ import Layout from "../../layouts/Layout.astro";
       </div>
 
       <article class="card stack gap-2" lang="ja">
-        <h3>RTL ＆ BiDi 保護確認（<code>dir="rtl"</code> + <code>.ltr-inline</code>）</h3>
+        <h3 id="i18n-rtl">RTL ＆ BiDi 保護確認（<code>dir="rtl"</code> + <code>.ltr-inline</code>）</h3>
         <!-- Only the sample is RTL: a Japanese heading inside dir="rtl" reorders its Latin runs and reads scrambled -->
         <div class="stack gap-2" dir="rtl" lang="ar">
           <nav aria-label="breadcrumb">

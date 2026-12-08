@@ -2,7 +2,7 @@
 
 Wabi CSS の主な変更を記録します。書式は [Keep a Changelog](https://keepachangelog.com/ja/1.1.0/) に、バージョン番号は [Semantic Versioning](https://semver.org/lang/ja/) に従います。1.0.0 より前は、マイナーバージョンでも見た目や挙動が変わることがあります。
 
-## [0.4.0] - 2026-12-07
+## [0.4.0] - 2026-12-08
 
 最初の公開版です。0.3.0 までは開発中の内部バージョンで、公開していません。
 

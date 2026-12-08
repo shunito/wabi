@@ -53,6 +53,56 @@
 }
 
 @media (min-width: 50rem) {
+  /* Starlight はヒーローの上下に同じ余白（最大 10rem）を取るが、このサイトの
+     ヒーローは画像がなく低いので、下側も同じだけ空くと直後の特徴カードが
+     ヒーローと切り離されて見える。下側だけ詰める。 */
+  .hero {
+    padding-block-end: 2rem;
+  }
+}
+
+/* トップページの背景を和紙調にする。Wabi CSS の `.bg-washi` と同じ見た目だが、
+   ドキュメントのページ自体は wabi.css を読み込まない（プレビューは iframe 内）
+   ので、ノイズとグラデーションの値を scss/theme/_default.scss・_dark.scss から
+   写している。値を変えるときは両方を合わせること。
+   `data-has-hero` は hero を持つページ（＝トップページ）にだけ Starlight が付ける。 */
+:root[data-has-hero] {
+  --docs-washi-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n' filterUnits='userSpaceOnUse' x='0' y='0' width='180' height='180' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.94 0 0 0 0 0.96 0 0 0 0 1 0.14 0 0 0 -0.048'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  --docs-washi-gradient: linear-gradient(
+    160deg,
+    oklch(94% 0.014 82deg / 8%) 0%,
+    oklch(84% 0.012 82deg / 3.5%) 35%,
+    oklch(22% 0.012 82deg / 8%) 68%,
+    oklch(8% 0.01 82deg / 24%) 100%
+  );
+}
+
+:root[data-has-hero][data-theme='light'] {
+  --docs-washi-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n' filterUnits='userSpaceOnUse' x='0' y='0' width='180' height='180' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.08 0 0 0 0 0.1 0 0 0 0 0.14 0.13 0 0 0 -0.042'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  --docs-washi-gradient: linear-gradient(
+    160deg,
+    oklch(100% 0 none / 40%) 0%,
+    oklch(96% 0.01 82deg / 18%) 35%,
+    oklch(86% 0.018 82deg / 18%) 68%,
+    oklch(72% 0.022 82deg / 20%) 100%
+  );
+}
+
+:root[data-has-hero] body {
+  background-image: var(--docs-washi-noise), var(--docs-washi-gradient);
+  background-repeat: repeat, no-repeat;
+  background-attachment: scroll, fixed;
+  background-size: 180px 180px, 100% 100%;
+}
+
+/* 質感は装飾なので、コントラストを上げたい利用者と印刷では外す（`.bg-washi` と同じ扱い）。 */
+@media (prefers-contrast: more), (forced-colors: active), print {
+  :root[data-has-hero] body {
+    background-image: none;
+  }
+}
+
+@media (min-width: 50rem) {
   .card-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

@@ -18,6 +18,9 @@ export default defineConfig({
         dark: './src/assets/wabi-logo-dark.svg',
         replacesTitle: false,
       },
+      social: [
+        { icon: 'github', label: 'GitHub', href: 'https://github.com/shunito/wabi' },
+      ],
       defaultLocale: 'root',
       locales: {
         root: {

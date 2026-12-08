@@ -3198,7 +3198,7 @@
       "layers": [
         "foundation.variables"
       ],
-      "value": "16px"
+      "value": "100%"
     },
     "--font-weight": {
       "layers": [

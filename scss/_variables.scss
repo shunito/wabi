@@ -85,7 +85,10 @@ $block-spacing-scopes: ".page > :where(header, main, footer), section";
     --heading-line-height: 1.4;
     --font-weight: 400;
     --font-bold-weight: 600;
-    --font-size: 16px;
+
+    // A percentage, not px: the root size then scales with the reader's browser
+    // font-size setting. 100% is 16px at the browser default.
+    --font-size: 100%;
     --border-radius: 0.25rem;
     --border-width: 1px;
     --outline-width: 3px;
@@ -139,23 +142,23 @@ $block-spacing-scopes: ".page > :where(header, main, footer), section";
     --breakout-max-width: calc(var(--content-max-width) + 12rem);
   
     @include breakpoint-up(sm) {
-      --font-size: 16px;
+      --font-size: 100%;
     }
   
     @include breakpoint-up(md) {
-      --font-size: 17px;
+      --font-size: 106.25%; // 17px at the browser default
       --grid-columns: 8;
       --grid-gap: calc(var(--spacing) * 3);
     }
   
     @include breakpoint-up(lg) {
-      --font-size: 18px;
+      --font-size: 112.5%; // 18px at the browser default
       --grid-columns: 16;
       --grid-gap: calc(var(--spacing) * 4);
     }
   
     @include breakpoint-up(xl) {
-      --font-size: 19px;
+      --font-size: 118.75%; // 19px at the browser default
     }
   } 
 }

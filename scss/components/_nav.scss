@@ -9,6 +9,13 @@
     display: flex;
   }
 
+  // `nav ul` above outranks the UA rule that hides a closed popover, so a
+  // menu written as <ul popover> inside nav stayed laid out (invisible, but
+  // still catching clicks meant for whatever it covered).
+  nav [popover]:not(:popover-open) {
+    display: none;
+  }
+
   nav {
     align-items: center;
     justify-content: space-between;

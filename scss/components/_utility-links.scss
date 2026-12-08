@@ -3,6 +3,8 @@
  * DADS-inspired compact header/footer utility links and fixed "Language" selector
  */
 
+@use "../mixins" as *;
+
 @layer component.utility-links {
   .utility-links {
     display: flex;
@@ -36,7 +38,7 @@
       color: var(--muted-color);
       text-decoration: underline;
       text-decoration-thickness: 1px;
-      text-decoration-color: color-mix(in srgb, currentcolor 35%, transparent);
+      text-decoration-color: color-mix(in oklab, currentcolor 35%, transparent);
       text-underline-offset: 0.22em;
       transition:
         color var(--transition),
@@ -92,7 +94,18 @@
     &:focus-visible {
       color: var(--sumi-text);
       background-color: var(--surface-subtle);
-      border-color: color-mix(in srgb, var(--primary) 45%, var(--sumi-border));
+      border-color: color-mix(in oklab, var(--primary) 45%, var(--sumi-border));
+    }
+  }
+
+  // Touch: the trigger sits in a thin utility row, so it keeps its drawn size
+  // and only the tap area grows.
+  @media (pointer: coarse) {
+    .lang-selector-trigger {
+      position: relative;
+      min-block-size: var(--target-size-min);
+
+      @include tap-area;
     }
   }
 }

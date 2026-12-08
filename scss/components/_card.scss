@@ -12,8 +12,9 @@
   article.card {
     display: grid;
     grid-template-rows: auto 1fr auto;
-    height: 100%;
-    padding: var(--block-spacing-vertical) var(--block-spacing-horizontal);
+    block-size: 100%;
+    padding-block: var(--block-spacing-vertical);
+    padding-inline: var(--block-spacing-horizontal);
     margin: 0;
     background: var(--card-background-color);
     border-radius: var(--border-radius);
@@ -21,27 +22,25 @@
 
     > header,
     > footer {
-      padding: calc(var(--block-spacing-vertical) * 0.66) var(--block-spacing-horizontal);
-      margin-right: calc(var(--block-spacing-horizontal) * -1);
-      margin-left: calc(var(--block-spacing-horizontal) * -1);
+      padding-block: calc(var(--block-spacing-vertical) * 0.66);
+      padding-inline: var(--block-spacing-horizontal);
+      margin-inline: calc(var(--block-spacing-horizontal) * -1);
     }
 
     > header {
-      margin-top: calc(var(--block-spacing-vertical) * -1);
-      margin-bottom: var(--block-spacing-vertical);
+      margin-block: calc(var(--block-spacing-vertical) * -1) var(--block-spacing-vertical);
       background-color: var(--card-sectionning-background-color);
-      border-bottom: var(--border-width) solid var(--card-border-color);
-      border-top-left-radius: var(--border-radius);
-      border-top-right-radius: var(--border-radius);
+      border-block-end: var(--border-width) solid var(--card-border-color);
+      border-start-start-radius: var(--border-radius);
+      border-start-end-radius: var(--border-radius);
     }
 
     > footer {
-      margin-top: var(--block-spacing-vertical);
-      margin-bottom: calc(var(--block-spacing-vertical) * -1);
+      margin-block: var(--block-spacing-vertical) calc(var(--block-spacing-vertical) * -1);
       background-color: var(--card-background-color);
-      border-top: var(--border-width) solid var(--card-border-color);
-      border-bottom-right-radius: var(--border-radius);
-      border-bottom-left-radius: var(--border-radius);
+      border-block-start: var(--border-width) solid var(--card-border-color);
+      border-end-start-radius: var(--border-radius);
+      border-end-end-radius: var(--border-radius);
     }
   }
 

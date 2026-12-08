@@ -12,26 +12,24 @@
   }
   
   body {
-    width: 100%;
+    inline-size: 100%;
     margin: 0; // 1
   
     > :where( header, main, footer ) {
-      width: 100%;
+      inline-size: 100%;
   
       // Semantic container
       padding: var(--block-spacing-vertical) var(--block-spacing-horizontal);
-      margin-right: auto;
-      margin-left: auto;
+      margin-inline: auto;
 
       @include breakpoint-up(sm) {
-        max-width: map.get($viewports, "sm");
-        padding-right: 0;
-        padding-left: 0;
+        max-inline-size: map.get($viewports, "sm");
+        padding-inline: 0;
       }
 
       @each $name in (md, lg, xl) {
         @include breakpoint-up($name) {
-          max-width: map.get($viewports, $name);
+          max-inline-size: map.get($viewports, $name);
         }
       }
 

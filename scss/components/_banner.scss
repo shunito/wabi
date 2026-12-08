@@ -21,7 +21,7 @@
     gap: 0.25rem 0.75rem;
     align-items: start;
     padding: 1rem 1.375rem;
-    margin-bottom: var(--typography-spacing-vertical);
+    margin-block-end: var(--typography-spacing-vertical);
     color: var(--color);
     background-color: var(--banner-bg);
     border: var(--border-width) solid var(--banner-border);
@@ -35,7 +35,7 @@
       grid-column: 1;
       inline-size: 1.125rem;
       block-size: 1.125rem;
-      margin-top: 0.125rem;
+      margin-block-start: 0.125rem;
       content: "";
 
       @include icon-mask(var(--banner-icon), $color: var(--banner-accent), $size: contain, $forced-color: CanvasText);
@@ -94,7 +94,7 @@
     color: var(--muted-color);
 
     > :last-child {
-      margin-bottom: 0;
+      margin-block-end: 0;
     }
   }
 
@@ -103,12 +103,12 @@
     flex-wrap: wrap;
     grid-column: 2;
     gap: 0.5rem;
-    margin-top: 0.45rem;
+    margin-block-start: 0.45rem;
 
     > button,
     > [role="button"] {
       inline-size: auto;
-      margin-bottom: 0;
+      margin-block-end: 0;
     }
   }
 }

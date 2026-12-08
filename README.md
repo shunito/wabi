@@ -21,7 +21,7 @@
 ## 主な特徴
 
 - **侘び寂び OKLCH カラー & `light-dark()`**
-  知覚均等な OKLCH カラースケールと `light-dark()` / `color-mix(in oklch, ...)` を全面採用。`prefers-color-scheme` と `data-theme="light" | "dark"` に自動追従し、6 つのセマンティックカラーに和色名（**墨・藍・瑠璃・苔・朽葉・茜**）を定義しています。
+  知覚均等な OKLCH カラースケールと `light-dark()` / `color-mix()`（`in oklch` / `in oklab`）を全面採用。`prefers-color-scheme` と `data-theme="light" | "dark"` に自動追従し、6 つのセマンティックカラーに和色名（**墨・藍・瑠璃・苔・朽葉・茜**）を定義しています。
 - **`@layer` 7 層構造による安全なカスケード**
   `foundation → layout → a11y → i18n → contents → component → utilities` の明確なレイヤー順により、詳細度（Specificity）の衝突なく別サイトの CSS から上書きできます。
 - **公式アイコンセット Iconoir（1.5px / MIT）**

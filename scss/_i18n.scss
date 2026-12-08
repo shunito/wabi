@@ -102,6 +102,9 @@
   .vertical-rl {
     --line-height: 1.9;
 
+    // Physical on purpose: this class sets the writing mode itself, so the box
+    // must stay within the container's width and scroll sideways whatever the
+    // writing mode around it. max-inline-size would limit the height instead.
     max-width: 100%;
     overflow-x: auto;
     line-height: var(--line-height);

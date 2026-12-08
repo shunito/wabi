@@ -12,12 +12,12 @@
   [aria-busy="true"]:not(input, select, textarea) {
     &::before {
       display: inline-block;
-      width: 1em;
-      height: 1em;
+      inline-size: 1em;
+      block-size: 1em;
       vertical-align: -0.125em; // Visual alignment
       content: "";
       border: 0.1875em solid currentcolor;
-      border-right-color: transparent;
+      border-right-color: transparent; // Physical: the gap of a spinning ring has no start or end side
       border-radius: 1em;
       opacity: var(--loading-spinner-opacity);
       animation: spinner 0.75s linear infinite;

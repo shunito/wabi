@@ -18,7 +18,7 @@
     padding: 0;
     margin: 0;
     margin-inline-start: auto;
-    overflow: hidden;
+    overflow: clip;
     color: var(--color);
     background-color: var(--card-background-color);
     border: 0;
@@ -49,7 +49,7 @@
     justify-content: space-between;
     padding: var(--block-spacing-vertical) var(--block-spacing-horizontal);
     background-color: var(--card-sectionning-background-color);
-    border-bottom: var(--border-width) solid var(--card-border-color);
+    border-block-end: var(--border-width) solid var(--card-border-color);
 
     > h2,
     > h3 {
@@ -108,12 +108,21 @@
     justify-content: flex-end;
     padding: var(--block-spacing-vertical) var(--block-spacing-horizontal);
     background-color: var(--card-sectionning-background-color);
-    border-top: var(--border-width) solid var(--card-border-color);
+    border-block-start: var(--border-width) solid var(--card-border-color);
 
     > button,
     > [role="button"] {
       inline-size: auto;
       margin: 0;
+    }
+  }
+
+  // Touch: the close icon keeps its drawn size and only the tap area grows
+  @media (pointer: coarse) {
+    .drawer-header .close {
+      min-block-size: auto;
+
+      @include tap-area;
     }
   }
 

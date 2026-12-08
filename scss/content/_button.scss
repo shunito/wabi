@@ -2,6 +2,8 @@
  * Button
  */
 
+@use "../mixins" as *;
+
 // Elements that accept the .secondary / .contrast / .outline / .ghost / .danger
 // modifiers. input[type="reset"] is left out on purpose: it is always secondary.
 // These classes mark the button-styled <summary> of an accordion or dropdown: ARIA in
@@ -16,7 +18,7 @@ $variant-buttons: 'button, input[type="submit"], input[type="button"], [role="bu
   --border-color: var(--#{$variant});
   --color: var(--#{$variant}-inverse);
 
-  &:is(:hover, :active, :focus) {
+  &:is(:hover, :active, :focus-visible) {
     --background-color: var(--#{$variant}-hover);
     --border-color: var(--#{$variant}-hover);
     --color: var(--#{$variant}-inverse);
@@ -26,8 +28,8 @@ $variant-buttons: 'button, input[type="submit"], input[type="button"], [role="bu
 @layer contents.button {
   button {
     display: block;
-    width: 100%;
-    margin-bottom: var(--spacing);
+    inline-size: 100%;
+    margin-block-end: var(--spacing);
     text-transform: none;
   }
 
@@ -51,7 +53,7 @@ $variant-buttons: 'button, input[type="submit"], input[type="button"], [role="bu
       input[type="reset"],
       [role="button"]
     ) {
-    margin-bottom: 0;
+    margin-block-end: 0;
   }
 
   button,
@@ -78,7 +80,7 @@ $variant-buttons: 'button, input[type="submit"], input[type="button"], [role="bu
     border-radius: var(--border-radius);
     box-shadow: var(--box-shadow);
 
-    &:is([aria-current], :hover, :active, :focus) {
+    &:is([aria-current], :hover, :active, :focus-visible) {
       --background-color: var(--primary-hover);
       --border-color: var(--primary);
       --box-shadow: var(--button-hover-box-shadow, 0 0 0 rgb(0 0 0 / 0%));
@@ -94,7 +96,7 @@ $variant-buttons: 'button, input[type="submit"], input[type="button"], [role="bu
     --border-color: var(--secondary);
     --color: var(--secondary-inverse);
 
-    &:is([aria-current], :hover, :active, :focus) {
+    &:is([aria-current], :hover, :active, :focus-visible) {
       --background-color: var(--secondary-hover);
       --border-color: var(--secondary);
       --color: var(--secondary-inverse);
@@ -107,7 +109,7 @@ $variant-buttons: 'button, input[type="submit"], input[type="button"], [role="bu
     --border-color: var(--contrast);
     --color: var(--contrast-inverse);
 
-    &:is([aria-current], :hover, :active, :focus) {
+    &:is([aria-current], :hover, :active, :focus-visible) {
       --background-color: var(--contrast-hover);
       --border-color: var(--contrast);
       --color: var(--contrast-inverse);
@@ -120,7 +122,7 @@ $variant-buttons: 'button, input[type="submit"], input[type="button"], [role="bu
     --background-color: transparent;
     --color: var(--primary);
 
-    &:is([aria-current], :hover, :active, :focus) {
+    &:is([aria-current], :hover, :active, :focus-visible) {
       --background-color: transparent;
       --color: var(--primary-hover);
     }
@@ -131,7 +133,7 @@ $variant-buttons: 'button, input[type="submit"], input[type="button"], [role="bu
   input[type="reset"].outline {
     --color: var(--secondary);
 
-    &:is([aria-current], :hover, :active, :focus) {
+    &:is([aria-current], :hover, :active, :focus-visible) {
       --color: var(--secondary-hover);
     }
   }
@@ -140,7 +142,7 @@ $variant-buttons: 'button, input[type="submit"], input[type="button"], [role="bu
   :is(#{$variant-buttons}).outline.contrast {
     --color: var(--contrast);
 
-    &:is([aria-current], :hover, :active, :focus) {
+    &:is([aria-current], :hover, :active, :focus-visible) {
       --color: var(--contrast-hover);
     }
   }
@@ -238,7 +240,7 @@ $variant-buttons: 'button, input[type="submit"], input[type="button"], [role="bu
     --border-color: transparent;
     --color: var(--primary);
 
-    &:is([aria-current], :hover, :active, :focus) {
+    &:is([aria-current], :hover, :active, :focus-visible) {
       --background-color: var(--primary-focus);
       --border-color: transparent;
       --color: var(--primary-hover);
@@ -247,7 +249,7 @@ $variant-buttons: 'button, input[type="submit"], input[type="button"], [role="bu
     &.secondary {
       --color: var(--secondary);
 
-      &:is([aria-current], :hover, :active, :focus) {
+      &:is([aria-current], :hover, :active, :focus-visible) {
         --background-color: var(--secondary-focus);
         --color: var(--secondary-hover);
       }
@@ -256,7 +258,7 @@ $variant-buttons: 'button, input[type="submit"], input[type="button"], [role="bu
     &.contrast {
       --color: var(--contrast);
 
-      &:is([aria-current], :hover, :active, :focus) {
+      &:is([aria-current], :hover, :active, :focus-visible) {
         --background-color: var(--contrast-focus);
         --color: var(--contrast-hover);
       }
@@ -269,7 +271,7 @@ $variant-buttons: 'button, input[type="submit"], input[type="button"], [role="bu
     --border-color: var(--danger);
     --color: var(--danger-inverse);
 
-    &:is([aria-current], :hover, :active, :focus) {
+    &:is([aria-current], :hover, :active, :focus-visible) {
       --background-color: var(--danger-hover);
       --border-color: var(--danger-hover);
       --color: var(--danger-inverse);
@@ -279,7 +281,7 @@ $variant-buttons: 'button, input[type="submit"], input[type="button"], [role="bu
       --background-color: transparent;
       --color: var(--danger);
 
-      &:is([aria-current], :hover, :active, :focus) {
+      &:is([aria-current], :hover, :active, :focus-visible) {
         --background-color: var(--danger-subtle);
         --color: var(--danger-hover);
       }
@@ -290,7 +292,7 @@ $variant-buttons: 'button, input[type="submit"], input[type="button"], [role="bu
       --border-color: transparent;
       --color: var(--danger);
 
-      &:is([aria-current], :hover, :active, :focus) {
+      &:is([aria-current], :hover, :active, :focus-visible) {
         --background-color: var(--danger-subtle);
         --border-color: transparent;
         --color: var(--danger-hover);
@@ -328,5 +330,38 @@ $variant-buttons: 'button, input[type="submit"], input[type="button"], [role="bu
     block-size: 3rem;
     padding: 0;
     border-radius: 50%;
+  }
+
+  // Touch: a finger needs a larger target than a mouse pointer
+  @media (pointer: coarse) {
+    button,
+    input[type="submit"],
+    input[type="button"],
+    input[type="reset"],
+    [role="button"],
+    :where(summary):is(.accordion-button, .dropdown-button) {
+      min-block-size: var(--target-size);
+    }
+
+    // These are not centred by the browser the way a <button> is, so the
+    // label would sit at the top of the taller box.
+    [role="button"],
+    :where(summary):is(.accordion-button, .dropdown-button) {
+      align-content: center;
+    }
+
+    .icon-btn {
+      min-inline-size: var(--target-size);
+    }
+
+    // The small sizes are chosen for dense layouts, so they keep their drawn
+    // size and only the tap area grows. A hover-list trigger (li.list > a) is
+    // left out because its ::after is the chevron.
+    :is(button, [role="button"]):is(.btn-xs, .btn-sm):not(li.list > a) {
+      position: relative;
+      min-block-size: var(--target-size-min);
+
+      @include tap-area;
+    }
   }
 }

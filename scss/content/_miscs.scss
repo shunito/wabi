@@ -5,6 +5,6 @@
 @layer contents.miscs {
   hr {
     border: 0;
-    border-top: 1px solid var(--muted-border-color);
+    border-block-start: 1px solid var(--muted-border-color);
   }
 }

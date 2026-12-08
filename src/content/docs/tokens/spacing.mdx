@@ -38,6 +38,15 @@ Wabi CSS は `@layer foundation.variables` 内の `:root` にスペーシング�
 | `--content-max-width` | `var(--viewport-xl)` | `.content-grid` の本文トラック最大幅 |
 | `--breakout-max-width` | `calc(var(--content-max-width) + 12rem)` | `.content-grid` の `.breakout` トラック最大幅 |
 
+## タッチターゲットトークン
+
+指で操作する端末（`@media (pointer: coarse)`）でだけ参照されるトークンです。マウス操作時の表示には影響しません。どの部品に適用されるかは[アクセシビリティ基礎](/a11y/accessibility/)を参照してください。
+
+| CSS 変数 | 既定値 | 用途 |
+| :--- | :--- | :--- |
+| `--target-size` | `2.75rem` | ボタンや入力欄など、単独でタップする部品の最小サイズ（既定で 44px） |
+| `--target-size-min` | `24px` | チェックボックスや小さなリンクなどの下限。WCAG 2.2 達成基準 2.5.8 の値で、ルートの文字サイズを小さくしても縮まないよう px で定義しています |
+
 ## UI 密度モード（`--density` / `@container style()`）
 
 密度は `compact`（詰める）・`comfortable`（標準）・`spacious`（ゆとり）の 3 種類で、次のどの書き方でも同じ余白トークンに切り替わります。

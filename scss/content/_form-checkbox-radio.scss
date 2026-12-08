@@ -6,10 +6,10 @@
 @layer contents.form {
   [type="checkbox"],
   [type="radio"] {
-    width: 1.25em;
-    height: 1.25em;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    margin-block-start: -0.125em;
     margin-inline: 0 0.375em;
-    margin-top: -0.125em;
     font-size: inherit;
     vertical-align: middle;
     appearance: none;
@@ -31,8 +31,8 @@
 
     & ~ label {
       display: inline-block;
-      margin-right: 0.375em;
-      margin-bottom: 0;
+      margin-block-end: 0;
+      margin-inline-end: 0.375em;
       cursor: pointer;
     }
   }
@@ -77,8 +77,8 @@
     $switch-transition: 0.1s ease-in-out;
 
     // Styles
-    width: $switch-width;
-    height: $switch-height;
+    inline-size: $switch-width;
+    block-size: $switch-height;
     line-height: $switch-height;
     background-color: var(--background-color);
     border: var(--border-width) solid var(--border-color);
@@ -96,8 +96,8 @@
 
     &::before {
       display: block;
-      width: calc(#{$switch-height} - (var(--border-width) * 2));
-      height: 100%;
+      inline-size: calc(#{$switch-height} - (var(--border-width) * 2));
+      block-size: 100%;
       content: "";
       background-color: var(--color);
       border-radius: 50%;
@@ -186,6 +186,43 @@
 
     &[aria-invalid="true"] {
       --border-color: var(--form-element-invalid-border-color);
+    }
+  }
+
+  // Touch: the box itself is the target, so it grows instead of relying on
+  // the label next to it. The floor in px covers text smaller than 16px.
+  @media (pointer: coarse) {
+    $coarse-size: max(1.5em, var(--target-size-min));
+
+    [type="checkbox"],
+    [type="radio"] {
+      min-inline-size: $coarse-size;
+      min-block-size: $coarse-size;
+
+      // The mark keeps its share of the larger box
+      &:checked,
+      &:indeterminate {
+        background-size: 0.9em auto;
+      }
+    }
+
+    [type="radio"]:checked {
+      border-width: 0.42em;
+    }
+
+    // Same proportions as the default switch (1.8 : 1, thumb travel of half
+    // the width)
+    .switch[type="checkbox"],
+    [type="checkbox"][role="switch"] {
+      min-inline-size: calc(#{$coarse-size} * 1.8);
+
+      &::before {
+        inline-size: calc(#{$coarse-size} - (var(--border-width) * 2));
+      }
+
+      &:checked::before {
+        margin-inline-start: calc(#{$coarse-size} * 0.9 - var(--border-width));
+      }
     }
   }
 }

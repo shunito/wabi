@@ -7,7 +7,7 @@
 
 @layer layout.container {
   .page {
-    width: 100%;
+    inline-size: 100%;
     overflow-x: clip;
   }
 
@@ -17,21 +17,21 @@
 
   .container,
   .container-fluid {
-    width: 100%;
-    max-width: 100%;
+    inline-size: 100%;
+    max-inline-size: 100%;
     padding-inline: var(--block-spacing-horizontal);
     margin-inline: auto;
   }
 
   .container {
     @include breakpoint-up(sm) {
-      max-width: map.get($viewports, "sm");
+      max-inline-size: map.get($viewports, "sm");
       padding-inline: 0;
     }
 
     @each $name in (md, lg, xl) {
       @include breakpoint-up($name) {
-        max-width: map.get($viewports, $name);
+        max-inline-size: map.get($viewports, $name);
       }
     }
   }

@@ -2,9 +2,26 @@
  * Table
  */
 
+// A sticky cell has to be opaque, or the cells scrolling under it show
+// through, so it cannot take the row's translucent tint as its background.
+// Painting that same token over the page colour gives exactly the colour the
+// rest of the row composites to, and follows the token when it is overridden;
+// a separate opaque color-mix() drifts from it by a few steps per channel.
+// Forced-colors mode replaces the row's background-color, while the
+// specification leaves background-image untouched, so the layer is removed
+// there and the cell cannot end up tinted beside an untinted row.
+@mixin sticky-cell-tint($tint) {
+  background-color: var(--background-color);
+  background-image: linear-gradient($tint, $tint);
+
+  @media (forced-colors: active) {
+    background-image: none;
+  }
+}
+
 @layer contents.table {
   :where(table) {
-    width: 100%;
+    inline-size: 100%;
     border-spacing: 0;
   }
 
@@ -38,13 +55,13 @@
       vertical-align: middle;
       color: var(--color);
       text-align: start;
-      border-bottom: var(--border-width) solid var(--table-border-color);
+      border-block-end: var(--border-width) solid var(--table-border-color);
     }
 
     thead th {
       font-weight: var(--font-bold-weight);
       color: var(--header-color);
-      border-bottom: 2px solid var(--border-color);
+      border-block-end: 2px solid var(--border-color);
     }
 
     tbody th {
@@ -55,8 +72,8 @@
     tfoot th,
     tfoot td {
       font-weight: var(--font-bold-weight);
-      border-top: 2px solid var(--border-color);
-      border-bottom: 0;
+      border-block-start: 2px solid var(--border-color);
+      border-block-end: 0;
     }
 
     // Striped (.striped / [role="grid"])
@@ -111,7 +128,7 @@
 
       tfoot th,
       tfoot td {
-        border-top-width: 2px;
+        border-block-start-width: 2px;
       }
     }
 
@@ -152,27 +169,17 @@
       }
 
       &:where(.hoverable) tbody tr:hover > :first-child {
-        background-color: color-mix(in srgb, var(--primary) 6%, var(--background-color));
+        @include sticky-cell-tint(var(--table-row-hover-background-color));
       }
 
       tbody tr[aria-selected="true"] > :first-child {
-        background-color: color-mix(in srgb, var(--primary) 11%, var(--background-color));
+        @include sticky-cell-tint(var(--primary-subtle));
       }
 
-      tbody tr.is-info > :first-child {
-        background-color: color-mix(in srgb, var(--info) 11%, var(--background-color));
-      }
-
-      tbody tr.is-success > :first-child {
-        background-color: color-mix(in srgb, var(--success) 11%, var(--background-color));
-      }
-
-      tbody tr.is-warning > :first-child {
-        background-color: color-mix(in srgb, var(--warning) 13%, var(--background-color));
-      }
-
-      tbody tr.is-danger > :first-child {
-        background-color: color-mix(in srgb, var(--danger) 10%, var(--background-color));
+      @each $state in info, success, warning, danger {
+        tbody tr.is-#{$state} > :first-child {
+          @include sticky-cell-tint(var(--#{$state}-subtle));
+        }
       }
     }
 
@@ -182,8 +189,8 @@
       th,
       td {
         border: 0;
+        border-block-end: var(--border-width) solid var(--border-color);
         border-inline-end: var(--border-width) solid var(--border-color);
-        border-bottom: var(--border-width) solid var(--border-color);
       }
 
       tr > :first-child {
@@ -191,7 +198,7 @@
       }
 
       thead tr:first-child th {
-        border-top: var(--border-width) solid var(--border-color);
+        border-block-start: var(--border-width) solid var(--border-color);
       }
     }
 
@@ -214,7 +221,7 @@
 
         tbody tr {
           margin-block-end: 0.875rem;
-          overflow: hidden;
+          overflow: clip;
           background-color: var(--surface-elevated);
           border: var(--border-width) solid var(--border-color);
           border-radius: var(--border-radius);
@@ -222,7 +229,7 @@
 
         tbody th {
           background-color: var(--table-header-background-color);
-          border-bottom: var(--border-width) solid var(--border-color);
+          border-block-end: var(--border-width) solid var(--border-color);
         }
 
         tbody td {
@@ -243,7 +250,7 @@
         }
 
         tbody tr > :last-child {
-          border-bottom: 0;
+          border-block-end: 0;
         }
 
         tfoot tr {

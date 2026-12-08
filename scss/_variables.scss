@@ -111,6 +111,14 @@ $block-spacing-scopes: ".page > :where(header, main, footer), section";
     --transition: 0.2s ease-in-out;
     --modal-overlay-backdrop-filter: blur(0.25rem);
 
+    // Tap targets. Only read inside `@media (pointer: coarse)`, so a mouse or
+    // trackpad layout never changes. --target-size is the comfortable size for
+    // a control that is tapped on its own; --target-size-min is the WCAG 2.5.8
+    // floor, kept in px because the criterion is written in CSS px and must not
+    // shrink with a smaller root font size.
+    --target-size: 2.75rem;
+    --target-size-min: 24px;
+
     // Icons (Official icon set: Iconoir, 1.5px stroke)
     --icon-size: 1.125em;
     --icon-size-sm: 0.9375em;

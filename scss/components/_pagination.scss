@@ -66,4 +66,12 @@
       border-color: transparent;
     }
   }
+
+  // Touch: page numbers sit side by side, so both axes grow
+  @media (pointer: coarse) {
+    nav.pagination li > :is(a, button, span) {
+      min-inline-size: var(--target-size);
+      min-block-size: var(--target-size);
+    }
+  }
 }

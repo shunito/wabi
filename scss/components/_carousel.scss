@@ -77,6 +77,22 @@
     }
   }
 
+  // Touch: a dot stays as small as it is drawn. Padding that the background
+  // does not paint (background-clip) makes the box around it the target, and
+  // the gap goes so that the dots are spaced by that box.
+  @media (pointer: coarse) {
+    .carousel-controls {
+      gap: 0;
+    }
+
+    .carousel-dot {
+      box-sizing: content-box;
+      min-block-size: auto;
+      padding: calc((var(--target-size-min) - 0.55rem) / 2);
+      background-clip: content-box;
+    }
+  }
+
   // Progressive enhancement: CSS Carousel native controls (Chrome 135+)
   /* stylelint-disable selector-type-no-unknown */
   @supports selector(::scroll-button(left)) {
@@ -150,6 +166,27 @@
       .carousel-slide::scroll-marker:target-current {
         background-color: var(--primary);
         transform: scale(1.2);
+      }
+    }
+
+    // Touch: same treatment as .carousel-dot above
+    @media (pointer: coarse) {
+      .carousel-native .carousel-track {
+        &::scroll-button(left),
+        &::scroll-button(right) {
+          min-inline-size: var(--target-size);
+          min-block-size: var(--target-size);
+        }
+
+        &::scroll-marker-group {
+          gap: 0;
+        }
+
+        .carousel-slide::scroll-marker {
+          box-sizing: content-box;
+          padding: calc((var(--target-size-min) - 0.55rem) / 2);
+          background-clip: content-box;
+        }
       }
     }
   }

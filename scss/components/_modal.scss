@@ -170,6 +170,15 @@
     }
   }
 
+  // Touch: the close icon keeps its drawn size and only the tap area grows
+  @media (pointer: coarse) {
+    dialog article.modal .close {
+      min-block-size: auto;
+
+      @include tap-area;
+    }
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     dialog:not(.drawer) {
       opacity: 0;

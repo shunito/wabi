@@ -313,6 +313,32 @@
     }
   }
 
+  // Touch: every row of a menu, and the field that opens it, is a target
+  @media (pointer: coarse) {
+    // Block-level rows: padding centres the single line, which min-block-size
+    // alone would leave at the top.
+    details.dropdown summary + ul li a,
+    li.list > ul li a {
+      padding-block: calc((var(--target-size) - 1.4em) / 2);
+    }
+
+    details.dropdown summary:not(.dropdown-button) {
+      min-block-size: var(--target-size);
+      padding-block: calc((var(--target-size) - 1rem * var(--line-height)) / 2 - var(--border-width));
+    }
+
+    nav details.dropdown summary,
+    nav details.dropdown summary:not(.dropdown-button) {
+      padding-block: var(--nav-link-spacing-vertical);
+    }
+
+    nav details.dropdown summary,
+    nav li.list > a,
+    [popover].popover-menu :is(a, button, [role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]) {
+      min-block-size: var(--target-size);
+    }
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     [popover].popover-menu {
       opacity: 0;

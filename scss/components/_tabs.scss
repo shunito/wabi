@@ -129,4 +129,11 @@
       }
     }
   }
+
+  // Touch: also covers a tab that is not a <button>
+  @media (pointer: coarse) {
+    .tabs [role="tab"] {
+      min-block-size: var(--target-size);
+    }
+  }
 }

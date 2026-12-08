@@ -188,4 +188,41 @@
       --border-color: var(--form-element-invalid-border-color);
     }
   }
+
+  // Touch: the box itself is the target, so it grows instead of relying on
+  // the label next to it. The floor in px covers text smaller than 16px.
+  @media (pointer: coarse) {
+    $coarse-size: max(1.5em, var(--target-size-min));
+
+    [type="checkbox"],
+    [type="radio"] {
+      min-inline-size: $coarse-size;
+      min-block-size: $coarse-size;
+
+      // The mark keeps its share of the larger box
+      &:checked,
+      &:indeterminate {
+        background-size: 0.9em auto;
+      }
+    }
+
+    [type="radio"]:checked {
+      border-width: 0.42em;
+    }
+
+    // Same proportions as the default switch (1.8 : 1, thumb travel of half
+    // the width)
+    .switch[type="checkbox"],
+    [type="checkbox"][role="switch"] {
+      min-inline-size: calc(#{$coarse-size} * 1.8);
+
+      &::before {
+        inline-size: calc(#{$coarse-size} - (var(--border-width) * 2));
+      }
+
+      &:checked::before {
+        margin-inline-start: calc(#{$coarse-size} * 0.9 - var(--border-width));
+      }
+    }
+  }
 }

@@ -83,4 +83,11 @@
       }
     }
   }
+
+  // Touch: every option is a target of its own
+  @media (pointer: coarse) {
+    [role="listbox"]:not(.combobox-listbox) [role="option"] {
+      min-block-size: var(--target-size);
+    }
+  }
 }

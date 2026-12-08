@@ -261,4 +261,11 @@
       background-position: center left 0.75rem;
     }
   }
+
+  // Touch: the track stays centred, the box around it reaches the minimum
+  @media (pointer: coarse) {
+    [type="range"] {
+      min-block-size: var(--target-size-min);
+    }
+  }
 }

@@ -38,3 +38,18 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
 ## 2. `axe-core` による自動検証（デモページ）
 
 本リポジトリのレイヤー別デモ（`src/layouts/Layout.astro` / [デモ一覧](/demo/)）では、開発サーバー（`npm run dev`）で開いたときに `axe-core` を自動実行し、ブラウザコンソールにアクセシビリティ違反の有無を出力します。公開サイトのビルドにはこの検査は含まれません。ビルド済みサイト全体の検査は `npm run test:a11y` で行います。
+
+## 3. タッチ操作時のターゲットサイズ（`@media (pointer: coarse)`）
+
+指で操作する端末（`pointer: coarse`）では、操作対象を自動的に大きくします。マウスやトラックパッド（`pointer: fine`）での表示は変わりません。基準は WCAG 2.2 の達成基準 2.5.8「ターゲットのサイズ（最小）」（24 × 24 CSS px）で、単独でタップする部品はさらに 44px 程度まで広げます。
+
+| 対象 | タッチ操作時の大きさ |
+| :--- | :--- |
+| ボタン、テキスト入力、`select`、アコーディオン／ディスクロージャーの `summary`、タブ、ページネーション、ドロップダウン／メニュー／リストボックス／コンボボックスの各項目、ツリーの行、ツールバーのボタン、`.icon-btn`、カルーセルの前後ボタン | 高さ `--target-size`（`2.75rem`、既定で 44px）以上。ページネーション、ツールバーのボタン、`.icon-btn` は幅も同じ値以上 |
+| モーダル／ドロワーの閉じるボタン（`.close`）、`.chip-remove`、`button.chip-tag` / `a.chip-tag`、`.btn-xs` / `.btn-sm`、`.combobox-toggle`、`.lang-selector-trigger` | 見た目の大きさは変えず、タップに反応する範囲だけを `--target-size` まで広げます |
+| チェックボックス、ラジオボタン、`role="switch"` のチェックボックス | 本体を `1.5em`（最小 24px）に拡大。スイッチは同じ比率で横幅も広がります |
+| `input[type="range"]`、`.site-brand`、`.site-footer-links` のリンク、カルーセルのドット | `--target-size-min`（24px）以上 |
+
+- 文章中のリンクは対象外です（達成基準 2.5.8 のインライン例外）。`nav` や `.utility-links`、`nav.toc` のリンクは、もともと 24px 以上あるため変更していません。
+- タップ範囲だけを広げる部品は、`::after` 疑似要素を外側に広げて実現しています。これらの部品に独自の `::after` を指定すると、広げた範囲が失われます。
+- 寸法は `--target-size` と `--target-size-min` で変更できます（[スペーシング・レイアウトトークン](/tokens/spacing/)を参照）。`.density-compact` を指定しても、タッチ操作時の最小サイズは保たれます。

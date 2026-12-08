@@ -34,4 +34,12 @@
       background-color: var(--border-color);
     }
   }
+
+  // Touch: the buttons already grow in the block axis (see _button.scss); a
+  // one-letter button also needs the inline axis.
+  @media (pointer: coarse) {
+    [role="toolbar"] :is(button, [role="button"]) {
+      min-inline-size: var(--target-size);
+    }
+  }
 }

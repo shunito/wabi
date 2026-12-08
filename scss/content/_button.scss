@@ -2,6 +2,8 @@
  * Button
  */
 
+@use "../mixins" as *;
+
 // Elements that accept the .secondary / .contrast / .outline / .ghost / .danger
 // modifiers. input[type="reset"] is left out on purpose: it is always secondary.
 // These classes mark the button-styled <summary> of an accordion or dropdown: ARIA in
@@ -328,5 +330,38 @@ $variant-buttons: 'button, input[type="submit"], input[type="button"], [role="bu
     block-size: 3rem;
     padding: 0;
     border-radius: 50%;
+  }
+
+  // Touch: a finger needs a larger target than a mouse pointer
+  @media (pointer: coarse) {
+    button,
+    input[type="submit"],
+    input[type="button"],
+    input[type="reset"],
+    [role="button"],
+    :where(summary):is(.accordion-button, .dropdown-button) {
+      min-block-size: var(--target-size);
+    }
+
+    // These are not centred by the browser the way a <button> is, so the
+    // label would sit at the top of the taller box.
+    [role="button"],
+    :where(summary):is(.accordion-button, .dropdown-button) {
+      align-content: center;
+    }
+
+    .icon-btn {
+      min-inline-size: var(--target-size);
+    }
+
+    // The small sizes are chosen for dense layouts, so they keep their drawn
+    // size and only the tap area grows. A hover-list trigger (li.list > a) is
+    // left out because its ::after is the chevron.
+    :is(button, [role="button"]):is(.btn-xs, .btn-sm):not(li.list > a) {
+      position: relative;
+      min-block-size: var(--target-size-min);
+
+      @include tap-area;
+    }
   }
 }

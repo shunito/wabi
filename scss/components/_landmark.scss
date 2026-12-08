@@ -130,4 +130,18 @@
     color: var(--muted-color);
     border-block-start: var(--border-width) solid var(--border-color);
   }
+
+  // Touch: these links stand on their own (not inside a sentence), so the
+  // WCAG 2.5.8 minimum applies to them.
+  @media (pointer: coarse) {
+    .site-brand {
+      min-block-size: var(--target-size-min);
+    }
+
+    .site-footer-links a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: var(--target-size-min);
+    }
+  }
 }

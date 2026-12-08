@@ -210,4 +210,20 @@
       background-color: color-mix(in oklch, currentcolor 14%, transparent);
     }
   }
+
+  // Touch: a chip is small by design, so it keeps its drawn size and only the
+  // tap area grows.
+  @media (pointer: coarse) {
+    :is(button, a).chip-tag {
+      position: relative;
+
+      @include tap-area;
+    }
+
+    .chip-remove {
+      min-block-size: auto;
+
+      @include tap-area;
+    }
+  }
 }

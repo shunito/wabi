@@ -627,4 +627,23 @@
       color: var(--muted-color);
     }
   }
+
+  // Touch: a finger needs a larger target than a mouse pointer
+  @media (pointer: coarse) {
+    :where(input:not([type="checkbox"], [type="radio"], [type="range"]), select) {
+      min-block-size: var(--target-size);
+    }
+
+    // The toggle sits inside the field, so it keeps its drawn size and only
+    // the tap area grows.
+    .combobox-toggle {
+      min-block-size: auto;
+
+      @include tap-area;
+    }
+
+    .combobox-listbox [role="option"] {
+      min-block-size: var(--target-size);
+    }
+  }
 }

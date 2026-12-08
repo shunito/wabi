@@ -78,6 +78,13 @@
     }
   }
 
+  // Touch: the label row is what gets tapped, not the whole treeitem
+  @media (pointer: coarse) {
+    [role="tree"] [role="treeitem"] > .tree-label {
+      min-block-size: var(--target-size);
+    }
+  }
+
   [dir="rtl"] [role="tree"] [role="treeitem"][aria-expanded="false"] > .tree-label::before {
     transform: rotate(90deg);
   }

@@ -170,6 +170,14 @@
     }
   }
 
+  // Touch: the whole summary row is the target
+  @media (pointer: coarse) {
+    details.accordion:not(.dropdown) > summary,
+    details.disclosure > summary {
+      min-block-size: var(--target-size);
+    }
+  }
+
   [dir="rtl"] {
     details.accordion:not(.dropdown),
     details.disclosure {

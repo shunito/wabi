@@ -58,6 +58,9 @@
     white-space: nowrap;
   }
 
+  // `hidden`, not `clip`: only a scroll container gets an automatic minimum size of 0
+  // as a flex or grid item. With `clip` a truncated item keeps the full width of its
+  // text and overflows the row instead of shrinking.
   .truncate {
     overflow: hidden;
     text-overflow: ellipsis;
@@ -76,6 +79,8 @@
     text-box: trim-both cap alphabetic;
   }
 
+  // `hidden` like .truncate: `clip` would change the automatic minimum size of a
+  // clamped flex or grid item and so the size of existing layouts.
   /* stylelint-disable property-no-vendor-prefix, value-no-vendor-prefix */
   .line-clamp-2,
   .line-clamp-3 {

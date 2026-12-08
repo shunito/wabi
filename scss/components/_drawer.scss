@@ -18,7 +18,7 @@
     padding: 0;
     margin: 0;
     margin-inline-start: auto;
-    overflow: hidden;
+    overflow: clip;
     color: var(--color);
     background-color: var(--card-background-color);
     border: 0;

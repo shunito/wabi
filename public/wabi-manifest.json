@@ -1,6 +1,6 @@
 {
   "name": "wabi-css",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Every class, :root custom property and attribute/ARIA hook styled by dist/wabi.css, with the cascade layer(s) defining it. `with` lists classes found in the same compound selector (modifier relationships), `on` the element types the class is written on.",
   "layerOrder": [
     "foundation",

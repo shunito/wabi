@@ -1,5 +1,5 @@
 /*!
- * Wabi CSS v0.4.1
+ * Wabi CSS v0.4.2
  * Copyright 2023-2026 - Licensed under MIT
  * Includes code derived from Pico CSS v1.5 (https://picocss.com),
  * Copyright 2019-2023 Pico, and icons from Iconoir (https://iconoir.com),
@@ -4793,14 +4793,15 @@
     --progress-ring-thickness: 0.5rem;
     --progress-ring-color: var(--progress-color);
     --progress-ring-track: var(--progress-background-color);
+    --progress-ring-edge: 0.5px;
     inline-size: var(--progress-ring-size);
     block-size: var(--progress-ring-size);
     margin: 0;
     /* stylelint-enable length-zero-no-unit */
     border-radius: 50%;
     /* stylelint-disable length-zero-no-unit */
-    background: linear-gradient(var(--progress-ring-color), var(--progress-ring-color)) top center/clamp(0px, (var(--progress-value) - 99.5) * 4px, 2px) 50% no-repeat, linear-gradient(var(--progress-ring-track), var(--progress-ring-track)) top center/clamp(0px, (0.5 - var(--progress-value)) * 4px, 2px) 50% no-repeat, conic-gradient(var(--progress-ring-color) calc(var(--progress-value) * 1%), var(--progress-ring-track) 0);
-    mask-image: radial-gradient(circle closest-side, transparent calc(100% - var(--progress-ring-thickness)), #000 calc(100% - var(--progress-ring-thickness) + 0.5px));
+    background: linear-gradient(var(--progress-ring-color), var(--progress-ring-color)) top center/clamp(0px, (var(--progress-value) - 99.5) * 4px, 2px) 50% no-repeat, linear-gradient(var(--progress-ring-track), var(--progress-ring-track)) top center/clamp(0px, (0.5 - var(--progress-value)) * 4px, 2px) 50% no-repeat, conic-gradient(var(--progress-ring-color) calc(var(--progress-value) * 1%), var(--progress-ring-track) calc((var(--progress-value) + min(var(--progress-value), 0.3)) * 1%));
+    mask-image: radial-gradient(circle closest-side, transparent calc(100% - var(--progress-ring-thickness) - var(--progress-ring-edge)), #000 calc(100% - var(--progress-ring-thickness) + var(--progress-ring-edge)));
   }
   progress.progress-ring::-webkit-progress-bar {
     background-color: transparent;
@@ -4822,6 +4823,11 @@
   }
   progress.progress-ring.danger, progress.progress-ring.akane {
     --progress-ring-color: var(--danger);
+  }
+  @media (resolution >= 2dppx) {
+    progress.progress-ring {
+      --progress-ring-edge: 0.25px;
+    }
   }
   @media (prefers-reduced-motion: no-preference) {
     progress.progress-ring {

@@ -105,7 +105,7 @@
       border-radius: var(--border-radius);
       box-shadow: var(--box-shadow);
 
-      &:is(:hover, :active, :focus) {
+      &:is(:hover, :active, :focus-visible) {
         --background-color: var(--secondary-hover);
         --border-color: var(--secondary-hover);
       }
@@ -163,7 +163,7 @@
     }
 
     &:hover,
-    &:focus {
+    &:focus-visible {
       --range-border-color: var(--range-active-border-color);
       --range-thumb-color: var(--range-thumb-hover-color);
     }

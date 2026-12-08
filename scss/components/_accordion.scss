@@ -49,7 +49,7 @@
         @include icon-mask(var(--icon-chevron));
       }
 
-      &:not(.accordion-button):is(:hover, :focus) {
+      &:not(.accordion-button):is(:hover, :focus-visible) {
         color: var(--accordion-active-summary-color);
       }
 

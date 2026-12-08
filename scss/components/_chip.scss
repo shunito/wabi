@@ -159,7 +159,7 @@
 
     &:hover,
     &:active,
-    &:focus {
+    &:focus-visible {
       // The border has to stay the same colour as the fill, so both come from
       // one expression.
       $pressed-hover-fill: color-mix(in oklab, var(--chip-solid-bg) 88%, var(--contrast));

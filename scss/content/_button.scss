@@ -16,7 +16,7 @@ $variant-buttons: 'button, input[type="submit"], input[type="button"], [role="bu
   --border-color: var(--#{$variant});
   --color: var(--#{$variant}-inverse);
 
-  &:is(:hover, :active, :focus) {
+  &:is(:hover, :active, :focus-visible) {
     --background-color: var(--#{$variant}-hover);
     --border-color: var(--#{$variant}-hover);
     --color: var(--#{$variant}-inverse);
@@ -78,7 +78,7 @@ $variant-buttons: 'button, input[type="submit"], input[type="button"], [role="bu
     border-radius: var(--border-radius);
     box-shadow: var(--box-shadow);
 
-    &:is([aria-current], :hover, :active, :focus) {
+    &:is([aria-current], :hover, :active, :focus-visible) {
       --background-color: var(--primary-hover);
       --border-color: var(--primary);
       --box-shadow: var(--button-hover-box-shadow, 0 0 0 rgb(0 0 0 / 0%));
@@ -94,7 +94,7 @@ $variant-buttons: 'button, input[type="submit"], input[type="button"], [role="bu
     --border-color: var(--secondary);
     --color: var(--secondary-inverse);
 
-    &:is([aria-current], :hover, :active, :focus) {
+    &:is([aria-current], :hover, :active, :focus-visible) {
       --background-color: var(--secondary-hover);
       --border-color: var(--secondary);
       --color: var(--secondary-inverse);
@@ -107,7 +107,7 @@ $variant-buttons: 'button, input[type="submit"], input[type="button"], [role="bu
     --border-color: var(--contrast);
     --color: var(--contrast-inverse);
 
-    &:is([aria-current], :hover, :active, :focus) {
+    &:is([aria-current], :hover, :active, :focus-visible) {
       --background-color: var(--contrast-hover);
       --border-color: var(--contrast);
       --color: var(--contrast-inverse);
@@ -120,7 +120,7 @@ $variant-buttons: 'button, input[type="submit"], input[type="button"], [role="bu
     --background-color: transparent;
     --color: var(--primary);
 
-    &:is([aria-current], :hover, :active, :focus) {
+    &:is([aria-current], :hover, :active, :focus-visible) {
       --background-color: transparent;
       --color: var(--primary-hover);
     }
@@ -131,7 +131,7 @@ $variant-buttons: 'button, input[type="submit"], input[type="button"], [role="bu
   input[type="reset"].outline {
     --color: var(--secondary);
 
-    &:is([aria-current], :hover, :active, :focus) {
+    &:is([aria-current], :hover, :active, :focus-visible) {
       --color: var(--secondary-hover);
     }
   }
@@ -140,7 +140,7 @@ $variant-buttons: 'button, input[type="submit"], input[type="button"], [role="bu
   :is(#{$variant-buttons}).outline.contrast {
     --color: var(--contrast);
 
-    &:is([aria-current], :hover, :active, :focus) {
+    &:is([aria-current], :hover, :active, :focus-visible) {
       --color: var(--contrast-hover);
     }
   }
@@ -238,7 +238,7 @@ $variant-buttons: 'button, input[type="submit"], input[type="button"], [role="bu
     --border-color: transparent;
     --color: var(--primary);
 
-    &:is([aria-current], :hover, :active, :focus) {
+    &:is([aria-current], :hover, :active, :focus-visible) {
       --background-color: var(--primary-focus);
       --border-color: transparent;
       --color: var(--primary-hover);
@@ -247,7 +247,7 @@ $variant-buttons: 'button, input[type="submit"], input[type="button"], [role="bu
     &.secondary {
       --color: var(--secondary);
 
-      &:is([aria-current], :hover, :active, :focus) {
+      &:is([aria-current], :hover, :active, :focus-visible) {
         --background-color: var(--secondary-focus);
         --color: var(--secondary-hover);
       }
@@ -256,7 +256,7 @@ $variant-buttons: 'button, input[type="submit"], input[type="button"], [role="bu
     &.contrast {
       --color: var(--contrast);
 
-      &:is([aria-current], :hover, :active, :focus) {
+      &:is([aria-current], :hover, :active, :focus-visible) {
         --background-color: var(--contrast-focus);
         --color: var(--contrast-hover);
       }
@@ -269,7 +269,7 @@ $variant-buttons: 'button, input[type="submit"], input[type="button"], [role="bu
     --border-color: var(--danger);
     --color: var(--danger-inverse);
 
-    &:is([aria-current], :hover, :active, :focus) {
+    &:is([aria-current], :hover, :active, :focus-visible) {
       --background-color: var(--danger-hover);
       --border-color: var(--danger-hover);
       --color: var(--danger-inverse);
@@ -279,7 +279,7 @@ $variant-buttons: 'button, input[type="submit"], input[type="button"], [role="bu
       --background-color: transparent;
       --color: var(--danger);
 
-      &:is([aria-current], :hover, :active, :focus) {
+      &:is([aria-current], :hover, :active, :focus-visible) {
         --background-color: var(--danger-subtle);
         --color: var(--danger-hover);
       }
@@ -290,7 +290,7 @@ $variant-buttons: 'button, input[type="submit"], input[type="button"], [role="bu
       --border-color: transparent;
       --color: var(--danger);
 
-      &:is([aria-current], :hover, :active, :focus) {
+      &:is([aria-current], :hover, :active, :focus-visible) {
         --background-color: var(--danger-subtle);
         --border-color: transparent;
         --color: var(--danger-hover);

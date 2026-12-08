@@ -56,7 +56,7 @@
     text-decoration: var(--text-decoration);
     background-color: var(--background-color);
 
-    &:is([aria-current], :hover, :active, :focus) {
+    &:is([aria-current], :hover, :active, :focus-visible) {
       --color: var(--primary-hover);
       --text-decoration: underline;
     }
@@ -65,7 +65,7 @@
     &.secondary {
       --color: var(--secondary);
 
-      &:is([aria-current], :hover, :active, :focus) {
+      &:is([aria-current], :hover, :active, :focus-visible) {
         --color: var(--secondary-hover);
       }
     }
@@ -74,7 +74,7 @@
     &.contrast {
       --color: var(--contrast);
 
-      &:is([aria-current], :hover, :active, :focus) {
+      &:is([aria-current], :hover, :active, :focus-visible) {
         --color: var(--contrast-hover);
       }
     }

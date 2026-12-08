@@ -560,6 +560,33 @@ import Layout from "../../layouts/Layout.astro";
         </table>
       </div>
 
+      <h3>UI 密度に合わせたセル余白（.density-compact の範囲に置いた table）</h3>
+      <div class="density-compact">
+        <figure class="scroller" tabindex="0" role="region" aria-label="compact の密度に置いたテーブル">
+          <table class="striped">
+            <thead>
+              <tr>
+                <th scope="col">窓口</th>
+                <th scope="col">手続き</th>
+                <th scope="col" class="text-end">件数</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">市民課</th>
+                <td>転入届</td>
+                <td class="text-end tabular-nums">128</td>
+              </tr>
+              <tr>
+                <th scope="row">税務課</th>
+                <td>納税証明書の交付</td>
+                <td class="text-end tabular-nums">64</td>
+              </tr>
+            </tbody>
+          </table>
+        </figure>
+      </div>
+
       <h3>コードブロック・キーボード入力（pre / code / kbd）</h3>
       <p>ショートカット <kbd>⌘</kbd> + <kbd>K</kbd> で検索し、<code>npm run build:css</code> でビルドします。</p>
       <pre tabindex="0"><code><em>/* CSS Cascade Layers 優先順位 */</em>

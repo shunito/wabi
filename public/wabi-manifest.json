@@ -65,7 +65,7 @@
   ],
   "counts": {
     "classes": 458,
-    "customProperties": 201,
+    "customProperties": 203,
     "attributes": 34
   },
   "classes": {
@@ -3859,6 +3859,18 @@
         "foundation.variables"
       ],
       "value": "var(--muted-border-color)"
+    },
+    "--table-cell-padding-x": {
+      "layers": [
+        "foundation.variables"
+      ],
+      "value": "0.875rem"
+    },
+    "--table-cell-padding-y": {
+      "layers": [
+        "foundation.variables"
+      ],
+      "value": "0.625rem"
     },
     "--table-header-background-color": {
       "layers": [

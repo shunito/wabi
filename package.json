@@ -13,6 +13,21 @@
   "bugs": {
     "url": "https://github.com/shunito/wabi/issues"
   },
+  "keywords": [
+    "css",
+    "css-framework",
+    "scss",
+    "cascade-layers",
+    "semantic-html",
+    "classless",
+    "oklch",
+    "dark-mode",
+    "accessibility",
+    "a11y",
+    "wai-aria",
+    "design-tokens",
+    "japanese"
+  ],
   "style": "./dist/wabi.min.css",
   "main": "./dist/wabi.min.css",
   "unpkg": "./dist/wabi.min.css",

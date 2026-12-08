@@ -197,6 +197,12 @@ Wabi CSS は、優れた先達プロジェクトとオープンな設計思想�
 
 ---
 
+## コントリビューション
+
+不具合の報告や要望は [Issue](https://github.com/shunito/wabi/issues) で受け付けています。外部からのプルリクエストは受け付けていません。詳しくは [CONTRIBUTING.md](./CONTRIBUTING.md) を、脆弱性の報告は [SECURITY.md](./SECURITY.md) を見てください。
+
+---
+
 ## ライセンス
 
 [MIT License](./LICENSE) © 2023 Shunsuke Ito

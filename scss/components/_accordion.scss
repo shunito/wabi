@@ -16,6 +16,11 @@
       gap: 0.5rem;
       align-items: center;
       line-height: 1.4;
+
+      // The label is a flex item, and a flex item is never narrower than its
+      // longest word unless that word may break anywhere. A long identifier
+      // in a narrow column ran past the edge otherwise.
+      overflow-wrap: anywhere;
       cursor: pointer;
       list-style-type: none;
 
@@ -146,6 +151,10 @@
       align-items: center;
       font-weight: var(--font-bold-weight);
       color: var(--primary);
+
+      // As for the accordion summary: lets a long word break, so the
+      // shrink-to-fit box stops at the available width.
+      overflow-wrap: anywhere;
       cursor: pointer;
       list-style: none;
 

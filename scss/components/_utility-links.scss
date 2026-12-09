@@ -58,7 +58,7 @@
     align-items: center;
 
     [popover].popover-menu {
-      min-inline-size: 10.5rem;
+      min-inline-size: min(10.5rem, calc(100vi - 2rem));
 
       [aria-current="true"] {
         font-weight: var(--font-bold-weight);

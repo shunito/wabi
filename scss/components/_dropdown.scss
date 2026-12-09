@@ -90,10 +90,10 @@
     padding: 0;
     border-block-end: none;
 
-    // Style <summary> as <select>
+    // Style <summary> as <select>. The label may wrap: kept on one line it
+    // ran out of a narrow column, or of any column once the text is enlarged.
     summary {
       margin-block-end: 0;
-      white-space: nowrap;
       list-style-type: none;
 
       &::-webkit-details-marker {
@@ -165,7 +165,10 @@
   nav details.dropdown summary + ul,
   nav li.list > ul {
     inset-inline: 0 auto;
-    min-inline-size: 10rem;
+
+    // Capped by the viewport: rem grows with the reader's font size, and at
+    // 200% the bare minimum is as wide as a 320px screen.
+    min-inline-size: min(10rem, calc(100vi - 2rem));
     margin-inline: 0;
   }
 
@@ -223,7 +226,8 @@
   // No margin reset here: without anchor positioning the UA's `margin: auto` keeps the
   // menu centred instead of pinning it to the viewport corner.
   [popover].popover-menu {
-    min-inline-size: 12rem;
+    // Capped by the viewport, as for the nav dropdown above.
+    min-inline-size: min(12rem, calc(100vi - 2rem));
     list-style: none;
 
     ul,

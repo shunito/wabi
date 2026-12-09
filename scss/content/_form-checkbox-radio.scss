@@ -131,6 +131,10 @@ $switch-width: 2.25em;
     font-weight: var(--font-weight);
     color: var(--sumi-text);
     text-align: start;
+
+    // A long unbroken label would otherwise set the minimum width of this
+    // shrink-to-fit box and carry the button past the edge of its container.
+    overflow-wrap: anywhere;
     background-color: transparent;
     border: 0;
     box-shadow: none;

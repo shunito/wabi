@@ -244,7 +244,12 @@ $sticky-cell-base: var(--surface-background-color, var(--background-color));
 
         tbody td {
           display: flex;
-          gap: 1rem;
+
+          // The value moves under its label when the two do not fit side by
+          // side; the row clips its overflow, so a value that stayed on the
+          // label's line was cut off once the text was enlarged.
+          flex-wrap: wrap;
+          gap: 0.25rem 1rem;
           align-items: baseline;
           justify-content: space-between;
           text-align: end;

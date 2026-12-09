@@ -43,6 +43,10 @@
         padding-inline: 0.65rem;
         line-height: 1.4;
         color: var(--sumi-text);
+
+        // Deep levels leave little room, and file names do not break on their
+        // own: without this the text of a flex label runs out of the tree.
+        overflow-wrap: anywhere;
         cursor: pointer;
         border-radius: calc(var(--border-radius) * 0.75);
 

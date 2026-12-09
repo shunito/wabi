@@ -17,11 +17,19 @@
   }
 
   nav {
+    // Both levels wrap: the lists move onto lines of their own before any of
+    // them is squeezed, and a list that is still too wide wraps its items.
+    // Without this a row that does not fit runs past the edge of the page,
+    // where `.page` clips it: at a 320px viewport, or with the browser's
+    // default font size raised, links and buttons could not be reached at all.
+    // A row that fits is laid out exactly as before.
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
 
     ol,
     ul {
+      flex-wrap: wrap;
       align-items: center;
       padding: 0;
       margin-block-end: 0;

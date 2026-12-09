@@ -47,7 +47,10 @@
 // sub-layer: it beats contents and component, while the spacing utilities
 // (.mt-* / .mb-*) declared later still override it.
 @layer utilities.stack-flow {
-  .stack > * {
+  // A dialog or popover written inside a stack is shown in the top layer, where
+  // the browser centres it with auto margins; zeroing them pins it to the top
+  // edge. :where() keeps the selector's specificity as it was.
+  .stack > :not(:where(dialog, [popover])) {
     margin-block: 0;
   }
 }

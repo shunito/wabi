@@ -2,7 +2,9 @@
 
 Wabi CSS の主な変更を記録します。書式は [Keep a Changelog](https://keepachangelog.com/ja/1.1.0/) に、バージョン番号は [Semantic Versioning](https://semver.org/lang/ja/) に従います。1.0.0 より前は、マイナーバージョンでも見た目や挙動が変わることがあります。
 
-## [未リリース]
+## [0.5.0] - 2026-12-09
+
+スタイルシート全体を、現在の CSS の書き方に合わせて見直しました。横書き・左から右・マウス操作の表示はほぼ変わりませんが、下の「変更」に挙げた点で見た目や挙動が変わります。
 
 ### 変更
 
@@ -82,6 +84,7 @@ Wabi CSS の主な変更を記録します。書式は [Keep a Changelog](https:
   - クラスチェッカー（`scripts/ai/check-classes.mjs`）：HTML から、Wabi に存在しないクラスを見つけます。リポジトリ内のツールで、npm パッケージには含まれません。
 - **色の名前**：役割を表す標準名（`primary` / `info` / `success` / `warning` / `danger`）が正式な名前です。和色名（`ai` / `ruri` / `koke` / `kuchiba` / `akane`）は同じ色の別名として、修飾クラス・文字色・トーンで使えます。
 
+[0.5.0]: https://github.com/shunito/wabi/releases/tag/v0.5.0
 [0.4.2]: https://github.com/shunito/wabi/releases/tag/v0.4.2
 [0.4.1]: https://github.com/shunito/wabi/releases/tag/v0.4.1
 [0.4.0]: https://github.com/shunito/wabi/releases/tag/v0.4.0

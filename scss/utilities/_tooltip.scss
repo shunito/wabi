@@ -47,21 +47,23 @@
       position-try-fallbacks: flip-block;
     }
 
+    // "left" and "right" are physical names, so these two stay physical: the
+    // tooltip is on the named side in RTL too.
     [popover].tooltip-left {
       inset-block: auto;
-      inset-inline-end: -0.25rem;
+      right: -0.25rem;
       margin-block-end: 0;
-      margin-inline-end: 0.75rem;
-      position-area: inline-start;
+      margin-right: 0.75rem;
+      position-area: left;
       position-try-fallbacks: flip-inline;
     }
 
     [popover].tooltip-right {
       inset-block: auto;
-      inset-inline-start: -0.25rem;
+      left: -0.25rem;
       margin-block-end: 0;
-      margin-inline-start: 0.75rem;
-      position-area: inline-end;
+      margin-left: 0.75rem;
+      position-area: right;
       position-try-fallbacks: flip-inline;
     }
 
@@ -79,7 +81,11 @@
       &:not(:has(> .tooltip-body))::before {
         position: absolute;
         inset-block: inherit;
-        inset-inline: 50% auto;
+
+        // Physical, to go with translateX(-50%): from the inline start the
+        // arrow would sit off centre in RTL.
+        right: auto;
+        left: 50%;
         inline-size: 0.5rem;
         block-size: 0.5rem;
         pointer-events: none;
@@ -107,7 +113,9 @@
     > [role="tooltip"]:not([popover]) {
       position: absolute;
       inset-block-end: calc(100% + 0.5rem);
-      inset-inline-start: 50%;
+
+      // Physical, to go with translateX(-50%) below
+      left: 50%;
       z-index: 99;
       visibility: hidden;
       inline-size: max-content;

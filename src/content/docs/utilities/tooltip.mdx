@@ -10,6 +10,7 @@ Wabi CSS のツールチップは、疑似要素に依存する旧方式では�
 
 - **Top Layer 描画**: 親の `overflow: hidden / clip` や `z-index` の影響を受けません。
 - **画面端での自動反転**: `position-try-fallbacks: flip-block, flip-inline` により、画面端に近づくと自動で反対側へ折り返し、吹き出しの矢印（`::before`）も上下・左右反転します。矢印は、反転で入れ替わるツールチップの `inset` を継承して、トリガー側の辺に付きます。
+- **`.tooltip-left` / `.tooltip-right` は物理的な左右**: `dir="rtl"` の中でも、`.tooltip-left` はトリガーの左、`.tooltip-right` は右に表示します。
 - **WAI-ARIA APG のパターンに沿い、WCAG 1.4.13（Hover or Focus Content）を満たすよう設計**: トリガーのホバー・フォーカスで開き、ツールチップ上にカーソルを乗せても消えない（Hoverable）うえ、`Escape` キーでフォーカスを移動させずに閉じられます（Dismissible）。プレビューおよび `/demo` のキーボード／ホバー制御には参考用の軽量ヘルパー `public/js/wabi-apg.js`（`/js/wabi-apg.js`）を使用しており、Popover 非利用環境向けに CSS のみの `.tooltip-wrap` パターンも備えています。
 
 <WabiPreview

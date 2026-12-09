@@ -110,8 +110,10 @@ $switch-width: 2.25em;
     &:checked {
       background-image: none;
 
+      // The thumb is as wide as the track is tall, so it travels the difference
+      // between width and height; any more and it paints over the border.
       &::before {
-        margin-inline-start: calc(#{$switch-width * 0.5} - var(--border-width));
+        margin-inline-start: $switch-width - $switch-height;
       }
     }
   }

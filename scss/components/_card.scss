@@ -10,8 +10,18 @@
   }
 
   article.card {
+    // Tells sticky table cells which colour they sit on (see _table.scss).
+    --surface-background-color: var(--card-background-color);
+
     display: grid;
     grid-template-rows: auto 1fr auto;
+
+    // The column is declared so that its minimum can be zero. An implicit
+    // column is as wide as the longest unbreakable run in any child (a button
+    // label, a heading whose phrases are kept whole), and in a narrow card
+    // that pushed every child past the card's edge instead of letting the one
+    // long child wrap.
+    grid-template-columns: minmax(0, 1fr);
 
     // Physical on purpose: this fills the height of a grid or flex row. As
     // block-size it would stretch a card across a vertical-writing container
@@ -50,14 +60,14 @@
 
   .cq article.card.card-adaptive {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--block-spacing-vertical) var(--block-spacing-horizontal);
     align-items: start;
   }
 
   @container (inline-size >= 34rem) {
     article.card.card-adaptive {
-      grid-template-columns: minmax(10rem, 14rem) 1fr;
+      grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr);
     }
   }
 }

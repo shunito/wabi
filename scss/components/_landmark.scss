@@ -80,7 +80,8 @@
   }
 
   .site-footer-heading {
-    margin: 0 0 0.65rem;
+    margin-block: 0 0.65rem;
+    margin-inline: 0;
     font-size: 0.875rem;
     font-weight: var(--font-bold-weight);
     color: var(--header-color);

@@ -33,7 +33,13 @@
   .grid {
     display: grid;
     grid-template-columns: repeat(var(--grid-columns, 4), minmax(0, 1fr));
-    gap: var(--grid-gap, 1rem);
+
+    // The column gaps together never take more than three quarters of the
+    // width. Fixed 1rem gaps are wider than a phone screen in a 16-column grid
+    // once the text is enlarged (15 gaps of 32px), and the columns were pushed
+    // off the page. The gap is as set wherever it is below that share: with
+    // the default 1rem, in a 16-column grid of about 21rem or wider.
+    gap: var(--grid-gap, 1rem) min(var(--grid-gap, 1rem), 75% / var(--grid-columns, 4));
     align-items: var(--grid-align, stretch);
     margin: 0;
 

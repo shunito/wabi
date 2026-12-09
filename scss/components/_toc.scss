@@ -6,7 +6,8 @@
 @layer component.toc {
   nav.toc {
     display: block;
-    padding: var(--block-spacing-vertical) var(--block-spacing-horizontal);
+    padding-block: var(--block-spacing-vertical);
+    padding-inline: var(--block-spacing-horizontal);
     margin-block-end: var(--typography-spacing-vertical);
     background-color: var(--surface-subtle);
     border: var(--border-width) solid var(--border-color);
@@ -18,7 +19,8 @@
     }
 
     .toc-title {
-      margin: 0 0 0.65rem;
+      margin-block: 0 0.65rem;
+      margin-inline: 0;
       font-size: 0.875rem;
       font-weight: var(--font-bold-weight);
       color: var(--header-color);
@@ -59,7 +61,8 @@
 
     a {
       display: block;
-      padding: 0.3rem 0.65rem;
+      padding-block: 0.3rem;
+      padding-inline: 0.65rem;
       margin: 0;
       font-size: 0.875rem;
       line-height: 1.45;

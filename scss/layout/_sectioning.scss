@@ -19,7 +19,8 @@
       inline-size: 100%;
   
       // Semantic container
-      padding: var(--block-spacing-vertical) var(--block-spacing-horizontal);
+      padding-block: var(--block-spacing-vertical);
+      padding-inline: var(--block-spacing-horizontal);
       margin-inline: auto;
 
       @include breakpoint-up(sm) {

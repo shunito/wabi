@@ -3,15 +3,22 @@
  */
 
 // A sticky cell has to be opaque, or the cells scrolling under it show
-// through, so it cannot take the row's translucent tint as its background.
-// Painting that same token over the page colour gives exactly the colour the
-// rest of the row composites to, and follows the token when it is overridden;
-// a separate opaque color-mix() drifts from it by a few steps per channel.
-// Forced-colors mode replaces the row's background-color, while the
+// through, so it cannot be transparent like the other cells and it cannot take
+// the row's translucent tint as its background. Its base is the colour of the
+// surface the table sits on: a surface that paints a background of its own
+// (card, modal, drawer, .bg-*) announces that colour through the inherited
+// --surface-background-color, and where none does, the table is on the page
+// colour.
+$sticky-cell-base: var(--surface-background-color, var(--background-color));
+
+// Painting the row's own tint token over that base gives exactly the colour
+// the rest of the row composites to, and follows the token when it is
+// overridden; a separate opaque color-mix() drifts from it by a few steps per
+// channel. Forced-colors mode replaces the row's background-color, while the
 // specification leaves background-image untouched, so the layer is removed
 // there and the cell cannot end up tinted beside an untinted row.
 @mixin sticky-cell-tint($tint) {
-  background-color: var(--background-color);
+  background-color: $sticky-cell-base;
   background-image: linear-gradient($tint, $tint);
 
   @media (forced-colors: active) {
@@ -49,7 +56,8 @@
 
     th,
     td {
-      padding: var(--table-cell-padding-y, 0.625rem) var(--table-cell-padding-x, 0.875rem);
+      padding-block: var(--table-cell-padding-y, 0.625rem);
+      padding-inline: var(--table-cell-padding-x, 0.875rem);
       font-size: 1rem;
       font-weight: var(--font-weight);
       vertical-align: middle;
@@ -160,12 +168,14 @@
         position: sticky;
         inset-inline-start: 0;
         z-index: 1;
-        background-color: var(--background-color);
+        background-color: $sticky-cell-base;
         border-inline-end: var(--border-width) solid var(--border-color);
       }
 
+      // The stripe token, not --surface-subtle: in the dark theme the stripe is
+      // a translucent white, and an opaque stand-in was a few steps off the row.
       &:where(.striped, [role="grid"]) tbody tr:where(:nth-child(odd)) > :first-child {
-        background-color: var(--surface-subtle);
+        @include sticky-cell-tint(var(--table-row-stripped-background-color));
       }
 
       &:where(.hoverable) tbody tr:hover > :first-child {
@@ -234,7 +244,12 @@
 
         tbody td {
           display: flex;
-          gap: 1rem;
+
+          // The value moves under its label when the two do not fit side by
+          // side; the row clips its overflow, so a value that stayed on the
+          // label's line was cut off once the text was enlarged.
+          flex-wrap: wrap;
+          gap: 0.25rem 1rem;
           align-items: baseline;
           justify-content: space-between;
           text-align: end;

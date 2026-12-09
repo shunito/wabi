@@ -167,5 +167,13 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
 
 - `nav[aria-label="breadcrumb"]` の区切り記号（`/` → `\`）
 - `details.accordion` / `details.disclosure` / `[role="treeitem"]` の行頭シェブロン向き（閉じ状態で左向き `rotate(90deg)`）
-- `input` の検索・カレンダー・バリデーションアイコンおよびテキスト配置位置
+- `input` の検索・バリデーションアイコンおよびテキスト配置位置
+- `input[type="date"]` などの日付・時刻アイコン（ブラウザごとにピッカーのある側。詳しくは[日付入力](/content/date-input/)）
 - `progress:indeterminate` のアニメーション進行方向
+- `button[role="switch"]` のつまみが動く向き
+- `dialog.drawer` が出入りする向き（`.drawer-start` も同様に反転）
+- `.carousel-native` の前へ・次へボタンの位置と矢印の向き
+- `nav` 内の `details.dropdown` / `li.list` のシェブロン位置（行末側）
+- `nav.pagination` の「前へ」「次へ」のアイコン（左右反転）
+
+`.tooltip-left` / `.tooltip-right` は名前どおり物理的な左右を指すため、RTL でも入れ替わりません。

@@ -31,7 +31,8 @@
     &:focus-visible {
       inline-size: auto;
       block-size: auto;
-      padding: 0.625rem 1rem;
+      padding-block: 0.625rem;
+      padding-inline: 1rem;
       overflow: visible;
       font-weight: var(--font-bold-weight);
       color: var(--primary);

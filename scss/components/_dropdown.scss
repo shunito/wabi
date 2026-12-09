@@ -32,7 +32,8 @@
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    margin: 0.25rem 0 0;
+    margin-block: 0.25rem 0;
+    margin-inline: 0;
     white-space: nowrap;
 
     li {
@@ -48,7 +49,8 @@
 
       a {
         display: block;
-        padding: 0.5rem 0.875rem;
+        padding-block: 0.5rem;
+        padding-inline: 0.875rem;
         margin: 0;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -88,10 +90,10 @@
     padding: 0;
     border-block-end: none;
 
-    // Style <summary> as <select>
+    // Style <summary> as <select>. The label may wrap: kept on one line it
+    // ran out of a narrow column, or of any column once the text is enlarged.
     summary {
       margin-block-end: 0;
-      white-space: nowrap;
       list-style-type: none;
 
       &::-webkit-details-marker {
@@ -114,8 +116,8 @@
 
       &:not(.dropdown-button) {
         block-size: calc(1rem * var(--line-height) + var(--form-element-spacing-vertical) * 2 + var(--border-width) * 2);
-        padding: var(--form-element-spacing-vertical)
-          var(--form-element-spacing-horizontal);
+        padding-block: var(--form-element-spacing-vertical);
+        padding-inline: var(--form-element-spacing-horizontal);
         line-height: inherit;
         color: var(--form-element-placeholder-color);
         cursor: pointer;
@@ -153,7 +155,6 @@
   nav li.list > a {
     display: flex;
     align-items: center;
-    direction: ltr;
 
     &::after {
       float: none;
@@ -164,7 +165,10 @@
   nav details.dropdown summary + ul,
   nav li.list > ul {
     inset-inline: 0 auto;
-    min-inline-size: 10rem;
+
+    // Capped by the viewport: rem grows with the reader's font size, and at
+    // 200% the bare minimum is as wide as a 320px screen.
+    min-inline-size: min(10rem, calc(100vi - 2rem));
     margin-inline: 0;
   }
 
@@ -180,8 +184,8 @@
     summary,
     summary:not(.dropdown-button) {
       block-size: auto;
-      padding: var(--nav-link-spacing-vertical)
-        var(--nav-link-spacing-horizontal);
+      padding-block: var(--nav-link-spacing-vertical);
+      padding-inline: var(--nav-link-spacing-horizontal);
     }
   }
 
@@ -222,7 +226,8 @@
   // No margin reset here: without anchor positioning the UA's `margin: auto` keeps the
   // menu centred instead of pinning it to the viewport corner.
   [popover].popover-menu {
-    min-inline-size: 12rem;
+    // Capped by the viewport, as for the nav dropdown above.
+    min-inline-size: min(12rem, calc(100vi - 2rem));
     list-style: none;
 
     ul,
@@ -241,7 +246,8 @@
 
     [role="separator"] {
       block-size: 0;
-      margin: 0.3rem 0.25rem;
+      margin-block: 0.3rem;
+      margin-inline: 0.25rem;
       border: 0;
       border-block-start: var(--border-width) solid var(--border-subtle);
     }
@@ -255,7 +261,8 @@
       gap: 0.5rem;
       align-items: center;
       inline-size: 100%;
-      padding: 0.5rem 0.875rem;
+      padding-block: 0.5rem;
+      padding-inline: 0.875rem;
       margin: 0;
       font-size: 1rem;
       font-weight: var(--font-weight);

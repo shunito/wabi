@@ -102,7 +102,7 @@ import Layout from "../../layouts/Layout.astro";
       <h2>タイポグラフィ・スペーシング・表示／幅</h2>
 
       <div class="bg-subtle border p-3 rounded stack gap-2">
-        <div class="d-flex justify-between items-center gap-2">
+        <div class="d-flex justify-between items-center gap-2" style="flex-wrap: wrap;">
           <span class="text-sm text-muted">注文番号 <code class="font-mono">#WB-2026</code></span>
           <span class="text-lg font-bold tabular-nums text-ai">¥12,800</span>
         </div>
@@ -163,12 +163,12 @@ import Layout from "../../layouts/Layout.astro";
 
       <h3>スペーシング（.p-* / .px-* / .py-* / .gap-* / .ms-auto / .mx-auto）と表示・幅</h3>
       <div class="border rounded p-3 stack gap-2">
-        <div class="d-flex items-center gap-2 p-2 bg-subtle rounded">
+        <div class="d-flex items-center gap-2 p-2 bg-subtle rounded" style="flex-wrap: wrap;">
           <span class="chip">p-2</span>
           <span class="chip info">gap-2</span>
           <span class="chip success ms-auto">ms-auto</span>
         </div>
-        <div class="tone-ai px-4 py-2 rounded text-center mx-auto w-auto">
+        <div class="tone-ai px-4 py-2 rounded text-center mx-auto w-auto" style="max-inline-size: 100%;">
           <code>.px-4.py-2.mx-auto.w-auto</code>
         </div>
         <p class="max-w-prose text-sm text-muted mb-0">
@@ -184,19 +184,19 @@ import Layout from "../../layouts/Layout.astro";
 
       <h3>主軸の配置（.justify-*）</h3>
       <div class="stack gap-2">
-        <div class="d-flex justify-start gap-2 p-2 bg-subtle border rounded">
+        <div class="d-flex justify-start gap-2 p-2 bg-subtle border rounded" style="flex-wrap: wrap;">
           <span class="tone-ai px-2 py-1 rounded text-sm">.justify-start</span>
           <span class="tone-ai px-2 py-1 rounded text-sm">Item 2</span>
         </div>
-        <div class="d-flex justify-center gap-2 p-2 bg-subtle border rounded">
+        <div class="d-flex justify-center gap-2 p-2 bg-subtle border rounded" style="flex-wrap: wrap;">
           <span class="tone-ruri px-2 py-1 rounded text-sm">.justify-center</span>
           <span class="tone-ruri px-2 py-1 rounded text-sm">Item 2</span>
         </div>
-        <div class="d-flex justify-end gap-2 p-2 bg-subtle border rounded">
+        <div class="d-flex justify-end gap-2 p-2 bg-subtle border rounded" style="flex-wrap: wrap;">
           <span class="tone-koke px-2 py-1 rounded text-sm">.justify-end</span>
           <span class="tone-koke px-2 py-1 rounded text-sm">Item 2</span>
         </div>
-        <div class="d-flex justify-between gap-2 p-2 bg-subtle border rounded">
+        <div class="d-flex justify-between gap-2 p-2 bg-subtle border rounded" style="flex-wrap: wrap;">
           <span class="tone-kuchiba px-2 py-1 rounded text-sm">.justify-between</span>
           <span class="tone-kuchiba px-2 py-1 rounded text-sm">Item 2</span>
         </div>
@@ -204,19 +204,19 @@ import Layout from "../../layouts/Layout.astro";
 
       <h3>交差軸の配置（.items-*）</h3>
       <div class="auto-grid gap-3" style="--grid-min: 18rem;">
-        <div class="d-flex items-start gap-2 p-2 bg-subtle border rounded" style="min-block-size: 6.5rem;">
+        <div class="d-flex items-start gap-2 p-2 bg-subtle border rounded" style="flex-wrap: wrap; min-block-size: 6.5rem;">
           <span class="tone-ai px-2 py-1 rounded text-sm">.items-start</span>
           <span class="tone-sumi px-2 py-3 rounded text-sm">Tall</span>
         </div>
-        <div class="d-flex items-center gap-2 p-2 bg-subtle border rounded" style="min-block-size: 6.5rem;">
+        <div class="d-flex items-center gap-2 p-2 bg-subtle border rounded" style="flex-wrap: wrap; min-block-size: 6.5rem;">
           <span class="tone-ruri px-2 py-1 rounded text-sm">.items-center</span>
           <span class="tone-sumi px-2 py-3 rounded text-sm">Tall</span>
         </div>
-        <div class="d-flex items-end gap-2 p-2 bg-subtle border rounded" style="min-block-size: 6.5rem;">
+        <div class="d-flex items-end gap-2 p-2 bg-subtle border rounded" style="flex-wrap: wrap; min-block-size: 6.5rem;">
           <span class="tone-koke px-2 py-1 rounded text-sm">.items-end</span>
           <span class="tone-sumi px-2 py-3 rounded text-sm">Tall</span>
         </div>
-        <div class="d-flex items-stretch gap-2 p-2 bg-subtle border rounded" style="min-block-size: 6.5rem;">
+        <div class="d-flex items-stretch gap-2 p-2 bg-subtle border rounded" style="flex-wrap: wrap; min-block-size: 6.5rem;">
           <span class="tone-kuchiba px-2 py-1 rounded text-sm">.items-stretch</span>
           <span class="tone-sumi px-2 py-3 rounded text-sm">Tall</span>
         </div>

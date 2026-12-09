@@ -7,6 +7,9 @@
 
 @layer component.drawer {
   dialog.drawer {
+    // Tells sticky table cells which colour they sit on (see _table.scss).
+    --surface-background-color: var(--card-background-color);
+
     position: fixed;
     inset: 0;
     display: flex;
@@ -47,7 +50,8 @@
     gap: var(--spacing);
     align-items: center;
     justify-content: space-between;
-    padding: var(--block-spacing-vertical) var(--block-spacing-horizontal);
+    padding-block: var(--block-spacing-vertical);
+    padding-inline: var(--block-spacing-horizontal);
     background-color: var(--card-sectionning-background-color);
     border-block-end: var(--border-width) solid var(--card-border-color);
 
@@ -98,7 +102,8 @@
 
   .drawer-body {
     flex: 1 1 auto;
-    padding: var(--block-spacing-vertical) var(--block-spacing-horizontal);
+    padding-block: var(--block-spacing-vertical);
+    padding-inline: var(--block-spacing-horizontal);
     overflow-y: auto;
   }
 
@@ -106,7 +111,8 @@
     display: flex;
     gap: var(--spacing);
     justify-content: flex-end;
-    padding: var(--block-spacing-vertical) var(--block-spacing-horizontal);
+    padding-block: var(--block-spacing-vertical);
+    padding-inline: var(--block-spacing-horizontal);
     background-color: var(--card-sectionning-background-color);
     border-block-start: var(--border-width) solid var(--card-border-color);
 
@@ -128,16 +134,26 @@
 
   @media (prefers-reduced-motion: no-preference) {
     dialog.drawer {
+      // The drawer leaves towards the edge it is attached to. That edge is
+      // logical (inline end, or inline start with .drawer-start) while
+      // translateX() is physical, so the sign follows the direction.
+      --drawer-slide-from: 100%;
+
       opacity: 0;
-      transform: translateX(100%);
+      transform: translateX(var(--drawer-slide-from));
       transition:
         opacity 0.25s ease,
         transform 0.25s ease,
         display 0.25s allow-discrete,
         overlay 0.25s allow-discrete;
 
-      &.drawer-start {
-        transform: translateX(-100%);
+      &.drawer-start,
+      &:dir(rtl) {
+        --drawer-slide-from: -100%;
+      }
+
+      &.drawer-start:dir(rtl) {
+        --drawer-slide-from: 100%;
       }
 
       &::backdrop {
@@ -158,11 +174,7 @@
 
         @starting-style {
           opacity: 0;
-          transform: translateX(100%);
-
-          &.drawer-start {
-            transform: translateX(-100%);
-          }
+          transform: translateX(var(--drawer-slide-from));
 
           &::backdrop {
             opacity: 0;

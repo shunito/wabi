@@ -65,8 +65,8 @@ $variant-buttons: 'button, input[type="submit"], input[type="button"], [role="bu
     --color: var(--primary-inverse);
     --box-shadow: var(--button-box-shadow, 0 0 0 rgb(0 0 0 / 0%));
 
-    padding: var(--form-element-spacing-vertical)
-      calc(var(--form-element-spacing-horizontal) * 1.15);
+    padding-block: var(--form-element-spacing-vertical);
+    padding-inline: calc(var(--form-element-spacing-horizontal) * 1.15);
     font-size: 1rem;
     font-weight: var(--font-weight);
     line-height: 1.4;
@@ -206,20 +206,20 @@ $variant-buttons: 'button, input[type="submit"], input[type="button"], [role="bu
 
   // Size variants
   .btn-xs {
-    padding: calc(var(--form-element-spacing-vertical) * 0.45)
-      calc(var(--form-element-spacing-horizontal) * 0.75);
+    padding-block: calc(var(--form-element-spacing-vertical) * 0.45);
+    padding-inline: calc(var(--form-element-spacing-horizontal) * 0.75);
     font-size: 0.75rem;
   }
 
   .btn-sm {
-    padding: calc(var(--form-element-spacing-vertical) * 0.65)
-      calc(var(--form-element-spacing-horizontal) * 0.9);
+    padding-block: calc(var(--form-element-spacing-vertical) * 0.65);
+    padding-inline: calc(var(--form-element-spacing-horizontal) * 0.9);
     font-size: 0.875rem;
   }
 
   .btn-lg {
-    padding: calc(var(--form-element-spacing-vertical) * 1.3)
-      calc(var(--form-element-spacing-horizontal) * 1.5);
+    padding-block: calc(var(--form-element-spacing-vertical) * 1.3);
+    padding-inline: calc(var(--form-element-spacing-horizontal) * 1.5);
     font-size: 1.125rem;
   }
 
@@ -316,7 +316,8 @@ $variant-buttons: 'button, input[type="submit"], input[type="button"], [role="bu
     align-items: center;
     justify-content: center;
     inline-size: auto;
-    padding: 0.45rem 1rem;
+    padding-block: 0.45rem;
+    padding-inline: 1rem;
   }
 
   .scroll-top-btn {

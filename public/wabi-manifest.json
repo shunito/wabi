@@ -872,6 +872,7 @@
     "icon": {
       "layers": [
         "component.dropdown",
+        "component.pagination",
         "utilities.icon"
       ]
     },
@@ -2723,6 +2724,8 @@
     },
     "vertical-rl": {
       "layers": [
+        "component.accordion",
+        "contents.form",
         "i18n"
       ]
     },
@@ -4231,6 +4234,7 @@
         "component.nav",
         "component.utility-links",
         "contents.form",
+        "utilities.stack-flow",
         "utilities.tooltip"
       ],
       "values": []

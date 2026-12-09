@@ -110,8 +110,10 @@ $switch-width: 2.25em;
     &:checked {
       background-image: none;
 
+      // The thumb is as wide as the track is tall, so it travels the difference
+      // between width and height; any more and it paints over the border.
       &::before {
-        margin-inline-start: calc(#{$switch-width * 0.5} - var(--border-width));
+        margin-inline-start: $switch-width - $switch-height;
       }
     }
   }
@@ -129,6 +131,10 @@ $switch-width: 2.25em;
     font-weight: var(--font-weight);
     color: var(--sumi-text);
     text-align: start;
+
+    // A long unbroken label would otherwise set the minimum width of this
+    // shrink-to-fit box and carry the button past the edge of its container.
+    overflow-wrap: anywhere;
     background-color: transparent;
     border: 0;
     box-shadow: none;
@@ -168,6 +174,12 @@ $switch-width: 2.25em;
 
     &[aria-checked="true"]::after {
       transform: translateX(1.125rem);
+    }
+
+    // The thumb is anchored at the inline start, but a transform has no
+    // logical axis: in RTL it has to travel towards the left.
+    &[aria-checked="true"]:dir(rtl)::after {
+      transform: translateX(-1.125rem);
     }
 
     &[aria-disabled="true"],

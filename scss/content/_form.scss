@@ -88,8 +88,8 @@
 
   // Reset appearance (Not Checkboxes, Radios, Range and File)
   :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), select, textarea) {
-    padding: var(--form-element-spacing-vertical)
-      var(--form-element-spacing-horizontal);
+    padding-block: var(--form-element-spacing-vertical);
+    padding-inline: var(--form-element-spacing-horizontal);
     appearance: none;
   }
 
@@ -194,7 +194,9 @@
     }
   }
 
-  [dir="rtl"] :where(input, select, textarea):not([type="checkbox"], [type="radio"])[aria-invalid] {
+  // Date and time fields are left out as above: they show no validation icon,
+  // and where their own icon goes is decided per engine in _form-alt-input-types.
+  [dir="rtl"] :where(input, select, textarea):not([type="checkbox"], [type="radio"], #{$date-time-types})[aria-invalid] {
     background-position: center left 0.75rem;
   }
 
@@ -222,6 +224,18 @@
 
   [dir="rtl"] select:not([multiple], [size]) {
     background-position: center left 0.75rem;
+  }
+
+  // Vertical writing: there is no logical background-position, so the icons are
+  // moved by hand to the inline end of the control, which is its bottom edge.
+  // Chromium, Firefox and WebKit all lay out a control vertically once it
+  // inherits the writing mode. These rules follow the [dir="rtl"] ones because
+  // they have the same specificity and must win over them.
+  .vertical-rl {
+    :where(input, select, textarea):not([type="checkbox"], [type="radio"], #{$date-time-types})[aria-invalid],
+    select:not([multiple], [size]) {
+      background-position: center bottom 0.75rem;
+    }
   }
 
   // Helper
@@ -290,7 +304,8 @@
   .badge-required,
   .badge-optional {
     display: inline-block;
-    padding: 0.15rem 0.55rem;
+    padding-block: 0.15rem;
+    padding-inline: 0.55rem;
     font-size: 0.7rem;
     font-weight: 500;
     line-height: 1.4;
@@ -324,7 +339,8 @@
   }
 
   .error-summary {
-    padding: 1rem 1.375rem;
+    padding-block: 1rem;
+    padding-inline: 1.375rem;
     margin-block-end: var(--typography-spacing-vertical);
     font-size: 0.875rem;
     color: var(--color);
@@ -351,7 +367,8 @@
     gap: var(--spacing);
     align-items: center;
     justify-content: center;
-    padding: calc(var(--spacing) * 3) var(--block-spacing-horizontal);
+    padding-block: calc(var(--spacing) * 3);
+    padding-inline: var(--block-spacing-horizontal);
     text-align: center;
     background-color: var(--surface-subtle);
     border: 2px dashed var(--border-color);
@@ -423,7 +440,8 @@
     gap: 0.5rem 0.75rem;
     align-items: flex-end;
     padding: 0;
-    margin: 0 0 var(--typography-spacing-vertical);
+    margin-block: 0 var(--typography-spacing-vertical);
+    margin-inline: 0;
     border: 0;
 
     // Help and error messages take a row of their own
@@ -586,7 +604,8 @@
       gap: 0.5rem;
       align-items: center;
       justify-content: space-between;
-      padding: 0.5rem 0.875rem;
+      padding-block: 0.5rem;
+      padding-inline: 0.875rem;
       margin: 0;
       line-height: 1.4;
       color: var(--sumi-text);
@@ -622,7 +641,8 @@
     }
 
     .combobox-empty {
-      padding: 0.5rem 0.875rem;
+      padding-block: 0.5rem;
+      padding-inline: 0.875rem;
       font-size: 0.875rem;
       color: var(--muted-color);
     }

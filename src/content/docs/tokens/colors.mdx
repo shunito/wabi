@@ -150,6 +150,31 @@ Wabi CSS では各セマンティックカラーに「侘び寂び」の和色�
   `}
 />
 
+### いまいる面の色（`--surface-background-color`）
+
+`--surface-background-color` は、要素が置かれている面の色を子孫に伝えるためのプロパティです。上の 4 つのトークンと違い、`:root` には値がありません。背景を塗る側が設定し、中の要素が読み取ります。
+
+| 設定する要素 | 値 |
+| :--- | :--- |
+| `.bg-base` | `var(--background-color)` |
+| `.bg-subtle` | `var(--surface-subtle)` |
+| `.bg-muted` | `var(--surface-muted)` |
+| `.bg-elevated` | `var(--surface-elevated)` |
+| `article.card` / `dialog article.modal` / `dialog.drawer` | `var(--card-background-color)` |
+| `[data-theme="light"]` / `[data-theme="dark"]` | 未設定に戻す（その範囲のページ背景色になる） |
+
+いまは `table.sticky-col` の固定セルが、不透明な下地の色としてこの値を使います（[テーブル](/content/tables/) を参照）。読み取る側は、未設定の場合に備えて `var(--surface-background-color, var(--background-color))` と書きます。
+
+独自の背景色を持つ要素を作るときは、背景色と同じ不透明な色をこのプロパティにも指定してください。
+
+```css
+.report-panel {
+  --surface-background-color: var(--surface-muted);
+
+  background-color: var(--surface-muted);
+}
+```
+
 ## 薄い背景色・ボーダー・文字色パターン（和色 6 色）
 
 和色 6 色（墨・藍・瑠璃・苔・朽葉・茜）のそれぞれについて、バナーや注釈パネル・カード・チップで安全に使える **薄い背景（`--*-subtle`）＋薄いボーダー（`--*-border`）＋濃い文字色（`--*-text`）** のセットを標準定義しています。

@@ -5,20 +5,30 @@
 @use "../variables" as *;
 
 @layer utilities.surface {
-  // Surface backgrounds
+  // Surface backgrounds. Each one also names its colour in the inherited
+  // --surface-background-color, so that content which has to paint an opaque
+  // patch of "whatever is behind me" (a sticky table cell) can match it.
   .bg-base {
+    --surface-background-color: var(--background-color);
+
     background-color: var(--background-color);
   }
 
   .bg-subtle {
+    --surface-background-color: var(--surface-subtle);
+
     background-color: var(--surface-subtle);
   }
 
   .bg-muted {
+    --surface-background-color: var(--surface-muted);
+
     background-color: var(--surface-muted);
   }
 
   .bg-elevated {
+    --surface-background-color: var(--surface-elevated);
+
     background-color: var(--surface-elevated);
   }
 

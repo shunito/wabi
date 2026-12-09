@@ -22,6 +22,9 @@
   }
 
   [data-theme="dark"] {
+    // See [data-theme="light"] in _default.scss.
+    --surface-background-color: initial;
+
     color: var(--color);
     color-scheme: dark;
     background-color: var(--background-color);

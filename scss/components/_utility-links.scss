@@ -31,7 +31,8 @@
       display: inline-flex;
       gap: 0.3em;
       align-items: center;
-      padding: 0.15rem 0;
+      padding-block: 0.15rem;
+      padding-inline: 0;
       margin: 0;
       color: var(--muted-color);
       text-decoration: underline;
@@ -57,7 +58,7 @@
     align-items: center;
 
     [popover].popover-menu {
-      min-inline-size: 10.5rem;
+      min-inline-size: min(10.5rem, calc(100vi - 2rem));
 
       [aria-current="true"] {
         font-weight: var(--font-bold-weight);
@@ -69,7 +70,8 @@
 
   .lang-selector-trigger {
     inline-size: auto;
-    padding: 0.35rem 0.75rem;
+    padding-block: 0.35rem;
+    padding-inline: 0.75rem;
     margin: 0;
     font-size: 0.875rem;
     font-weight: 500;

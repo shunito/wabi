@@ -47,7 +47,7 @@ Wabi CSS の対応方針は次の 3 点です。
 | `text-box` | チップ、バッジ、アイコン付きテキスト、`.text-trim` | Chrome 133 / Firefox 154 / Safari 18.2（2026-08） | 文字の上下の余白が詰まらず、縦位置がわずかにずれます |
 | Scroll-driven Animations（`animation-timeline`）と `@property` | `.scroller-fade`、`.reading-progress` | Chrome 115 / Firefox 159 / Safari 26（2026-10） | `@supports` で分岐しています。フェードは出ず、読了プログレスバーは非表示になります |
 | `text-autospace` | 和欧間のアキ | Chrome 140 / Firefox 145 / Safari 18.4（2025-11） | アキが入りません |
-| `scrollbar-gutter` | モーダル表示中のページ、リストボックス | Chrome 94 / Firefox 97 / Safari 18.2（2024-12） | モーダルを開くとスクロールバーの幅だけページが横にずれます |
+| `scrollbar-gutter` | リストボックス | Chrome 94 / Firefox 97 / Safari 18.2（2024-12） | 項目が増えてスクロールバーが出るときに、その幅だけ中身が横にずれます |
 | `backdrop-filter` | モーダル、ドロワーの背景ぼかし | Safari 18 で接頭辞なしに対応（2024-09） | ビルド時に `-webkit-` 接頭辞を付けているため、Safari 17.5 でも動きます |
 | `align-items: safe center` | `.cluster` | Chrome 115 / Firefox 63 / Safari 17.6（2024-07） | Safari 17.5 では `safe` なしの `center` が使われます |
 | `scrollbar-width`、`ruby-align`、`ruby-position`、`text-underline-position: right` | タブ、カルーセル、ルビ、縦書き | Safari 18.2（2024-12） | 既定の見た目になります |

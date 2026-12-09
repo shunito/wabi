@@ -117,16 +117,14 @@
 
         .close {
           float: none;
+
+          // Keeps the button at the end of the header wherever it sits in the
+          // markup, including the close-first markup documented before 0.4.0.
+          // Write the heading first: `order` moves the box, not its place in the
+          // reading order.
+          order: 1;
           margin: 0;
           margin-inline-start: auto;
-
-          // Back-compat only: before 0.4.0 the documented markup put the close button
-          // first in the header, and existing pages still do. Write the heading first
-          // instead, so the reading order of assistive technology matches what is
-          // shown; `order` moves the box but not its place in that order.
-          &:first-child {
-            order: 1;
-          }
         }
       }
 

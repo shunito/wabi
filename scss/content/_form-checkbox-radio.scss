@@ -170,6 +170,12 @@ $switch-width: 2.25em;
       transform: translateX(1.125rem);
     }
 
+    // The thumb is anchored at the inline start, but a transform has no
+    // logical axis: in RTL it has to travel towards the left.
+    &[aria-checked="true"]:dir(rtl)::after {
+      transform: translateX(-1.125rem);
+    }
+
     &[aria-disabled="true"],
     &:disabled {
       cursor: not-allowed;

@@ -3,6 +3,7 @@
  * Alternatives input types (Not Checkboxes & Radios)
  */
 
+@use "../mixins" as *;
 @use "../variables" as *;
 
 @layer contents.form {
@@ -33,48 +34,116 @@
   }
 
   // Date & Time
+  // Each engine draws these fields its own way, so the icon is set per engine
+  // (measured in Chromium 159, Firefox 159 and WebKit 27.2).
+  // - Chromium has a picker indicator, ::-webkit-calendar-picker-indicator,
+  //   and lays the field out left to right even in an RTL context, with the
+  //   indicator at the right. The icon is a background at the physical right
+  //   and the indicator, with its own image removed, is moved over it, so a
+  //   click on the icon opens the picker. This branch is physical on purpose:
+  //   logical values would move the icon away from the control it belongs to.
+  // - WebKit has no indicator; a click anywhere in a date or datetime-local
+  //   field opens the picker (on macOS time has no picker, and month and week
+  //   are plain text fields). It mirrors the field in RTL, so the icon is a
+  //   background at the inline end. Nothing sits between the text and the icon
+  //   here, so the padding includes the gap that the indicator's margin gives
+  //   in Chromium.
+  // - Firefox draws its own button (calendar or clock), mirrors it in RTL and
+  //   has no selector to restyle or hide it. A second icon next to it would be
+  //   one that does nothing when clicked, so Firefox gets none from here. Its
+  //   month and week fields are plain text fields without a picker, and stay
+  //   without an icon.
+  // The engines are told apart with @supports selector(): unlike a style rule,
+  // it is false for a ::-webkit- pseudo-element the engine does not know.
   // :not() are needed to add Specificity and avoid !important on padding
-  // The padding, the icon, the picker indicator's margins and the RTL text-align
-  // below are physical on purpose. Chromium lays these fields out left to right
-  // even in an RTL context: the indicator stays on the right, so logical values
-  // would move the icon and its room away from the control they belong to.
-  input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]) {
-    &:is(#{$date-time-types}) {
-      --icon-position: 0.75rem;
-      --icon-width: 1rem;
+  $date-time-input: 'input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"])';
 
-      padding-right: calc(var(--icon-width) + var(--icon-position));
-      background-image: var(--icon-date);
-      background-repeat: no-repeat;
-      background-position: center right var(--icon-position);
-      background-size: var(--icon-width) auto;
+  @mixin date-time-icon {
+    --icon-position: 0.75rem;
+    --icon-width: 1rem;
+
+    background-image: var(--icon-date);
+    background-repeat: no-repeat;
+    background-position: center right var(--icon-position);
+    background-size: var(--icon-width) auto;
+  }
+
+  // Chromium
+  @supports selector(::-webkit-calendar-picker-indicator) {
+    #{$date-time-input} {
+      &:is(#{$date-time-types}) {
+        padding-right: calc(var(--icon-width) + var(--icon-position));
+
+        @include date-time-icon;
+      }
+
+      // Time
+      &[type="time"] {
+        background-image: var(--icon-time);
+      }
     }
 
-    // Time
-    &[type="time"] {
-      background-image: var(--icon-time);
+    // Calendar picker
+    #{$date-time-types} {
+      &::-webkit-calendar-picker-indicator {
+        inline-size: var(--icon-width);
+        padding: 0;
+        margin-right: calc(var(--icon-width) * -1);
+        margin-left: var(--icon-position);
+        background-image: none;
+        border-radius: var(--border-radius);
+      }
+
+      &::-webkit-calendar-picker-indicator:focus:not(:focus-visible) {
+        outline: none;
+      }
+
+      &::-webkit-calendar-picker-indicator:focus-visible {
+        outline: 2px solid var(--focus-ring-outer);
+        outline-offset: 2px;
+        box-shadow: 0 0 0 2px var(--focus-ring-inner);
+      }
+    }
+
+    // In forced colours Chromium paints a backplate behind the text line of
+    // the field, and the indicator's margin stretches that line over the
+    // background icon, which disappears. The icon is drawn on the indicator
+    // itself instead, in a system colour.
+    @media (forced-colors: active) {
+      #{$date-time-input}:is(#{$date-time-types}) {
+        background-image: none;
+      }
+
+      #{$date-time-types} {
+        &::-webkit-calendar-picker-indicator {
+          @include icon-mask(var(--icon-date), $size: var(--icon-width) auto);
+        }
+
+        &[type="time"]::-webkit-calendar-picker-indicator {
+          mask-image: var(--icon-time);
+        }
+      }
     }
   }
 
-  // Calendar picker
-  #{$date-time-types} {
-    &::-webkit-calendar-picker-indicator {
-      inline-size: var(--icon-width);
-      padding: 0;
-      margin-right: calc(var(--icon-width) * -1);
-      margin-left: var(--icon-position);
-      background-image: none;
-      border-radius: var(--border-radius);
-    }
+  // WebKit
+  @supports selector(::-webkit-datetime-edit) and (not selector(::-webkit-calendar-picker-indicator)) {
+    #{$date-time-input} {
+      &:is(#{$date-time-types}) {
+        padding-inline-end: calc(var(--icon-width) + var(--icon-position) * 2);
 
-    &::-webkit-calendar-picker-indicator:focus:not(:focus-visible) {
-      outline: none;
-    }
+        @include date-time-icon;
 
-    &::-webkit-calendar-picker-indicator:focus-visible {
-      outline: 2px solid var(--focus-ring-outer);
-      outline-offset: 2px;
-      box-shadow: 0 0 0 2px var(--focus-ring-inner);
+        // background-position has no logical keywords
+        &:dir(rtl) {
+          background-position: center left var(--icon-position);
+        }
+      }
+
+      // Time
+      &[type="time"] {
+        background-image: var(--icon-time);
+      }
     }
   }
 

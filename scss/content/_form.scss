@@ -194,7 +194,9 @@
     }
   }
 
-  [dir="rtl"] :where(input, select, textarea):not([type="checkbox"], [type="radio"])[aria-invalid] {
+  // Date and time fields are left out as above: they show no validation icon,
+  // and where their own icon goes is decided per engine in _form-alt-input-types.
+  [dir="rtl"] :where(input, select, textarea):not([type="checkbox"], [type="radio"], #{$date-time-types})[aria-invalid] {
     background-position: center left 0.75rem;
   }
 

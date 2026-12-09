@@ -9,7 +9,7 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
 
 - `.carousel-track`: 既定で 1 枚ずつ表示（`scroll-snap-type: x mandatory`）。
 - `.carousel-track.carousel-multi`: 複数枚のカードを横並びスナップ表示（`--carousel-item-width: min(100%, 18rem)`）。カードの影が切れないようトラックの四辺に `--carousel-shadow-room`（既定 `0.75rem`）の余白を取り、同じ量の負のマージンと `scroll-padding-inline` でカードの位置とスナップ位置を周囲のコンテンツに揃えます。
-- `.carousel-native`: 対応ブラウザ（Chrome 135+ 等）向けに標準疑似要素 `::scroll-button()`・`::scroll-marker` をプログレッシブ適用します。
+- `.carousel-native`: 対応ブラウザ（Chrome 135+ 等）向けに標準疑似要素 `::scroll-button()`・`::scroll-marker` をプログレッシブ適用します。ボタンは `::scroll-button(inline-start)`（前へ）と `::scroll-button(inline-end)`（次へ）で指定しているため、`dir="rtl"` の中では「前へ」が右、「次へ」が左に入れ替わり、矢印も進む向きに合わせて反転します。
 
 マークアップは `div` で組みます。各スライドは APG のカルーセルパターンに従って `role="group"` と `aria-roledescription="slide"` を持つため、`ul` / `li` を使うとリストの構造と矛盾します。また `.carousel-track` に `tabindex="0"` を付けて、スライド内にリンクなどがなくてもキーボードでフォーカスしてスクロールできるようにします。
 

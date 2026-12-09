@@ -110,8 +110,8 @@
       anchor-name: --wabi-carousel;
       scroll-marker-group: after;
 
-      &::scroll-button(left),
-      &::scroll-button(right) {
+      &::scroll-button(inline-start),
+      &::scroll-button(inline-end) {
         position: fixed;
         z-index: 10;
         display: inline-flex;
@@ -130,7 +130,10 @@
         box-shadow: var(--card-box-shadow);
       }
 
-      &::scroll-button(left) {
+      // The buttons are named by flow direction, not by side: (left) and
+      // (right) scroll physically, so in RTL the button placed at the inline
+      // start would scroll forward while labelled "previous".
+      &::scroll-button(inline-start) {
         margin-inline-end: -1rem;
         position-area: inline-start center;
 
@@ -138,12 +141,21 @@
         content: #{'"\\2190" / "\\524d\\3078"'};
       }
 
-      &::scroll-button(right) {
+      &::scroll-button(inline-end) {
         margin-inline-start: -1rem;
         position-area: inline-end center;
 
         // "→" / "次へ"
         content: #{'"\\2192" / "\\6b21\\3078"'};
+      }
+
+      // In RTL "previous" is on the right, so the arrows point the other way
+      &:dir(rtl)::scroll-button(inline-start) {
+        content: #{'"\\2192" / "\\524d\\3078"'};
+      }
+
+      &:dir(rtl)::scroll-button(inline-end) {
+        content: #{'"\\2190" / "\\6b21\\3078"'};
       }
 
       &::scroll-button(*):disabled {

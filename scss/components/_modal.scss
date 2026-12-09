@@ -25,6 +25,9 @@
 
     // Content
     article.modal {
+      // Tells sticky table cells which colour they sit on (see _table.scss).
+      --surface-background-color: var(--card-background-color);
+
       max-block-size: calc(100dvb - var(--spacing) * 2);
       padding-block: var(--block-spacing-vertical);
       padding-inline: var(--block-spacing-horizontal);

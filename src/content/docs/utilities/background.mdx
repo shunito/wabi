@@ -14,6 +14,8 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
 | `.bg-muted` | `--surface-muted` | 強調セクション・フッター・操作バー |
 | `.bg-elevated` | `--surface-elevated` | カード・ポップオーバー・浮き上がり面 |
 
+4 つのクラスは、同じ色を `--surface-background-color` にも設定します。中に置いた `table.sticky-col` の固定セルが、この値を使って面と同じ色になります（[カラーパレット](/tokens/colors/) を参照）。
+
 <WabiPreview
   title="背景・サーフェスユーティリティ（.bg-*）"
   html={`

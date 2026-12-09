@@ -10,6 +10,9 @@
   }
 
   article.card {
+    // Tells sticky table cells which colour they sit on (see _table.scss).
+    --surface-background-color: var(--card-background-color);
+
     display: grid;
     grid-template-rows: auto 1fr auto;
 

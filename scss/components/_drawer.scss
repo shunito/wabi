@@ -7,6 +7,9 @@
 
 @layer component.drawer {
   dialog.drawer {
+    // Tells sticky table cells which colour they sit on (see _table.scss).
+    --surface-background-color: var(--card-background-color);
+
     position: fixed;
     inset: 0;
     display: flex;

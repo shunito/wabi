@@ -253,6 +253,12 @@
   }
 
   [data-theme="light"] {
+    // A themed region paints the page colour of its own scheme, so a surface
+    // colour inherited from outside no longer describes what is behind its
+    // content. Unset, --surface-background-color falls back to
+    // --background-color where it is used.
+    --surface-background-color: initial;
+
     color: var(--color);
     color-scheme: light;
     background-color: var(--background-color);

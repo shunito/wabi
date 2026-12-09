@@ -315,6 +315,20 @@ Wabi CSS のテーブルはセマンティック HTML（`<table>` / `<thead>` / 
   `}
 />
 
+固定した先頭列のセルは、下を通るセルが透けないように不透明な背景で塗ります。その色は、表を置いた面の色に合わせます。カード・モーダル・ドロワー・`.bg-base` / `.bg-subtle` / `.bg-muted` / `.bg-elevated` の中では、追加の指定なしでその面の色になります。行の色（ストライプ・ホバー・選択・`.is-*`）はその上に重ねます。
+
+自分で背景色を付けた要素の中に表を置くときは、その要素に `--surface-background-color` で同じ色を指定してください。指定がなければ、固定セルはページの背景色（`--background-color`）で塗られます。
+
+```css
+.report-panel {
+  --surface-background-color: var(--surface-muted);
+
+  background-color: var(--surface-muted);
+}
+```
+
+`--surface-background-color` には不透明な色を指定します。`.tone-*` のような半透明の背景や、`.bg-paper` / `.bg-washi` の質感は再現できないため、その上では固定セルの色が周囲とわずかに異なります。
+
 ## 6. レスポンシブ・カード化（`.cq` + `table.responsive-stack`）
 
 コンテナクエリ領域（`.cq`）の内部に `table.responsive-stack` を配置し、各 `<td>` に `data-label` 属性を付けておくと、コンテナ幅が `36rem` 未満になったとき自動的に 1 行 1 カードへ変形します。横スクロールを避けたい一覧画面に有効です（プレビュー右上の `375px` ボタンで確認できます）。
@@ -475,4 +489,4 @@ Wabi CSS のテーブルはセマンティック HTML（`<table>` / `<thead>` / 
 | `figure.scroller` | `<figure>` | 縦横スクロールラッパー（`overflow: auto; scrollbar-gutter: stable;`） |
 | `.density-*` / `data-density` / `--density` | 表を含む範囲・ラッパー・`<table>` | UI 密度に合わせてセル余白を切り替え（文字サイズは変えない） |
 
-主な CSS カスタムプロパティ: `--table-border-color`、`--table-header-background-color`、`--table-row-stripped-background-color`、`--table-row-hover-background-color`、`--table-cell-padding-y`（既定 `0.625rem`）、`--table-cell-padding-x`（既定 `0.875rem`）。
+主な CSS カスタムプロパティ: `--table-border-color`、`--table-header-background-color`、`--table-row-stripped-background-color`、`--table-row-hover-background-color`、`--table-cell-padding-y`（既定 `0.625rem`）、`--table-cell-padding-x`（既定 `0.875rem`）、`--surface-background-color`（`.sticky-col` の固定セルの下地。未指定なら `--background-color`）。

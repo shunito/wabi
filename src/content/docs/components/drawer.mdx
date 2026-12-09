@@ -5,7 +5,7 @@ description: ネイティブ dialog、Invoker Commands（commandfor）、closedb
 
 import WabiPreview from '../../../components/docs/WabiPreview.astro';
 
-`scss/components/_drawer.scss` は `<dialog class="drawer">` を画面右端（または `.drawer-start` で左端）からスライド表示するパネルとしてスタイリングします。
+`scss/components/_drawer.scss` は `<dialog class="drawer">` を画面右端（または `.drawer-start` で左端）からスライド表示するパネルとしてスタイリングします。`dir="rtl"` の中では左右が入れ替わり、既定のドロワーは左端から、`.drawer-start` は右端から出入りします。
 
 **Invoker Commands API（`commandfor` / `command`）** と `closedby="any"` により、カスタム JavaScript を書かずに開閉・フォーカストラップ・Esc キー閉じ・外側クリック閉じ・`@starting-style` スライドアニメーションがすべて動作します。
 

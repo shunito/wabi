@@ -47,7 +47,8 @@
     gap: var(--spacing);
     align-items: center;
     justify-content: space-between;
-    padding: var(--block-spacing-vertical) var(--block-spacing-horizontal);
+    padding-block: var(--block-spacing-vertical);
+    padding-inline: var(--block-spacing-horizontal);
     background-color: var(--card-sectionning-background-color);
     border-block-end: var(--border-width) solid var(--card-border-color);
 
@@ -98,7 +99,8 @@
 
   .drawer-body {
     flex: 1 1 auto;
-    padding: var(--block-spacing-vertical) var(--block-spacing-horizontal);
+    padding-block: var(--block-spacing-vertical);
+    padding-inline: var(--block-spacing-horizontal);
     overflow-y: auto;
   }
 
@@ -106,7 +108,8 @@
     display: flex;
     gap: var(--spacing);
     justify-content: flex-end;
-    padding: var(--block-spacing-vertical) var(--block-spacing-horizontal);
+    padding-block: var(--block-spacing-vertical);
+    padding-inline: var(--block-spacing-horizontal);
     background-color: var(--card-sectionning-background-color);
     border-block-start: var(--border-width) solid var(--card-border-color);
 

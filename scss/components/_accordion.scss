@@ -107,12 +107,25 @@
       // margin at the end of opening (and at the start of closing).
       display: flow-root;
       block-size: 0;
+
+      // Physical on purpose: the axis to clip is the block axis, but
+      // overflow-block is not Baseline Widely available yet, and mixing it
+      // with overflow-y in one rule depends on declaration order, which the
+      // property sorters in the lint and build steps are free to change.
+      // .vertical-rl gets the other axis below.
       overflow-y: clip;
       opacity: 0;
       transition:
         block-size 0.25s ease,
         opacity 0.25s ease,
         content-visibility 0.25s allow-discrete;
+    }
+
+    // Vertical writing: the block axis is x. Without this the content spills
+    // over whatever follows the accordion while it opens and closes.
+    .vertical-rl details.accordion:not(.dropdown)::details-content,
+    .vertical-rl details.disclosure::details-content {
+      overflow: clip visible;
     }
 
     details.accordion:not(.dropdown)[open]::details-content,

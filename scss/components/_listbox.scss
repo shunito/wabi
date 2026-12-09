@@ -11,7 +11,8 @@
     gap: 0.125rem;
     max-block-size: 16rem;
     padding: 0.375rem;
-    margin: 0 0 var(--typography-spacing-vertical);
+    margin-block: 0 var(--typography-spacing-vertical);
+    margin-inline: 0;
     overflow-y: auto;
     list-style: none;
     background-color: var(--surface-elevated);
@@ -23,7 +24,8 @@
       flex-direction: column;
       gap: 0.125rem;
       padding: 0;
-      margin: 0.25rem 0 0;
+      margin-block: 0.25rem 0;
+      margin-inline: 0;
       list-style: none;
 
       &:first-child {
@@ -32,7 +34,8 @@
     }
 
     .listbox-group-label {
-      padding: 0.35rem 0.875rem 0.2rem;
+      padding-block: 0.35rem 0.2rem;
+      padding-inline: 0.875rem;
       font-size: 0.75rem;
       font-weight: var(--font-bold-weight);
       color: var(--muted-color);
@@ -43,7 +46,8 @@
       gap: 0.5rem;
       align-items: center;
       justify-content: space-between;
-      padding: 0.5rem 0.875rem;
+      padding-block: 0.5rem;
+      padding-inline: 0.875rem;
       margin: 0;
       line-height: 1.4;
       color: var(--sumi-text);

@@ -14,6 +14,10 @@
     grid-auto-columns: var(--carousel-item-width, 100%);
     grid-auto-flow: column;
     gap: var(--carousel-gap, var(--block-spacing-horizontal));
+
+    // Physical on purpose, here and in .carousel-multi below: the extra 0.75rem
+    // is room for the horizontal scrollbar, and the track scrolls on the
+    // physical x axis (overflow-x, scroll-snap-type: x) whatever the writing mode.
     padding: 0 0 0.75rem;
     margin: 0;
     overflow-x: auto;

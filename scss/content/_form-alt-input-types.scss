@@ -86,7 +86,8 @@
   [type="file"] {
     --color: var(--muted-color);
 
-    padding: calc(var(--form-element-spacing-vertical) * 0.5) 0;
+    padding-block: calc(var(--form-element-spacing-vertical) * 0.5);
+    padding-inline: 0;
     background: none;
     border: 0;
     border-radius: 0;
@@ -96,7 +97,8 @@
       --border-color: var(--secondary);
       --color: var(--secondary-inverse);
 
-      padding: calc(var(--form-element-spacing-vertical) * 0.5) calc(var(--form-element-spacing-vertical) * 2);
+      padding-block: calc(var(--form-element-spacing-vertical) * 0.5);
+      padding-inline: calc(var(--form-element-spacing-vertical) * 2);
       margin-inline: 0 calc(var(--spacing) / 2);
       font-size: 90%;
       font-weight: var(--font-weight);
@@ -259,6 +261,22 @@
 
     input[list]:not(#{$date-time-types}, [type="search"], [aria-invalid]) {
       background-position: center left 0.75rem;
+    }
+  }
+
+  // Vertical writing: the inline start of a control is its top edge and the
+  // inline end its bottom edge (see the note on .vertical-rl in _form.scss).
+  .vertical-rl {
+    input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"])[type="search"] {
+      background-position: center top 1.125rem;
+
+      &[aria-invalid] {
+        background-position: center top 1.125rem, center bottom 0.75rem;
+      }
+    }
+
+    input[list]:not(#{$date-time-types}, [type="search"], [aria-invalid]) {
+      background-position: center bottom 0.75rem;
     }
   }
 

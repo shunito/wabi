@@ -23,7 +23,8 @@
       gap: 0.4rem;
       align-items: center;
       inline-size: auto;
-      padding: 0.55rem 1.25rem;
+      padding-block: 0.55rem;
+      padding-inline: 1.25rem;
       margin: 0;
       font-weight: 500;
       line-height: 1.4;
@@ -108,7 +109,8 @@
       }
 
       [role="tab"] {
-        padding: 0.45rem 1.125rem;
+        padding-block: 0.45rem;
+        padding-inline: 1.125rem;
         border: var(--border-width) solid transparent;
         border-radius: 9999px;
 

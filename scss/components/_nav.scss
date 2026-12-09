@@ -50,10 +50,10 @@
 
     :where(a:not([role="button"]), [role="link"]) {
       display: inline-block;
-      padding: var(--nav-link-spacing-vertical)
-        var(--nav-link-spacing-horizontal);
-      margin: calc(var(--nav-link-spacing-vertical) * -1)
-        calc(var(--nav-link-spacing-horizontal) * -1);
+      padding-block: var(--nav-link-spacing-vertical);
+      padding-inline: var(--nav-link-spacing-horizontal);
+      margin-block: calc(var(--nav-link-spacing-vertical) * -1);
+      margin-inline: calc(var(--nav-link-spacing-horizontal) * -1);
       line-height: 1.4;
       text-decoration: underline;
       text-decoration-thickness: 1px;
@@ -75,7 +75,8 @@
     :where(summary):is(.accordion-button, .dropdown-button),
     button {
       inline-size: auto;
-      padding: 0.45rem 1.15rem;
+      padding-block: 0.45rem;
+      padding-inline: 1.15rem;
       margin: 0;
       line-height: 1.4;
       text-decoration: none;
@@ -94,7 +95,8 @@
         li {
           display: inline-flex;
           align-items: center;
-          padding: 0.25rem 0;
+          padding-block: 0.25rem;
+          padding-inline: 0;
           font-size: 0.875rem;
 
           &:not(:last-child)::after {
@@ -113,8 +115,10 @@
       }
 
       a {
-        padding: 0.2rem 0.35rem;
-        margin: -0.2rem -0.35rem;
+        padding-block: 0.2rem;
+        padding-inline: 0.35rem;
+        margin-block: -0.2rem;
+        margin-inline: -0.35rem;
       }
 
       a[aria-current] {
@@ -146,11 +150,13 @@
     }
 
     li {
-      padding: 0.15rem 0;
+      padding-block: 0.15rem;
+      padding-inline: 0;
 
       a {
         display: block;
-        padding: 0.45rem 0.875rem;
+        padding-block: 0.45rem;
+        padding-inline: 0.875rem;
         margin: 0;
         line-height: 1.4;
         text-decoration: none;

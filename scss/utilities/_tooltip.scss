@@ -7,7 +7,8 @@
   [popover][role="tooltip"],
   [popover].tooltip {
     max-inline-size: min(22rem, calc(100vi - 2rem));
-    padding: 0.45rem 0.875rem;
+    padding-block: 0.45rem;
+    padding-inline: 0.875rem;
 
     // No margin reset here: without anchor positioning the UA's `margin: auto` keeps the
     // popover centred instead of pinning it to the viewport corner.
@@ -111,7 +112,8 @@
       visibility: hidden;
       inline-size: max-content;
       max-inline-size: min(22rem, calc(100vi - 2rem));
-      padding: 0.45rem 0.875rem;
+      padding-block: 0.45rem;
+      padding-inline: 0.875rem;
       font-size: 0.875rem;
       font-weight: var(--font-weight);
       line-height: 1.4;

@@ -20,7 +20,8 @@
     grid-template-columns: 1.25rem minmax(0, 1fr);
     gap: 0.25rem 0.75rem;
     align-items: start;
-    padding: 1rem 1.375rem;
+    padding-block: 1rem;
+    padding-inline: 1.375rem;
     margin-block-end: var(--typography-spacing-vertical);
     color: var(--color);
     background-color: var(--banner-bg);

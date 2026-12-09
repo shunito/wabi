@@ -25,3 +25,5 @@ import WabiPreview from '../../../components/docs/WabiPreview.astro';
 </nav>
   `}
 />
+
+「前へ」「次へ」のアイコンには `.icon` を付けます。`dir="rtl"` の中では、`nav.pagination` 内の `.icon` が左右反転し、「前へ」が右向き、「次へ」が左向きになります。向きのないアイコンをページリンクに入れる場合は、`.icon` を付けずに置くか、`transform: none` で反転を打ち消してください。

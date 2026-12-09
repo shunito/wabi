@@ -66,6 +66,12 @@
       color: var(--muted-color);
       border-color: transparent;
     }
+
+    // The only icons in a page link are the previous / next chevrons, drawn
+    // for LTR. In RTL "previous" is on the right, so they are mirrored.
+    .icon:dir(rtl) {
+      transform: scaleX(-1);
+    }
   }
 
   // Touch: page numbers sit side by side, so both axes grow

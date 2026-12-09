@@ -85,9 +85,11 @@
       gap: 0;
     }
 
+    // The size comes from the minimum, not from content plus padding: that
+    // sum is rounded per term and ends a fraction under 24px.
     .carousel-dot {
-      box-sizing: content-box;
-      min-block-size: auto;
+      min-inline-size: var(--target-size-min);
+      min-block-size: var(--target-size-min);
       padding: calc((var(--target-size-min) - 0.55rem) / 2);
       background-clip: content-box;
     }
@@ -182,8 +184,11 @@
           gap: 0;
         }
 
+        // Sized as a border box for the same reason as .carousel-dot
         .carousel-slide::scroll-marker {
-          box-sizing: content-box;
+          box-sizing: border-box;
+          inline-size: var(--target-size-min);
+          block-size: var(--target-size-min);
           padding: calc((var(--target-size-min) - 0.55rem) / 2);
           background-clip: content-box;
         }

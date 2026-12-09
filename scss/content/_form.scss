@@ -634,12 +634,11 @@
       min-block-size: var(--target-size);
     }
 
-    // The toggle sits inside the field, so it keeps its drawn size and only
-    // the tap area grows.
+    // The toggle sits inside the field, so it keeps its drawn size; a larger
+    // one would take taps that are meant for the input.
     .combobox-toggle {
-      min-block-size: auto;
-
-      @include tap-area;
+      min-inline-size: var(--target-size-min);
+      min-block-size: var(--target-size-min);
     }
 
     .combobox-listbox [role="option"] {

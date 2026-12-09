@@ -322,14 +322,13 @@
       padding-block: calc((var(--target-size) - 1.4em) / 2);
     }
 
+    // The padding is left alone: the box has a fixed height, and a different
+    // padding moves the label off centre wherever that height is already above
+    // the target. align-content centres the label when the minimum is what
+    // sets the height (.density-compact).
     details.dropdown summary:not(.dropdown-button) {
+      align-content: center;
       min-block-size: var(--target-size);
-      padding-block: calc((var(--target-size) - 1rem * var(--line-height)) / 2 - var(--border-width));
-    }
-
-    nav details.dropdown summary,
-    nav details.dropdown summary:not(.dropdown-button) {
-      padding-block: var(--nav-link-spacing-vertical);
     }
 
     nav details.dropdown summary,

@@ -2,8 +2,6 @@
  * Button
  */
 
-@use "../mixins" as *;
-
 // Elements that accept the .secondary / .contrast / .outline / .ghost / .danger
 // modifiers. input[type="reset"] is left out on purpose: it is always secondary.
 // These classes mark the button-styled <summary> of an accordion or dropdown: ARIA in
@@ -354,14 +352,21 @@ $variant-buttons: 'button, input[type="submit"], input[type="button"], [role="bu
       min-inline-size: var(--target-size);
     }
 
-    // The small sizes are chosen for dense layouts, so they keep their drawn
-    // size and only the tap area grows. A hover-list trigger (li.list > a) is
-    // left out because its ::after is the chevron.
-    :is(button, [role="button"]):is(.btn-xs, .btn-sm):not(li.list > a) {
-      position: relative;
+    // The small sizes are chosen for dense layouts, so they stay compact and
+    // only the WCAG 2.5.8 floor is guaranteed (.btn-xs falls just under it in
+    // .density-compact). The area is not widened beyond the drawn box: what
+    // surrounds a control is unknown here, and an invisible area that
+    // overflows it takes taps from its neighbours.
+    :is(button, [role="button"]):is(.btn-xs, .btn-sm) {
+      min-inline-size: var(--target-size-min);
       min-block-size: var(--target-size-min);
+    }
 
-      @include tap-area;
+    // An icon button is the same square at every size, so the floor of the
+    // small sizes must not replace its minimum on either axis.
+    .icon-btn:is(.btn-xs, .btn-sm) {
+      min-inline-size: var(--target-size);
+      min-block-size: var(--target-size);
     }
   }
 }

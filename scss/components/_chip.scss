@@ -211,19 +211,26 @@
     }
   }
 
-  // Touch: a chip is small by design, so it keeps its drawn size and only the
-  // tap area grows.
+  // Touch: a chip is small by design, so it stays compact and only the
+  // WCAG 2.5.8 floor is guaranteed.
   @media (pointer: coarse) {
-    :is(button, a).chip-tag {
-      position: relative;
+    // Half of what .chip-remove gains over its drawn size, as a negative length
+    $remove-size: 1.125rem;
+    $remove-growth: "(#{$remove-size} - max(#{$remove-size}, var(--target-size-min))) / 2";
 
-      @include tap-area;
+    :is(button, a).chip-tag {
+      min-inline-size: var(--target-size-min);
+      min-block-size: max(1.875rem, var(--target-size-min));
     }
 
+    // The box grows to the floor while the icon keeps its size. The negative
+    // margins take the growth back, so the chip is neither taller nor wider
+    // than with a mouse; the larger box still lies inside the chip.
     .chip-remove {
-      min-block-size: auto;
-
-      @include tap-area;
+      min-inline-size: var(--target-size-min);
+      min-block-size: var(--target-size-min);
+      margin-block: calc(#{$remove-growth});
+      margin-inline: calc(#{$remove-growth}) calc(#{$remove-growth} - 0.2rem);
     }
   }
 }

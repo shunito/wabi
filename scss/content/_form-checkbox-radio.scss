@@ -3,6 +3,12 @@
  * Checkboxes & Radios
  */
 
+@use "sass:math";
+
+// Shared by the switch and by its touch rule at the end of the layer
+$switch-height: 1.25em;
+$switch-width: 2.25em;
+
 @layer contents.form {
   [type="checkbox"],
   [type="radio"] {
@@ -72,8 +78,6 @@
     --color: var(--switch-color);
 
     // Config
-    $switch-height: 1.25em;
-    $switch-width: 2.25em;
     $switch-transition: 0.1s ease-in-out;
 
     // Styles
@@ -210,18 +214,21 @@
       border-width: 0.42em;
     }
 
-    // Same proportions as the default switch (1.8 : 1, thumb travel of half
-    // the width)
+    // Same proportions as the default switch. The thumb is as wide as the
+    // track is tall, so it travels the difference between width and height;
+    // any more and it leaves the track.
     .switch[type="checkbox"],
     [type="checkbox"][role="switch"] {
-      min-inline-size: calc(#{$coarse-size} * 1.8);
+      $switch-ratio: math.div($switch-width, $switch-height);
+
+      min-inline-size: calc(#{$coarse-size} * #{$switch-ratio});
 
       &::before {
         inline-size: calc(#{$coarse-size} - (var(--border-width) * 2));
       }
 
       &:checked::before {
-        margin-inline-start: calc(#{$coarse-size} * 0.9 - var(--border-width));
+        margin-inline-start: calc(#{$coarse-size} * #{$switch-ratio - 1});
       }
     }
   }

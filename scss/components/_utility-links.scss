@@ -3,8 +3,6 @@
  * DADS-inspired compact header/footer utility links and fixed "Language" selector
  */
 
-@use "../mixins" as *;
-
 @layer component.utility-links {
   .utility-links {
     display: flex;
@@ -98,14 +96,12 @@
     }
   }
 
-  // Touch: the trigger sits in a thin utility row, so it keeps its drawn size
-  // and only the tap area grows.
+  // Touch: the trigger sits in a thin utility row, so it stays compact and
+  // only the WCAG 2.5.8 floor is guaranteed.
   @media (pointer: coarse) {
     .lang-selector-trigger {
-      position: relative;
+      min-inline-size: var(--target-size-min);
       min-block-size: var(--target-size-min);
-
-      @include tap-area;
     }
   }
 }

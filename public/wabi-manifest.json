@@ -1073,8 +1073,7 @@
     },
     "list": {
       "layers": [
-        "component.dropdown",
-        "contents.button"
+        "component.dropdown"
       ],
       "on": [
         "li"

@@ -12,7 +12,11 @@
   article.card {
     display: grid;
     grid-template-rows: auto 1fr auto;
-    block-size: 100%;
+
+    // Physical on purpose: this fills the height of a grid or flex row. As
+    // block-size it would stretch a card across a vertical-writing container
+    // that has a set width, and push its siblings out.
+    height: 100%;
     padding-block: var(--block-spacing-vertical);
     padding-inline: var(--block-spacing-horizontal);
     margin: 0;

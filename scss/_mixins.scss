@@ -14,18 +14,3 @@
     background-color: $forced-color;
   }
 }
-
-// Widens the area that answers a tap to $size while the control keeps its
-// drawn size, for controls whose small size is part of the design (a close
-// icon, the remove button of a chip). The host must be positioned and must not
-// use ::after for anything else. Include it inside `@media (pointer: coarse)`.
-@mixin tap-area($size: var(--target-size)) {
-  &::after {
-    position: absolute;
-
-    // Negative only on an axis where the control is smaller than $size, so a
-    // control that is already wide enough is not narrowed.
-    inset: min(0px, calc((100% - #{$size}) / 2));
-    content: "";
-  }
-}

@@ -54,6 +54,16 @@ $spacing-scale: (
     margin-inline: auto;
   }
 
+  // .vertical-rl sets the writing mode on itself, so its own inline axis is
+  // already vertical: margin-inline: auto would give it auto margins above and
+  // below, which never centre it across the page and, in a grid (article.card),
+  // make WebKit push it out of the bottom of its row. Its block axis is the
+  // horizontal one, so that is where the auto margins go.
+  .vertical-rl.mx-auto {
+    margin-block: auto;
+    margin-inline: 0;
+  }
+
   .ms-auto {
     margin-inline-start: auto;
   }

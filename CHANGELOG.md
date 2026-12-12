@@ -2,6 +2,26 @@
 
 Wabi CSS の主な変更を記録します。書式は [Keep a Changelog](https://keepachangelog.com/ja/1.1.0/) に、バージョン番号は [Semantic Versioning](https://semver.org/lang/ja/) に従います。1.0.0 より前は、マイナーバージョンでも見た目や挙動が変わることがあります。
 
+## [Unreleased]
+
+ボタンなどのホバーを、通常時との違いが見て分かる表現に改めました。下の「変更」に挙げた点で、ボタンとダーク表示の色が変わります。
+
+### 変更
+
+- 塗りのボタン（標準、`.secondary`、`.danger`）は、通常時を中間の明度に下げ、ホバー時はそこから 2:1 暗くなるようにしました。白い文字は、どちらの状態でも APCA の Lc 75 以上と WCAG の 4.5:1 以上を満たします。色はライトとダークで共通です。これまでは通常時の塗りが濃く、ホバー時との差がほとんどありませんでした。
+- 枠線ボタン（`.outline`）とゴーストボタン（`.ghost`）は、ホバー時にボタンの色を薄く敷くようにしました（ライトは 10%、ダークは 20%）。文字色は、ライトでは変わらず、ダークでは一段明るくなります。
+- `.contrast` のボタンは、ホバー時に塗りと文字の色が入れ替わります。枠線・ゴーストの `.contrast` は、ホバー時に塗りのボタンになります。
+- ダークの `--primary` と `--danger` を明るくし、ページの地とカードなどの面の上で文字が Lc 75 以上になるようにしました。`--primary-hover` と `--danger-hover` は、ダークでも通常時より地から離れる側（明るい側）に変わります。リンクやアコーディオンのホバー時の色も、これに合わせて変わります。
+- 入力欄、チェックボックス、ラジオ、スイッチ、選択中の行、ナビ・目次・ツリーの現在地など、これまでホバー時に変化がなかった部品の背景色を、わずかに変えるようにしました。通常時との 3:1 の差は、キーボードフォーカスのリングで確保しています。
+
+### 追加
+
+- ボタンの状態の色を変数にしました。`--button-primary-fill` / `--button-secondary-fill` / `--button-danger-fill` とそれぞれの `-hover`、塗りの上の文字色 `--button-fill-color`、枠線・ゴーストのホバー時の色 `--button-primary-tint` などです。
+
+### 修正
+
+- 狭い画面で、`.vertical-rl.mx-auto` の縦書きのボックスがカードの下にはみ出す問題を直しました。
+
 ## [0.5.0] - 2026-12-09
 
 スタイルシート全体を、現在の CSS の書き方に合わせて見直しました。横書き・左から右・マウス操作の表示はほぼ変わりませんが、下の「変更」に挙げた点で見た目や挙動が変わります。
@@ -84,6 +104,7 @@ Wabi CSS の主な変更を記録します。書式は [Keep a Changelog](https:
   - クラスチェッカー（`scripts/ai/check-classes.mjs`）：HTML から、Wabi に存在しないクラスを見つけます。リポジトリ内のツールで、npm パッケージには含まれません。
 - **色の名前**：役割を表す標準名（`primary` / `info` / `success` / `warning` / `danger`）が正式な名前です。和色名（`ai` / `ruri` / `koke` / `kuchiba` / `akane`）は同じ色の別名として、修飾クラス・文字色・トーンで使えます。
 
+[Unreleased]: https://github.com/shunito/wabi/compare/v0.5.0...HEAD
 [0.5.0]: https://github.com/shunito/wabi/releases/tag/v0.5.0
 [0.4.2]: https://github.com/shunito/wabi/releases/tag/v0.4.2
 [0.4.1]: https://github.com/shunito/wabi/releases/tag/v0.4.1

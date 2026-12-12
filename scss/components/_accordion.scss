@@ -83,6 +83,12 @@
 
         &:not(.accordion-button) {
           color: var(--accordion-open-summary-color);
+
+          // Open and hover share a colour, so an open title answers the
+          // pointer with a slightly deeper shade (quiet on purpose).
+          &:hover {
+            color: var(--primary-hover);
+          }
         }
 
         &::before {

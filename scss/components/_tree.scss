@@ -65,6 +65,12 @@
         font-weight: var(--font-bold-weight);
         color: var(--primary-text);
         background-color: var(--primary-subtle);
+
+        // A selected row answers the pointer with a slightly deeper tint (quiet
+        // hover; keyboard focus is what reaches 3:1, through the focus ring).
+        &:hover {
+          background-color: var(--primary-focus);
+        }
       }
 
       &[aria-expanded] > .tree-label::before {

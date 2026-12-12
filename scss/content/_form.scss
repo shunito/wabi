@@ -125,6 +125,25 @@
     }
   }
 
+  // Hover is quiet on purpose: a slight shift of the element's own
+  // background. Keyboard focus is what has to stand out (3:1, the global
+  // focus ring); hover only shows that the element answers the pointer.
+  input:not(
+      [type="submit"],
+      [type="button"],
+      [type="reset"],
+      [type="checkbox"],
+      [type="radio"],
+      [type="range"],
+      [type="file"],
+      [readonly]
+    ),
+  :where(select, textarea):not([readonly]) {
+    &:hover:not(:focus) {
+      --background-color: color-mix(in oklab, var(--primary) 4%, var(--form-element-background-color));
+    }
+  }
+
   // Active
   input:not(
       [type="submit"],

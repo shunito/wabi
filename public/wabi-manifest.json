@@ -1687,7 +1687,11 @@
     "skip-link": {
       "layers": [
         "a11y",
+        "contents.typography",
         "utilities.focus"
+      ],
+      "on": [
+        "a"
       ]
     },
     "solid": {

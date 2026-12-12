@@ -60,6 +60,14 @@
       --text-decoration: underline;
     }
 
+    // A revealed .skip-link floats over the page, so it needs an opaque ground.
+    // Its own rule lives in the earlier a11y layer, where this link rule would
+    // override its colours; the variables are set here instead.
+    &.skip-link:is(:focus, :focus-visible) {
+      --background-color: var(--surface-elevated);
+      --color: var(--primary);
+    }
+
     // Secondary
     &.secondary {
       --color: var(--secondary);

@@ -1353,6 +1353,11 @@
     --color: var(--primary-hover);
     --text-decoration: underline;
   }
+  a.skip-link:is(:focus, :focus-visible),
+  [role=link].skip-link:is(:focus, :focus-visible) {
+    --background-color: var(--surface-elevated);
+    --color: var(--primary);
+  }
   a.secondary,
   [role=link].secondary {
     --color: var(--secondary);

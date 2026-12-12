@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <strong>v0.6.0</strong> · <strong>MIT License</strong> · <strong>ランタイム依存ゼロ</strong> · <code>dist/wabi.min.css</code> 約 26 KB (gzip)
+  <strong>v0.6.1</strong> · <strong>MIT License</strong> · <strong>ランタイム依存ゼロ</strong> · <code>dist/wabi.min.css</code> 約 27 KB (gzip)
 </p>
 
 ---
@@ -73,7 +73,7 @@ React などで作るアプリケーションの部品集としては設計し�
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wabi-css@0.6.0/dist/wabi.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wabi-css@0.6.1/dist/wabi.min.css" />
   </head>
   <body>
     <main class="container">
@@ -133,8 +133,8 @@ import 'wabi-css/js/theme-switcher';
 
 ```html
 <!-- バンドラーを使わない場合 -->
-<script src="https://cdn.jsdelivr.net/npm/wabi-css@0.6.0/dist/js/wabi-apg.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/wabi-css@0.6.0/dist/js/minimal-theme-switcher.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/wabi-css@0.6.1/dist/js/wabi-apg.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/wabi-css@0.6.1/dist/js/minimal-theme-switcher.js" defer></script>
 ```
 
 各方法の詳細は[導入ガイド](https://wabi.studio-ito.net/getting-started/installation/)を参照してください。

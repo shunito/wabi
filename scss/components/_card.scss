@@ -58,6 +58,31 @@
     }
   }
 
+  // The layout classes sit in an earlier layer, so the card's own display and
+  // rows would win over them; they are repeated here for the two that cards are
+  // documented with. Browsers without subgrid keep the rows declared above.
+  article.card.subgrid-rows {
+    grid-template-rows: subgrid;
+
+    // The header and footer bring their own spacing; inheriting the parent's
+    // gap would add to it.
+    row-gap: 0;
+  }
+
+  article.card.stack {
+    display: flex;
+
+    // In a stack the gap is the only space between children. The bands keep
+    // their negative outer margin so that they stay flush with the card's edge.
+    > header {
+      margin-block-end: 0;
+    }
+
+    > footer {
+      margin-block-start: auto;
+    }
+  }
+
   .cq article.card.card-adaptive {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

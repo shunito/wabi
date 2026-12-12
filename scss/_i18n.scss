@@ -76,6 +76,18 @@
     overflow-wrap: break-word;
   }
 
+  // The rules above only set variables, and text inherits the font already
+  // resolved on <html>, so an element that changes language has to read them
+  // again.
+  :where([lang]) {
+    font-family: var(--font-family);
+  }
+
+  // Not on inline elements: a foreign word would stretch the line it sits in.
+  :where([lang]:not(a, abbr, b, bdi, bdo, cite, dfn, em, i, mark, q, s, small, span, strong, sub, sup, time, u)) {
+    line-height: var(--line-height);
+  }
+
   // Ruby & Text Emphasis (Bouten / Kenten)
   ruby {
     ruby-position: over;

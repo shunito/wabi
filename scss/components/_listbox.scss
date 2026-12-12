@@ -64,6 +64,12 @@
         color: var(--primary-text);
         background-color: var(--primary-subtle);
 
+        // A selected row answers the pointer with a slightly deeper tint (quiet
+        // hover; keyboard focus is what reaches 3:1, through the focus ring).
+        &:is(:hover, [data-active="true"]) {
+          background-color: var(--primary-focus);
+        }
+
         &::after {
           display: inline-block;
           flex-shrink: 0;

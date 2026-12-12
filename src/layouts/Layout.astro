@@ -135,8 +135,10 @@ const canonicalHref = Astro.site ? new URL(Astro.url.pathname, Astro.site).href 
     inset-inline-end: 1.5rem;
     z-index: 50;
     margin: 0;
-    /* Outline buttons are transparent, which is unreadable over content. */
+    /* Outline buttons are transparent, which is unreadable over content. The
+       button's own (hover) tint is laid over the surface so it still shows. */
     background-color: var(--surface-elevated);
+    background-image: linear-gradient(var(--background-color), var(--background-color));
   }
 
   .demo-scroll-top[hidden] {

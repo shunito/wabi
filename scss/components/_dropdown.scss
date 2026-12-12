@@ -125,6 +125,11 @@
         border: var(--border-width) solid var(--form-element-border-color);
         border-radius: var(--border-radius);
 
+        // The same quiet hover as the form fields it imitates
+        &:hover {
+          background-color: color-mix(in oklab, var(--primary) 4%, var(--form-element-background-color));
+        }
+
         &:active {
           background-color: var(--form-element-active-background-color);
           border-color: var(--form-element-active-border-color);

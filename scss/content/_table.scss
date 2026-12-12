@@ -109,6 +109,12 @@ $sticky-cell-base: var(--surface-background-color, var(--background-color));
       }
     }
 
+    // Selected and semantic rows cover the hover tint with their own, so in a
+    // hoverable table their cells lay the same faint tint over it.
+    &:where(.hoverable) tbody tr:is([aria-selected="true"], .is-info, .is-success, .is-warning, .is-danger):hover > :is(td, th) {
+      background-color: var(--table-row-hover-background-color);
+    }
+
     // The table's own compact size: tighter than the compact density, with
     // smaller text. The tokens are set on the table, which is closer to the
     // cells than any density region around it, so it looks the same in all of

@@ -76,6 +76,13 @@
         text-decoration: underline;
         text-decoration-color: currentcolor;
       }
+
+      // The current link already wears the hover underline, so the pointer
+      // shows only as a faint background (quiet on purpose; focus is what
+      // reaches 3:1, through the focus ring).
+      &[aria-current]:hover {
+        background-color: var(--surface-subtle);
+      }
     }
 
     // Minimal support for role="button" and button inside nav
@@ -181,6 +188,12 @@
           color: var(--primary);
           text-decoration: none;
           background-color: var(--primary-subtle);
+
+          // A selected row answers the pointer with a slightly deeper tint (quiet
+          // hover; keyboard focus is what reaches 3:1, through the focus ring).
+          &:hover {
+            background-color: var(--primary-focus);
+          }
         }
       }
 

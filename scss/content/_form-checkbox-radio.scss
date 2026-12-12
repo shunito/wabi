@@ -118,6 +118,38 @@ $switch-width: 2.25em;
     }
   }
 
+  // Hover is quiet on purpose: a slight shift of the element's own
+  // background. Keyboard focus is what has to stand out (3:1, the global
+  // focus ring); hover only shows that the element answers the pointer.
+  [type="checkbox"]:not(.switch, [role="switch"]),
+  [type="radio"] {
+    &:not(:checked, [type="checkbox"]:indeterminate):hover {
+      --background-color: color-mix(in oklab, var(--primary) 8%, var(--form-element-background-color));
+    }
+  }
+
+  [type="checkbox"]:not(.switch, [role="switch"]):is(:checked, :indeterminate):hover {
+    --background-color: var(--primary-hover);
+    --border-color: var(--primary-hover);
+  }
+
+  [type="radio"]:checked:hover {
+    --border-color: var(--primary-hover);
+  }
+
+  .switch[type="checkbox"],
+  [type="checkbox"][role="switch"] {
+    &:not(:checked):hover {
+      --background-color: color-mix(in oklab, var(--switch-background-color) 85%, var(--contrast));
+      --border-color: var(--background-color);
+    }
+
+    &:checked:hover {
+      --background-color: var(--primary-hover);
+      --border-color: var(--primary-hover);
+    }
+  }
+
   // APG button[role="switch"]
   button[role="switch"] {
     position: relative;
@@ -170,6 +202,15 @@ $switch-width: 2.25em;
 
     &[aria-checked="true"]::before {
       background-color: var(--switch-checked-background-color);
+    }
+
+    // Quiet hover, as on the checkbox switch above
+    &:hover:not([aria-disabled="true"], :disabled)::before {
+      background-color: color-mix(in oklab, var(--switch-background-color) 85%, var(--contrast));
+    }
+
+    &[aria-checked="true"]:hover:not([aria-disabled="true"], :disabled)::before {
+      background-color: var(--primary-hover);
     }
 
     &[aria-checked="true"]::after {

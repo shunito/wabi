@@ -14,6 +14,18 @@
     --button-box-shadow: 0 0 0 rgb(0 0 0 / 0%);
     --button-hover-box-shadow: 0 0 0 rgb(0 0 0 / 0%);
 
+    // Button states. A filled button rests at a mid tone so that its hover can
+    // be 2:1 darker while white text keeps APCA Lc 75 and 4.5:1 in both states;
+    // a full-strength rest leaves no room for a visible step. The same fills
+    // serve both schemes.
+    --button-fill-color: #{$white};
+    --button-primary-fill: oklch(54.5% 0.12 #{$primary-hue});
+    --button-primary-fill-hover: oklch(37% 0.12 #{$primary-hue});
+    --button-secondary-fill: oklch(56.5% 0.016 #{$grey-hue});
+    --button-secondary-fill-hover: oklch(40% 0.016 #{$grey-hue});
+    --button-danger-fill: oklch(58.5% 0.175 #{$red-hue});
+    --button-danger-fill-hover: oklch(41.5% 0.175 #{$red-hue});
+
     // Form elements
     --form-element-disabled-opacity: 0.5;
 
@@ -55,8 +67,11 @@
     --muted-border-color: var(--border-subtle);
 
     // Primary colors — 藍 (Ai)
-    --primary: light-dark(#{$primary-700}, #{$primary-200});
-    --primary-hover: light-dark(#{$primary-900}, #{$primary-300});
+    // Dark: the text tone sits a step above primary-200 so that it reaches
+    // APCA Lc 75 on the page and on raised surfaces (primary-200 gives Lc 72 on
+    // a card). Hover moves further from the ground, never back towards it.
+    --primary: light-dark(#{$primary-700}, oklch(85% 0.085 #{$primary-hue}));
+    --primary-hover: light-dark(#{$primary-900}, #{$primary-100});
     --primary-focus: color-mix(in oklch, var(--primary) 22%, transparent);
     --primary-inverse: light-dark(#{$white}, #{$primary-950});
     --primary-subtle: color-mix(in oklch, var(--primary) 11%, transparent);
@@ -91,8 +106,11 @@
     --warning-subtle: color-mix(in oklch, var(--warning) 13%, transparent);
     --warning-border: color-mix(in oklch, var(--warning) 30%, transparent);
     --warning-text: light-dark(#{$amber-900}, #{$amber-100});
-    --danger: light-dark(#{$red-700}, #{$red-300});
-    --danger-hover: light-dark(#{$red-800}, #{$red-200});
+
+    // Dark: red carries little luminance, so it has to be paler than primary to
+    // reach Lc 75 on raised surfaces (red-300 gives only Lc 52).
+    --danger: light-dark(#{$red-700}, oklch(89% 0.105 #{$red-hue}));
+    --danger-hover: light-dark(#{$red-800}, #{$red-50});
     --danger-inverse: light-dark(#{$white}, #{$red-900});
     --danger-subtle: color-mix(in oklch, var(--danger) 10%, transparent);
     --danger-border: color-mix(in oklch, var(--danger) 28%, transparent);
@@ -100,6 +118,26 @@
     --emergency-bg: color-mix(in oklab, var(--danger) 6%, var(--surface-elevated));
     --emergency-border: color-mix(in oklch, var(--danger) 55%, transparent);
     --emergency-text: var(--color);
+
+    // Outline and ghost buttons start from no fill, so a light tint is enough
+    // to read in light mode; on a dark page the same tint is hard to see, so it
+    // doubles there, and the text steps one tone lighter to stay above Lc 75 on
+    // the stronger tint (at the rest tone it would fall to Lc 68).
+    --button-primary-tint: light-dark(
+      color-mix(in oklab, var(--primary) 10%, transparent),
+      color-mix(in oklab, var(--primary) 20%, transparent)
+    );
+    --button-secondary-tint: light-dark(
+      color-mix(in oklab, var(--secondary) 10%, transparent),
+      color-mix(in oklab, var(--secondary) 20%, transparent)
+    );
+    --button-danger-tint: light-dark(
+      color-mix(in oklab, var(--danger) 10%, transparent),
+      color-mix(in oklab, var(--danger) 20%, transparent)
+    );
+    --button-primary-tint-color: light-dark(var(--primary), var(--primary-text));
+    --button-secondary-tint-color: light-dark(var(--secondary), var(--secondary-hover));
+    --button-danger-tint-color: light-dark(var(--danger), var(--danger-text));
 
     // Traditional Japanese color aliases (Wabi-Sabi palette)
     --color-sumi: var(--muted-color);

@@ -53,6 +53,7 @@
     "component.toolbar",
     "component.tree",
     "utilities.stack-flow",
+    "utilities.visually-hidden",
     "utilities.focus",
     "utilities.icon",
     "utilities.loading",
@@ -311,17 +312,32 @@
     },
     "btn-lg": {
       "layers": [
+        "component.nav",
+        "component.toolbar",
         "contents.button"
+      ],
+      "on": [
+        "button"
       ]
     },
     "btn-sm": {
       "layers": [
+        "component.nav",
+        "component.toolbar",
         "contents.button"
+      ],
+      "on": [
+        "button"
       ]
     },
     "btn-xs": {
       "layers": [
+        "component.nav",
+        "component.toolbar",
         "contents.button"
+      ],
+      "on": [
+        "button"
       ]
     },
     "callout": {
@@ -342,10 +358,13 @@
       "layers": [
         "component.card",
         "component.carousel",
-        "utilities.density"
+        "utilities.density",
+        "utilities.stack-flow"
       ],
       "with": [
-        "card-adaptive"
+        "card-adaptive",
+        "stack",
+        "subgrid-rows"
       ],
       "on": [
         "article"
@@ -2030,14 +2049,21 @@
     },
     "sr-only": {
       "layers": [
-        "a11y"
+        "utilities.visually-hidden"
       ]
     },
     "stack": {
       "layers": [
+        "component.card",
         "layout.primitives",
         "utilities.density",
         "utilities.stack-flow"
+      ],
+      "with": [
+        "card"
+      ],
+      "on": [
+        "article"
       ]
     },
     "start-1": {
@@ -2396,7 +2422,14 @@
     },
     "subgrid-rows": {
       "layers": [
+        "component.card",
         "layout.grid"
+      ],
+      "with": [
+        "card"
+      ],
+      "on": [
+        "article"
       ]
     },
     "subtext": {
@@ -2742,7 +2775,7 @@
     },
     "visually-hidden": {
       "layers": [
-        "a11y"
+        "utilities.visually-hidden"
       ]
     },
     "w-auto": {
